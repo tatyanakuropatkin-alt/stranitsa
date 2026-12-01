@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Задание 8 ЕГЭ. Интерактивная мозаика</title>
+  <style>
+    :root {
+      --bg: #f5f9fd;
+      --panel: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5b6b7b;
+      --line: #d9e4ef;
+      --green: #1e8e5a;
+      --green-bg: #e8f7ef;
+      --red: #c0392b;
+      --red-bg: #fdecea;
+      --amber: #b7791f;
+      --amber-bg: #fff7e6;
+      --blue: #1d4ed8;
+      --blue-bg: #eef4ff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 35, 60, .04);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .lead,
+    .muted {
+      color: var(--muted);
+    }
+
+    .lead {
+      margin: 0;
+    }
+
+    .steps {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    .steps li {
+      margin: 6px 0;
+    }
+
+    .legend ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .legend li {
+      margin: 4px 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--blue-bg);
+      border-color: #b9cffb;
+    }
+
+    .font-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .progress {
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-bg);
+      border: 1px solid #cfe0ff;
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 6px solid #cfd8e3;
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.correct {
+      border-left-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .card.wrong {
+      border-left-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .status {
+      font-weight: 700;
+    }
+
+    .card.correct .status {
+      color: var(--green);
+    }
+
+    .card.wrong .status {
+      color: var(--red);
+    }
+
+    .sentence {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+
+    .choose-label {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+    }
+
+    select:disabled {
+      background: #f3f6fa;
+      color: #566;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions button {
+      padding: 6px 10px;
+      font-size: .92rem;
+    }
+
+    .feedback {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: .94rem;
+      border: 1px solid transparent;
+    }
+
+    .feedback.ok {
+      background: #e8f7ef;
+      border-color: #b7e4c7;
+      color: #145c3a;
+    }
+
+    .feedback.err {
+      background: #fdecea;
+      border-color: #f5c6cb;
+      color: #8a1f1a;
+    }
+
+    .feedback.info {
+      background: #fff7e6;
+      border-color: #ffe1a8;
+      color: #7a4b08;
+    }
+
+    .mosaic-panel {
+      margin-top: 10px;
+    }
+
+    .mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .category {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfdff;
+    }
+
+    .category.complete {
+      border-color: #b7e4c7;
+      background: var(--green-bg);
+    }
+
+    .cat-title {
+      font-size: .92rem;
+      line-height: 1.35;
+      margin: 0 0 8px;
+    }
+
+    .cat-count {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .slots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 132px;
+    }
+
+    .slot {
+      border: 1px dashed #b8c7d9;
+      border-radius: 10px;
+      padding: 8px;
+      color: #778899;
+      background: #fff;
+      font-size: .88rem;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: #cfe0ff;
+      background: #fff;
+      padding: 0;
+    }
+
+    .mosaic-tile {
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--blue-bg);
+      border: 1px solid #cfe0ff;
+      cursor: pointer;
+    }
+
+    .mosaic-tile:hover {
+      background: #e3edff;
+    }
+
+    .tile-num {
+      font-weight: 700;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .snippet {
+      margin: 0;
+      font-size: .88rem;
+      color: #344;
+      line-height: 1.35;
+    }
+
+    .finish {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--green-bg);
+      border: 1px solid #b7e4c7;
+      color: #145c3a;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f2f7fc;
+    }
+
+    td.num-cell {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .teacher ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .teacher li {
+      margin: 6px 0;
+    }
+
+    @keyframes flash {
+      from {
+        box-shadow: 0 0 0 0 rgba(29, 78, 216, .45);
+      }
+      to {
+        box-shadow: 0 0 0 14px rgba(29, 78, 216, 0);
+      }
+    }
+
+    .card.flash {
+      animation: flash 1s ease-out;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .font-controls {
+        margin-left: 0;
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .panel {
+        box-shadow: none;
+        border-color: #bbb;
+      }
+
+      .card {
+        break-inside: avoid;
+      }
+
+      select,
+      .card-actions,
+      .feedback.info,
+      .feedback.err {
+        display: none !important;
+      }
+
+      .feedback.ok {
+        display: block !important;
+      }
+
+      .mosaic-tile {
+        cursor: default;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="panel">
+      <h1>📝 Задание 8 ЕГЭ. Интерактивная мозаика</h1>
+      <p class="lead">
+        30 предложений перемешаны: по 3 предложения на каждый вид грамматической ошибки.
+        Задача — определить вид ошибки в каждом предложении.
+      </p>
+    </header>
+
+    <section class="panel no-print">
+      <h2>Как работать</h2>
+      <ol class="steps">
+        <li>Прочитай предложение целиком, не пропуская окончания и служебные слова.</li>
+        <li>Найди грамматическую основу: подлежащее и сказуемое.</li>
+        <li>Проверь обороты: причастные, деепричастные, косвенную речь, несогласованные приложения.</li>
+        <li>Проверь согласование, падежи, однородные члены, числительные и видо-временную соотнесённость глаголов.</li>
+        <li>Выбери вид ошибки из списка. Верный ответ сразу попадёт в мозаику.</li>
+      </ol>
+
+      <div class="legend">
+        <h3>Виды ошибок</h3>
+        <ol id="typeLegend"></ol>
+      </div>
+    </section>
+
+    <div class="toolbar panel no-print" role="toolbar" aria-label="Управление тренировкой">
+      <button id="btnCheckAll">Проверить все</button>
+      <button id="btnReset">Сбросить</button>
+      <button id="btnKeys">Показать ключи и разбор</button>
+      <button id="btnPrint">Печать / PDF</button>
+
+      <div class="font-controls" aria-label="Настройка размера шрифта">
+        <span>Размер:</span>
+        <button data-size="-1" title="Уменьшить шрифт">A−</button>
+        <button data-size="1" title="Увеличить шрифт">A+</button>
+      </div>
+
+      <div id="progress" class="progress" aria-live="polite">Собрано 0 / 30</div>
+    </div>
+
+    <section id="sentenceGrid" class="grid" aria-label="Предложения для анализа"></section>
+
+    <section class="panel mosaic-panel">
+      <h2>🧩 Мозаика по видам ошибок</h2>
+      <p class="muted">
+        Каждый верный ответ заполняет одну ячейку соответствующего типа.
+        Когда все 30 ячеек заполнены — мозаика собрана.
+      </p>
+      <div id="mosaicGrid" class="mosaic-grid"></div>
+      <div id="finishMessage" class="finish" hidden>
+        Мозаика собрана! Все виды ошибок определены верно.
+      </div>
+    </section>
+
+    <section id="keysSection" class="panel" hidden>
+      <h2>Ключи и пошаговый разбор</h2>
+      <p>
+        Ниже — единственно возможные ответы к данным предложениям, краткое объяснение ошибки
+        и исправленный вариант.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Предложение</th>
+              <th>Вид ошибки</th>
+              <th>Почему это ошибка</th>
+              <th>Как исправить</th>
+            </tr>
+          </thead>
+          <tbody id="keysBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel teacher">
+      <h2>Учителю</h2>
+      <ul>
+        <li>
+          Материал соответствует заданию 8 ЕГЭ по русскому языку: распознавание грамматических ошибок
+          в соответствии с кодификатором ФИПИ, спецификацией и методическими материалами для экспертов.
+        </li>
+        <li>
+          Нормативная база: современные литературные нормы русского языка, академические справочники
+          (в том числе материалы Д. Э. Розенталя и др.).
+        </li>
+        <li>
+          Назначение: тренировка умения видеть тип ошибки, а не угадывать ответ.
+          Материал предназначен для некоммерческого использования в учебном процессе.
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const TYPES = [
+      {
+        id: "spp",
+        label: "Ошибка в построении сложноподчинённого предложения."
+      },
+      {
+        id: "prich",
+        label: "Неправильное построение предложения с причастным оборотом."
+      },
+      {
+        id: "padezh",
+        label: "Неправильное употребление падежной (предложно-падежной) формы управляемого слова."
+      },
+      {
+        id: "odn",
+        label: "Ошибка в построении предложения с однородными членами."
+      },
+      {
+        id: "chisl",
+        label: "Неправильное употребление имени числительного."
+      },
+      {
+        id: "kosv",
+        label: "Нарушение в построении предложения с косвенной речью."
+      },
+      {
+        id: "svyaz",
+        label: "Нарушение связи между подлежащим и сказуемым."
+      },
+      {
+        id: "vid",
+        label: "Нарушение видо-временной соотнесённости глагольных форм."
+      },
+      {
+        id: "deepri",
+        label: "Неправильное построение предложения с деепричастным оборотом."
+      },
+      {
+        id: "nesogl",
+        label: "Нарушение в построении предложения с несогласованным приложением."
+      }
+    ];
+
+    const SENTENCES = [
+      {
+        id: 1,
+        type: "spp",
+        text: `В старину русские считали то, что у жилого дома есть свой покровитель – домовой, живущий за печью.`,
+        why: `В придаточном изъяснительном после глагола «считали» не нужно указательное слово «то»: союз «что» сам вводит придаточное.`,
+        fix: `В старину русские считали, что у жилого дома есть свой покровитель — домовой, живущий за печью.`
+      },
+      {
+        id: 2,
+        type: "prich",
+        text: `А. Оленин предложил К. Брюллову и другим воспитанникам, окончивших курс с большими и малыми золотыми медалями, ещё на три года остаться в академии для углубления своих познаний в живописи.`,
+        why: `Причастие «окончивших» должно согласовываться с существительным «воспитанникам» в дательном падеже: «окончившим».`,
+        fix: `А. Оленин предложил К. Брюллову и другим воспитанникам, окончившим курс с большими и малыми золотыми медалями, ещё на три года остаться в академии для углубления своих познаний в живописи.`
+      },
+      {
+        id: 3,
+        type: "padezh",
+        text: `По прибытию в Пятигорск Печорин встречает свою бывшую любовь Веру и приятеля Грушницкого.`,
+        why: `Нормативно: по + предложный падеж: по прибытии, то есть после прибытия.`,
+        fix: `По прибытии в Пятигорск Печорин встречает свою бывшую любовь Веру и приятеля Грушницкого.`
+      },
+      {
+        id: 4,
+        type: "odn",
+        text: `Мы любим и радуемся летнему солнцу.`,
+        why: `Однородные сказуемые «любим» и «радуемся» требуют разного падежа: любить кого? что? — винительный; радоваться кому? чему? — дательный. Нельзя объединять их общим дополнением.`,
+        fix: `Мы любим летнее солнце и радуемся ему.`
+      },
+      {
+        id: 5,
+        type: "chisl",
+        text: `Над этой темой работает пятеро наших сотрудниц, о результатах они доложат на совещании.`,
+        why: `Собирательные числительные «двое», «трое», «четверо», «пятеро» не употребляются с существительными женского пола; здесь нужно количественное числительное «пять».`,
+        fix: `Над этой темой работают пять наших сотрудниц, о результатах они доложат на совещании.`
+      },
+      {
+        id: 6,
+        type: "prich",
+        text: `Долгое время служивший Дмитрий Усатов в Большом театре принял участие в судьбе крестьянского сына, щедро одарённого талантом.`,
+        why: `Причастный оборот построен так, что зависимое слово «в Большом театре» оказывается после имени; причастие должно ясно относиться к «Дмитрий Усатов» и согласовываться с ним.`,
+        fix: `Дмитрий Усатов, долгое время служивший в Большом театре, принял участие в судьбе крестьянского сына, щедро одарённого талантом.`
+      },
+      {
+        id: 7,
+        type: "padezh",
+        text: `Согласно основного закона страны каждый имеет право на конкурсной основе бесплатно получить высшее образование в государственном или муниципальном образовательном учреждении и на предприятии.`,
+        why: `Предлог «согласно» требует дательного падежа: согласно чему? — основному закону.`,
+        fix: `Согласно основному закону страны каждый имеет право на конкурсной основе бесплатно получить высшее образование в государственном или муниципальном образовательном учреждении и на предприятии.`
+      },
+      {
+        id: 8,
+        type: "odn",
+        text: `Борис Пастернак – это не только один из выдающихся писателей и крупнейший поэт XX века, лауреат Нобелевской премии, а также человек, который стал причиной настоящего раскола в обществе.`,
+        why: `Двойной союз «не только ... но и» нарушен: вместо второй части употреблено «а также».`,
+        fix: `Борис Пастернак — не только один из выдающихся писателей и крупнейший поэт XX века, лауреат Нобелевской премии, но и человек, который стал причиной настоящего раскола в обществе.`
+      },
+      {
+        id: 9,
+        type: "spp",
+        text: `С. Щедрин был влюблён в природу Италии, который изображал её так, как никто из римских и иностранных художников.`,
+        why: `Относительное местоимение «который» должно согласовываться с определяемым словом «природу» в роде и падеже: «которую».`,
+        fix: `С. Щедрин был влюблён в природу Италии, которую изображал так, как никто из римских и иностранных художников.`
+      },
+      {
+        id: 10,
+        type: "kosv",
+        text: `Когда Андрей отправился спать, мать незаметно перекрестила его, а через полчаса тихонько спросила, почему ты не спишь.`,
+        why: `В косвенном вопросе нельзя сохранять второе лицо прямой речи («ты»); нужно передать вопрос от третьего лица или оформить как прямую речь.`,
+        fix: `Когда Андрей отправился спать, мать незаметно перекрестила его, а через полчаса тихонько спросила, почему он не спит.`
+      },
+      {
+        id: 11,
+        type: "svyaz",
+        text: `Таинственность петербургской белой ночи, мерный плеск воды, призрачно тающие в тумане громады дворцов настраивало художников на возвышенный лад.`,
+        why: `Подлежащее выражено рядом однородных существительных, поэтому сказуемое должно быть во множественном числе: настраивали.`,
+        fix: `Таинственность петербургской белой ночи, мерный плеск воды, призрачно тающие в тумане громады дворцов настраивали художников на возвышенный лад.`
+      },
+      {
+        id: 12,
+        type: "chisl",
+        text: `За весь день только двое волков пересекли не торопясь дорогу, точно хозяева этой безмолвной равнины, похожей на бесконечное кладбище.`,
+        why: `С названиями взрослых животных обычно употребляют количественные числительные: два волка; собирательное «двое» здесь неуместно.`,
+        fix: `За весь день только два волка пересекли не торопясь дорогу, точно хозяева этой безмолвной равнины, похожей на бесконечное кладбище.`
+      },
+      {
+        id: 13,
+        type: "spp",
+        text: `Учитель литературы спросил учеников, что какие проблемы возникли у них при написании сочинения.`,
+        why: `В сложноподчинённом предложении с косвенным вопросом не нужно одновременно употреблять союз «что» и вопросительное слово «какие».`,
+        fix: `Учитель литературы спросил учеников, какие проблемы возникли у них при написании сочинения.`
+      },
+      {
+        id: 14,
+        type: "vid",
+        text: `Певец учился и одновременно служил в местном оперном театре, исполняет басовые партии.`,
+        why: `Глаголы разных времён соединены без логической связи: прошедшее время «учился, служил» и настоящее «исполняет».`,
+        fix: `Певец учился и одновременно служил в местном оперном театре, исполнял басовые партии.`
+      },
+      {
+        id: 15,
+        type: "padezh",
+        text: `По приезду на работу сотрудники собрались на совещание.`,
+        why: `Нормативно: по + предложный падеж: по приезде, то есть после приезда.`,
+        fix: `По приезде на работу сотрудники собрались на совещание.`
+      },
+      {
+        id: 16,
+        type: "deepri",
+        text: `Посмотрев балет в Большом театре, уже не воспринимаются другие постановки.`,
+        why: `Деепричастный оборот «посмотрев балет» должен относиться к подлежащему, которое выполняет действие; в предложении подлежащее — «другие постановки».`,
+        fix: `Посмотрев балет в Большом театре, зритель уже не воспринимает другие постановки.`
+      },
+      {
+        id: 17,
+        type: "kosv",
+        text: `Когда В. В. Маяковский пришёл к И. Е. Репину в Пенаты, художник снова расхвалил рисунки поэта и потом повторил, что «я всё же напишу ваш портрет!»`,
+        why: `Прямая цитата с местоимениями «я», «ваш» включена в косвенную речь без изменения лиц.`,
+        fix: `Когда В. В. Маяковский пришёл к И. Е. Репину в Пенаты, художник снова расхвалил рисунки поэта и потом повторил, что всё же напишет его портрет.`
+      },
+      {
+        id: 18,
+        type: "deepri",
+        text: `Глядя на то, что писал С. Щедрин, К. Брюллову слышался рёв водопада, а водяная пыль словно покрывала его лицо.`,
+        why: `Деепричастный оборот «глядя на то...» привязан к безличной конструкции «Брюллову слышался»; лицо, выраженное дательным падежом, не является подлежащим, выполняющим действие.`,
+        fix: `Глядя на то, что писал С. Щедрин, К. Брюллов слышал рёв водопада, а водяная пыль словно покрывала его лицо.`
+      },
+      {
+        id: 19,
+        type: "svyaz",
+        text: `Способность слова называть предметы, их признаки, действия, признаки признаков и многое другое получило название номинативной, то есть назывной, функции слова.`,
+        why: `Подлежащее «способность» женского рода, сказуемое должно быть в соответствующем роде: получила.`,
+        fix: `Способность слова называть предметы, их признаки, действия, признаки признаков и многое другое получила название номинативной, то есть назывной, функции слова.`
+      },
+      {
+        id: 20,
+        type: "nesogl",
+        text: `Роману И. А. Гончарова «Обломову» посвящены статьи Н. А. Добролюбова и А. В. Дружинина.`,
+        why: `При наличии родового слова «роману» название в кавычках не склоняется: «Обломов».`,
+        fix: `Роману И. А. Гончарова «Обломов» посвящены статьи Н. А. Добролюбова и А. В. Дружинина.`
+      },
+      {
+        id: 21,
+        type: "odn",
+        text: `Знаменитый тенор не только взял Ф. Шаляпина на полное обеспечение, а также долгое время занимался с ним.`,
+        why: `Двойной союз «не только ... но и» нарушен: вторая часть выражена союзом «а также».`,
+        fix: `Знаменитый тенор не только взял Ф. Шаляпина на полное обеспечение, но и долгое время занимался с ним.`
+      },
+      {
+        id: 22,
+        type: "nesogl",
+        text: `В опере «Фаусте» Шарля Гуно певец выступал в роли Мефистофеля, его басовая партия до настоящего времени считается эталонной.`,
+        why: `При родовом слове «опере» название в кавычках остаётся в именительном падеже: «Фауст».`,
+        fix: `В опере «Фауст» Шарля Гуно певец выступал в роли Мефистофеля, его басовая партия до настоящего времени считается эталонной.`
+      },
+      {
+        id: 23,
+        type: "prich",
+        text: `Отец Моцарта не стал откладывать обучение ребёнка музыке, приступивший к занятиям в четырёхлетнем возрасте.`,
+        why: `Причастие «приступивший» не согласовано с определяемым словом «ребёнка»: нужно «приступившего».`,
+        fix: `Отец Моцарта не стал откладывать музыкальное обучение ребёнка, приступившего к занятиям в четырёхлетнем возрасте.`
+      },
+      {
+        id: 24,
+        type: "nesogl",
+        text: `В романе Ф. М. Достоевского «Преступлении и наказании» поднимаются важные нравственные вопросы, волнующие общество до сих пор.`,
+        why: `При родовом слове «романе» название в кавычках не склоняется: «Преступление и наказание».`,
+        fix: `В романе Ф. М. Достоевского «Преступление и наказание» поднимаются важные нравственные вопросы, волнующие общество до сих пор.`
+      },
+      {
+        id: 25,
+        type: "deepri",
+        text: `Образ Бориса Годунова менялся из картины в картину, добавляя морщины на лице и седину.`,
+        why: `Деепричастный оборот «добавляя морщины...» относится к подлежащему «образ», которое не может выполнять действие.`,
+        fix: `Образ Бориса Годунова менялся из картины в картину: на лице появлялись морщины и седина.`
+      },
+      {
+        id: 26,
+        type: "kosv",
+        text: `Печорин говорит, что «был готов любить весь мир, – меня никто не понял: и я выучился ненавидеть».`,
+        why: `В косвенной речи сохранены местоимения прямой речи и знаки прямой речи; нужно перевести высказывание на третье лицо или оформить как прямую речь.`,
+        fix: `Печорин говорит, что был готов любить весь мир, но его никто не понял, и он выучился ненавидеть.`
+      },
+      {
+        id: 27,
+        type: "chisl",
+        text: `Среди депутатов муниципального собрания было пятеро женщин.`,
+        why: `С существительными женского пола «женщин» употребляют количественное числительное «пять», а не собирательное «пятеро».`,
+        fix: `Среди депутатов муниципального собрания было пять женщин.`
+      },
+      {
+        id: 28,
+        type: "vid",
+        text: `Чтобы справиться с душевным волнением, А. Оленин незаметно выходит из гостиной и спустился в сад.`,
+        why: `В ряду однородных сказуемых нарушена видо-временная соотнесённость: настоящее «выходит» и прошедшее «спустился».`,
+        fix: `Чтобы справиться с душевным волнением, А. Оленин незаметно вышел из гостиной и спустился в сад.`
+      },
+      {
+        id: 29,
+        type: "vid",
+        text: `Во время отпуска многие туристы предпочли пляжный отдых, а другие отправляются на экскурсии.`,
+        why: `Нарушена соотнесённость времён: «предпочли» — прошедшее время, «отправляются» — настоящее.`,
+        fix: `Во время отпуска многие туристы предпочли пляжный отдых, а другие отправились на экскурсии.`
+      },
+      {
+        id: 30,
+        type: "svyaz",
+        text: `Все, кто знал лично Антона Павловича Чехова, отмечал его интеллигентность, скромность, искрящее остроумие, обаяние и непосредственность.`,
+        why: `Главное подлежащее «все» требует сказуемого во множественном числе: отмечали; придаточное с «кто» остаётся в единственном числе.`,
+        fix: `Все, кто знал лично Антона Павловича Чехова, отмечали его интеллигентность, скромность, искрящее остроумие, обаяние и непосредственность.`
+      }
+    ];
+
+    const typeById = {};
+    TYPES.forEach(t => {
+      typeById[t.id] = t;
+    });
+
+    const sentenceById = {};
+    SENTENCES.forEach(s => {
+      sentenceById[s.id] = s;
+    });
+
+    const correctIds = new Set();
+    let currentFontSize = 16;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) {
+        node.className = className;
+      }
+      if (text !== undefined && text !== null) {
+        node.textContent = text;
+      }
+      return node;
+    }
+
+    function renderLegend() {
+      const legend = document.getElementById("typeLegend");
+      legend.innerHTML = "";
+      TYPES.forEach((t, index) => {
+        const li = el("li", "", `${index + 1}. ${t.label}`);
+        legend.appendChild(li);
+      });
+    }
+
+    function renderSentences() {
+      const grid = document.getElementById("sentenceGrid");
+      grid.innerHTML = "";
+
+      SENTENCES.forEach(s => {
+        const card = el("div", "card");
+        card.dataset.id = s.id;
+
+        const head = el("div", "card-head");
+        head.appendChild(el("span", "num", String(s.id)));
+        head.appendChild(el("span", "status", ""));
+        card.appendChild(head);
+
+        card.appendChild(el("p", "sentence", s.text));
+
+        const label = el("label", "choose-label", "Вид ошибки:");
+        label.htmlFor = `select-${s.id}`;
+        card.appendChild(label);
+
+        const select = el("select", "answer-select");
+        select.id = `select-${s.id}`;
+        select.setAttribute("aria-label", `Вид ошибки для предложения ${s.id}`);
+
+        const placeholder = el("option", "", "— выбери вид ошибки —");
+        placeholder.value = "";
+        select.appendChild(placeholder);
+
+        TYPES.forEach(t => {
+          const option = el("option", "", t.label);
+          option.value = t.id;
+          select.appendChild(option);
+        });
+
+        select.addEventListener("change", () => {
+          checkOne(s.id);
+        });
+
+        card.appendChild(select);
+
+        const actions = el("div", "card-actions");
+
+        const btnCheck = el("button", "", "Проверить");
+        btnCheck.addEventListener("click", () => {
+          checkOne(s.id);
+        });
+
+        const btnResetOne = el("button", "", "Сбросить");
+        btnResetOne.addEventListener("click", () => {
+          resetOne(s.id);
+        });
+
+        actions.appendChild(btnCheck);
+        actions.appendChild(btnResetOne);
+        card.appendChild(actions);
+
+        const feedback = el("div", "feedback");
+        feedback.hidden = true;
+        card.appendChild(feedback);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderMosaic() {
+      const mosaicGrid = document.getElementById("mosaicGrid");
+      mosaicGrid.innerHTML = "";
+
+      TYPES.forEach((t, index) => {
+        const category = el("div", "category");
+        category.dataset.type = t.id;
+
+        const title = el("h3", "cat-title", `${index + 1}. ${t.label}`);
+        const count = el("span", "cat-count", "0 / 3");
+        title.appendChild(count);
+        category.appendChild(title);
+
+        const slots = el("div", "slots");
+        for (let i = 0; i < 3; i++) {
+          const slot = el("div", "slot", "Ячейка свободна");
+          slot.dataset.index = i;
+          slots.appendChild(slot);
+        }
+
+        category.appendChild(slots);
+        mosaicGrid.appendChild(category);
+      });
+    }
+
+    function setFeedback(card, kind, message) {
+      const feedback = card.querySelector(".feedback");
+      const status = card.querySelector(".status");
+
+      feedback.hidden = false;
+      feedback.className = `feedback ${kind}`;
+      feedback.textContent = message;
+
+      if (kind === "ok") {
+        status.textContent = "✓";
+      } else if (kind === "err") {
+        status.textContent = "✗";
+      } else {
+        status.textContent = "•";
+      }
+    }
+
+    function checkOne(id) {
+      const s = sentenceById[id];
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (!card || !s) {
+        return;
+      }
+
+      if (correctIds.has(id)) {
+        setFeedback(card, "info", "Это предложение уже решено верно.");
+        return;
+      }
+
+      const select = card.querySelector("select");
+      const value = select.value;
+
+      if (!value) {
+        card.classList.remove("correct", "wrong");
+        setFeedback(card, "info", "Сначала выбери вид ошибки.");
+        return;
+      }
+
+      if (value === s.type) {
+        correctIds.add(id);
+        card.classList.remove("wrong");
+        card.classList.add("correct", "locked");
+        select.disabled = true;
+
+        const typeLabel = typeById[s.type].label;
+        setFeedback(card, "ok", `Верно. ${typeLabel} Разбор: ${s.why}`);
+
+        addToMosaic(s);
+        updateProgress();
+      } else {
+        card.classList.remove("correct");
+        card.classList.add("wrong");
+        setFeedback(
+          card,
+          "err",
+          "Неверно. Попробуй по шагам: 1) найди грамматическую основу; 2) проверь обороты и согласование; 3) посмотри падежи, однородные члены, речь, числительные. Не спеши открывать ключи."
+        );
+      }
+    }
+
+    function resetOne(id) {
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (!card) {
+        return;
+      }
+
+      if (correctIds.has(id)) {
+        correctIds.delete(id);
+        removeMosaicTile(id);
+      }
+
+      const select = card.querySelector("select");
+      select.disabled = false;
+      select.value = "";
+
+      card.classList.remove("correct", "wrong", "locked", "flash");
+
+      const feedback = card.querySelector(".feedback");
+      feedback.hidden = true;
+      feedback.className = "feedback";
+      feedback.textContent = "";
+
+      const status = card.querySelector(".status");
+      status.textContent = "";
+
+      updateProgress();
+    }
+
+    function addToMosaic(s) {
+      const category = document.querySelector(`.category[data-type="${s.type}"]`);
+      if (!category) {
+        return;
+      }
+
+      if (category.querySelector(`.mosaic-tile[data-id="${s.id}"]`)) {
+        return;
+      }
+
+      const slots = category.querySelectorAll(".slot");
+      let targetSlot = null;
+
+      slots.forEach(slot => {
+        if (!targetSlot && !slot.classList.contains("filled")) {
+          targetSlot = slot;
+        }
+      });
+
+      if (!targetSlot) {
+        return;
+      }
+
+      targetSlot.classList.add("filled");
+      targetSlot.textContent = "";
+
+      const tile = el("div", "mosaic-tile");
+      tile.dataset.id = s.id;
+      tile.title = s.text;
+
+      tile.appendChild(el("span", "tile-num", `№ ${s.id}`));
+
+      const snippet = s.text.length > 90 ? `${s.text.slice(0, 90)}…` : s.text;
+      tile.appendChild(el("p", "snippet", snippet));
+
+      tile.addEventListener("click", () => {
+        focusCard(s.id);
+      });
+
+      targetSlot.appendChild(tile);
+      updateCategory(category);
+    }
+
+    function removeMosaicTile(id) {
+      const tile = document.querySelector(`.mosaic-tile[data-id="${id}"]`);
+      if (!tile) {
+        return;
+      }
+
+      const slot = tile.parentElement;
+      tile.remove();
+
+      slot.classList.remove("filled");
+      slot.textContent = "Ячейка свободна";
+
+      const category = slot.closest(".category");
+      if (category) {
+        updateCategory(category);
+      }
+    }
+
+    function updateCategory(category) {
+      const count = category.querySelectorAll(".mosaic-tile").length;
+      const countEl = category.querySelector(".cat-count");
+      if (countEl) {
+        countEl.textContent = `${count} / 3`;
+      }
+      category.classList.toggle("complete", count === 3);
+    }
+
+    function focusCard(id) {
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (!card) {
+        return;
+      }
+
+      card.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+    }
+
+    function updateProgress() {
+      const progress = document.getElementById("progress");
+      const finishMessage = document.getElementById("finishMessage");
+
+      progress.textContent = `Собрано ${correctIds.size} / ${SENTENCES.length}`;
+      finishMessage.hidden = correctIds.size !== SENTENCES.length;
+    }
+
+    function buildKeys() {
+      const keysBody = document.getElementById("keysBody");
+      keysBody.innerHTML = "";
+
+      const fragment = document.createDocumentFragment();
+
+      SENTENCES.forEach(s => {
+        const tr = el("tr");
+
+        tr.appendChild(el("td", "num-cell", String(s.id)));
+        tr.appendChild(el("td", "", s.text));
+        tr.appendChild(el("td", "", typeById[s.type].label));
+        tr.appendChild(el("td", "", s.why));
+        tr.appendChild(el("td", "", s.fix));
+
+        fragment.appendChild(tr);
+      });
+
+      keysBody.appendChild(fragment);
+    }
+
+    function bindToolbar() {
+      const btnCheckAll = document.getElementById("btnCheckAll");
+      const btnReset = document.getElementById("btnReset");
+      const btnKeys = document.getElementById("btnKeys");
+      const btnPrint = document.getElementById("btnPrint");
+      const keysSection = document.getElementById("keysSection");
+
+      btnCheckAll.addEventListener("click", () => {
+        SENTENCES.forEach(s => {
+          checkOne(s.id);
+        });
+      });
+
+      btnReset.addEventListener("click", () => {
+        correctIds.clear();
+        renderSentences();
+        renderMosaic();
+        updateProgress();
+      });
+
+      btnKeys.addEventListener("click", () => {
+        keysSection.hidden = !keysSection.hidden;
+        btnKeys.textContent = keysSection.hidden
+          ? "Показать ключи и разбор"
+          : "Скрыть ключи и разбор";
+      });
+
+      btnPrint.addEventListener("click", () => {
+        window.print();
+      });
+
+      document.querySelectorAll(".font-controls button").forEach(button => {
+        button.addEventListener("click", () => {
+          const delta = Number(button.dataset.size);
+          currentFontSize = Math.min(22, Math.max(14, currentFontSize + delta));
+          document.documentElement.style.fontSize = `${currentFontSize}px`;
+        });
+      });
+    }
+
+    function init() {
+      renderLegend();
+      renderSentences();
+      renderMosaic();
+      buildKeys();
+      bindToolbar();
+      updateProgress();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
