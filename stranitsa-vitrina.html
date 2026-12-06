@@ -307,6 +307,9 @@ function h2r(h){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(fu
 function r2h(a){return '#'+a.map(function(v){return clamp(Math.round(v),0,255).toString(16).padStart(2,'0')}).join('')}
 function mix(a,b,t){var A=h2r(a),B=h2r(b);return r2h(A.map(function(v,i){return v+(B[i]-v)*t}))}
 
+/* версия кэша: при обновлении файла старый кэш игнорируется */
+var VERSION='v3';
+
 /* ---------------- звук ---------------- */
 var Snd={c:null,on:true,r:function(){if(!this.on)return null;if(!this.c){try{this.c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.c.state==='suspended')this.c.resume();return this.c},
 t:function(f,d,v,ty){var c=this.r();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;
@@ -335,14 +338,23 @@ var st={d:clone(DEF),items:[],q:'',sec:'all',sort:'manual',src:'—',loaded:fals
 var KEY='stranitsa.tihaya.v1';
 var OWNER='tatyanakuropatkin-alt',REPO='stranitsa';
 
+/* ============================================================
+   СКРЫТЫЕ РАБОТЫ.  Удали строку, чтобы вернуть карточку на витрину.
+   Фет — пока не починен подсчёт итоговых баллов внутри самого файла.
+   dubrovskyfinal — дубль настоящего dubrovsky-final-6class.
+   Имена пишутся маленькими буквами, как в репозитории.
+   ============================================================ */
+var HIDDEN=[
+  'fet_biography_poetics_test.html',
+  'dubrovskyfinal-6class.html'
+];
+
 /* ---------------- известные работы (запасной список) ---------------- */
 var KNOWN=[
  ['dubrovsky-final-6class.html','А. С. Пушкин «Дубровский»','6 класс','Литература','Смысл финала романа: трагедия невозможного счастья и цена мести.'],
  ['biryuk-7class.html','И. С. Тургенев «Бирюк»','7 класс','Литература','Лесник, отпустивший вора: одиночество, долг и пробуждение сочувствия.'],
  ['lit_6_lermontov_utes_listok.html','М. Ю. Лермонтов «Утёс» и «Листок»','6 класс','Литература','Два стихотворения об одиночестве: сравнение образов и настроения.'],
  ['Mtsyri_worksheet_8klass.html','М. Ю. Лермонтов «Мцыри»','8 класс','Литература','Рабочий лист по поэме: исповедь героя, три дня на воле, романтический конфликт.'],
- ['Fet_Biography_Poetics_Test.html','А. А. Фет · биография и поэтика','8–11 класс','Литература','Тест по биографии и особенностям поэтики с автопроверкой.'],
- ['EGE_2027_Zadanie_4_Sorbonki.html','Русский язык. Орфоэпический минимум','8–11 класс','Русский язык','Ударения и трудные слова: тренажёр с автопроверкой.'],
  ['ege_task7_5_variants.html','Русский язык · пять вариантов','8–11 класс','Русский язык','Пять тренировочных вариантов с автопроверкой и разбором.'],
  ['egoraevazadanie6-ege.html','Русский язык · задание из сборника Егораевой','8–11 класс','Русский язык','Тренировочное задание по пособию с автопроверкой.'],
  ['koleso7-ege.html','Колесо заданий','8–11 класс','Русский язык','Игровая форма повторения: колесо выбирает задание.'],
@@ -375,6 +387,30 @@ function pretty(file){
  return {title:words,badge:guessClass(base),section:guessSection(base),desc:'Файл есть в репозитории, но его пока нет на главной странице.'};
 }
 
+/* ---------------- чтение заголовка без склейки ----------------
+   В index.html автор и произведение лежат в отдельных кусках без пробела.
+   Обходим дочерние узлы и вставляем пробел на каждом стыке,
+   чтобы «Пушкин» + ««Дубровский»» стало «Пушкин «Дубровский»». */
+function collectText(node){
+  if(!node)return '';
+  function seg(n){
+    var out=[],kids=n.childNodes;
+    for(var i=0;i<kids.length;i++){
+      var ch=kids[i];
+      if(ch.nodeType===3){
+        var t=ch.nodeValue;
+        if(t&&t.replace(/\s+/g,' ').trim())out.push(t.replace(/\s+/g,' ').trim());
+      }else if(ch.nodeType===1){
+        var tag=ch.tagName.toLowerCase();
+        if(tag==='br'){out.push(' ');}
+        else{var inner=seg(ch);if(inner.length)out.push(inner.join(' '));}
+      }
+    }
+    return out;
+  }
+  return seg(node).join(' ').replace(/\s+/g,' ').trim();
+}
+
 /* ---------------- загрузка списка ---------------- */
 function parseIndex(text){
   var out=[],seen={},doc=null;
@@ -390,8 +426,8 @@ function parseIndex(text){
       var bEl=card.querySelector('.badge,.class,.grade,.tag,[class*="badge"],[class*="grade"]');
       var tEl=card.querySelector('h1,h2,h3,h4,.title,strong,b');
       var dEl=card.querySelector('p,.desc,.sub,.lead,.text');
-      var title=((tEl&&tEl.textContent)||a.textContent||'').replace(/\s+/g,' ').trim();
-      var desc=((dEl&&dEl.textContent)||'').replace(/\s+/g,' ').trim();
+      var title=collectText(tEl)||collectText(a);
+      var desc=collectText(dEl);
       var badge=((bEl&&bEl.textContent)||'').replace(/\s+/g,' ').trim();
       if(desc===title)desc='';
       if(title.length>170)title=title.slice(0,168)+'…';
@@ -416,6 +452,7 @@ function fromFiles(names,existing){
 function seedItems(){
   return KNOWN.map(function(k){return {file:k[0],title:k[1],badge:k[2],section:k[3],desc:k[4],isNew:false}});
 }
+function isHidden(f){return HIDDEN.indexOf(String(f).toLowerCase())>-1}
 function showNote(html){var n=$('#note');n.innerHTML=html;n.classList.add('on')}
 function hideNote(){$('#note').classList.remove('on')}
 function setSource(s){st.src=s;$('#srcName').textContent=s}
@@ -430,14 +467,14 @@ function loadList(manual){
   var seed=null;
   try{seed=JSON.parse($('#SEED').textContent)}catch(e){}
   if(seed&&seed.snapshot&&seed.items&&seed.items.length){
-    st.items=seed.items;setSource('сохранённая копия страницы');st.loaded=true;hideNote();render();stamp();
+    st.items=seed.items.filter(function(i){return !isHidden(i.file)});setSource('сохранённая копия страницы');st.loaded=true;hideNote();render();stamp();
     if(manual)toast('Это сохранённая копия: список в ней не меняется','warn');
     return;
   }
   skeletons();
   var cache=null;
   try{cache=JSON.parse(localStorage.getItem(KEY+'.cache')||'null')}catch(e){}
-  if(cache&&cache.items&&cache.items.length&&(Date.now()-cache.t)<1800000&&!manual){
+  if(cache&&cache.items&&cache.items.length&&cache.v===VERSION&&(Date.now()-cache.t)<1800000&&!manual){
     st.items=cache.items;setSource(cache.src);st.loaded=true;render();
     $('#stamp').textContent='Обновлено: '+new Date(cache.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
     hideNote();return;
@@ -451,11 +488,12 @@ function loadList(manual){
     else if(files.length){items=fromFiles(files,[]);setSource('список файлов репозитория')}
     else{items=seedItems();setSource('запасной список')}
     if(!items.length)items=seedItems();
+    items=items.filter(function(i){return !isHidden(i.file)});
     st.items=items;st.loaded=true;
     if(errs.length===2){showNote('<b>Список показан из запасного набора.</b> Не удалось прочитать ни главную страницу, ни репозиторий — возможно, страница открыта с компьютера, а не по ссылке. По адресу витрины всё подтянется само.')}
     else if(!files.length&&cards.length){showNote('<b>Показаны работы с главной страницы.</b> Список файлов репозитория сейчас недоступен, поэтому совсем новые файлы могут не появиться. Нажмите «Обновить список» через минуту.')}
     else hideNote();
-    try{localStorage.setItem(KEY+'.cache',JSON.stringify({t:Date.now(),items:items,src:st.src}))}catch(e){}
+    try{localStorage.setItem(KEY+'.cache',JSON.stringify({t:Date.now(),v:VERSION,items:items,src:st.src}))}catch(e){}
     render();stamp();
     if(manual){Snd.chime();toast('Работ найдено: '+items.length,'ok')}
   }
@@ -517,7 +555,7 @@ function applyFilter(){
 
 /* ---------------- листопад ---------------- */
 var cv=$('#leaves'),cx=cv.getContext('2d');
-var W=0,H=0,DPR=1,raf=0,last=0,leaves=[],sprites={},gust=0,gustV=0,pointer={x:-999,y:-999,active:false};
+var W=0,H=0,DPR=1,raf=0,last=0,leaves=[],sprites={},gustV=0,pointer={x:-999,y:-999,active:false};
 var SHAPES=[
  function(c){c.beginPath();c.moveTo(0,-24);c.bezierCurveTo(16,-14,16,14,0,24);c.bezierCurveTo(-16,14,-16,-14,0,-24);c.closePath()},
  function(c){c.beginPath();c.moveTo(0,-26);c.bezierCurveTo(9,-12,20,-8,17,2);c.bezierCurveTo(14,14,6,20,0,26);c.bezierCurveTo(-6,20,-14,14,-17,2);c.bezierCurveTo(-20,-8,-9,-12,0,-26);c.closePath()},
@@ -678,7 +716,7 @@ function snapshot(){
   var payload={snapshot:true,items:st.items,settings:st.d};
   var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   html=html.replace(/(<script id="SEED" type="application\/json">)[\s\S]*?(<\/script>)/,function(m,a,b){
-    return a+JSON.stringify(payload).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028')+b;
+    return a+JSON.stringify(payload).replace(/</g,'\\u003c')+b;
   });
   dl(new Blob([html],{type:'text/html;charset=utf-8'}),'stranitsa-vitrina.html');
   Snd.chime();toast('Страница сохранена вместе со списком работ','ok');
