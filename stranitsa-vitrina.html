@@ -31,20 +31,26 @@ body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--serif);l
   linear-gradient(168deg,var(--snow3),var(--snow) 46%,#E9E3D7 78%,var(--snow2));
   animation:drift 60s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.05) translate3d(-1%,.9%,0)}}
-/* намёрзшее стекло по всему периметру */
 .frost{z-index:1;box-shadow:
   inset 0 0 50px 6px rgba(255,255,255,.6),
   inset 0 0 120px 22px rgba(224,234,240,.45),
   inset 0 0 230px 54px rgba(201,214,220,.24),
   inset 0 2px 0 0 rgba(255,255,255,.5),
   inset 0 -2px 0 0 rgba(201,214,220,.4)}
-/* акварельные углы */
 .corners{z-index:1}
 .corner{position:fixed;width:360px;height:360px;opacity:.92;filter:drop-shadow(0 2px 6px rgba(120,110,90,.12))}
 .corner.tl{top:calc(var(--top) + 4px);left:2px}
 .corner.tr{top:calc(var(--top) + 4px);right:2px}
 .corner.bl{bottom:2px;left:2px}
 .corner.br{bottom:2px;right:2px}
+/* тихое дыхание свечи */
+@keyframes flame{0%,100%{transform:scale(1,1) skewX(0deg)}25%{transform:scale(.97,1.05) skewX(-1.2deg)}50%{transform:scale(1.03,.98) skewX(1deg)}75%{transform:scale(.99,1.03) skewX(-.6deg)}}
+@keyframes breathe{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes spark{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(4px,-26px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 2.8s ease-in-out infinite}
+.halo{transform-box:fill-box;transform-origin:50% 50%;animation:breathe 3.6s ease-in-out infinite}
+.spark{transform-box:fill-box;animation:spark 3.4s ease-in-out infinite;opacity:0}
+.spark.s2{animation-delay:1.2s}.spark.s3{animation-delay:2.3s}
 .grain{z-index:3;opacity:var(--grain);mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='170' height='170' filter='url(%23n)' opacity='.5'/></svg>")}
 #snow{z-index:2}
 .shell{position:relative;z-index:4}
@@ -156,7 +162,6 @@ body{background:#fff;color:#000}.wrap{padding:0;max-width:none}
 <div class="bg"></div>
 <div class="frost"></div>
 
-<!-- общие акварельные фильтры и градиенты -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="aqua" x="-25%" y="-25%" width="150%" height="150%">
     <feTurbulence type="fractalNoise" baseFrequency="0.013 0.021" numOctaves="3" seed="9" result="t"/>
@@ -190,12 +195,10 @@ body{background:#fff;color:#000}.wrap{padding:0;max-width:none}
   <svg class="corner tl" viewBox="0 0 360 360" aria-hidden="true">
     <g filter="url(#wet)" opacity=".5"><ellipse cx="78" cy="250" rx="58" ry="16" fill="#AFC2CB"/></g>
     <g filter="url(#aqua)">
-      <!-- чернильница -->
       <path d="M52 210 q-6 30 4 44 q22 12 44 0 q10 -14 4 -44 q-26 -10 -52 0 z" fill="url(#ink)" fill-opacity=".78"/>
       <rect x="58" y="196" width="36" height="18" rx="6" fill="#46586A" fill-opacity=".82"/>
       <ellipse cx="76" cy="198" rx="15" ry="5" fill="#2C3A46" fill-opacity=".9"/>
       <path d="M60 214 q2 26 6 36" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- перо -->
       <path d="M70 196 C120 150 178 96 232 60 C214 92 196 120 168 150 C150 170 120 188 92 198 Z" fill="url(#quill)" fill-opacity=".82"/>
       <path d="M74 194 C120 156 170 110 224 66" stroke="#6E8290" stroke-opacity=".7" stroke-width="2" fill="none"/>
       <path d="M120 150 l16 -8 M138 132 l16 -8 M156 114 l16 -8 M174 96 l15 -8" stroke="#8497A4" stroke-opacity=".5" stroke-width="1.4"/>
@@ -214,23 +217,25 @@ body{background:#fff;color:#000}.wrap{padding:0;max-width:none}
     </g>
   </svg>
 
-  <!-- правый верх: свеча с тёплым ореолом -->
+  <!-- правый верх: свеча с тихим дыханием -->
   <svg class="corner tr" viewBox="0 0 360 360" aria-hidden="true">
-    <ellipse cx="286" cy="150" rx="150" ry="150" fill="url(#glow)"/>
+    <ellipse class="halo" cx="286" cy="150" rx="150" ry="150" fill="url(#glow)"/>
     <g filter="url(#wet)" opacity=".45"><ellipse cx="286" cy="262" rx="46" ry="13" fill="#C9B48A"/></g>
     <g filter="url(#aqua)">
-      <!-- подсвечник -->
       <path d="M270 232 q16 8 32 0 l-4 22 q-12 6 -24 0 z" fill="#9AA6AE" fill-opacity=".8"/>
       <rect x="280" y="218" width="12" height="20" fill="#8A96A0" fill-opacity=".85"/>
       <ellipse cx="286" cy="218" rx="22" ry="6" fill="#AEB9C0" fill-opacity=".85"/>
-      <!-- свеча -->
       <rect x="274" y="150" width="24" height="70" rx="4" fill="url(#wax)" fill-opacity=".92"/>
       <path d="M274 168 q-6 14 -2 26 M298 162 q6 16 2 30" stroke="#E7DECB" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
       <path d="M286 150 q-3 -8 0 -12" stroke="#5A4A32" stroke-width="2" fill="none"/>
-      <!-- пламя -->
-      <path d="M286 138 C278 126 280 110 286 100 C292 110 294 126 286 138 Z" fill="#F0C878" fill-opacity=".95"/>
-      <path d="M286 132 C282 124 283 114 286 108 C289 114 290 124 286 132 Z" fill="#FFF3D2"/>
+      <g class="flame">
+        <path d="M286 138 C278 126 280 110 286 100 C292 110 294 126 286 138 Z" fill="#F0C878" fill-opacity=".95"/>
+        <path d="M286 132 C282 124 283 114 286 108 C289 114 290 124 286 132 Z" fill="#FFF3D2"/>
+      </g>
     </g>
+    <circle class="spark" cx="286" cy="104" r="1.5" fill="#FFE9BC"/>
+    <circle class="spark s2" cx="281" cy="108" r="1.2" fill="#F0C878"/>
+    <circle class="spark s3" cx="291" cy="106" r="1.3" fill="#FFE9BC"/>
     <g filter="url(#soft)" opacity=".7">
       <g transform="translate(150 96)" stroke="#C7B48A" stroke-width="1.4" stroke-linecap="round" fill="none">
         <g><path d="M0 0V-14"/><path d="M0 -7l-4 -4M0 -7l4 -4"/></g>
@@ -372,7 +377,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function roman(n){var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s='';
   m.forEach(function(p){while(n>=p[0]){s+=p[1];n-=p[0]}});return s||'I'}
 
-var VERSION='v6-frame';
+var VERSION='v7-candle';
 var Snd={c:null,on:true,r:function(){if(!this.on)return null;if(!this.c){try{this.c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.c.state==='suspended')this.c.resume();return this.c},
 t:function(f,d,v,ty){var c=this.r();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)},
@@ -402,7 +407,7 @@ var KNOWN=[
  ['raskraska-prichastiya.html','Раскраска-памятка: причастие','7 класс','Внеурочное','Раскраска по признакам причастия для печати и работы на уроке.'],
  ['raskraska.html','Раскраска','для печати','Внеурочное','Контурный рисунок с декоративной рамкой для печати.'],
  ['putyovka-2027.html','Счастливая путёвка в 2027 год','любой класс','Внеурочное','Новогодние билеты-пожелания: 35 пожеланий, 8 сюжетов, лист А4 с метками разреза.'],
- ['konspekt-45.html','Конспект урока · 45 минут','5–11 класс','Учителю','Конструктор конспекта: возрастные модули, хронометраж, карточки с ключами, выгрузка в Word.'],
+ ['konspekt-45.html','Конспект урока · 45 минут','5–11 класс','Мастерские','Конструктор конспекта по ФГОС: возрастные модули, хронометраж, карточки с ключами, выгрузка в Word.'],
  ['mymy.html','И. С. Тургенев «Муму»','5 класс','Литература','Рассказ о немом дворнике и его собаке: достоинство и жестокость крепостного мира.'],
  ['pushkin7.html','А. С. Пушкин · 7 класс','7 класс','Литература','Интерактивная работа по произведению Пушкина.'],
  ['taras7.html','Н. В. Гоголь «Тарас Бульба»','7 класс','Литература','Товарищество, долг и выбор между своим и чужим.'],
@@ -412,9 +417,9 @@ var KNOWN=[
  ['decem-gesta-dalii.html','В. И. Даль · материал о слове','5–8 класс','Литература','Материал о собирателе народного слова.']
 ];
 function guessSection(t){var s=(t||'').toLowerCase();
+ if(/конспект|konspekt|конструктор|паспорт|примероч/.test(s))return 'Мастерские';
  if(/русский|егэ|огэ|орфоэп|задани|причасти|запят|граммат|variant|мозаик|риск|ссп/.test(s))return 'Русский язык';
  if(/раскраск|путёв|путев|праздн|новогод|quiz|викторин/.test(s))return 'Внеурочное';
- if(/конспект|мастерск|паспорт|учител|konspekt/.test(s))return 'Учителю';
  return 'Литература'}
 function guessClass(t){var m=String(t).match(/(\d{1,2})\s*[-–_]?\s*(?:class|klass|кл)/i);
  if(m)return m[1]+' класс';var m2=String(t).match(/(?:^|[^0-9])(\d{1,2})(?:[^0-9]|$)/);
@@ -522,6 +527,16 @@ function loadList(manual){
     setSource(srcLabel);
     function commit(all){
       var items=all.filter(function(i){return !isHidden(i.file)});
+      /* страховка: работы из набора, которые реально лежат в репозитории, но не прочитались */
+      if(files.length){
+        var fl={};files.forEach(function(x){fl[String(x).toLowerCase()]=1});
+        var ih={};items.forEach(function(i){ih[i.file.toLowerCase()]=1});
+        KNOWN.forEach(function(k){
+          if(fl[k[0].toLowerCase()]&&!ih[k[0].toLowerCase()]&&!isHidden(k[0])){
+            items.push({file:k[0],title:k[1],desc:k[4],badge:k[2],section:k[3],isNew:true});ih[k[0].toLowerCase()]=1;
+          }
+        });
+      }
       if(!items.length)items=seedItems().filter(function(i){return !isHidden(i.file)});
       st.items=items;st.loaded=true;
       if(errs.length===2)showNote('<b>Список показан из запасного набора.</b> Не удалось прочитать ни главную страницу, ни репозиторий — возможно, страница открыта с компьютера, а не по ссылке. По адресу витрины всё подтянется само.');
@@ -585,7 +600,6 @@ function applyFilter(){var q=st.q.toLowerCase(),shown=0;
   $('#searchCount').innerHTML=st.loaded?'Всего работ: <b>'+shown+'</b> · ищите по автору, классу или заданию':'Собираем список работ…';
 }
 
-/* снежинки за стеклом */
 var cv=$('#snow'),cx=cv.getContext('2d');
 var W=0,H=0,DPR=1,raf=0,last=0,flakes=[],sprite=null,pointer={x:-999,y:-999,active:false};
 function makeSprite(){
