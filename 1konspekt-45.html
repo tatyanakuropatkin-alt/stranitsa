@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<!-- Сохранить как konspekt-45.html (Блокнот → «Все файлы» → кодировка UTF-8). Работает офлайн. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конспект урока литературы · мастерская 45 минут</title>
+<style>
+:root{
+  --ink0:#14100C;--ink1:#1D1712;--ink2:#261E17;--ink3:#31261D;--line:#453629;
+  --paper:#F4EBD8;--cream:#EFE3CB;--muted:#B6A48C;--muted2:#8B7B66;
+  --kumach:#B3122B;--gold:#C08A2E;--board:#1F5C43;--frost:#3B7EA1;--plum:#6E2C4E;--teal:#2F7D8C;--ochre:#8A6A2F;--slate:#7A6A55;
+  --ok:#3E9E6B;--warn:#D98324;--danger:#D6455A;--info:#3B7EA1;
+  --accent:#B3122B;--aui:#E0546C;--aink:#FFF3E2;
+  --top:58px;--grain:.3;--glow:.55;
+  --serif:Georgia,'Palatino Linotype','Times New Roman',serif;
+  --ui:'Segoe UI',system-ui,Tahoma,sans-serif;--mono:'Consolas','Courier New',monospace;
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.05)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:rgba(8,5,3,.72);border-radius:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--accent));border-radius:9px;border:2px solid rgba(8,5,3,.72)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#E7B75A,var(--aui))}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink0);color:var(--cream);font:15px/1.55 var(--ui);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg,.grain,#chalk{position:fixed;inset:0;pointer-events:none}
+.bg{z-index:0;background:
+  radial-gradient(820px 560px at 6% -8%,rgba(110,44,78,.44),transparent 62%),
+  radial-gradient(720px 520px at 94% 2%,rgba(31,92,67,.34),transparent 60%),
+  radial-gradient(900px 660px at 74% 94%,rgba(179,18,43,.22),transparent 64%),
+  radial-gradient(640px 460px at 20% 80%,rgba(192,138,46,.18),transparent 62%),
+  linear-gradient(168deg,#14100C,#1D1712 42%,#261E17 74%,#120E0A);
+  animation:drift 44s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07) translate3d(-1.4%,1.3%,0)}}
+.grain{z-index:1;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='170' height='170' filter='url(%23n)' opacity='.55'/></svg>")}
+#chalk{z-index:2}
+.shell{position:relative;z-index:3}
+.top{position:fixed;inset:0 0 auto;height:var(--top);z-index:60;display:flex;align-items:center;gap:11px;padding:0 15px;
+  background:rgba(20,16,12,.8);backdrop-filter:blur(13px);border-bottom:1px solid rgba(192,138,46,.24);transition:.3s}
+.top.sc{background:rgba(16,12,9,.96);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand .mk{width:32px;height:32px;flex:0 0 32px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,var(--kumach),var(--plum));box-shadow:0 0 0 1px rgba(192,138,46,.55)}
+.brand b{font:16px var(--serif);white-space:nowrap}
+.brand span{display:block;font-size:9.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold)}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:12.5px;padding:7px 10px;border-radius:8px;white-space:nowrap;border:1px solid transparent}
+.nav a:hover{color:var(--paper);background:rgba(192,138,46,.1);border-color:rgba(192,138,46,.25)}
+.nav a.on{color:#241708;background:linear-gradient(180deg,#E7B75A,var(--gold));font-weight:700}
+.ta{display:flex;gap:8px;align-items:center}
+.ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(38,30,23,.85);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.ib:hover{border-color:var(--gold);color:var(--gold)}
+.ib[aria-pressed="false"]{opacity:.45}
+.btn{border:0;cursor:pointer;font:600 13px var(--ui);padding:9px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;transition:transform .15s,filter .2s;white-space:nowrap;text-decoration:none}
+.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.bp{background:linear-gradient(180deg,var(--aui),var(--accent));color:var(--aink)}.bp:hover{filter:brightness(1.1)}
+.bg2{background:linear-gradient(180deg,#E7B75A,#A8761F);color:#241708}.bg2:hover{filter:brightness(1.07)}
+.bgh{background:rgba(38,30,23,.8);color:var(--cream);border:1px solid var(--line)}.bgh:hover{border-color:var(--gold);color:var(--gold)}
+.bs{padding:6px 10px;font-size:12px;border-radius:8px}
+.bdn:hover{border-color:var(--danger);color:var(--danger)}
+.help{position:relative;background:linear-gradient(180deg,#2F7D8C,#1F5C69);color:#EAF7FA}
+.help:hover{filter:brightness(1.12)}
+.help .cnt{font:700 10px var(--mono);background:rgba(0,0,0,.28);border-radius:999px;padding:1px 6px}
+section{scroll-margin-top:calc(var(--top) + 12px)}
+.spot{outline:2px solid var(--gold);outline-offset:5px;border-radius:15px;animation:spot 1.15s ease 2}
+@keyframes spot{50%{outline-color:#FFF0CC;outline-offset:9px}}
+.firstrun{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid rgba(47,125,140,.5);border-left:4px solid var(--teal);
+  border-radius:12px;padding:12px 14px;background:linear-gradient(90deg,rgba(47,125,140,.18),rgba(192,138,46,.08));margin-bottom:14px;font-size:13.5px}
+.firstrun b{color:var(--paper)}
+.firstrun.hide{display:none}
+.hero{max-width:1460px;margin:0 auto;padding:calc(var(--top) + 20px) 16px 12px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.eye{display:inline-flex;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(192,138,46,.34);padding:5px 12px;border-radius:999px}
+h1{font:700 clamp(25px,3.6vw,38px)/1.08 var(--serif);margin:12px 0 8px;color:var(--paper);letter-spacing:-.4px}
+h1 em{font-style:normal;color:#E7B75A;display:block;font-size:.6em;margin-top:6px;font-family:var(--ui);font-weight:600;letter-spacing:.4px}
+.lead{color:#C9B99F;font-size:14.5px;max-width:660px;margin:0}
+.mods{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.mod{border:1px solid var(--line);background:rgba(24,18,14,.7);border-radius:12px;padding:10px 13px;cursor:pointer;text-align:left;color:var(--muted);transition:.2s;min-width:150px}
+.mod:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mod.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(192,138,46,.18),rgba(110,44,78,.16));color:var(--cream);box-shadow:0 0 0 1px rgba(192,138,46,.35)}
+.mod b{display:block;font:15px var(--serif);color:var(--paper)}
+.mod i{font-style:normal;display:block;font-size:11px;margin-top:2px}
+.mod .lt{display:inline-block;font:700 11px var(--mono);background:var(--accent);color:#FFF3E2;border-radius:5px;padding:1px 6px;margin-bottom:5px}
+.ringcard{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--ink3),var(--ink1));padding:16px;text-align:center;box-shadow:0 20px 48px rgba(0,0,0,.42);position:relative;overflow:hidden}
+.ringcard::after{content:'';position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--accent);opacity:calc(.2*var(--glow));filter:blur(36px)}
+.ringcard h3{margin:0 0 10px;font:14px var(--serif);color:var(--paper)}
+.ring{position:relative;width:200px;height:200px;margin:0 auto}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font:700 40px var(--mono);color:var(--paper);line-height:1}
+.ring .mid span{display:block;font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase;margin-top:4px}
+.ring .mid i{font-style:normal;display:block;font:600 12px var(--ui);margin-top:7px}
+.ringstat{margin-top:11px;font-size:12.5px;color:var(--muted)}
+.ringact{display:flex;gap:7px;justify-content:center;margin-top:11px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.legend span{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.studio{max-width:1460px;margin:0 auto;padding:14px 16px 26px;display:grid;grid-template-columns:238px minmax(0,1fr) 322px;gap:15px;align-items:start}
+.panel{background:linear-gradient(180deg,rgba(38,30,23,.92),rgba(24,18,14,.92));border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.ph{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(110,44,78,.3),rgba(192,138,46,.1))}
+.ph h3{margin:0;font:14.5px var(--serif);color:var(--paper)}
+.ph .n{margin-left:auto;font:11px var(--mono);color:var(--gold)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 9px var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.rail{position:sticky;top:calc(var(--top) + 12px)}
+.rb{padding:10px;max-height:calc(100vh - var(--top) - 250px);overflow-y:auto}
+.li{display:block;border:1px solid var(--line);background:rgba(18,13,10,.6);border-radius:11px;padding:9px 10px;margin-bottom:7px;cursor:pointer;transition:.2s}
+.li:hover{border-color:rgba(192,138,46,.5);transform:translateX(2px)}
+.li.on{border-color:var(--gold);background:linear-gradient(90deg,rgba(192,138,46,.16),rgba(110,44,78,.14))}
+.li b{display:block;font:13.5px var(--serif);color:var(--paper);line-height:1.25}
+.li i{font-style:normal;display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.li .r{display:flex;gap:4px;margin-top:7px;align-items:center}
+.li .mm{margin-left:auto;font:11px var(--mono);color:var(--gold)}
+.li .mm.bad{color:var(--danger)}
+.mini{border:1px solid var(--line);background:rgba(10,7,5,.5);color:var(--muted);border-radius:6px;width:25px;height:23px;cursor:pointer;display:grid;place-items:center;font-size:11px;transition:.18s}
+.mini:hover{color:var(--gold);border-color:var(--gold)}.mini.del:hover{color:var(--danger);border-color:var(--danger)}
+.views{padding:10px;border-top:1px solid var(--line)}
+.views h5{margin:0 0 7px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.vch{display:flex;flex-wrap:wrap;gap:5px}
+.vc{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);background:rgba(10,7,5,.45);color:#C9B99F;border-radius:999px;padding:4px 9px;font-size:11px;cursor:pointer}
+.vc:hover{border-color:var(--gold)}.vc span{opacity:.55}.vc span:hover{opacity:1;color:var(--danger)}
+.stage{min-width:0}
+.stools{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:3px;background:rgba(10,7,5,.55);border:1px solid var(--line);border-radius:9px;padding:3px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font:12px var(--ui)}
+.tabs button:hover{color:var(--paper);background:rgba(255,255,255,.05)}
+.tabs button.on{background:linear-gradient(180deg,#E7B75A,var(--gold));color:#241708;font-weight:700}
+.pv{margin:12px;border-radius:11px;overflow:hidden;border:1px solid rgba(192,138,46,.3);background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.pv iframe{display:block;width:100%;height:min(76vh,900px);border:0;background:#EFE9DC}
+.codebox{display:none;margin:12px;border-radius:11px;border:1px solid var(--line);background:rgba(8,6,4,.85)}
+.codebox.on{display:block}
+.codebox textarea{width:100%;height:min(76vh,900px);border:0;background:transparent;color:#D8C7A8;font:11.5px/1.5 var(--mono);padding:12px;resize:none}
+.sfoot{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;padding:0 13px 12px;font-size:11.5px;color:var(--muted2)}
+.sfoot b{color:var(--gold);font-family:var(--mono)}
+.console{position:sticky;top:calc(var(--top) + 12px)}
+.cb{max-height:calc(100vh - var(--top) - 180px);overflow-y:auto;padding:4px 13px 13px}
+.cg{padding:12px 0;border-bottom:1px dashed rgba(192,138,46,.2)}.cg:last-child{border:0}
+.cg h4{margin:0 0 10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:flex;gap:7px;align-items:center}
+.cg h4::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(192,138,46,.35),transparent)}
+.f{margin-bottom:11px}.f:last-child{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+label{font-size:12px;color:#BCAB94}output{font:11px var(--mono);color:#E7B75A}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+input[type=text],input[type=number],select,textarea{width:100%;background:rgba(8,6,4,.6);border:1px solid var(--line);color:var(--paper);border-radius:8px;padding:8px 10px;font:13px var(--ui)}
+textarea{font:14px/1.5 var(--serif);resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,46,.14)}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23C08A2E' stroke-width='1.6'/></svg>");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px}
+input[type=color]{width:100%;height:34px;padding:3px;background:rgba(8,6,4,.6);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+input[type=range]{width:100%;appearance:none;height:19px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--gold))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF0CC,#A8761F);border:2px solid #1D1712}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--plum),var(--gold))}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid #1D1712;border-radius:50%;background:var(--gold)}
+.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pal{border:1px solid var(--line);background:rgba(8,6,4,.5);border-radius:8px;padding:5px 2px 4px;cursor:pointer;color:#BCAB94;font-size:9px;text-align:center}
+.pal .s{display:flex;height:11px;border-radius:4px;overflow:hidden;margin-bottom:3px}.pal .s i{flex:1}
+.pal.on{border-color:var(--gold);background:rgba(192,138,46,.14);color:var(--paper)}
+.seg{display:flex;gap:3px;background:rgba(8,6,4,.55);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;color:#BCAB94;padding:6px 3px;border-radius:6px;cursor:pointer;font:11.5px var(--ui)}
+.seg button.on{background:linear-gradient(180deg,#E7B75A,var(--gold));color:#241708;font-weight:700}
+.sw{display:flex;align-items:center;gap:9px;cursor:pointer;padding:4px 0;font-size:12px;color:#BCAB94}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .tr{width:35px;height:19px;border-radius:999px;background:#2C231C;border:1px solid var(--line);position:relative;transition:.22s;flex:0 0 35px}
+.sw .kn{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#6E6153;transition:.22s}
+.sw input:checked+.tr{background:linear-gradient(90deg,var(--plum),var(--gold));border-color:transparent}
+.sw input:checked+.tr .kn{left:18px;background:#FFF3E2}
+.ca{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px 13px;border-top:1px solid var(--line);background:rgba(8,6,4,.45)}
+.ca .btn{justify-content:center}.ca .wide{grid-column:1/-1}
+.sec{max-width:1460px;margin:0 auto;padding:22px 16px}
+.sh{margin-bottom:13px}
+.sh h2{font:24px var(--serif);margin:0 0 4px;color:var(--paper);display:flex;gap:10px;align-items:center}
+.sh h2::before{content:'';width:8px;height:23px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--accent))}
+.sh p{margin:0;color:var(--muted);font-size:13px}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.gcard{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:13px;padding:14px 15px;background:linear-gradient(180deg,rgba(38,30,23,.9),rgba(24,18,14,.9));transition:.2s;display:flex;flex-direction:column}
+.gcard:hover{border-color:rgba(47,125,140,.6);transform:translateY(-2px)}
+.gcard.done{border-left-color:var(--ok);background:linear-gradient(180deg,rgba(31,92,67,.18),rgba(24,18,14,.9))}
+.gcard .gh{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.gcard .gn{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--mono);background:linear-gradient(140deg,var(--teal),#17454F);color:#EAF7FA}
+.gcard.done .gn{background:linear-gradient(140deg,var(--ok),#1D6B45)}
+.gcard h3{margin:0;font:15.5px var(--serif);color:var(--paper);line-height:1.25}
+.gcard .do{font-size:13px;color:#D6C6AC;margin:0 0 8px}
+.gcard .see{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding-left:9px;margin:0 0 11px}
+.gcard .gr{display:flex;gap:7px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.gcard .pick{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer;margin-left:auto}
+.gcard .pick input{width:15px;height:15px;accent-color:var(--ok);cursor:pointer}
+.gtools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:12px;background:rgba(24,18,14,.66);margin-bottom:12px}
+.trouble{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
+.tr{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:rgba(30,23,18,.7);font-size:12.5px}
+.tr b{display:block;color:#E7B75A;margin-bottom:4px;font-size:13px}
+.tr span{color:var(--muted)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.key{border:1px solid var(--line);border-radius:9px;padding:7px 11px;background:rgba(10,7,5,.45);font-size:12px;color:var(--muted)}
+.key b{font-family:var(--mono);color:#E7B75A}
+.etabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.etab{border:1px solid var(--line);background:rgba(24,18,14,.7);color:#BCAB94;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
+.etab:hover{border-color:var(--gold);color:var(--paper)}
+.etab.on{background:linear-gradient(180deg,var(--aui),var(--accent));color:var(--aink);border-color:transparent;font-weight:600}
+.etab i{font-style:normal;opacity:.75;font-family:var(--mono);font-size:10.5px;margin-left:4px}
+.etool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(24,18,14,.66);margin-bottom:11px}
+.search{position:relative;flex:1;min-width:180px}.search input{padding-left:29px}
+.strip{display:flex;gap:2px;height:26px;border:1px solid var(--line);border-radius:8px;padding:3px;background:rgba(8,6,4,.5);margin-bottom:11px;overflow:hidden}
+.strip i{flex:1;border-radius:2px;background:#3A2E24;transition:.2s;cursor:pointer;min-width:2px}
+.strip i:hover{filter:brightness(1.4);transform:scaleY(1.14)}
+.strip i.free{background:repeating-linear-gradient(45deg,#3A2E24 0 3px,#2A211A 3px 6px)}
+.banner{display:flex;gap:11px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:11px;padding:11px 13px;background:rgba(217,131,36,.09);margin-bottom:11px;font-size:13px}
+.banner.ok{border-left-color:var(--ok);background:rgba(62,158,107,.09)}
+.banner.bad{border-left-color:var(--danger);background:rgba(214,69,90,.09)}
+.banner.soft{border-left-color:var(--muted2);background:rgba(255,255,255,.03)}
+.banner b{color:var(--paper)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:24px 24px minmax(0,1fr) auto;gap:10px;align-items:start;background:linear-gradient(180deg,rgba(38,30,23,.86),rgba(24,18,14,.86));border:1px solid var(--line);border-radius:12px;padding:11px 12px;transition:.18s;border-left:4px solid var(--tc,var(--line))}
+.row:hover{border-color:rgba(192,138,46,.45);border-left-color:var(--tc)}
+.row.drag{opacity:.4;border-style:dashed}.row.over{border-color:var(--gold)}
+.row.sel{box-shadow:0 0 0 1px rgba(192,138,46,.5)}
+.handle{cursor:grab;color:var(--muted2);font-size:14px;user-select:none;padding-top:2px}
+.row input[type=checkbox]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;margin-top:3px}
+.row .t{font:14.5px/1.35 var(--serif);color:var(--paper)}
+.row .meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.badge{font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);font-weight:700}
+.row .s{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.row .det{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px}
+.row.open .det{display:block}
+.row .det div{margin-bottom:6px}
+.row .det b{color:var(--gold);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;display:block;margin-bottom:2px}
+.row .det .sam{color:#DCCDB4;font-family:var(--serif);font-size:13.5px}
+.row .acts{display:flex;gap:4px;align-items:center}
+.mstep{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(8,6,4,.5)}
+.mstep button{width:24px;height:26px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+.mstep button:hover{background:rgba(192,138,46,.16);color:var(--gold)}
+.mstep input{width:38px;height:26px;border:0;border-radius:0;text-align:center;font:12px var(--mono);padding:0;background:transparent}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fg .full{grid-column:1/-1}
+.hint{border:1px dashed rgba(192,138,46,.35);border-radius:10px;padding:10px 12px;background:rgba(192,138,46,.06);font-size:12px;color:#C9B99F;margin-bottom:11px}
+.hint b{color:#E7B75A}
+.empty{text-align:center;padding:34px 16px;color:var(--muted2);border:1px dashed var(--line);border-radius:11px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px}
+.chk{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:rgba(30,23,18,.7);font-size:13px}
+.chk .ic{width:22px;height:22px;flex:0 0 22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.chk.y .ic{background:rgba(62,158,107,.18);color:#8FD8AE;border:1px solid rgba(62,158,107,.45)}
+.chk.n .ic{background:rgba(214,69,90,.16);color:#F2A0AC;border:1px solid rgba(214,69,90,.45)}
+.chk b{display:block;color:var(--paper);font-weight:600;margin-bottom:2px}
+.chk span{color:var(--muted);font-size:12px}
+.prog{height:9px;border-radius:6px;background:rgba(8,6,4,.6);border:1px solid var(--line);overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .3s}
+.ebar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;border:1px solid rgba(192,138,46,.3);border-radius:13px;padding:15px;background:linear-gradient(90deg,rgba(110,44,78,.2),rgba(192,138,46,.1))}
+.ebar .t{flex:1;min-width:220px;font-size:12.5px;color:#C9B99F}
+footer{border-top:1px solid var(--line);padding:18px;text-align:center;color:var(--muted2);font-size:12px}
+footer b{color:var(--gold);font-family:var(--serif);font-size:14px}
+.scrim{position:fixed;inset:0;background:rgba(8,5,3,.75);z-index:88;opacity:0;pointer-events:none;transition:.25s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);z-index:90;background:linear-gradient(180deg,#2A211B,#150F0C);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+.drawer.on{transform:none}
+.drawer header{display:flex;gap:9px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+.drawer header h3{margin:0;font:17px var(--serif);color:var(--paper)}
+.drawer .db{padding:14px;overflow-y:auto;flex:1}
+.drawer footer{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.drawer footer .btn{flex:1;justify-content:center}
+#toasts{position:fixed;left:14px;bottom:14px;z-index:95;display:flex;flex-direction:column;gap:8px;max-width:min(410px,92vw)}
+.toast{display:flex;gap:10px;align-items:center;background:linear-gradient(180deg,#332821,#1B1512);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:11px;padding:10px 12px;font-size:13px;animation:ti .3s;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.toast.ok{border-left-color:var(--ok)}.toast.warn{border-left-color:var(--warn)}.toast.err{border-left-color:var(--danger)}
+.toast button{margin-left:auto;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:7px;padding:4px 9px;cursor:pointer;font:12px var(--ui)}
+@keyframes ti{from{opacity:0;transform:translateX(-20px)}}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.25,1)}
+.rev.in{opacity:1;transform:none}
+@media(max-width:1240px){.hero{grid-template-columns:1fr}.studio{grid-template-columns:210px minmax(0,1fr)}.console{grid-column:1/-1;position:static}.cb{max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.ca{grid-template-columns:repeat(4,1fr)}.ca .wide{grid-column:auto}}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.rail{position:static}.rb{max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px}.li{margin:0}.fg{grid-template-columns:1fr}.pv iframe,.codebox textarea{height:66vh}}
+@media(max-width:640px){.nav{display:none}.brand span{display:none}.cb{grid-template-columns:1fr}.ca{grid-template-columns:1fr 1fr}.row{grid-template-columns:22px 22px minmax(0,1fr)}.row .acts{grid-column:1/-1;justify-content:flex-end}.mod{min-width:calc(50% - 4px)}.help span.ht{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.05s!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><canvas id="chalk"></canvas>
+<div class="shell">
+<header class="top" id="top">
+  <div class="brand">
+    <span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF3E2" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 9h7M8 13h9M8 17h5"/></svg></span>
+    <div><b>Конспект урока литературы</b><span>мастерская 45 минут</span></div>
+  </div>
+  <nav class="nav">
+    <a href="#guide" data-n="guide">Как работать</a><a href="#hero" data-n="hero">Модуль</a>
+    <a href="#studio" data-n="studio">Листы</a><a href="#flow" data-n="flow">Ход урока</a>
+    <a href="#valid" data-n="valid">Проверка</a><a href="#exp" data-n="exp">Файлы</a>
+  </nav>
+  <div class="ta">
+    <button class="btn help bs" id="helpBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 015 .9c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg><span class="ht">Как работать</span><span class="cnt" id="helpCnt">0/7</span></button>
+    <button class="ib" id="snd" aria-pressed="true" title="Звук включён"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wv" d="M16.5 8.5a5 5 0 010 7"/></svg></button>
+    <button class="btn bp" id="topWord">Конспект в Word</button>
+  </div>
+</header>
+
+<section class="sec" id="guide" style="padding-top:calc(var(--top) + 18px)">
+  <div class="firstrun" id="firstRun">
+    <b>Впервые здесь?</b><span>Семь шагов ниже — от сохранения файла до готового конспекта в Word. Кнопка «Показать» подсветит нужное место на экране.</span>
+    <span style="flex:1"></span><button class="btn bgh bs" id="frHide">Скрыть подсказку</button>
+  </div>
+  <div class="sh rev"><h2>Как работать с мастерской</h2><p>Порядок действий сверху вниз. Отмечайте пройденное — отметки сохраняются в браузере.</p></div>
+  <div class="gtools rev">
+    <span style="font-size:13px;color:var(--muted)">Пройдено шагов: <b id="gDone" style="color:#E7B75A;font-family:var(--mono)">0</b> из 7</span>
+    <span style="flex:1"></span>
+    <button class="btn bgh bs" id="gAll">Отметить все</button>
+    <button class="btn bgh bs" id="gClear">Снять отметки</button>
+    <button class="btn bg2 bs" id="gWord">Инструкция в Word</button>
+    <button class="btn bgh bs" id="gPrint">Печать инструкции</button>
+  </div>
+  <div class="guide rev" id="guideGrid"></div>
+  <div class="trouble rev" id="trouble"></div>
+  <div class="keys rev">
+    <span class="key"><b>Ctrl + S</b> — скачать конспект в Word</span>
+    <span class="key"><b>Ctrl + P</b> — печать листов А4</span>
+    <span class="key"><b>Ctrl + Enter</b> — сохранить в окне правки</span>
+    <span class="key"><b>Esc</b> — закрыть окно правки</span>
+    <span class="key"><b>?</b> — открыть эту инструкцию</span>
+  </div>
+</section>
+
+<section class="hero" id="hero">
+  <div>
+    <span class="eye">ФГОС и ФОП · один возрастной модуль · ровно 45 минут</span>
+    <h1>Конспект, который сходится по минутам<em>ядро урока + возрастной модуль, карточки, ключи, критерии</em></h1>
+    <p class="lead">Выберите модуль — меняются формы работы, глубина анализа и примерные ответы учеников. Двигайте минуты: кольцо справа показывает хронометраж и не даст уйти от 45. Готовый конспект уходит в Word одним файлом.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+  <aside class="ringcard rev" id="ringCard">
+    <h3>Хронометраж урока</h3>
+    <div class="ring" id="ring">
+      <svg width="200" height="200" viewBox="0 0 200 200" id="ringSvg"></svg>
+      <div class="mid"><b id="ringNum">45</b><span>из 45 минут</span><i id="ringMsg"></i></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="ringstat" id="ringStat"></p>
+    <div class="ringact">
+      <button class="btn bg2 bs" id="balance">Уравнять до 45</button>
+      <button class="btn bgh bs" id="addMin">+ этап</button>
+    </div>
+  </aside>
+</section>
+
+<section class="studio" id="studio">
+  <aside class="panel rail rev" id="railPanel">
+    <div class="ph"><span class="dot"></span><h3>Конспекты</h3><span class="n" id="railN">4</span></div>
+    <div style="padding:9px 10px 0"><input type="text" id="lq" placeholder="Поиск по теме и автору"></div>
+    <div class="rb" id="ll"></div>
+    <div style="padding:0 10px 10px"><button class="btn bg2 bs" id="addL" style="width:100%;justify-content:center">+ Новый конспект</button></div>
+    <div class="views"><h5>Сохранённые виды</h5><div class="vch" id="vch"></div>
+      <button class="btn bgh bs" id="saveV" style="width:100%;justify-content:center;margin-top:7px">Сохранить вид</button></div>
+  </aside>
+
+  <div class="panel stage rev" id="stagePanel">
+    <div class="stools">
+      <div class="tabs" id="stabs"><button data-t="pv" class="on">Листы А4</button><button data-t="code">Код для Word</button></div>
+      <span style="flex:1"></span>
+      <button class="btn bgh bs" id="openTab">В новой вкладке</button>
+      <button class="btn bgh bs" id="printPv">Печать</button>
+      <button class="btn bgh bs" id="refresh">Обновить</button>
+    </div>
+    <div class="pv" id="pvWrap"><iframe id="pv" title="Предпросмотр конспекта" sandbox="allow-scripts allow-same-origin allow-modals allow-popups allow-downloads"></iframe></div>
+    <div class="codebox" id="codebox"><textarea id="code" readonly spellcheck="false"></textarea></div>
+    <div class="sfoot"><span>Файл: <b id="fname">konspekt.doc</b> · листов <b id="sheets">4</b> · <b id="fsize">—</b></span>
+      <span>Печать: А4, масштаб 100 %</span></div>
+  </div>
+
+  <aside class="panel console rev" id="consolePanel">
+    <div class="ph"><span class="dot"></span><h3>Пульт оформления</h3><span class="n">всё сразу</span></div>
+    <div class="cb">
+      <div class="cg"><h4>Урок</h4>
+        <div class="f"><div class="lab"><label>Возрастной модуль</label></div><div class="seg" id="segMod"><button data-m="A">А</button><button data-m="B">Б</button><button data-m="C">В</button><button data-m="D">Г</button></div></div>
+        <div class="f"><div class="lab"><label for="cStrict">Строгий хронометраж</label></div>
+          <select id="cStrict"><option value="1">Ровно 45 минут</option><option value="0">Свободный</option></select></div>
+      </div>
+      <div class="cg"><h4>Палитра и бумага</h4>
+        <div class="f"><div class="lab"><label>Настроение</label></div><div class="pals" id="palRow"></div></div>
+        <div class="g2">
+          <div class="f"><div class="lab"><label>Главный цвет</label></div><input type="color" id="cAccent"></div>
+          <div class="f"><div class="lab"><label>Цвет текста</label></div><input type="color" id="cInk"></div>
+        </div>
+        <div class="g2">
+          <div class="f"><div class="lab"><label>Бумага</label></div><select id="cPaper"><option value="cream">Кремовая</option><option value="white">Белая</option><option value="ice">Холодная</option></select></div>
+          <div class="f"><div class="lab"><label>Шрифт</label></div><select id="cFont"><option value="serif">Устав</option><option value="times">Times</option><option value="sans">Гротеск</option></select></div>
+        </div>
+      </div>
+      <div class="cg"><h4>Лист А4</h4>
+        <div class="f"><div class="lab"><label for="rSize">Кегль</label><output id="oSize"></output></div><input type="range" id="rSize" min="9" max="14" step="0.5"></div>
+        <div class="f"><div class="lab"><label for="rLead">Межстрочие</label><output id="oLead"></output></div><input type="range" id="rLead" min="115" max="165" step="5"></div>
+        <div class="f"><div class="lab"><label for="rMargin">Поля листа</label><output id="oMargin"></output></div><input type="range" id="rMargin" min="10" max="25"></div>
+        <div class="f"><div class="lab"><label for="rPer">Этапов на листе</label><output id="oPer"></output></div><input type="range" id="rPer" min="2" max="6"></div>
+      </div>
+      <div class="cg"><h4>Что показывать</h4>
+        <label class="sw"><input type="checkbox" id="cSamples"><span class="tr"><span class="kn"></span></span><span>Примерные ответы учеников</span></label>
+        <label class="sw"><input type="checkbox" id="cKeys"><span class="tr"><span class="kn"></span></span><span>Ключи к карточкам</span></label>
+        <label class="sw"><input type="checkbox" id="cRes"><span class="tr"><span class="kn"></span></span><span>Планируемые результаты</span></label>
+        <label class="sw"><input type="checkbox" id="cNum"><span class="tr"><span class="kn"></span></span><span>Нумерация этапов</span></label>
+        <label class="sw"><input type="checkbox" id="cHead"><span class="tr"><span class="kn"></span></span><span>Колонтитул на листах</span></label>
+      </div>
+      <div class="cg"><h4>Атмосфера мастерской</h4>
+        <div class="f"><div class="lab"><label for="rGrain">Зерно</label><output id="oGrain"></output></div><input type="range" id="rGrain" min="0" max="100"></div>
+        <div class="f"><div class="lab"><label for="rDust">Меловая пыль</label><output id="oDust"></output></div><input type="range" id="rDust" min="0" max="100"></div>
+        <div class="f"><div class="lab"><label for="rGlow">Свечение</label><output id="oGlow"></output></div><input type="range" id="rGlow" min="0" max="100"></div>
+      </div>
+    </div>
+    <div class="ca">
+      <button class="btn bgh bs" id="bReset">Сброс</button>
+      <button class="btn bgh bs" id="bRand">Случайно</button>
+      <button class="btn bp wide" id="bWord">Скачать конспект (Word)</button>
+      <button class="btn bgh bs" id="bPng">Обложка PNG</button>
+      <button class="btn bgh bs" id="bCopy">Копировать текст</button>
+    </div>
+  </aside>
+</section>
+
+<section class="sec" id="flow">
+  <div class="sh rev"><h2>Содержание конспекта</h2><p>Этапы перетаскиваются за ⠿, минуты меняются кнопками − и +, сумма проверяется сразу.</p></div>
+  <div class="etabs" id="etabs"></div>
+  <div id="edBody"></div>
+</section>
+
+<section class="sec" id="valid">
+  <div class="sh rev"><h2>Проверка готовности</h2><p>Девять условий, по которым конспект принимают к работе.</p></div>
+  <div class="checks rev" id="checks"></div>
+  <div class="prog"><i id="vBar"></i></div>
+  <div style="font-size:13px;color:var(--muted)" id="vStat"></div>
+</section>
+
+<section class="sec" id="exp">
+  <div class="sh rev"><h2>Файлы</h2><p>Word — на печать и в папку; JSON — резервная копия всей мастерской.</p></div>
+  <div class="ebar rev" id="ebar">
+    <span class="t">Конспект в Word открывается в Word и LibreOffice, сохраняет таблицы и цвета, разбит на листы А4. Печать из предпросмотра идёт с теми же полями.</span>
+    <button class="btn bp" id="eWord">Конспект Word</button>
+    <button class="btn bg2" id="ePrint">Печать А4</button>
+    <button class="btn bgh" id="ePng">Обложка PNG</button>
+    <button class="btn bgh" id="eTxt">Текст конспекта</button>
+    <button class="btn bgh" id="eSave">Сохранить JSON</button>
+    <button class="btn bgh" id="eLoad">Загрузить JSON</button>
+    <input type="file" id="file" accept=".json" style="display:none">
+  </div>
+</section>
+
+<footer><b>Мастерская конспекта урока литературы</b><br>Материал для некоммерческого использования в школе и дома. Всё работает офлайн, данные остаются в вашем браузере.</footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"><header><h3 id="dTitle">Запись</h3><button class="ib" id="dClose" style="margin-left:auto">✕</button></header>
+<div class="db" id="dBody"></div><footer><button class="btn bgh" id="dCancel">Отмена</button><button class="btn bp" id="dSave">Сохранить</button></footer></aside>
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},un=0,uid=function(p){return (p||'i')+(++un)+Math.random().toString(36).slice(2,6)};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function h2r(h){h=String(h).replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function r2h(a){return '#'+a.map(function(v){return clamp(Math.round(v),0,255).toString(16).padStart(2,'0')}).join('')}
+function mix(a,b,t){var A=h2r(a),B=h2r(b);return r2h(A.map(function(v,i){return v+(B[i]-v)*t}))}
+function lum(h){var c=h2r(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+
+var Snd={c:null,on:true,r:function(){if(!this.on)return null;if(!this.c){try{this.c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(this.c.state==='suspended')this.c.resume();return this.c},
+t:function(f,d,v,ty){var c=this.r();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)},
+tick:function(){this.t(720,.08,.028,'triangle')},page:function(){this.n(.2,2500,.038)},
+bell:function(){this.t(1046,.75,.045);this.t(1568,.55,.028)},
+exact:function(){var s=this;[880,1108,1318,1760].forEach(function(f,i){setTimeout(function(){s.t(f,.6,.04)},i*95)})},
+ok:function(){this.t(880,.3,.045);var s=this;setTimeout(function(){s.t(1318,.4,.035)},85)},
+no:function(){this.t(184,.28,.045,'triangle')},
+thud:function(){var c=this.r();if(!c)return;var t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(148,t);o.frequency.exponentialRampToValueAtTime(54,t+.15);
+g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.0001,t+.23);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.25)},
+n:function(d,f,v){var c=this.r();if(!c)return;var t=c.currentTime,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);
+for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var s=c.createBufferSource();s.buffer=b;var fl=c.createBiquadFilter();fl.type='bandpass';
+fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(f*.3,t+d);var g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+s.connect(fl);fl.connect(g);g.connect(c.destination);s.start(t)}};
+
+var TY={org:{n:'Организация',c:'#8A7A63'},motive:{n:'Мотивация',c:'#B3122B'},read:{n:'Чтение',c:'#3B7EA1'},
+ analysis:{n:'Анализ',c:'#6E2C4E'},practice:{n:'Практика',c:'#1F5C43'},check:{n:'Проверка',c:'#C08A2E'},
+ reflect:{n:'Рефлексия',c:'#2F7D8C'},hw:{n:'Домашнее задание',c:'#7A6A55'}};
+var MODS={A:{n:'А · 5–6 класс',d:'Наглядность, чтение вслух, короткие задания',cls:'5–6'},
+ B:{n:'Б · 7–8 класс',d:'Анализ эпизода, сопоставление, работа в парах',cls:'7–8'},
+ C:{n:'В · 9 класс',d:'Аргументация, цитирование, выход на ОГЭ',cls:'9'},
+ D:{n:'Г · 10–11 класс',d:'Проблемный вопрос, теория, выход на ЕГЭ',cls:'10–11'}};
+function S(name,min,type,teacher,student,sample,form){return {id:uid('s'),name:name,min:min,type:type,teacher:teacher,student:student,sample:sample,form:form}}
+function C(name,items){return {id:uid('c'),name:name,items:items.map(function(x){return {q:x[0],a:x[1]}})}}
+
+var SEED=[
+{id:'l1',module:'A',cls:'5–6',author:'В. И. Даль',work:'Снегурочка',
+ theme:'Почему Снегурочка не смогла остаться с людьми',
+ type:'Урок анализа сказки с элементами творческой работы',
+ goals:'Различать народную сказку и литературную обработку; проследить, как имя героини предсказывает финал; находить деталь и объяснять её роль; отвечать с опорой на текст.',
+ res:{p:'Ценностное отношение к семье и сочувствию; понимание хрупкости чужой природы.',
+ m:'Сравнивать, выстраивать последовательность событий, подтверждать мысль текстом.',
+ s:'Знать автора и род произведения; объяснять говорящее имя; находить и толковать деталь.'},
+ equip:'Текст сказки, портрет В. И. Даля, толковый словарь, карточки № 1–2, доска.',
+ stages:[
+ S('Организационный момент',2,'org','Приветствие, проверка готовности, настрой на работу.','Готовят текст и тетрадь.','—','Фронтально'),
+ S('Мотивация: загадка о снежной девочке',4,'motive','Читает загадку: «Из снега слеплена, любовью оживлена. Мороз ей радость, тепло — беда». Просит отгадать и объяснить догадку.','Отгадывают, называют признаки.','Это Снегурочка. Она из снега, поэтому боится тепла, а мороз для неё хороший.','Фронтально'),
+ S('Словарная работа',5,'read','Выписывает на доску слова: лепить, проталина, наст, стужа, кручина. Просит объяснить значения.','Объясняют слова, записывают в тетрадь.','Проталина — там, где снег растаял и видно землю. Значит, пришла весна, и Снегурочке опасно.','Фронтально, словарь'),
+ S('Чтение вслух с остановками',8,'read','Читает завязку, останавливается после оживления героини, задаёт вопрос о чуде.','Следят по тексту, отвечают на вопрос остановки.','Чудо началось с лица: губки порозовели, глазки открылись. Как будто она стала живой, но осталась снежной.','Чтение вслух'),
+ S('Восстановление шагов сюжета',5,'practice','Просит назвать три главных события по порядку, фиксирует на доске цепочку.','Называют и записывают цепочку.','Слепили девочку из снега; она ожила; весной пошла с подругами в лес и растаяла у костра.','Индивидуально'),
+ S('Анализ детали: имя и порядок зверей',8,'analysis','Спрашивает, что подсказывает имя героини и почему звери идут именно так.','Обсуждают, приводят доводы.','Имя от слова «снег»: сразу понятно, чем кончится. Звери идут медведь, волк, лиса — от страшного к ласковому. Лиса уговорила, потому что говорила мягко.','Фронтально, беседа'),
+ S('Работа по карточке',7,'practice','Раздаёт карточки, напоминает об опоре на текст, помогает слабым началом фразы.','Выполняют задания письменно.','Снегурочка сделана из снега, а у людей тепло: дом, печка, костёр. Она захотела быть как все и растаяла.','Индивидуально, карточка'),
+ S('Рефлексия',4,'reflect','Просит закончить фразу «Сегодня я понял, что сказка…», отмечает удачные ответы.','Заканчивают фразу вслух.','Сегодня я понял, что сказка грустная не потому, что кто-то злой, а потому что она не могла быть как все.','Фронтально'),
+ S('Домашнее задание',2,'hw','Объясняет задание, показывает образец начала.','Записывают в дневник.','—','Фронтально')],
+ cards:[
+ C('Карточка № 1. Сюжет и деталь',[
+ ['Запиши автора и название произведения.','Сказку «Снегурочка» записал Владимир Иванович Даль.'],
+ ['Назови три главных события по порядку.','Старики слепили девочку из снега; она ожила; весной пошла с подругами в лес и растаяла, прыгнув через костёр.'],
+ ['Выпиши одну подробность и объясни, зачем она нужна.','Подробность: глазки «блеснули, как звёздочки». Сравнение со звёздами делает героиню живой и одновременно холодной, нездешней красоты.']]),
+ C('Карточка № 2. Главный вопрос',[
+ ['Почему Снегурочка не смогла остаться с людьми? Ответь в 3–5 предложениях.','Она сделана из снега, а мир людей тёплый: дом, печка, весеннее солнце, костёр. Пока стояли морозы, ей было хорошо. Весной её позвали играть, и она захотела быть как все. Прыгнув через огонь, она растаяла. Нельзя переступить границу своей природы.'],
+ ['Что подсказывает имя героини?','Имя образовано от слова «снег». Оно называет и происхождение, и предел: снежное живёт, пока стоит холод.'],
+ ['Почему лисе удалось то, что не удалось медведю и волку?','Лиса говорила ласково и уговорила. Сказка показывает: мягкие слова бывают опаснее грубой силы.']])],
+ criteria:'Карточка: 3 задания по 2 балла (1 — содержание, 1 — опора на текст), всего 6. Устный ответ на беседе — до 2 баллов. Работа по цепочке сюжета — 2 балла. Итого 10: 9–10 — «5», 7–8 — «4», 5–6 — «3». Ниже 5 — работа возвращается на доработку без отметки.',
+ diff:'Слабым: карточка с началом каждого предложения и словарь на полях; вместо трёх событий — два. Сильным: дополнительный вопрос о различии сказки Даля и пьесы Островского по настроению финала. Всем: право отвечать устно, если письменная работа даётся тяжело.',
+ mini:'Даль — собиратель живого народного слова, автор толкового словаря. Его «Снегурочка» держит народную основу, но принадлежит перу конкретного человека: отсюда точность бытовых слов и спокойная интонация. На уроке важно различить два понятия: народная сказка не имеет одного автора, литературная обработка автора имеет. Вторая опора — говорящее имя: снежное естество героини заложено в самом имени, поэтому финал воспринимается не как случайность, а как исполнение обещанного. Третья опора — троекратность встреч со зверями и нарастание опасности от грубой силы к ласковому уговору. Не сводите разговор к морали «слушайся старших»: сказка о границе природы, а не о послушании.',
+ homework:'Написать 5–7 предложений на тему «Почему Снегурочка не смогла остаться с людьми», используя одну деталь из текста и одно слово из словаря.'},
+
+{id:'l2',module:'B',cls:'7–8',author:'А. С. Пушкин',work:'Капитанская дочка',
+ theme:'«Береги честь смолоду»: как Гринёв делает выбор',
+ type:'Урок анализа эпизода с сопоставлением героев',
+ goals:'Понять смысл эпиграфа-пословицы; сопоставить поведение Гринёва и Швабрина в одинаковых испытаниях; объяснять поступок героя его нравственным выбором; работать с цитатой.',
+ res:{p:'Осмысление чести и верности слову как личной ценности.',
+ m:'Сопоставлять персонажей по единому основанию, строить вывод на фактах текста.',
+ s:'Знать содержание повести и роль эпиграфа; характеризовать героя через поступок и речь.'},
+ equip:'Текст повести, карточки № 1–3, таблица сопоставления на доске.',
+ stages:[
+ S('Организационный момент',2,'org','Приветствие, постановка задачи урока.','Готовят текст и тетрадь.','—','Фронтально'),
+ S('Мотивация: эпиграф-пословица',4,'motive','Пишет на доске «Береги честь смолоду», спрашивает, почему пословица поставлена эпиграфом ко всей повести.','Высказывают предположения.','Это совет отца Гринёву, но он подходит всей книге: каждый герой проверен на верность слову.','Фронтально'),
+ S('Проверка домашнего чтения',5,'check','Задаёт три вопроса по фактам: заячий тулуп, Белогорская крепость, отказ Гринёва присягать.','Отвечают кратко, подтверждают текстом.','Гринёв подарил тулуп вожатому в буран. Потом этот человек оказался Пугачёвым и помиловал его.','Фронтально'),
+ S('Чтение эпизода: присяга Пугачёву',7,'read','Читает сцену в захваченной крепости, просит следить за речью героев.','Читают, отмечают реплики.','Гринёв говорит прямо: я природный дворянин, я присягал государыне. Он не прячется за словами.','Чтение с пометами'),
+ S('Сопоставление Гринёва и Швабрина',9,'analysis','Заполняет с классом таблицу: испытание — поступок Гринёва — поступок Швабрина.','Заполняют таблицу, формулируют вывод.','Оба оказались перед выбором смерти или измены. Гринёв отказался, Швабрин перешёл к Пугачёву. Значит, дело не в обстоятельствах, а в человеке.','Пары, таблица'),
+ S('Работа по карточке с цитатами',8,'practice','Раздаёт карточки, требует подтверждать мысль цитатой.','Выполняют письменно.','Швабрин клевещет на Машу, чтобы отомстить за отказ. Он мстит слабому — это тоже про честь.','Индивидуально, карточка'),
+ S('Обсуждение и вывод',6,'check','Возвращает к эпиграфу, просит объяснить заглавие «Капитанская дочка».','Спорят, обосновывают.','В центре не Пугачёв, а Маша и Гринёв: книга о том, как сберечь честь в смутное время. Название подчёркивает тихое достоинство Маши.','Фронтально, дискуссия'),
+ S('Рефлексия',2,'reflect','Просит одним предложением сказать, что проверяет честь.','Формулируют.','Честь проверяют не слова, а поступок, когда страшно.','Фронтально'),
+ S('Домашнее задание',2,'hw','Объясняет объём и требования.','Записывают.','—','Фронтально')],
+ cards:[
+ C('Карточка № 1. Испытание выбором',[
+ ['Что предложил Пугачёв Гринёву и что ответил Гринёв?','Присягнуть ему в обмен на жизнь. Гринёв отказался: он природный дворянин и присягал государыне.'],
+ ['Как в тех же условиях поступил Швабрин?','Перешёл на сторону Пугачёва, чтобы спасти себя и получить власть.'],
+ ['Какой вывод позволяет сделать это сопоставление?','Обстоятельства одинаковы, выбор разный: честь зависит от человека, а не от угрозы.']]),
+ C('Карточка № 2. Цитата и характеристика',[
+ ['Подтверди цитатой прямоту Гринёва.','Он говорит о себе без уловок: «Я природный дворянин; я присягал государыне императрице: тебе служить не могу».'],
+ ['Что делает Швабрин с именем Маши Мироновой и зачем?','Клевещет на неё перед Гринёвым, мстя за отказ; позже удерживает её силой.'],
+ ['Объясни смысл пословицы-эпиграфа.','Честь смолоду берегут в мелочах, чтобы в час испытания не пришлось выбирать между жизнью и словом.']]),
+ C('Карточка № 3. Итоговое суждение',[
+ ['Почему повесть названа «Капитанская дочка»?','В центре не бунт, а нравственная история Маши и Гринёва: тихое достоинство и верность оказываются сильнее смуты.'],
+ ['Как эпизод с заячьим тулупом связан с темой чести?','Бескорыстный поступок юноши возвращается милостью: добро, сделанное без расчёта, спасает жизнь.'],
+ ['Сформулируй главную мысль урока одним предложением.','Честь — это верность слову тогда, когда за неё приходится платить.']])],
+ criteria:'Карточка: 3 задания по 2 балла, всего 6. Таблица сопоставления — 2 балла. Устное суждение с цитатой — 2 балла. Итого 10: 9–10 — «5», 7–8 — «4», 5–6 — «3». Ответ без опоры на текст — минус 1 балл.',
+ diff:'Слабым: таблица с готовыми столбиками испытаний и подсказками-глаголами; одна цитата вместо двух. Сильным: сопоставить эпиграф главы с эпиграфом всей повести. Всем: право выбрать эпизод для анализа из двух предложенных.',
+ mini:'Эпиграф «Береги честь смолоду» — пословица, поставленная ко всей повести, и потому она задаёт не сюжетную, а нравственную рамку. Пушкин строит композицию на удвоении испытаний: буран и милость, присяга и отказ, донос и заступничество. Гринёв и Швабрин проходят одинаковые ситуации, поэтому сопоставление даёт вывод без назидания. Важно, что честь у Пушкина не сословная привилегия: Маша Миронова проявляет её не меньше дворянина Гринёва, а Савельич — крепостной — держится достоинства. Не подменяйте разговор пересказом бунта: исторический фон здесь испытание, а не тема.',
+ homework:'Написать 8–10 предложений «Что проверяет честь в повести», приведя две цитаты и одно сопоставление Гринёва и Швабрина.'},
+
+{id:'l3',module:'C',cls:'9',author:'А. С. Грибоедов',work:'Горе от ума',
+ theme:'Век нынешний и век минувший: на чём стоит фамусовское общество',
+ type:'Урок анализа комедии с выходом на формат ОГЭ',
+ goals:'Выявить основания фамусовского мира; анализировать монолог как форму аргументации; подбирать цитату под тезис; готовить развёрнутый ответ в экзаменационном формате.',
+ res:{p:'Готовность отстаивать своё суждение и уважение к самостоятельной мысли.',
+ m:'Формулировать тезис, подбирать доказательство, различать факт и оценку.',
+ s:'Знать конфликт комедии, говорящие фамилии, роль монолога; цитировать по памяти точно.'},
+ equip:'Текст комедии, карточки № 1–3, список цитат на доске.',
+ stages:[
+ S('Организационный момент',2,'org','Приветствие, объявление формата работы.','Готовят текст.','—','Фронтально'),
+ S('Мотивация: спор двух веков',3,'motive','Ставит вопрос: почему спор Чацкого и Фамусова не заканчивается примирением.','Отвечают, выдвигают версии.','Они спорят не о конкретном деле, а о том, что считать правильным. Уступить значит перестать быть собой.','Фронтально'),
+ S('Актуализация: конфликт и фамилии',5,'check','Проверяет понятия: конфликт общественный, говорящие фамилии, внесценический персонаж.','Приводят примеры.','Фамусов от латинского fama — молва: он живёт мнением света. Молчалин молчит и угождает, Скалозуб скалит зубы.','Фронтально'),
+ S('Чтение монолога «А судьи кто?»',7,'read','Читает монолог, просит отметить, как меняется интонация.','Следят, отмечают переходы.','Сначала вопрос, потом перечисление, потом горький вывод: судьи — те же, кто годится в отцы, а не в судьи.','Чтение с пометами'),
+ S('Анализ: три опоры фамусовского мира',9,'analysis','Ведёт разбор: чин и богатство, родство, мнение света. Требует цитату на каждую опору.','Находят и записывают цитаты.','Чин и богатство: «Подписано, так с плеч долой». Родство: «Ну как не порадеть родному человечку!». Мнение света: «Что станет говорить княгиня Марья Алексевна!»','Пары, поиск цитат'),
+ S('Работа по карточке: тезис и цитата',9,'practice','Раздаёт карточки, требует структуру «тезис — цитата — пояснение».','Пишут развёрнутый ответ.','Тезис: Фамусов ценит не службу, а чин. Цитата: «Подписано, так с плеч долой». Пояснение: дела для него — бумага, а не ответственность.','Индивидуально, карточка'),
+ S('Дискуссия: прав ли Чацкий во всём',6,'check','Организует спор, требует доводов, а не оценок.','Спорят, приводят доводы.','Чацкий прав в главном, но он не слышит Софью и объявляет всех глупцами. Ум без сочувствия тоже приносит горе.','Дискуссия'),
+ S('Рефлексия',2,'reflect','Просит назвать одну цитату, которая останется с ними.','Называют.','«Служить бы рад, прислуживаться тошно».','Фронтально'),
+ S('Домашнее задание',2,'hw','Задаёт развёрнутый ответ в формате ОГЭ.','Записывают.','—','Фронтально')],
+ cards:[
+ C('Карточка № 1. Опоры фамусовского мира',[
+ ['Назови три опоры фамусовского общества.','Чин и богатство; родство и связи; мнение света.'],
+ ['Подбери цитату к каждой опоре.','Чин: «Подписано, так с плеч долой». Родство: «Ну как не порадеть родному человечку!». Мнение света: «Что станет говорить княгиня Марья Алексевна!»'],
+ ['Объясни, почему это система, а не набор привычек.','Каждая опора поддерживает другие: чин даёт связи, связи — положение, положение зависит от молвы. Поэтому спор с одной опорой воспринимается как угроза целому.']]),
+ C('Карточка № 2. Монолог как аргумент',[
+ ['Как построен монолог «А судьи кто?»?','Риторический вопрос, затем перечисление примеров-типов, затем обобщающий вывод: судьи сами недостойны судить.'],
+ ['Что даёт монологу силу доказательства?','Конкретность примеров и узнаваемость типов: слушатель не может возразить, потому что видит знакомые лица.'],
+ ['Приведи цитату, где Чацкий отделяет службу от прислуживания.','«Служить бы рад, прислуживаться тошно».']]),
+ C('Карточка № 3. Развёрнутый ответ (формат ОГЭ)',[
+ ['Сформулируй тезис: почему конфликт Чацкого и общества неразрешим?','Стороны расходятся в самих основаниях: для Фамусова ценность — положение и молва, для Чацкого — дело и достоинство. Компромисс означал бы отказ от себя.'],
+ ['Приведи два доказательства из текста.','Отношение к службе: «Подписано, так с плеч долой» против «Служить бы рад, прислуживаться тошно». Отношение к новому: «Учились бы, на старших глядя» против «Дома новы, но предрассудки стары».'],
+ ['Сделай вывод и объясни название комедии.','Ум, направленный на правду, в этом обществе приносит страдание: Чацкий побеждает в споре и проигрывает в жизни — отсюда «Горе от ума».']])],
+ criteria:'Карточка: 3 задания по 2 балла (1 — тезис или факт, 1 — цитата и пояснение), всего 6. Точность цитирования — 2 балла. Участие в дискуссии с доводом — 2 балла. Итого 10: 9–10 — «5», 7–8 — «4», 5–6 — «3». Искажённая цитата — минус 1 балл.',
+ diff:'Слабым: карточка с готовыми тезисами и списком цитат для выбора. Сильным: сопоставить монолог Чацкого с монологом Фамусова о службе как двумя системами доказательства. Всем: право отвечать письменно вместо устной дискуссии.',
+ mini:'Конфликт комедии общественный, а не только любовный: любовная интрига запускает спор двух веков. Фамусовское общество держится на трёх опорах — чин и богатство, родство, мнение света; каждая подперта другими, поэтому спор воспринимается как покушение на порядок. Говорящие фамилии работают как аргумент автора: Фамусов от латинского fama — молва, Молчалин — молчание и угождение, Скалозуб — грубая сила. Монолог «А судьи кто?» построен как доказательство: вопрос, череда узнаваемых типов, обобщение. Весть о сумасшествии Чацкого — механизм защиты системы: неудобную мысль объявляют болезнью. Не сводите Чацкого к безусловному праву: он глух к Софье, и название говорит о цене ума.',
+ homework:'Развёрнутый ответ 8–10 предложений: «Почему Чацкий одинок в фамусовском обществе», с двумя точными цитатами и выводом.'},
+
+{id:'l4',module:'D',cls:'10–11',author:'Ф. М. Достоевский',work:'Преступление и наказание',
+ theme:'Теория Раскольникова и её проверка жизнью',
+ type:'Проблемный урок с элементами исследования',
+ goals:'Реконструировать теорию героя по тексту; проследить, как роман опровергает её художественными средствами; различать логическую и нравственную состоятельность идеи; строить аргументацию для ЕГЭ.',
+ res:{p:'Неприятие насилия как средства; ценность человеческой жизни.',
+ m:'Реконструировать идею по источнику, проверять её контрпримерами, вести учебный спор.',
+ s:'Знать содержание теории и её опровержение; понимать роль двойников и сцены чтения о Лазаре.'},
+ equip:'Текст романа, карточки № 1–2, схема теории на доске.',
+ stages:[
+ S('Организационный момент',2,'org','Приветствие, объявление проблемного формата.','Готовят текст.','—','Фронтально'),
+ S('Проблемный вопрос урока',4,'motive','Ставит вопрос: почему теория, логичная на бумаге, разрушается в романе.','Формулируют версии.','Потому что теория считает людей материалом, а жизнь показывает конкретных людей: Лизавету, Соню, мать.','Фронтально'),
+ S('Актуализация: устройство теории',4,'check','Просит воспроизвести деление людей на два разряда.','Восстанавливают схему.','Обыкновенные живут в послушании, необыкновенные имеют право переступить закон ради новой идеи.','Фронтально'),
+ S('Анализ: теория в изложении Раскольникова',10,'analysis','Ведёт разбор разговора с Порфирием и статьи героя, требует точных формулировок.','Анализируют, цитируют.','Он говорит о праве на кровь по совести. Но совесть и кровь несовместимы: сама формула противоречива.','Исследование в парах'),
+ S('Соня и чтение о воскрешении Лазаря',8,'read','Читает сцену, спрашивает, зачем роману этот эпизод.','Отвечают, обосновывают.','Лазарь — образ возвращения к жизни. Соня не спорит с теорией, она предлагает другой путь: страдание и любовь вместо расчёта.','Чтение, беседа'),
+ S('Работа по карточке: аргументация',9,'practice','Раздаёт карточки, требует структуру «позиция — довод — пример — вывод».','Пишут развёрнутый ответ.','Теория опровергается не логикой, а последствиями: убив старуху, Раскольников убил и Лизавету, кроткую и беззащитную. Арифметика не выдержала первого же шага.','Индивидуально, карточка'),
+ S('Дискуссия и вывод',5,'check','Организует спор о роли двойников, требует доводов.','Спорят.','Свидригайлов и Лужин показывают, куда ведёт разрешение себе. Раскольников видит в них своё будущее и ужасается.','Дискуссия'),
+ S('Рефлексия',2,'reflect','Просит сформулировать, что именно опровергло теорию.','Формулируют.','Живой человек, которого нельзя вычесть из расчёта.','Фронтально'),
+ S('Домашнее задание',1,'hw','Задаёт сочинение-рассуждение.','Записывают.','—','Фронтально')],
+ cards:[
+ C('Карточка № 1. Реконструкция теории',[
+ ['Изложи теорию Раскольникова по тексту.','Люди делятся на обыкновенных, живущих в послушании, и необыкновенных, имеющих право переступить закон и пролить кровь по совести ради новой идеи.'],
+ ['Назови внутреннее противоречие формулы.','«Кровь по совести» соединяет несоединимое: совесть запрещает то, на что теория даёт разрешение.'],
+ ['Что в романе служит первым опровержением?','Убийство Лизаветы, беззащитной и кроткой: расчёт «одна старуха ради тысячи» рушится на второй жертве.']]),
+ C('Карточка № 2. Опровержение художественными средствами',[
+ ['Зачем роману сцена чтения о воскрешении Лазаря?','Она вводит иной путь: не право переступить, а возвращение к жизни через страдание и любовь. Соня отвечает не доводом, а верой.'],
+ ['Какую роль играют Свидригайлов и Лужин?','Это двойники, доводящие разрешение себе до конца: Лужин — расчётливый эгоизм, Свидригайлов — вседозволенность и пустота.'],
+ ['Сформулируй вывод для сочинения.','Достоевский опровергает теорию не спором, а судьбой: идея, разрешающая убить одного ради многих, уничтожает прежде всего самого разрешившего.']])],
+ criteria:'Карточка: 3 задания по 3 балла (позиция, довод, пример из текста), всего 9. Участие в дискуссии с доводом — 3 балла. Точность цитирования — 2 балла. Итого 14: 13–14 — «5», 10–12 — «4», 7–9 — «3». Подмена анализа пересказом — минус 2 балла.',
+ diff:'Слабым: схема теории с пропусками и опорные слова для вывода. Сильным: сопоставить статью Раскольникова с его же признанием Соне и объяснить разрыв. Всем: право выбрать один из двух эпизодов для аргументации.',
+ mini:'Теория Раскольникова изложена дважды: в статье, о которой говорит Порфирий, и в признании Соне, где формула сжимается до «тварь дрожащая или право имею». Достоевский опровергает её не полемикой, а композицией. Первое опровержение — Лизавета: арифметика «одна старуха ради тысячи» ломается на второй, неучтённой жертве. Второе — двойники: Лужин доводит расчёт до житейского эгоизма, Свидригайлов — до вседозволенности и пустоты; герой узнаёт в них собственную перспективу. Третье — сцена чтения о воскрешении Лазаря: Соня предлагает не контртеорию, а иной путь, страдание и любовь. Важно не сводить роман к обличению идеи: Раскольников страдает не от разоблачения, а от того, что не выдержал собственной меры.',
+ homework:'Сочинение-рассуждение 200–250 слов: «Чем в романе опровергается теория Раскольникова», с двумя эпизодами и точной цитатой.'}
+];
+
+var PAL={manuscript:{n:'Рукопись',paper:'#F5ECD9',ink:'#2A1F17',accent:'#7A1226',gold:'#B98A2E',rule:'#D8C7A8'},
+ school:{n:'Школьная',paper:'#FBF6EA',ink:'#22301F',accent:'#1F5C43',gold:'#C08A2E',rule:'#D5D8C4'},
+ frost:{n:'Мороз',paper:'#F2F7FB',ink:'#123449',accent:'#1F6FA8',gold:'#7FB6D9',rule:'#CFE0EA'},
+ autumn:{n:'Осень',paper:'#F7F0DF',ink:'#33261A',accent:'#A6431E',gold:'#C99320',rule:'#E0CDA8'}};
+var PAP={cream:'#F7F1E2',white:'#FFFFFF',ice:'#F4F8FB'};
+var FONTS={serif:"Georgia,'Palatino Linotype',serif",times:"'Times New Roman',Times,serif",sans:"'Segoe UI',Arial,sans-serif"};
+var DEF={palette:'manuscript',accent:'#7A1226',ink:'#2A1F17',paper:'cream',font:'serif',size:11,lead:135,margin:16,per:4,
+ samples:true,keys:true,res:true,num:true,head:true,strict:true,grain:30,dust:48,glow:55,sound:true};
+var GUIDE=[
+ {t:'Сохраните файл и откройте его',
+  d:'Скопируйте код целиком → Блокнот → Файл → Сохранить как → тип «Все файлы», кодировка UTF-8, имя konspekt-45.html → двойной щелчок по файлу.',
+  s:'Откроется мастерская: слева список конспектов, посередине листы А4, справа пульт оформления.',go:'#studio'},
+ {t:'Выберите возрастной модуль',
+  d:'Нажмите одну из четырёх карточек: А — 5–6, Б — 7–8, В — 9, Г — 10–11 класс. Модуль меняет формы работы, глубину анализа и примерные ответы.',
+  s:'В списке слева появится конспект нужного модуля, кольцо справа пересчитает его хронометраж.',go:'#hero',spot:'#mods'},
+ {t:'Заполните паспорт урока',
+  d:'Вкладка «Паспорт и цели»: тема, автор, произведение, класс, тип урока, оборудование, цели и три группы результатов по ФГОС.',
+  s:'Первый лист А4 в предпросмотре сразу показывает заполненный паспорт.',go:'#flow',et:'passport'},
+ {t:'Соберите ход урока и выровняйте минуты',
+  d:'Вкладка «Ход урока»: кнопки − и + у каждого этапа, перетаскивание за ⠿, кнопка «Уравнять до 45». Нажмите ▾, чтобы раскрыть деятельность учителя, учеников и примерный ответ.',
+  s:'Кольцо и полоса под баннером закрашиваются по типам этапов; при ровно 45 минутах звучит короткий аккорд.',go:'#flow',et:'flow',spot:'#ringCard'},
+ {t:'Проверьте карточки и ключи',
+  d:'Вкладка «Карточки»: две или три карточки по три задания, у каждого задания — ключ. Кнопка ✎ открывает окно правки, Ctrl+Enter сохраняет.',
+  s:'На отдельном листе А4 печатаются карточки и сводный блок ключей для учителя.',go:'#flow',et:'cards'},
+ {t:'Пройдите проверку готовности',
+  d:'Раздел «Проверка готовности»: девять условий. Красные подсказывают, чего не хватает; нажмите на строку проблемы и вернитесь к нужной вкладке.',
+  s:'Когда все девять зелёные, конспект можно отдавать на печать без доработки.',go:'#valid'},
+ {t:'Заберите готовые файлы',
+  d:'«Конспект Word» — файл в папку «Загрузки». «Печать А4» — сразу из предпросмотра, масштаб 100 %. «Обложка PNG» — для поста. «Сохранить JSON» — резервная копия.',
+  s:'В папке «Загрузки» появится .doc с листами А4, ключами, критериями и мини-лекцией.',go:'#exp',spot:'#ebar'}];
+var TROUBLE=[
+ ['Файл открылся как текст с кодом','Значит, имя стало konspekt-45.html.txt. В проводнике: Вид → Показать → Расширения имён файлов; убери .txt и подтверди смену расширения.'],
+ ['Вместо русских букв кракозябры','Кодировка была не та. Открой файл в Блокноте и пересохрани: тип «Все файлы», кодировка UTF-8.'],
+ ['Word открыл конспект без цвета','Печатай из предпросмотра кнопкой «Печать А4» — там цвета сохраняются принудительно. В Word включи печать фоновых рисунков и цветов.'],
+ ['На печати появились лишние листы','Уменьши «Этапов на листе» или кегль в пульте справа, либо увеличь поля. Число листов видно под предпросмотром.'],
+ ['Правки пропали на другом компьютере','Они хранятся в браузере этого компьютера. Перенеси их кнопкой «Сохранить JSON» и загрузи там же кнопкой «Загрузить JSON».'],
+ ['Кольцо красное, а печатать надо сейчас','Поставь «Строгий хронометраж» → «Свободный»: предупреждение станет нейтральным, файл выгрузится с текущей суммой.']];
+
+var st={lessons:clone(SEED),cur:0,d:clone(DEF),views:[
+ {id:'v1',name:'Рукопись · 5–6',d:clone(DEF)},
+ {id:'v2',name:'Школьная · 9',d:Object.assign(clone(DEF),{palette:'school',accent:'#1F5C43',ink:'#22301F',paper:'white',size:10.5,lead:125,per:5})},
+ {id:'v3',name:'Мороз · 10–11',d:Object.assign(clone(DEF),{palette:'frost',accent:'#1F6FA8',ink:'#123449',paper:'ice',size:11.5,lead:140,per:4})}],
+ guide:{},frHidden:false,tab:'pv',et:'flow',q:'',filter:'all',sort:'manual',bulk:[],lq:''};
+var KEY='konspekt45.v2';
+function norm(l){if(!Array.isArray(l.stages))l.stages=[];if(!Array.isArray(l.cards))l.cards=[];
+ l.cards.forEach(function(c){if(!Array.isArray(c.items))c.items=[]});if(!l.res)l.res={p:'',m:'',s:''};return l}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({lessons:st.lessons,cur:st.cur,d:st.d,views:st.views,guide:st.guide,frHidden:st.frHidden}))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.lessons&&o.lessons.length){
+ st.lessons=o.lessons.map(norm);st.cur=clamp(o.cur|0,0,st.lessons.length-1);st.d=Object.assign(clone(DEF),o.d||{});
+ if(o.views&&o.views.length)st.views=o.views;st.guide=o.guide||{};st.frHidden=!!o.frHidden}}catch(e){}}
+st.lessons.forEach(norm);load();
+function L(){return st.lessons[st.cur]}
+function total(){return L().stages.reduce(function(a,s){return a+(+s.min||0)},0)}
+function P(){var p=Object.assign({},PAL[st.d.palette]||PAL.manuscript);p.accent=st.d.accent;p.ink=st.d.ink;p.paper=PAP[st.d.paper]||p.paper;
+ p.soft=mix(p.paper,p.ink,.06);p.muted=mix(p.ink,p.paper,.42);p.rule=mix(p.rule,p.ink,.1);return p}
+function slug(s){var m={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
+ return String(s).toLowerCase().split('').map(function(c){return m[c]!==undefined?m[c]:c}).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)||'konspekt'}
+function bounds(){var a=0,out=[];L().stages.forEach(function(s){var m=Math.max(0,+s.min||0);out.push({s:s,a:a,b:a+m});a+=m});return out}
+function ownerAt(i){var B=bounds();for(var k=0;k<B.length;k++)if(i>=B[k].a&&i<B[k].b)return B[k].s;return null}
+
+function renderRing(){
+  var sum=total(),R=86,CX=100,CY=100,g='',B=bounds(),i;
+  g+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="17"/>';
+  for(i=0;i<45;i++){
+    var own=null;for(var k=0;k<B.length;k++){if(i>=B[k].a&&i<B[k].b){own=B[k].s;break}}
+    var col=own?(TY[own.type]||TY.org).c:'rgba(255,255,255,.10)';
+    var a0=(i/45)*Math.PI*2,a1=((i+.82)/45)*Math.PI*2;
+    g+='<path d="M'+(CX+Math.cos(a0)*R).toFixed(2)+' '+(CY+Math.sin(a0)*R).toFixed(2)+'A'+R+' '+R+' 0 0 1 '+(CX+Math.cos(a1)*R).toFixed(2)+' '+(CY+Math.sin(a1)*R).toFixed(2)+'" stroke="'+col+'" stroke-width="17" fill="none"><title>'+esc(own?own.name+' — '+own.min+' мин':'свободная минута')+'</title></path>';
+  }
+  if(sum>45){var over=Math.min(sum-45,45);
+    for(i=0;i<over;i++){var b0=(i/45)*Math.PI*2,b1=((i+.82)/45)*Math.PI*2;
+      g+='<path d="M'+(CX+Math.cos(b0)*(R+12)).toFixed(2)+' '+(CY+Math.sin(b0)*(R+12)).toFixed(2)+'A'+(R+12)+' '+(R+12)+' 0 0 1 '+(CX+Math.cos(b1)*(R+12)).toFixed(2)+' '+(CY+Math.sin(b1)*(R+12)).toFixed(2)+'" stroke="#D6455A" stroke-width="5" fill="none" opacity=".9"/>'}}
+  $('#ringSvg').innerHTML=g;
+  $('#ringNum').textContent=sum;
+  var msg=$('#ringMsg'),diff=45-sum;
+  if(diff===0){msg.textContent='ровно 45 — сходится';msg.style.color='#8FD8AE'}
+  else if(diff>0){msg.textContent='не хватает '+diff+' мин';msg.style.color='#E7B75A'}
+  else{msg.textContent='перебор '+(-diff)+' мин';msg.style.color='#F2A0AC'}
+  var used={};L().stages.forEach(function(s){used[s.type]=1});
+  $('#legend').innerHTML=Object.keys(TY).filter(function(k){return used[k]}).map(function(k){
+    return '<span><i style="background:'+TY[k].c+'"></i>'+TY[k].n+'</span>'}).join('');
+  $('#ringStat').textContent=L().stages.length+' этапов · '+L().cards.length+' карточки · модуль '+L().module;
+}
+var lastTotal=null;
+function ringSound(){var s=total();if(lastTotal!==null&&s===45&&lastTotal!==45)Snd.exact();lastTotal=s}
+
+function buildSheets(){
+  var l=L(),per=st.d.per,out=[{kind:'head'}],chunks=[];
+  for(var i=0;i<l.stages.length;i+=per)chunks.push(l.stages.slice(i,i+per));
+  chunks.forEach(function(c,i){out.push({kind:'flow',stages:c,from:i*per,part:i+1,parts:chunks.length})});
+  out.push({kind:'cards'});out.push({kind:'teacher'});return out;
+}
+function docHTML(){
+  var l=L(),d=st.d,p=P(),sheets=buildSheets(),fam=FONTS[d.font]||FONTS.serif;
+  var css='body{margin:0;background:#EFE9DC;font-family:'+fam+';color:'+p.ink+';font-size:'+d.size+'pt;line-height:'+(d.lead/100).toFixed(2)+'}'+
+  '.sheet{width:210mm;min-height:297mm;padding:'+d.margin+'mm;margin:0 auto 10px;background:'+p.paper+';box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative;box-sizing:border-box}'+
+  '.hd{display:flex;justify-content:space-between;font-size:8pt;color:'+p.muted+';border-bottom:.6pt solid '+p.rule+';padding-bottom:3pt;margin-bottom:9pt}'+
+  '.ft{position:absolute;left:'+d.margin+'mm;right:'+d.margin+'mm;bottom:'+Math.max(4,d.margin-6)+'mm;display:flex;justify-content:space-between;font-size:7.5pt;color:'+p.muted+';border-top:.6pt solid '+p.rule+';padding-top:3pt}'+
+  'h1{font-size:'+(d.size+7)+'pt;margin:0 0 4pt;color:'+p.accent+';line-height:1.15}'+
+  'h2{font-size:'+(d.size+2.5)+'pt;margin:12pt 0 5pt;color:'+p.accent+';border-bottom:1pt solid '+p.gold+';padding-bottom:2pt}'+
+  'h3{font-size:'+(d.size+1)+'pt;margin:9pt 0 3pt;color:'+p.accent+'}'+
+  'p{margin:4pt 0}.kick{font-size:8pt;letter-spacing:2pt;text-transform:uppercase;color:'+p.accent+'}'+
+  'table{border-collapse:collapse;width:100%;margin:5pt 0}td,th{border:.6pt solid '+p.rule+';padding:4pt 6pt;font-size:'+(d.size-.5)+'pt;vertical-align:top}'+
+  'th{background:'+p.soft+';text-align:left;font-weight:bold}'+
+  '.stage{border:.6pt solid '+p.rule+';border-left:3pt solid var(--tc);padding:6pt 8pt;margin-bottom:6pt;break-inside:avoid}'+
+  '.st-h{display:flex;gap:6pt;align-items:baseline;margin-bottom:3pt}'+
+  '.st-n{font-family:"Courier New",monospace;font-size:8pt;background:'+p.accent+';color:#FFF3E2;padding:1pt 5pt}'+
+  '.st-m{margin-left:auto;font-family:"Courier New",monospace;font-size:9pt;font-weight:bold;color:'+p.accent+'}'+
+  '.st-t{font-size:'+(d.size+.5)+'pt;font-weight:bold}'+
+  '.st-ty{font-size:7.5pt;letter-spacing:1pt;text-transform:uppercase;color:var(--tc);font-weight:bold}'+
+  '.lbl{font-size:7.5pt;letter-spacing:1pt;text-transform:uppercase;color:'+p.muted+';display:block;margin-top:4pt}'+
+  '.sam{background:'+p.soft+';border-left:2pt solid '+p.gold+';padding:4pt 6pt;margin-top:3pt;font-style:italic}'+
+  '.card{border:1pt solid '+p.accent+';padding:7pt 9pt;margin-bottom:8pt;break-inside:avoid;background:'+mix(p.paper,'#ffffff',.4)+'}'+
+  '.card h3{margin-top:0}.qa{margin:5pt 0}.qa .q{font-weight:bold}.qa .a{color:'+p.muted+';margin-top:2pt}'+
+  '.keys{border:.8pt dashed '+p.accent+';padding:7pt 9pt;background:'+p.soft+';break-inside:avoid}'+
+  '.note{font-size:8.5pt;color:'+p.muted+';font-style:italic}'+
+  '@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}'+
+  '@page{size:A4 portrait;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
+  function hd(){return d.head?'<div class="hd"><span>'+esc(l.author+' · '+l.work)+'</span><span>'+esc(l.cls+' класс · модуль '+l.module)+'</span></div>':''}
+  function ft(n){return d.head?'<div class="ft"><span>'+esc(l.theme)+'</span><span>лист '+n+' из '+sheets.length+'</span></div>':''}
+  var body='';
+  sheets.forEach(function(sh,idx){
+    var n=idx+1,inner=hd();
+    if(sh.kind==='head'){
+      inner+='<div class="kick">Конспект урока литературы · ФГОС и ФОП</div><h1>'+esc(l.theme)+'</h1>'+
+      '<table><tr><th>Класс</th><td>'+esc(l.cls)+' · возрастной модуль '+esc(l.module)+' ('+esc(MODS[l.module].d)+')</td></tr>'+
+      '<tr><th>Произведение</th><td>'+esc(l.author+'. '+l.work)+'</td></tr>'+
+      '<tr><th>Тип урока</th><td>'+esc(l.type)+'</td></tr>'+
+      '<tr><th>Цели</th><td>'+esc(l.goals)+'</td></tr>'+
+      '<tr><th>Оборудование</th><td>'+esc(l.equip)+'</td></tr></table>';
+      if(d.res)inner+='<h2>Планируемые результаты</h2><table><tr><th>Личностные</th><td>'+esc(l.res.p)+'</td></tr>'+
+      '<tr><th>Метапредметные</th><td>'+esc(l.res.m)+'</td></tr><tr><th>Предметные</th><td>'+esc(l.res.s)+'</td></tr></table>';
+      inner+='<h2>Хронометраж</h2><table><tr><th style="width:62%">Этап</th><th>Минут</th></tr>'+
+      l.stages.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.min)+'</td></tr>'}).join('')+
+      '<tr><th>Итого</th><th>'+total()+'</th></tr></table>'+
+      (total()===45?'<p class="note">Хронометраж сходится: ровно 45 минут.</p>':'<p class="note" style="color:#B3122B">Сумма '+total()+' мин. Для урока в 45 минут поправьте этапы.</p>');
+    }
+    if(sh.kind==='flow'){
+      inner+='<h2>Ход урока'+(sh.parts>1?' (часть '+sh.part+' из '+sh.parts+')':'')+'</h2>';
+      sh.stages.forEach(function(s,i){
+        var c=(TY[s.type]||TY.org).c,num=sh.from+i+1;
+        inner+='<div class="stage" style="--tc:'+c+'"><div class="st-h">'+(d.num?'<span class="st-n">'+num+'</span>':'')+
+        '<span class="st-t">'+esc(s.name)+'</span><span class="st-m">'+esc(s.min)+' мин</span></div>'+
+        '<span class="st-ty">'+esc((TY[s.type]||TY.org).n)+' · '+esc(s.form||'')+'</span>'+
+        '<span class="lbl">Деятельность учителя</span><div>'+esc(s.teacher)+'</div>'+
+        '<span class="lbl">Деятельность учеников</span><div>'+esc(s.student)+'</div>'+
+        (d.samples&&s.sample&&s.sample!=='—'?'<span class="lbl">Примерный ответ ученика</span><div class="sam">'+esc(s.sample)+'</div>':'')+'</div>';
+      });
+    }
+    if(sh.kind==='cards'){
+      inner+='<h2>Карточки для самостоятельной работы</h2>';
+      if(!l.cards.length)inner+='<p class="note">Карточки не заданы.</p>';
+      l.cards.forEach(function(c){
+        inner+='<div class="card"><h3>'+esc(c.name)+'</h3>'+c.items.map(function(it,i){
+          return '<div class="qa"><div class="q">'+(i+1)+'. '+esc(it.q)+'</div>'+(d.keys?'<div class="a"><b>Ключ:</b> '+esc(it.a)+'</div>':'')+'</div>'}).join('')+'</div>';
+      });
+      if(d.keys&&l.cards.length)inner+='<div class="keys"><h3 style="margin-top:0">Сводные ключи</h3>'+
+        l.cards.map(function(c){return '<p><b>'+esc(c.name)+':</b> '+c.items.map(function(it,i){return (i+1)+') '+esc(it.a)}).join(' ')+'</p>'}).join('')+'</div>';
+    }
+    if(sh.kind==='teacher'){
+      inner+='<h2>Оценивание и дифференциация</h2><h3>Критерии</h3><p>'+esc(l.criteria)+'</p>'+
+      '<h3>Дифференциация</h3><p>'+esc(l.diff)+'</p><h2>Мини-лекция для учителя</h2><p>'+esc(l.mini)+'</p>'+
+      '<h2>Домашнее задание</h2><p>'+esc(l.homework)+'</p><p class="note">Материал для некоммерческого использования в школе и дома.</p>';
+    }
+    body+='<div class="sheet">'+inner+ft(n)+'</div>';
+  });
+  return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(l.theme)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';
+}
+var rt=0;
+function refresh(now){clearTimeout(rt);rt=setTimeout(function(){
+  var h=docHTML();$('#pv').srcdoc=h;
+  if(st.tab==='code')$('#code').value=wordHTML();
+  $('#fsize').textContent=Math.round(new Blob([h]).size/1024)+' КБ';
+  $('#fname').textContent=slug(L().work)+'-'+slug(L().cls)+'.doc';
+  $('#sheets').textContent=buildSheets().length;
+  renderRing();renderValid();
+},now?0:220)}
+
+function wordHTML(){
+  var l=L(),d=st.d,p=P(),fam=FONTS[d.font]||FONTS.serif,sheets=buildSheets();
+  var css='@page WordSection1{size:595.3pt 841.9pt;margin:'+Math.round(d.margin*2.835)+'pt}div.WordSection1{page:WordSection1}'+
+  'body{font-family:'+fam+';font-size:'+d.size+'pt;color:'+p.ink+';line-height:'+(d.lead/100).toFixed(2)+'}'+
+  'h1{font-size:'+(d.size+7)+'pt;color:'+p.accent+';margin:0 0 4pt}'+
+  'h2{font-size:'+(d.size+2.5)+'pt;color:'+p.accent+';margin:13pt 0 5pt;border-bottom:1pt solid '+p.gold+';padding-bottom:2pt}'+
+  'h3{font-size:'+(d.size+1)+'pt;color:'+p.accent+';margin:9pt 0 3pt}'+
+  'p{margin:4pt 0}table{border-collapse:collapse;width:100%;margin:5pt 0}'+
+  'td,th{border:.75pt solid '+p.rule+';padding:4pt 6pt;font-size:'+(d.size-.5)+'pt;vertical-align:top}th{background:'+p.soft+';text-align:left}'+
+  '.stage{border:.75pt solid '+p.rule+';padding:6pt 8pt;margin-bottom:6pt}'+
+  '.lbl{font-size:7.5pt;letter-spacing:1pt;text-transform:uppercase;color:'+p.muted+'}'+
+  '.sam{background:'+p.soft+';padding:4pt 6pt;font-style:italic;margin-top:3pt}'+
+  '.card{border:1pt solid '+p.accent+';padding:7pt 9pt;margin-bottom:8pt}'+
+  '.keys{border:.8pt dashed '+p.accent+';padding:7pt 9pt;background:'+p.soft+'}'+
+  '.note{font-size:8.5pt;color:'+p.muted+';font-style:italic}.pb{page-break-before:always}';
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8">'+
+  '<title>'+esc(l.theme)+'</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'+
+  '<style>'+css+'</style></head><body><div class="WordSection1">';
+  sheets.forEach(function(sh,idx){
+    if(idx>0)h+='<div class="pb"></div>';
+    if(d.head)h+='<p class="note">'+esc(l.author+' · '+l.work)+' · '+esc(l.cls)+' класс · лист '+(idx+1)+' из '+sheets.length+'</p>';
+    if(sh.kind==='head'){
+      h+='<h1>'+esc(l.theme)+'</h1><table><tr><th>Класс</th><td>'+esc(l.cls)+' · модуль '+esc(l.module)+' ('+esc(MODS[l.module].d)+')</td></tr>'+
+      '<tr><th>Произведение</th><td>'+esc(l.author+'. '+l.work)+'</td></tr><tr><th>Тип урока</th><td>'+esc(l.type)+'</td></tr>'+
+      '<tr><th>Цели</th><td>'+esc(l.goals)+'</td></tr><tr><th>Оборудование</th><td>'+esc(l.equip)+'</td></tr></table>';
+      if(d.res)h+='<h2>Планируемые результаты</h2><table><tr><th>Личностные</th><td>'+esc(l.res.p)+'</td></tr>'+
+      '<tr><th>Метапредметные</th><td>'+esc(l.res.m)+'</td></tr><tr><th>Предметные</th><td>'+esc(l.res.s)+'</td></tr></table>';
+      h+='<h2>Хронометраж</h2><table><tr><th>Этап</th><th>Минут</th></tr>'+
+      l.stages.map(function(s){return '<tr><td>'+esc(s.name)+'</td><td>'+esc(s.min)+'</td></tr>'}).join('')+
+      '<tr><th>Итого</th><th>'+total()+'</th></tr></table>';
+    }
+    if(sh.kind==='flow'){
+      h+='<h2>Ход урока'+(sh.parts>1?' (часть '+sh.part+' из '+sh.parts+')':'')+'</h2>';
+      sh.stages.forEach(function(s,i){
+        h+='<div class="stage"><p><b>'+(d.num?(sh.from+i+1)+'. ':'')+esc(s.name)+'</b> — '+esc(s.min)+' мин · '+esc((TY[s.type]||TY.org).n)+' · '+esc(s.form||'')+'</p>'+
+        '<p><span class="lbl">Учитель:</span> '+esc(s.teacher)+'</p><p><span class="lbl">Ученики:</span> '+esc(s.student)+'</p>'+
+        (d.samples&&s.sample&&s.sample!=='—'?'<p class="sam"><span class="lbl">Примерный ответ:</span> '+esc(s.sample)+'</p>':'')+'</div>';
+      });
+    }
+    if(sh.kind==='cards'){
+      h+='<h2>Карточки</h2>';
+      l.cards.forEach(function(c){h+='<div class="card"><h3>'+esc(c.name)+'</h3>'+c.items.map(function(it,i){
+        return '<p><b>'+(i+1)+'. '+esc(it.q)+'</b></p>'+(d.keys?'<p class="note">Ключ: '+esc(it.a)+'</p>':'')}).join('')+'</div>'});
+      if(d.keys&&l.cards.length)h+='<div class="keys"><h3>Сводные ключи</h3>'+l.cards.map(function(c){
+        return '<p><b>'+esc(c.name)+':</b> '+c.items.map(function(it,i){return (i+1)+') '+esc(it.a)}).join(' ')+'</p>'}).join('')+'</div>';
+    }
+    if(sh.kind==='teacher'){
+      h+='<h2>Оценивание и дифференциация</h2><h3>Критерии</h3><p>'+esc(l.criteria)+'</p><h3>Дифференциация</h3><p>'+esc(l.diff)+'</p>'+
+      '<h2>Мини-лекция для учителя</h2><p>'+esc(l.mini)+'</p><h2>Домашнее задание</h2><p>'+esc(l.homework)+'</p>'+
+      '<p class="note">Материал для некоммерческого использования в школе и дома.</p>';
+    }
+  });
+  return h+'</div></body></html>';
+}
+function plainText(){
+  var l=L(),out=['КОНСПЕКТ УРОКА ЛИТЕРАТУРЫ',l.theme,l.cls+' класс · модуль '+l.module+' · '+l.author+'. '+l.work,
+  'Тип урока: '+l.type,'Цели: '+l.goals,'Оборудование: '+l.equip,'','ПЛАНИРУЕМЫЕ РЕЗУЛЬТАТЫ',
+  'Личностные: '+l.res.p,'Метапредметные: '+l.res.m,'Предметные: '+l.res.s,'','ХРОНОМЕТРАЖ ('+total()+' мин)'];
+  l.stages.forEach(function(s,i){out.push((i+1)+'. '+s.name+' — '+s.min+' мин')});
+  out.push('','ХОД УРОКА');
+  l.stages.forEach(function(s,i){out.push((i+1)+'. '+s.name+' ('+s.min+' мин, '+(TY[s.type]||TY.org).n+')');
+    out.push('   Учитель: '+s.teacher);out.push('   Ученики: '+s.student);
+    if(s.sample&&s.sample!=='—')out.push('   Примерный ответ: '+s.sample);out.push('')});
+  out.push('КАРТОЧКИ');
+  l.cards.forEach(function(c){out.push(c.name);c.items.forEach(function(it,i){out.push('  '+(i+1)+'. '+it.q);out.push('     Ключ: '+it.a)});out.push('')});
+  out.push('КРИТЕРИИ: '+l.criteria,'ДИФФЕРЕНЦИАЦИЯ: '+l.diff,'','МИНИ-ЛЕКЦИЯ: '+l.mini,'','ДОМАШНЕЕ ЗАДАНИЕ: '+l.homework);
+  return out.join('\n');
+}
+function validList(){
+  var l=L(),sum=total();
+  var need=l.stages.filter(function(s){return ['motive','read','analysis','practice','check','reflect'].indexOf(s.type)>-1});
+  var have=need.length>0&&need.every(function(s){return s.sample&&s.sample.trim()&&s.sample!=='—'});
+  return [
+   [sum===45,'Ровно 45 минут',sum===45?'Хронометраж сходится.':'Сейчас '+sum+' мин. Нажмите «Уравнять до 45».'],
+   [l.cards.length>=2&&l.cards.length<=3,'Карточек: 2–3','Сейчас '+l.cards.length+'. Требование — две или три карточки.'],
+   [l.cards.length>0&&l.cards.every(function(c){return c.items.length>0&&c.items.every(function(i){return i.a&&i.a.trim()})}),'Ключи ко всем заданиям','У каждого задания карточки должен быть ответ.'],
+   [!!(l.criteria&&l.criteria.trim()),'Критерии оценивания','Баллы и границы отметок.'],
+   [!!(l.diff&&l.diff.trim()),'Дифференциация','Слабым, сильным и всем.'],
+   [!!(l.mini&&l.mini.trim().length>120),'Мини-лекция для учителя','Связный текст с опорами для толкования.'],
+   [have,'Полные примерные ответы','У всех содержательных этапов есть ответ ученика.'],
+   [!!(l.theme&&l.cls&&l.work&&l.author),'Паспорт заполнен','Тема, класс, автор и произведение.'],
+   [!!(l.res.p&&l.res.m&&l.res.s),'Три группы результатов','Личностные, метапредметные, предметные.']];
+}
+function renderValid(){
+  var v=validList(),ok=v.filter(function(x){return x[0]}).length;
+  $('#checks').innerHTML=v.map(function(x){return '<div class="chk '+(x[0]?'y':'n')+'"><span class="ic">'+(x[0]?'✓':'!')+'</span><div><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div></div>'}).join('');
+  $('#vBar').style.width=Math.round(ok/v.length*100)+'%';
+  $('#vStat').innerHTML='Готовность: <b style="color:#E7B75A">'+ok+'</b> из '+v.length+(ok===v.length?' — конспект можно отдавать на печать.':' — доведите отмеченные пункты.');
+}
+
+/* ---------- инструкция ---------- */
+function renderGuide(){
+  var done=GUIDE.filter(function(_,i){return st.guide[i]}).length;
+  $('#guideGrid').innerHTML=GUIDE.map(function(g,i){
+    return '<article class="gcard'+(st.guide[i]?' done':'')+'" data-g="'+i+'"><div class="gh"><span class="gn">'+(st.guide[i]?'✓':(i+1))+'</span><h3>'+esc(g.t)+'</h3></div>'+
+    '<p class="do">'+esc(g.d)+'</p><p class="see">'+esc(g.s)+'</p>'+
+    '<div class="gr"><button class="btn bgh bs" data-show="'+i+'">Показать на экране</button>'+
+    '<label class="pick"><input type="checkbox" data-gc="'+i+'"'+(st.guide[i]?' checked':'')+'> сделано</label></div></article>'}).join('');
+  $('#gDone').textContent=done;$('#helpCnt').textContent=done+'/7';
+  $('#trouble').innerHTML=TROUBLE.map(function(t){return '<div class="tr"><b>'+esc(t[0])+'</b><span>'+esc(t[1])+'</span></div>'}).join('');
+  $('#firstRun').classList.toggle('hide',st.frHidden||done>0);
+}
+function showStep(i){
+  var g=GUIDE[i];
+  if(g.et){st.et=g.et;st.q='';st.bulk=[];st.filter='all';st.sort='manual';renderEd()}
+  var target=$(g.spot||g.go);
+  if(target){target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+    target.classList.remove('spot');void target.offsetWidth;target.classList.add('spot');
+    setTimeout(function(){target.classList.remove('spot')},2600)}
+  Snd.page();
+}
+function guideWord(){
+  var css='@page{size:595.3pt 841.9pt;margin:36pt 34pt}body{font-family:Georgia,serif;font-size:11.5pt;color:#20180F;line-height:1.35}'+
+  'h1{font-size:17pt;color:#7A1226;margin:0 0 4pt}h2{font-size:13pt;color:#7A1226;margin:13pt 0 5pt;border-bottom:1pt solid #C08A2E}'+
+  'p{margin:5pt 0}ol{margin:5pt 0 5pt 16pt}li{margin-bottom:7pt}.see{color:#5A4A38;font-style:italic}.k{font-family:"Courier New",monospace}'+
+  'table{border-collapse:collapse;width:100%}td{border:.75pt solid #9A8C74;padding:5pt 7pt;font-size:10.5pt;vertical-align:top}';
+  var h='<html><head><meta charset="utf-8"><style>'+css+'</style></head><body>'+
+  '<h1>Как работать с мастерской конспекта</h1><p class="see">Файл konspekt-45.html · работает без интернета · семь шагов</p><ol>'+
+  GUIDE.map(function(g){return '<li><b>'+esc(g.t)+'</b><br>'+esc(g.d)+'<br><span class="see">'+esc(g.s)+'</span></li>'}).join('')+'</ol>'+
+  '<h2>Если что-то пошло не так</h2><table>'+TROUBLE.map(function(t){return '<tr><td><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td></tr>'}).join('')+'</table>'+
+  '<h2>Горячие клавиши</h2><p><span class="k">Ctrl+S</span> — конспект в Word · <span class="k">Ctrl+P</span> — печать листов А4 · '+
+  '<span class="k">Ctrl+Enter</span> — сохранить правку · <span class="k">Esc</span> — закрыть окно правки · <span class="k">?</span> — эта инструкция.</p>'+
+  '<h2>Печать</h2><p>А4, книжная ориентация, масштаб 100 %, поля «нет» или минимальные. Цветная печать. Число листов видно под предпросмотром.</p>'+
+  '<p class="see">Материал для некоммерческого использования в школе и дома.</p></body></html>';
+  dl(new Blob(['\ufeff'+h],{type:'application/msword;charset=utf-8'}),'kak-rabotat-konspekt.doc');
+  Snd.bell();toast('Инструкция сохранена файлом Word','ok');
+}
+function guidePrint(){
+  var css='body{font-family:Georgia,serif;font-size:11pt;color:#20180F;margin:16mm;line-height:1.4}h1{font-size:16pt;color:#7A1226}'+
+  'h2{font-size:12.5pt;color:#7A1226;border-bottom:1pt solid #C08A2E;margin-top:12pt}ol{margin-left:16pt}li{margin-bottom:6pt}'+
+  '.see{color:#5A4A38;font-style:italic}table{border-collapse:collapse;width:100%}td{border:.6pt solid #999;padding:4pt 6pt;font-size:10pt;vertical-align:top}@page{size:A4;margin:14mm}';
+  var h='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Инструкция</title><style>'+css+'</style></head><body>'+
+  '<h1>Как работать с мастерской конспекта</h1><ol>'+GUIDE.map(function(g){return '<li><b>'+esc(g.t)+'</b><br>'+esc(g.d)+'<br><span class="see">'+esc(g.s)+'</span></li>'}).join('')+'</ol>'+
+  '<h2>Если что-то пошло не так</h2><table>'+TROUBLE.map(function(t){return '<tr><td><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td></tr>'}).join('')+'</table>'+
+  '<h2>Печать</h2><p>А4, книжная, масштаб 100 %, поля «нет» или минимальные.</p></body></html>';
+  var u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'})),w=window.open(u,'_blank');
+  if(!w){toast('Разрешите всплывающие окна для печати инструкции','warn');return}
+  setTimeout(function(){try{w.focus();w.print()}catch(e){}URL.revokeObjectURL(u)},700);
+}
+
+/* ---------- редактор ---------- */
+var ET=[['flow','Ход урока'],['cards','Карточки'],['passport','Паспорт и цели'],['assess','Оценивание'],['teacher','Учителю']];
+function fld(k,l,t,v){return '<div class="f"><div class="lab"><label>'+l+'</label></div>'+
+ (t==='area'?'<textarea data-pf="'+k+'" style="min-height:88px">'+esc(v||'')+'</textarea>':'<input type="text" data-pf="'+k+'" value="'+esc(v||'')+'">')+'</div>'}
+function bindPF(){$$('[data-pf]').forEach(function(el){el.oninput=function(){
+  var k=this.dataset.pf;if(k.indexOf('res.')===0)L().res[k.slice(4)]=this.value;else L()[k]=this.value;
+  refresh();save();renderRail()}})}
+function renderEd(){
+  var l=L();
+  $('#etabs').innerHTML=ET.map(function(t){var n=t[0]==='flow'?'<i>'+l.stages.length+'</i>':t[0]==='cards'?'<i>'+l.cards.length+'</i>':'';
+    return '<button class="etab'+(st.et===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+n+'</button>'}).join('');
+  var host=$('#edBody');
+  if(st.et==='passport'){
+    host.innerHTML='<div class="panel" style="padding:15px"><div class="fg">'+
+    fld('theme','Тема урока','text',l.theme)+fld('type','Тип урока','text',l.type)+
+    fld('author','Автор','text',l.author)+fld('work','Произведение','text',l.work)+
+    fld('cls','Класс','text',l.cls)+fld('equip','Оборудование','text',l.equip)+
+    '<div class="full">'+fld('goals','Цели','area',l.goals)+'</div>'+
+    '<div class="full">'+fld('res.p','Личностные результаты','area',l.res.p)+'</div>'+
+    '<div class="full">'+fld('res.m','Метапредметные результаты','area',l.res.m)+'</div>'+
+    '<div class="full">'+fld('res.s','Предметные результаты','area',l.res.s)+'</div></div></div>';
+    bindPF();return;
+  }
+  if(st.et==='assess'){
+    host.innerHTML='<div class="panel" style="padding:15px"><div class="fg">'+
+    '<div class="full">'+fld('criteria','Критерии оценивания','area',l.criteria)+'</div>'+
+    '<div class="full">'+fld('diff','Дифференциация','area',l.diff)+'</div>'+
+    '<div class="full">'+fld('homework','Домашнее задание','area',l.homework)+'</div></div></div>';
+    bindPF();return;
+  }
+  if(st.et==='teacher'){
+    host.innerHTML='<div class="panel" style="padding:15px"><div class="hint"><b>Мини-лекция.</b> Опоры для учителя: точные понятия, композиционные наблюдения, типичные ошибки толкования. Печатается на последнем листе конспекта.</div>'+
+    '<div class="fg"><div class="full">'+fld('mini','Мини-лекция для учителя','area',l.mini)+'</div></div></div>';
+    bindPF();$('[data-pf=mini]').style.minHeight='260px';return;
+  }
+  if(st.et==='cards'){
+    host.innerHTML='<div class="etool"><div class="search"><input type="text" id="cq" placeholder="Поиск по карточкам" value="'+esc(st.q)+'"></div>'+
+    '<button class="btn bgh bs" id="cAll">Отметить все</button><button class="btn bgh bs bdn" id="cDel">Удалить отмеченные</button>'+
+    '<button class="btn bg2 bs" id="cAdd">+ Карточка</button><span style="margin-left:auto;font:12px var(--mono);color:var(--gold)">Карточек: '+l.cards.length+'</span></div>'+
+    '<div class="rows" id="cRows">'+(l.cards.length?l.cards.map(function(c,i){
+      if(st.q&&JSON.stringify(c).toLowerCase().indexOf(st.q.toLowerCase())<0)return '';
+      return '<div class="row" style="--tc:#C08A2E" data-i="'+i+'" draggable="true"><span class="handle">⠿</span>'+
+      '<input type="checkbox" data-b="'+i+'"'+(st.bulk.indexOf(i)>-1?' checked':'')+'>'+
+      '<div><div class="meta"><span class="badge">'+c.items.length+' задания</span></div><div class="t">'+esc(c.name)+'</div>'+
+      '<div class="s">'+c.items.map(function(it,j){return (j+1)+'. '+esc(it.q)}).join(' · ')+'</div></div>'+
+      '<div class="acts"><button class="mini" data-a="up">↑</button><button class="mini" data-a="down">↓</button>'+
+      '<button class="mini" data-a="edit">✎</button><button class="mini del" data-a="del">✕</button></div></div>'}).join(''):'<div class="empty">Карточек нет. Добавьте две или три.</div>')+'</div>';
+    $('#cq').oninput=function(){st.q=this.value;renderEd()};
+    $('#cAdd').onclick=function(){openD('card',null)};
+    $('#cAll').onclick=function(){st.bulk=st.bulk.length===l.cards.length?[]:l.cards.map(function(_,i){return i});renderEd()};
+    $('#cDel').onclick=function(){bulkDel('cards')};
+    bindRows('cards');return;
+  }
+  var sum=total(),diff=45-sum;
+  var cls=sum===45?'ok':(!st.d.strict?'soft':(diff>0?'':'bad'));
+  var strip='';for(var i=0;i<45;i++){var o=ownerAt(i);
+    strip+='<i class="'+(o?'':'free')+'" style="'+(o?'background:'+(TY[o.type]||TY.org).c:'')+'" title="'+esc(o?o.name:'свободная минута')+'" data-m="'+i+'"></i>'}
+  var q=st.q.toLowerCase();
+  var view=l.stages.map(function(s,i){return {s:s,i:i}}).filter(function(o){
+    if(st.filter!=='all'&&o.s.type!==st.filter)return false;
+    return !q||(o.s.name+' '+o.s.teacher+' '+o.s.student+' '+o.s.sample).toLowerCase().indexOf(q)>-1});
+  if(st.sort==='min')view.sort(function(a,b){return b.s.min-a.s.min});
+  if(st.sort==='minup')view.sort(function(a,b){return a.s.min-b.s.min});
+  var msg=sum===45?'Хронометраж сходится: ровно 45 минут.':(diff>0?'Не хватает '+diff+' мин до 45.':'Перебор '+(-diff)+' мин.');
+  if(!st.d.strict&&sum!==45)msg+=' Свободный режим: печать разрешена.';
+  host.innerHTML='<div class="banner '+cls+'"><b>'+msg+'</b><span>Сумма этапов: '+sum+' мин · этапов: '+l.stages.length+'</span><span style="flex:1"></span>'+
+    '<button class="btn bg2 bs" id="bal2">Уравнять до 45</button></div>'+
+    '<div class="strip" id="strip">'+strip+'</div>'+
+    '<div class="etool"><div class="search"><input type="text" id="sq" placeholder="Поиск по этапам" value="'+esc(st.q)+'"></div>'+
+    '<select id="sf" style="width:auto"><option value="all">Все типы</option>'+Object.keys(TY).map(function(k){return '<option value="'+k+'">'+TY[k].n+'</option>'}).join('')+'</select>'+
+    '<select id="ss" style="width:auto"><option value="manual">Порядок вручную</option><option value="min">Сначала долгие</option><option value="minup">Сначала короткие</option></select>'+
+    '<button class="btn bgh bs" id="sAll">Отметить все</button><button class="btn bgh bs bdn" id="sDel">Удалить отмеченные</button>'+
+    '<button class="btn bg2 bs" id="sAdd">+ Этап</button></div>'+
+    '<div class="rows" id="sRows">'+(view.length?view.map(function(o){
+      var s=o.s,i=o.i,c=(TY[s.type]||TY.org).c;
+      return '<div class="row" style="--tc:'+c+'" data-i="'+i+'" draggable="true"><span class="handle">⠿</span>'+
+      '<input type="checkbox" data-b="'+i+'"'+(st.bulk.indexOf(i)>-1?' checked':'')+'>'+
+      '<div><div class="meta"><span class="badge">'+esc((TY[s.type]||TY.org).n)+'</span><span style="font:11px var(--mono);color:var(--muted)">'+esc(s.form||'')+'</span></div>'+
+      '<div class="t">'+(st.d.num?(i+1)+'. ':'')+esc(s.name)+'</div><div class="s">'+esc(s.teacher.slice(0,120))+'</div>'+
+      '<div class="det"><div><b>Учитель</b>'+esc(s.teacher)+'</div><div><b>Ученики</b>'+esc(s.student)+'</div>'+
+      (s.sample&&s.sample!=='—'?'<div><b>Примерный ответ</b><span class="sam">'+esc(s.sample)+'</span></div>':'')+'</div></div>'+
+      '<div class="acts"><div class="mstep"><button data-a="minus">−</button><input type="number" min="0" max="45" value="'+s.min+'" data-min="'+i+'"><button data-a="plus">+</button></div>'+
+      '<button class="mini" data-a="more" title="Подробнее">▾</button><button class="mini" data-a="up">↑</button><button class="mini" data-a="down">↓</button>'+
+      '<button class="mini" data-a="edit">✎</button><button class="mini del" data-a="del">✕</button></div></div>'}).join(''):'<div class="empty">Ничего не найдено.</div>')+'</div>';
+  $('#sf').value=st.filter;$('#ss').value=st.sort;
+  $('#sq').oninput=function(){st.q=this.value;renderEd()};
+  $('#sf').onchange=function(){st.filter=this.value;renderEd()};
+  $('#ss').onchange=function(){st.sort=this.value;renderEd()};
+  $('#bal2').onclick=balance;$('#sAdd').onclick=function(){openD('stage',null)};
+  $('#sAll').onclick=function(){st.bulk=st.bulk.length===l.stages.length?[]:l.stages.map(function(_,i){return i});renderEd()};
+  $('#sDel').onclick=function(){bulkDel('stages')};
+  $('#strip').onclick=function(e){var t=e.target.closest('[data-m]');if(!t)return;
+    var o=ownerAt(+t.dataset.m);if(!o)return;var idx=l.stages.indexOf(o);
+    var row=$('#sRows [data-i="'+idx+'"]');if(row){row.classList.add('open','sel');row.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+      setTimeout(function(){row.classList.remove('sel')},1400);Snd.tick()}};
+  bindRows('stages');
+  var rows=$('#sRows');
+  rows.addEventListener('click',function(e){
+    var row=e.target.closest('.row');if(!row)return;var i=+row.dataset.i,b=e.target.closest('[data-a]');if(!b)return;
+    var a=b.dataset.a,s=l.stages[i];
+    if(a==='minus'||a==='plus'){s.min=clamp((+s.min||0)+(a==='plus'?1:-1),0,45);renderEd();refresh();save();ringSound();Snd.tick()}
+    if(a==='more'){row.classList.toggle('open');Snd.tick()}
+  });
+  rows.addEventListener('change',function(e){
+    if(!e.target.matches('[data-min]'))return;
+    l.stages[+e.target.dataset.min].min=clamp(+e.target.value||0,0,45);
+    renderEd();refresh();save();ringSound();Snd.tick();
+  });
+}
+function bindRows(key){
+  var arr=L()[key],rows=$(key==='stages'?'#sRows':'#cRows');if(!rows)return;
+  rows.addEventListener('click',function(e){
+    var row=e.target.closest('.row');if(!row)return;var i=+row.dataset.i;
+    if(e.target.matches('[data-b]')){var k=st.bulk.indexOf(i);if(e.target.checked&&k<0)st.bulk.push(i);if(!e.target.checked&&k>-1)st.bulk.splice(k,1);return}
+    var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+    if(a==='edit')openD(key==='stages'?'stage':'card',i);
+    if(a==='del'){var rec=arr[i];arr.splice(i,1);st.bulk=[];renderEd();refresh();save();Snd.thud();
+      toast('Удалено','warn','Вернуть',function(){arr.splice(Math.min(i,arr.length),0,rec);renderEd();refresh();save()})}
+    if(a==='up'&&i>0){var x=arr[i-1];arr[i-1]=arr[i];arr[i]=x;renderEd();refresh();save();Snd.page()}
+    if(a==='down'&&i<arr.length-1){var y=arr[i+1];arr[i+1]=arr[i];arr[i]=y;renderEd();refresh();save();Snd.page()}
+  });
+  var di=null;
+  rows.addEventListener('dragstart',function(e){var r=e.target.closest('.row');if(!r)return;di=+r.dataset.i;r.classList.add('drag');
+    try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(di))}catch(x){}});
+  rows.addEventListener('dragend',function(){di=null;$$('.row').forEach(function(r){r.classList.remove('drag','over')})});
+  rows.addEventListener('dragover',function(e){e.preventDefault();var r=e.target.closest('.row');if(!r)return;
+    $$('.row').forEach(function(x){x.classList.remove('over')});r.classList.add('over')});
+  rows.addEventListener('drop',function(e){e.preventDefault();var r=e.target.closest('.row');if(!r||di===null)return;
+    var to=+r.dataset.i;if(to===di)return;var m=arr.splice(di,1)[0];arr.splice(to,0,m);st.bulk=[];di=null;
+    renderEd();refresh();save();Snd.page()});
+}
+function bulkDel(key){
+  var arr=L()[key];if(!st.bulk.length){toast('Сначала отметьте строки галочками','warn');return}
+  var rem=st.bulk.slice().sort(function(a,b){return a-b}).map(function(i){return {i:i,r:arr[i]}});
+  L()[key]=arr.filter(function(_,i){return st.bulk.indexOf(i)<0});st.bulk=[];
+  renderEd();refresh();save();Snd.thud();
+  toast('Удалено: '+rem.length,'warn','Вернуть',function(){var a=L()[key];rem.forEach(function(o){a.splice(Math.min(o.i,a.length),0,o.r)});renderEd();refresh();save()});
+}
+function balance(){
+  var arr=L().stages,sum=total();if(!arr.length){toast('Нет этапов','warn');return}
+  if(sum===45){toast('Уже ровно 45 минут','ok');return}
+  var old=arr.map(function(s){return s.min});
+  var flex=arr.filter(function(s){return s.type!=='org'&&s.type!=='hw'});
+  var fs=flex.reduce(function(a,s){return a+(+s.min||0)},0),fixed=sum-fs,target=45-fixed;
+  if(!flex.length||fs<=0||target<flex.length){toast('Слишком мало гибких этапов для выравнивания','warn');return}
+  var acc=0;
+  flex.forEach(function(s,i){var v=i===flex.length-1?target-acc:Math.max(1,Math.round(s.min/fs*target));s.min=v;acc+=v});
+  var d=45-total();
+  for(var i=flex.length-1;i>=0&&d!==0;i--){var nv=clamp(flex[i].min+d,1,45);d-=nv-flex[i].min;flex[i].min=nv}
+  renderEd();refresh();save();ringSound();
+  toast('Хронометраж выровнен: '+total()+' мин','ok','Вернуть',function(){arr.forEach(function(s,i){s.min=old[i]});renderEd();refresh();save()});
+}
+
+var dc=null;
+function openD(kind,idx){
+  dc={kind:kind,idx:idx};var l=L(),h='';
+  if(kind==='stage'){
+    var s=idx===null?{name:'',min:5,type:'analysis',teacher:'',student:'',sample:'',form:'Фронтально'}:clone(l.stages[idx]);
+    $('#dTitle').textContent=idx===null?'Новый этап':'Правка этапа';
+    h='<div class="fg"><div class="full"><div class="f"><div class="lab"><label>Название этапа</label></div><input type="text" data-sf="name" value="'+esc(s.name)+'"></div></div>'+
+    '<div class="f"><div class="lab"><label>Минут</label></div><input type="number" min="0" max="45" data-sf="min" value="'+s.min+'"></div>'+
+    '<div class="f"><div class="lab"><label>Тип</label></div><select data-sf="type">'+Object.keys(TY).map(function(k){return '<option value="'+k+'"'+(s.type===k?' selected':'')+'>'+TY[k].n+'</option>'}).join('')+'</select></div>'+
+    '<div class="full"><div class="f"><div class="lab"><label>Форма работы</label></div><input type="text" data-sf="form" value="'+esc(s.form||'')+'"></div></div>'+
+    '<div class="full"><div class="f"><div class="lab"><label>Деятельность учителя</label></div><textarea data-sf="teacher" style="min-height:76px">'+esc(s.teacher)+'</textarea></div></div>'+
+    '<div class="full"><div class="f"><div class="lab"><label>Деятельность учеников</label></div><textarea data-sf="student" style="min-height:66px">'+esc(s.student)+'</textarea></div></div>'+
+    '<div class="full"><div class="f"><div class="lab"><label>Полный примерный ответ ученика</label></div><textarea data-sf="sample" style="min-height:96px">'+esc(s.sample)+'</textarea></div></div></div>';
+  }else{
+    var c=idx===null?{name:'Карточка № '+(l.cards.length+1),items:[{q:'',a:''},{q:'',a:''},{q:'',a:''}]}:clone(l.cards[idx]);
+    while(c.items.length<3)c.items.push({q:'',a:''});
+    $('#dTitle').textContent=idx===null?'Новая карточка':'Правка карточки';
+    h='<div class="f"><div class="lab"><label>Название карточки</label></div><input type="text" data-cf="name" value="'+esc(c.name)+'"></div>';
+    c.items.slice(0,3).forEach(function(it,i){
+      h+='<div class="f" style="border-top:1px dashed var(--line);padding-top:10px"><div class="lab"><label>Задание '+(i+1)+'</label></div>'+
+      '<textarea data-cq="'+i+'" style="min-height:56px">'+esc(it.q)+'</textarea>'+
+      '<div class="lab" style="margin-top:7px"><label>Ключ</label></div><textarea data-ca="'+i+'" style="min-height:72px">'+esc(it.a)+'</textarea></div>';
+    });
+  }
+  $('#dBody').innerHTML=h;$('#drawer').classList.add('on');$('#scrim').classList.add('on');
+  setTimeout(function(){var f=$('#dBody input,#dBody textarea');if(f)f.focus()},250);
+}
+function closeD(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');dc=null}
+function saveD(){
+  if(!dc)return;var l=L();
+  if(dc.kind==='stage'){
+    var o={id:dc.idx===null?uid('s'):l.stages[dc.idx].id};
+    $$('[data-sf]').forEach(function(el){o[el.dataset.sf]=el.type==='number'?(+el.value||0):el.value});
+    if(!o.name.trim()){toast('Назовите этап','warn');return}
+    o.min=clamp(o.min,0,45);
+    if(dc.idx===null)l.stages.push(o);else l.stages[dc.idx]=o;
+  }else{
+    var c={id:dc.idx===null?uid('c'):l.cards[dc.idx].id,name:$('[data-cf=name]').value.trim()||'Карточка',items:[]};
+    for(var i=0;i<3;i++){var q=$('[data-cq="'+i+'"]').value.trim(),a=$('[data-ca="'+i+'"]').value.trim();if(q)c.items.push({q:q,a:a})}
+    if(!c.items.length){toast('Добавьте хотя бы одно задание','warn');return}
+    if(c.items.some(function(it){return !it.a})){toast('У каждого задания нужен ключ','warn');return}
+    if(dc.idx===null)l.cards.push(c);else l.cards[dc.idx]=c;
+  }
+  closeD();renderEd();refresh();save();ringSound();Snd.bell();toast('Сохранено','ok');
+}
+
+function renderRail(){
+  var q=st.lq.toLowerCase(),list=st.lessons.filter(function(l){return !q||(l.theme+' '+l.author+' '+l.work).toLowerCase().indexOf(q)>-1});
+  $('#ll').innerHTML=list.map(function(l){var i=st.lessons.indexOf(l),t=l.stages.reduce(function(a,s){return a+(+s.min||0)},0);
+    return '<div class="li'+(i===st.cur?' on':'')+'" data-i="'+i+'"><b>'+esc(l.theme)+'</b><i>'+esc(l.author+' · '+l.work)+' · '+esc(l.cls)+'</i>'+
+    '<div class="r"><button class="mini" data-a="dup" title="Копия">⧉</button><button class="mini" data-a="up">↑</button><button class="mini" data-a="down">↓</button>'+
+    '<button class="mini del" data-a="del">✕</button><span class="mm'+(t===45?'':' bad')+'">'+t+' мин</span></div></div>'}).join('')||'<div class="empty">Ничего не найдено</div>';
+  $('#railN').textContent=st.lessons.length;
+}
+function renderViews(){$('#vch').innerHTML=st.views.map(function(v){return '<span class="vc" data-v="'+v.id+'"><b>'+esc(v.name)+'</b><span data-x="1">×</span></span>'}).join('')}
+function renderMods(){
+  $('#mods').innerHTML=Object.keys(MODS).map(function(k){
+    var has=st.lessons.some(function(l){return l.module===k});
+    return '<button class="mod'+(L().module===k?' on':'')+'" data-m="'+k+'"><span class="lt">'+k+'</span><b>'+esc(MODS[k].n)+'</b><i>'+esc(MODS[k].d)+(has?'':' · нет заготовки')+'</i></button>'}).join('');
+  $$('#segMod button').forEach(function(b){b.classList.toggle('on',b.dataset.m===L().module)});
+}
+function renderPal(){
+  $('#palRow').innerHTML=Object.keys(PAL).map(function(k){var p=PAL[k];
+    return '<button class="pal'+(st.d.palette===k?' on':'')+'" data-p="'+k+'"><span class="s"><i style="background:'+p.accent+'"></i><i style="background:'+p.gold+'"></i><i style="background:'+p.rule+'"></i><i style="background:'+p.ink+'"></i></span>'+p.n+'</button>'}).join('');
+}
+function syncUI(){
+  renderPal();renderMods();
+  $('#cAccent').value=st.d.accent;$('#cInk').value=st.d.ink;$('#cPaper').value=st.d.paper;$('#cFont').value=st.d.font;$('#cStrict').value=st.d.strict?'1':'0';
+  [['rSize','size','oSize',function(v){return v+' pt'}],['rLead','lead','oLead',function(v){return (v/100).toFixed(2)}],
+   ['rMargin','margin','oMargin',function(v){return v+' мм'}],['rPer','per','oPer',String],
+   ['rGrain','grain','oGrain',String],['rDust','dust','oDust',String],['rGlow','glow','oGlow',String]].forEach(function(a){
+    $('#'+a[0]).value=st.d[a[1]];$('#'+a[2]).textContent=a[3](st.d[a[1]])});
+  [['cSamples','samples'],['cKeys','keys'],['cRes','res'],['cNum','num'],['cHead','head']].forEach(function(a){$('#'+a[0]).checked=st.d[a[1]]});
+  var l=lum(st.d.accent);
+  document.documentElement.style.setProperty('--accent',st.d.accent);
+  document.documentElement.style.setProperty('--aui',l<.3?mix(st.d.accent,'#FFFFFF',.42):st.d.accent);
+  document.documentElement.style.setProperty('--aink',l>.55?'#241708':'#FFF3E2');
+  document.documentElement.style.setProperty('--grain',(st.d.grain/100*.5).toFixed(3));
+  document.documentElement.style.setProperty('--glow',(st.d.glow/100).toFixed(2));
+  var b=$('#snd');b.setAttribute('aria-pressed',String(st.d.sound));b.querySelector('.wv').style.opacity=st.d.sound?'1':'.2';Snd.on=st.d.sound;
+}
+
+var cv=$('#chalk'),cx=cv.getContext('2d'),ps=[],W=0,H=0,raf=0,spr=null,last=0;
+function mkSpr(){var c=document.createElement('canvas');c.width=c.height=22;var g=c.getContext('2d');
+var r=g.createRadialGradient(11,11,0,11,11,11);r.addColorStop(0,'rgba(255,246,225,.95)');r.addColorStop(.4,'rgba(226,206,168,.42)');r.addColorStop(1,'rgba(200,180,140,0)');
+g.fillStyle=r;g.beginPath();g.arc(11,11,11,0,7);g.fill();return c}
+function resize(){var d=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.floor(W*d);cv.height=Math.floor(H*d);cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0)}
+function dustSet(){if(!spr)spr=mkSpr();resize();ps=[];
+for(var i=0;i<Math.round(st.d.dust*1.1);i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*4,v:4+Math.random()*14,a:.1+Math.random()*.42,p:Math.random()*6.3,m:4+Math.random()*16});
+if(RM){cx.clearRect(0,0,W,H);ps.slice(0,40).forEach(dr);return}if(!raf)raf=requestAnimationFrame(loop)}
+function dr(p){cx.globalAlpha=p.a;cx.drawImage(spr,p.x-p.r,p.y-p.r,p.r*2,p.r*2);cx.globalAlpha=1}
+function loop(t){raf=requestAnimationFrame(loop);if(document.hidden){last=t;return}
+var dt=Math.min((t-last)/1000,.05)||.016;last=t;cx.clearRect(0,0,W,H);
+for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.v*dt;p.p+=dt*.55;p.x+=Math.sin(p.p)*p.m*dt;if(p.y<-12){p.y=H+10;p.x=Math.random()*W}dr(p)}}
+addEventListener('resize',resize);document.addEventListener('visibilitychange',function(){last=performance.now()});
+
+function toast(m,k,l,f){var t=document.createElement('div');t.className='toast '+(k||'');t.innerHTML='<span>'+esc(m)+'</span>';
+if(l){var b=document.createElement('button');b.textContent=l;b.onclick=function(){f&&f();kill()};t.appendChild(b)}
+$('#toasts').appendChild(t);var to=setTimeout(kill,l?7000:3600);
+t.onmouseenter=function(){clearTimeout(to)};t.onmouseleave=function(){to=setTimeout(kill,2000)};
+function kill(){if(!t.parentNode)return;t.style.transition='opacity .25s,transform .25s';t.style.opacity='0';t.style.transform='translateX(-20px)';setTimeout(function(){t.remove()},260)}}
+function dl(b,n){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function expWord(){
+  var l=L();
+  if(st.d.strict&&total()!==45){toast('Сумма '+total()+' мин. Выровняйте или включите свободный режим','warn','Всё равно скачать',function(){reallyWord()});return}
+  reallyWord();
+  function reallyWord(){dl(new Blob(['\ufeff'+wordHTML()],{type:'application/msword;charset=utf-8'}),slug(l.work)+'-'+slug(l.cls)+'.doc');
+    Snd.bell();toast('Конспект сохранён файлом Word','ok')}
+}
+function expTxt(){var t=plainText();
+  function done(){toast('Текст конспекта скопирован','ok');Snd.bell()}
+  function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');done()}catch(e){toast('Скопировать не удалось','warn')}a.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(fb);else fb()}
+function doPrint(){
+  if(st.d.strict&&total()!==45){toast('Сумма '+total()+' мин. Печать всё равно доступна','warn')}
+  try{$('#pv').contentWindow.focus();$('#pv').contentWindow.print()}catch(e){
+    var u=URL.createObjectURL(new Blob([docHTML()],{type:'text/html;charset=utf-8'}));var w=window.open(u,'_blank');
+    if(!w)toast('Разрешите всплывающие окна для печати','warn');setTimeout(function(){URL.revokeObjectURL(u)},30000)}}
+function expPNG(){
+  var l=L(),p=P();
+  var g='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">'+
+  '<rect width="1200" height="1600" fill="'+p.paper+'"/><rect x="52" y="52" width="1096" height="1496" fill="none" stroke="'+p.accent+'" stroke-width="5"/>'+
+  '<rect x="70" y="70" width="1060" height="1460" fill="none" stroke="'+p.gold+'" stroke-width="2"/>';
+  for(var i=0;i<8;i++)g+='<path d="M110 '+(300+i*130)+'H1090" stroke="'+p.rule+'" stroke-width="1.6" opacity=".6"/>';
+  g+='<text x="600" y="200" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="9" fill="'+p.accent+'">КОНСПЕКТ УРОКА ЛИТЕРАТУРЫ</text>';
+  var line='',lines=[];String(l.theme).split(' ').forEach(function(w){var t=line?line+' '+w:w;if(t.length>26){lines.push(line);line=w}else line=t});if(line)lines.push(line);
+  lines.slice(0,4).forEach(function(s,i){g+='<text x="600" y="'+(430+i*84)+'" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="'+p.ink+'">'+esc(s)+'</text>'});
+  g+='<path d="M380 800H820" stroke="'+p.gold+'" stroke-width="3"/>';
+  g+='<text x="600" y="890" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="'+p.accent+'">'+esc(l.author)+'</text>';
+  g+='<text x="600" y="960" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="'+p.ink+'">'+esc(l.work)+'</text>';
+  g+='<text x="600" y="1070" text-anchor="middle" font-family="Georgia,serif" font-size="38" fill="'+p.ink+'" opacity=".85">'+esc(l.cls+' класс · модуль '+l.module)+'</text>';
+  g+='<circle cx="600" cy="1230" r="86" fill="none" stroke="'+p.accent+'" stroke-width="4"/>';
+  g+='<text x="600" y="1250" text-anchor="middle" font-family="Courier New,monospace" font-size="72" font-weight="bold" fill="'+p.accent+'">'+total()+'</text>';
+  g+='<text x="600" y="1290" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="'+p.muted+'">минут</text>';
+  g+='<text x="600" y="1420" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="5" fill="'+p.accent+'">ФГОС · ФОП · КАРТОЧКИ · КЛЮЧИ</text>';
+  g+='<text x="600" y="1470" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="'+p.ink+'" opacity=".6">материал для некоммерческого использования</text></svg>';
+  var u=URL.createObjectURL(new Blob([g],{type:'image/svg+xml;charset=utf-8'})),img=new Image();toast('Готовим обложку…');
+  img.onload=function(){var c=document.createElement('canvas');c.width=1200;c.height=1600;c.getContext('2d').drawImage(img,0,0,1200,1600);URL.revokeObjectURL(u);
+    c.toBlob(function(b){if(b){dl(b,slug(l.work)+'-oblozhka.png');toast('Обложка сохранена','ok');Snd.bell()}else toast('Не удалось сохранить PNG','warn')},'image/png')};
+  img.onerror=function(){URL.revokeObjectURL(u);toast('Не удалось построить обложку','warn')};img.src=u;
+}
+function saveJSON(){dl(new Blob([JSON.stringify({lessons:st.lessons,d:st.d,views:st.views},null,1)],{type:'application/json;charset=utf-8'}),'konspekt-master.json');
+  toast('Резервная копия сохранена','ok');Snd.bell()}
+function loadJSON(f){var r=new FileReader();r.onload=function(){try{
+  var o=JSON.parse(r.result);if(!o.lessons||!o.lessons.length)throw 0;
+  var old={lessons:clone(st.lessons),d:clone(st.d)};
+  st.lessons=o.lessons.map(norm);st.cur=0;if(o.d)st.d=Object.assign(clone(DEF),o.d);if(o.views&&o.views.length)st.views=o.views;
+  renderRail();renderViews();syncUI();renderEd();refresh(true);dustSet();save();
+  toast('Загружено конспектов: '+o.lessons.length,'ok','Отменить',function(){st.lessons=old.lessons;st.d=old.d;st.cur=0;renderRail();syncUI();renderEd();refresh(true);dustSet();save()});
+}catch(e){toast('Файл не похож на копию мастерской','err')}};r.readAsText(f)}
+
+function switchModule(m){
+  var i=st.lessons.findIndex(function(l){return l.module===m});
+  if(i>=0)st.cur=i;
+  else{var base=clone(st.lessons[0]);base.id=uid('l');base.module=m;base.cls=MODS[m].cls;
+    base.theme='Тема урока для '+MODS[m].cls+' класса';base.type='Урок анализа произведения';
+    base.stages.forEach(function(s){s.id=uid('s')});base.cards.forEach(function(c){c.id=uid('c')});
+    st.lessons.push(base);st.cur=st.lessons.length-1;toast('Создана заготовка модуля '+m+' — заполните паспорт','warn')}
+  st.et='flow';st.bulk=[];st.q='';st.filter='all';lastTotal=null;
+  renderRail();renderMods();renderEd();refresh(true);save();Snd.page();
+}
+function init(){
+  renderRail();renderViews();syncUI();renderEd();renderGuide();refresh(true);dustSet();lastTotal=total();
+
+  $('#helpBtn').onclick=function(){$('#guide').scrollIntoView({behavior:RM?'auto':'smooth'});Snd.page();
+    var g=$('#guideGrid');g.classList.remove('spot');void g.offsetWidth;g.classList.add('spot');setTimeout(function(){g.classList.remove('spot')},2600)};
+  $('#frHide').onclick=function(){st.frHidden=true;renderGuide();save();Snd.tick()};
+  $('#guideGrid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-show]');
+    if(b){showStep(+b.dataset.show);return}
+  });
+  $('#guideGrid').addEventListener('change',function(e){
+    if(!e.target.matches('[data-gc]'))return;
+    var i=+e.target.dataset.gc;st.guide[i]=e.target.checked;renderGuide();save();
+    if(e.target.checked)Snd.ok();else Snd.tick();
+    if(GUIDE.every(function(_,k){return st.guide[k]})){Snd.exact();toast('Все семь шагов пройдены — мастерская освоена','ok')}
+  });
+  $('#gAll').onclick=function(){var old=Object.assign({},st.guide);GUIDE.forEach(function(_,i){st.guide[i]=true});renderGuide();save();Snd.exact();
+    toast('Все шаги отмечены','ok','Вернуть',function(){st.guide=old;renderGuide();save()})};
+  $('#gClear').onclick=function(){var old=Object.assign({},st.guide);st.guide={};renderGuide();save();Snd.tick();
+    toast('Отметки шагов сняты','warn','Вернуть',function(){st.guide=old;renderGuide();save()})};
+  $('#gWord').onclick=guideWord;$('#gPrint').onclick=guidePrint;
+
+  $('#mods').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;switchModule(b.dataset.m)};
+  $('#segMod').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;switchModule(b.dataset.m)};
+  $('#lq').oninput=function(){st.lq=this.value;renderRail()};
+  $('#ll').onclick=function(e){
+    var it=e.target.closest('.li');if(!it)return;var i=+it.dataset.i,b=e.target.closest('[data-a]');
+    if(!b){st.cur=i;st.et='flow';st.bulk=[];st.q='';lastTotal=null;renderRail();renderMods();renderEd();refresh(true);save();Snd.page();return}
+    var a=b.dataset.a;
+    if(a==='dup'){var c=clone(st.lessons[i]);c.id=uid('l');c.theme+=' (копия)';c.stages.forEach(function(s){s.id=uid('s')});c.cards.forEach(function(x){x.id=uid('c')});
+      st.lessons.splice(i+1,0,c);st.cur=i+1;renderRail();renderMods();renderEd();refresh(true);save();Snd.bell();toast('Копия создана','ok')}
+    if(a==='del'){if(st.lessons.length<2){toast('Должен остаться хотя бы один конспект','warn');return}
+      var rec=st.lessons[i];st.lessons.splice(i,1);st.cur=clamp(st.cur,0,st.lessons.length-1);
+      renderRail();renderMods();renderEd();refresh(true);save();Snd.thud();
+      toast('Конспект удалён','warn','Вернуть',function(){st.lessons.splice(Math.min(i,st.lessons.length),0,rec);st.cur=i;renderRail();renderMods();renderEd();refresh(true);save()})}
+    if(a==='up'&&i>0){var x=st.lessons[i-1];st.lessons[i-1]=st.lessons[i];st.lessons[i]=x;st.cur=i-1;renderRail();save()}
+    if(a==='down'&&i<st.lessons.length-1){var y=st.lessons[i+1];st.lessons[i+1]=st.lessons[i];st.lessons[i]=y;st.cur=i+1;renderRail();save()}};
+  $('#addL').onclick=function(){
+    var l=norm({id:uid('l'),module:L().module,cls:L().cls,author:'Автор',work:'Произведение',theme:'Новая тема урока',
+      type:'Урок анализа произведения',goals:'',res:{p:'',m:'',s:''},equip:'Текст произведения, карточки.',
+      stages:[S('Организационный момент',2,'org','Приветствие.','Готовят текст.','—','Фронтально'),
+              S('Мотивация',4,'motive','','','','Фронтально'),S('Основная часть',30,'analysis','','','','Фронтально'),
+              S('Рефлексия',7,'reflect','','','','Фронтально'),S('Домашнее задание',2,'hw','','','—','Фронтально')],
+      cards:[],criteria:'',diff:'',mini:'',homework:''});
+    st.lessons.push(l);st.cur=st.lessons.length-1;st.et='passport';
+    renderRail();renderMods();renderEd();refresh(true);save();Snd.bell();toast('Новый конспект создан','ok');
+    $('#flow').scrollIntoView({behavior:RM?'auto':'smooth'})};
+  $('#vch').onclick=function(e){var c=e.target.closest('.vc');if(!c)return;
+    var i=st.views.findIndex(function(v){return v.id===c.dataset.v});if(i<0)return;
+    if(e.target.dataset.x){var v=st.views[i];st.views.splice(i,1);renderViews();save();
+      toast('Вид удалён','warn','Вернуть',function(){st.views.splice(i,0,v);renderViews();save()});return}
+    st.d=clone(st.views[i].d);syncUI();renderEd();refresh(true);dustSet();save();Snd.bell();toast('Вид применён','ok')};
+  $('#saveV').onclick=function(){st.views.push({id:uid('v'),name:(L().cls+' · '+PAL[st.d.palette].n).slice(0,30),d:clone(st.d)});
+    renderViews();save();Snd.tick();toast('Вид сохранён','ok')};
+
+  $('#palRow').onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;
+    st.d.palette=b.dataset.p;st.d.accent=PAL[st.d.palette].accent;st.d.ink=PAL[st.d.palette].ink;
+    syncUI();refresh();save();Snd.bell()};
+  $('#cAccent').oninput=function(){st.d.accent=this.value;syncUI();refresh();save()};
+  $('#cInk').oninput=function(){st.d.ink=this.value;refresh();save()};
+  [['cPaper','paper'],['cFont','font']].forEach(function(a){$('#'+a[0]).onchange=function(){st.d[a[1]]=this.value;refresh();save();Snd.tick()}});
+  $('#cStrict').onchange=function(){st.d.strict=this.value==='1';renderEd();refresh();save();Snd.tick();
+    toast(st.d.strict?'Строгий режим: сумма должна быть 45':'Свободный режим: печать при любой сумме','ok')};
+  [['rSize','size','oSize',function(v){return v+' pt'}],['rLead','lead','oLead',function(v){return (v/100).toFixed(2)}],
+   ['rMargin','margin','oMargin',function(v){return v+' мм'}],['rPer','per','oPer',String],
+   ['rGrain','grain','oGrain',String],['rGlow','glow','oGlow',String]].forEach(function(a){
+    $('#'+a[0]).oninput=function(){st.d[a[1]]=+this.value;$('#'+a[2]).textContent=a[3](+this.value);syncUI();refresh();save()}});
+  $('#rDust').oninput=function(){st.d.dust=+this.value;$('#oDust').textContent=this.value;dustSet();save()};
+  [['cSamples','samples'],['cKeys','keys'],['cRes','res'],['cNum','num'],['cHead','head']].forEach(function(a){
+    $('#'+a[0]).onchange=function(){st.d[a[1]]=this.checked;renderEd();refresh();save();Snd.tick()}});
+  $('#bReset').onclick=function(){var old=clone(st.d);st.d=clone(DEF);syncUI();renderEd();refresh(true);dustSet();save();Snd.page();
+    toast('Оформление сброшено','ok','Вернуть',function(){st.d=old;syncUI();renderEd();refresh(true);dustSet();save()})};
+  $('#bRand').onclick=function(){var ks=Object.keys(PAL),k=ks[Math.floor(Math.random()*ks.length)];
+    st.d.palette=k;st.d.accent=PAL[k].accent;st.d.ink=PAL[k].ink;
+    st.d.paper=['cream','white','ice'][Math.floor(Math.random()*3)];st.d.font=['serif','serif','times','sans'][Math.floor(Math.random()*4)];
+    st.d.size=10+Math.round(Math.random()*4)/2;st.d.per=3+Math.floor(Math.random()*3);
+    st.d.grain=15+Math.floor(Math.random()*60);st.d.dust=20+Math.floor(Math.random()*65);st.d.glow=25+Math.floor(Math.random()*70);
+    syncUI();renderEd();refresh(true);dustSet();save();Snd.bell();toast('Новое оформление','ok')};
+  $('#balance').onclick=balance;
+  $('#addMin').onclick=function(){st.et='flow';renderEd();openD('stage',null)};
+
+  $('#stabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.tab=b.dataset.t;
+    $$('#stabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+    var code=st.tab==='code';$('#codebox').classList.toggle('on',code);$('#pvWrap').style.display=code?'none':'block';
+    if(code)$('#code').value=wordHTML();Snd.page()};
+  $('#refresh').onclick=function(){refresh(true);toast('Предпросмотр обновлён','ok')};
+  $('#openTab').onclick=function(){var u=URL.createObjectURL(new Blob([docHTML()],{type:'text/html;charset=utf-8'}));
+    var w=window.open(u,'_blank');if(!w)toast('Разрешите всплывающие окна','warn');setTimeout(function(){URL.revokeObjectURL(u)},30000);Snd.bell()};
+  $('#printPv').onclick=doPrint;
+  $('#etabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;
+    st.et=b.dataset.t;st.q='';st.bulk=[];st.filter='all';st.sort='manual';renderEd();Snd.page()};
+  $('#dClose').onclick=closeD;$('#dCancel').onclick=closeD;$('#scrim').onclick=closeD;$('#dSave').onclick=saveD;
+
+  $('#bWord').onclick=expWord;$('#topWord').onclick=expWord;$('#eWord').onclick=expWord;
+  $('#bCopy').onclick=expTxt;$('#eTxt').onclick=expTxt;
+  $('#bPng').onclick=expPNG;$('#ePng').onclick=expPNG;$('#ePrint').onclick=doPrint;
+  $('#eSave').onclick=saveJSON;$('#eLoad').onclick=function(){$('#file').click()};
+  $('#file').onchange=function(){if(this.files&&this.files[0])loadJSON(this.files[0]);this.value=''};
+  $('#snd').onclick=function(){st.d.sound=!st.d.sound;syncUI();save();if(st.d.sound)Snd.bell()};
+  addEventListener('pointerdown',function o(){if(st.d.sound)Snd.r();removeEventListener('pointerdown',o)},{once:true});
+
+  addEventListener('keydown',function(e){
+    var tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select';
+    if(e.key==='Escape'){closeD();return}
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&$('#drawer').classList.contains('on')){e.preventDefault();saveD();return}
+    if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'||e.key==='ы')){e.preventDefault();expWord();return}
+    if((e.ctrlKey||e.metaKey)&&(e.key==='p'||e.key==='P'||e.key==='з')){e.preventDefault();doPrint();return}
+    if(!typing&&(e.key==='?'||(e.shiftKey&&e.key==='/'))){e.preventDefault();$('#helpBtn').click()}
+  });
+
+  var tb=$('#top');
+  addEventListener('scroll',function(){tb.classList.toggle('sc',scrollY>10)},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in')})},{threshold:.05});
+  $$('.rev').forEach(function(e){io.observe(e)});
+  var nv=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){
+    $$('.nav a').forEach(function(a){a.classList.toggle('on',a.dataset.n===x.target.id)})}})},{rootMargin:'-35% 0px -60% 0px'});
+  ['guide','hero','studio','flow','valid','exp'].forEach(function(id){var el=$('#'+id);if(el)nv.observe(el)});
+}
+init();
+})();
+</script>
+</body>
+</html>
