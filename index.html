@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сообщество «Страница» — интерактивные работы по литературе и русскому языку</title>
-<meta name="description" content="Независимая страница сообщества «Страница»: интерактивные работы по литературе и русскому языку. А. С. Пушкин «Дубровский» (6 класс), И. С. Тургенев «Бирюк» (7 класс), орфоэпический минимум и контрольная по ударениям (ЕГЭ), два тренажёра задания 6 ЕГЭ — лексические нормы (9–11 класс), задание 8 ЕГЭ на доске и щедринский блок оборотов. Одна попытка, автопроверка, оценка по нормам Минпросвещения.">
+<meta name="description" content="Независимая страница сообщества «Страница»: интерактивные работы по литературе и русскому языку, внеурочные мастерские и конспекты для учителя. Пушкин «Дубровский», Тургенев «Бирюк», орфоэпия, задания 4, 6, 7, 8, 9 ЕГЭ и ОГЭ, щедринский блок оборотов, дальские игры, мастерская конспектов и счастливая путёвка. Одна попытка, автопроверка, оценка по нормам Минпросвещения.">
 <meta property="og:title" content="Сообщество «Страница» — интерактивные работы по литературе и русскому языку">
-<meta property="og:description" content="«Дубровский» (6 класс), «Бирюк» (7 класс), орфоэпия, задания 4, 6, 7, 8, 9 ЕГЭ и ОГЭ, щедринский блок оборотов, дальские игры. Работы с автопроверкой и разбором после финиша.">
+<meta property="og:description" content="Ученикам: интерактивы с автопроверкой. Учителю: конспекты и методички. Внеурочно: мастерские и праздничные листы. Вкладки рождаются из самих материалов.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <style>
@@ -53,8 +53,7 @@ footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);text-al
 footer .sig{color:var(--gold);font-size:16px;letter-spacing:.1em;margin-bottom:6px}
 ::selection{background:rgba(216,180,90,.4);color:#fffdf4}
 html{scrollbar-width:thin;scrollbar-color:var(--gold-d) var(--bg0)}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--bg0)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg0)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold-d),#6b5a2e);border-radius:8px;border:2px solid var(--bg0)}
 ::-webkit-scrollbar-thumb:hover{background:var(--gold)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
@@ -67,7 +66,7 @@ footer{animation:fadeIn .9s ease .94s backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-:root{--cat-rus:#8fbfa8;--cat-lit:#d8b45a;--cat-lex:#c79a6a;--cat-art:#b79ad0}
+:root{--cat-rus:#8fbfa8;--cat-lit:#d8b45a;--cat-lex:#c79a6a;--cat-art:#b79ad0;--cat-vneuro:#e8a06a;--cat-uch:#a8c0e0}
 .search-wrap{margin:0 0 18px;text-align:center}
 .search-input{width:100%;max-width:520px;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(12,24,16,.6);color:var(--ink);font-family:var(--serif);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
 .search-input::placeholder{color:var(--ink-dim);font-style:italic}
@@ -77,11 +76,13 @@ footer{animation:fadeIn .9s ease .94s backwards}
 .work.is-hidden{display:none}
 .catb{align-self:flex-start;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
 font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:2px;transform:rotate(1.2deg);
-margin-bottom:14px;border:1px solid currentColor}
+margin-bottom:14px;border:1px solid currentColor;color:var(--ink-mut)}
 .catb.rus{color:var(--cat-rus);background:rgba(143,191,168,.10)}
 .catb.lit{color:var(--cat-lit);background:rgba(216,180,90,.10)}
 .catb.lex{color:var(--cat-lex);background:rgba(199,154,106,.10)}
 .catb.art{color:var(--cat-art);background:rgba(183,154,208,.10)}
+.catb.vneuro{color:var(--cat-vneuro);background:rgba(232,160,106,.10)}
+.catb.uch{color:var(--cat-uch);background:rgba(168,192,224,.10)}
 .catb.also{transform:rotate(-1.4deg);opacity:.85;font-size:9px;letter-spacing:.1em;padding:2px 8px;margin-bottom:14px}
 .work.draft{border-style:dashed;opacity:.9}
 .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
@@ -95,6 +96,7 @@ transition:.15s;display:inline-flex;align-items:center;gap:7px}
 .fchip .n{font-size:11px;opacity:.75}
 .fchip.rus i{color:var(--cat-rus)}.fchip.lit i{color:var(--cat-lit)}
 .fchip.lex i{color:var(--cat-lex)}.fchip.art i{color:var(--cat-art)}
+.fchip.vneuro i{color:var(--cat-vneuro)}.fchip.uch i{color:var(--cat-uch)}
 .guard{font-family:system-ui,Arial,sans-serif;font-size:13.5px;line-height:1.55;border-radius:3px;padding:12px 16px;
 margin:0 0 26px;display:flex;gap:10px;align-items:flex-start;border:1px solid}
 .guard.ok{color:var(--cat-rus);border-color:rgba(143,191,168,.4);background:rgba(143,191,168,.07)}
@@ -152,9 +154,9 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
 </script>
 <div class="wrap">
   <header>
-    <p class="overline">Литература и русский язык · одна попытка · автопроверка</p>
+    <p class="overline">Литература и русский язык · внеурочное · учителю · автопроверка</p>
     <h1>Сообщество «Страница»</h1>
-    <p class="sub">Независимая страница наших интерактивных работ: читай текст, выполняй задания, получай разбор и оценку по нормам Минпросвещения.</p>
+    <p class="sub">Независимая страница наших интерактивных работ: читай текст, выполняй задания, получай разбор и оценку по нормам Минпросвещения. Вкладки рождаются из самих материалов — сколько работ, столько и разделов.</p>
   </header>
 
   <div class="search-wrap">
@@ -448,10 +450,10 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
       <a class="btn" href="raskraska-prichastiya.html">Открыть раскраску →</a>
     </article>
 
-    <article class="work" data-roman="XXIV" data-cat="art">
+    <article class="work" data-roman="XXIV" data-cat="vneuro">
       <span class="cls">9–11 класс</span>
       <h2>Мастерская путёвок<br>«Счастливая путёвка в 2027 год»</h2>
-      <p class="theme">Новогодний билет для учеников: пожелание, корешок с номером и лента-девиз. Меняйте оформление — лист пересобирается сразу.</p>
+      <p class="theme">Внеурочный праздник для учеников: пожелание, корешок с номером и лента-девиз. Меняйте оформление — лист пересобирается сразу.</p>
       <ul class="meta">
         <li>Внутри мастерской: 35 пожеланий · 8 сюжетов · 9 листов А4 · 186×64 мм</li>
         <li>Печать без интернета · PNG · SVG · кнопка «Перемешать»</li>
@@ -500,6 +502,19 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
       <a class="btn" href="shchedrinskiy-blok-19-veka.html">Открыть блок →</a>
     </article>
 
+    <article class="work" data-roman="XXVIII" data-cat="uch">
+      <span class="cls">учителю</span>
+      <h2>Мастерская конспектов<br>«Конспект урока литературы»</h2>
+      <p class="theme">Единый промпт: ядро плюс возрастной модуль (5–6, 7–8, 9, 10–11 классы). Готовый к печати конспект по ФГОС и ФОП с хронометражем ровно 45 минут.</p>
+      <ul class="meta">
+        <li>Порядок действий сверху вниз · отмечайте пройденное — отметки сохраняются в браузере</li>
+        <li>Полные примерные ответы учеников · 2–3 карточки · критерии оценивания</li>
+        <li>Дифференциация · мини-лекция для учителя · ключи</li>
+        <li>Выдача одним HTML-блоком для Word · экзаменационные номера — из документа текущего года</li>
+      </ul>
+      <a class="btn" href="#">Открыть мастерскую →</a>
+    </article>
+
     <article class="work soon" id="addSlot" tabindex="0" role="button" aria-label="Добавить материал">
       <p><b>＋</b>Свободный слот:<br>нажмите, чтобы собрать карточку.<br>Файл появится здесь после вставки.</p>
     </article>
@@ -509,12 +524,12 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
     <span>✓ Одна попытка — честный результат</span>
     <span>✓ Автопроверка и оценка по нормам Минпросвещения</span>
     <span>✓ Открывается на телефоне и ПК, без установки</span>
-    <span>✓ Результат хранится на устройстве ученика</span>
+    <span>✓ Вкладки рождаются из самих материалов</span>
   </div>
 
   <footer>
     <div class="sig">Сообщество «Страница»</div>
-    <div>Интерактивные работы по литературе и русскому языку · публикуются независимо от платформ</div>
+    <div>Интерактивные работы по литературе и русскому языку · внеурочные мастерские · конспекты для учителя</div>
   </footer>
 </div>
 
@@ -522,7 +537,7 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
   <div class="mcard">
     <button class="mclose" id="mClose" aria-label="Закрыть">✕</button>
     <h2>Новая карточка</h2>
-    <p class="lead">Заполните поля — внизу появится готовый блок. Скопируйте его и вставьте в index.html перед карточкой «Свободный слот». Писать код руками не нужно.</p>
+    <p class="lead">Заполните поля — внизу появится готовый блок. Скопируйте его и вставьте в index.html перед карточкой «Свободный слот». Писать код руками не нужно. Вкладка для новой категории появится сама, как только в ней окажется хотя бы одна карточка.</p>
 
     <div class="frow two">
       <div>
@@ -535,6 +550,8 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
           <option value="rus">Русский язык</option>
           <option value="lit">Литература</option>
           <option value="lex">Лексика и словарь</option>
+          <option value="vneuro">Внеурочное</option>
+          <option value="uch">Учителю</option>
           <option value="art">Мастерские и визуал</option>
         </select>
       </div>
@@ -549,6 +566,8 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
           <option value="lit">+ Литература</option>
           <option value="rus">+ Русский язык</option>
           <option value="lex">+ Лексика и словарь</option>
+          <option value="vneuro">+ Внеурочное</option>
+          <option value="uch">+ Учителю</option>
         </select>
       </div>
       <div>
@@ -589,7 +608,7 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
     </div>
 
     <div class="mnote">
-      <b>Порядок:</b> скопировать блок → открыть index.html в Блокноте → вставить перед карточкой «Свободный слот» → сохранить (UTF-8) → выложить. Римский номер подставится сам, страж сверху проверит колонку. «Показать карточку здесь» рисует пробную карточку в сетке — она помечена как черновик и в файл не попадёт.
+      <b>Порядок:</b> скопировать блок → открыть index.html в Блокноте → вставить перед карточкой «Свободный слот» → сохранить (UTF-8) → выложить. Римский номер подставится сам, страж сверху проверит колонку, а вкладка для новой категории появится автоматически. «Показать карточку здесь» рисует пробную карточку в сетке — она помечена как черновик и в файл не попадёт.
     </div>
   </div>
 </div>
@@ -616,7 +635,11 @@ window.onerror=function(m,s,l){try{window.__err.push(m+' — строка '+l);v
 var ERRS=[];
 function safe(name,fn){try{fn();}catch(e){ERRS.push(name+': '+e.message);}}
 
-var CAT={rus:'Русский язык',lit:'Литература',lex:'Лексика и словарь',art:'Мастерские'};
+/* Справочник категорий: имя + порядок. Вкладка рисуется ТОЛЬКО если в ней есть карточка.
+   Новый ключ, которого нет здесь, всё равно появится в конце с нейтральным цветом —
+   система не может «потерять» раздел, потому что раздел рождается из материала. */
+var CAT={rus:'Русский язык',lit:'Литература',lex:'Лексика и словарь',vneuro:'Внеурочное',uch:'Учителю',art:'Мастерские'};
+var ORDER=['rus','lit','lex','vneuro','uch','art'];
 var grid=document.getElementById('grid');
 var filter='all';
 
@@ -647,18 +670,31 @@ safe('бирки',function(){
   });
 });
 
+/* Динамические вкладки: считаем категории по карточкам, рисуем только непустые. */
+function presentCats(){
+  var set={},orderSeen=[];
+  cards().forEach(function(c){var k=c.getAttribute('data-cat')||'';if(k&&!set[k]){set[k]=1;}});
+  ORDER.forEach(function(k){if(set[k])orderSeen.push(k);});
+  Object.keys(set).forEach(function(k){if(orderSeen.indexOf(k)<0)orderSeen.push(k);});
+  return orderSeen;
+}
 function buildFiltersNow(){
   var host=document.getElementById('filters');if(!host)return;
-  var order=['all','rus','lit','lex','art'];
-  var cnt={all:cards().length,rus:countOf('rus'),lit:countOf('lit'),lex:countOf('lex'),art:countOf('art')};
+  var cats=presentCats();
+  var total=cards().length;
   host.innerHTML='';
-  order.forEach(function(k){
+  var all=document.createElement('button');
+  all.className='fchip all'+(filter==='all'?' on':'');all.setAttribute('data-f','all');
+  all.appendChild(document.createTextNode('Все работы '));
+  var an=document.createElement('span');an.className='n';an.textContent=total;all.appendChild(an);
+  host.appendChild(all);
+  cats.forEach(function(k){
     var btn=document.createElement('button');
     btn.className='fchip '+k+(filter===k?' on':'');
     btn.setAttribute('data-f',k);
-    if(k!=='all'){var dot=document.createElement('i');btn.appendChild(dot);}
-    btn.appendChild(document.createTextNode((k==='all'?'Все работы':CAT[k])+' '));
-    var n=document.createElement('span');n.className='n';n.textContent=cnt[k];btn.appendChild(n);
+    var dot=document.createElement('i');btn.appendChild(dot);
+    btn.appendChild(document.createTextNode((CAT[k]||k)+' '));
+    var n=document.createElement('span');n.className='n';n.textContent=countOf(k);btn.appendChild(n);
     host.appendChild(btn);
   });
 }
@@ -684,15 +720,10 @@ function applyView(){
   if(!countEl)return;
   if(!q&&filter==='all'){countEl.textContent='Всего работ: '+total+' · ищите по автору, классу или заданию';}
   else if(shown===0){countEl.textContent='Ничего не найдено · снимите фильтр или измените слово';}
-  else{var part=filter==='all'?'':' · '+(CAT[filter]||'');countEl.textContent='Показано: '+shown+' из '+total+(q?' · запрос «'+box.value.trim()+'»':'')+part;}
+  else{var part=filter==='all'?'':' · '+(CAT[filter]||filter);countEl.textContent='Показано: '+shown+' из '+total+(q?' · запрос «'+box.value.trim()+'»':'')+part;}
 }
 if(box){box.addEventListener('input',applyView);}
 
-/* Grammatical markers WITHOUT the bare word "задан" — that substring matched
-   "7 заданий по повести" and made the guard cry wolf on literature cards.
-   Now we only trust unmistakable grammar terms, plus the exam labels егэ/огэ,
-   and we look at the HEADING (what the work IS), not the description
-   (what is merely mentioned in it). */
 var GRAM=['оборот','причаст','деепричаст','синтаксис','пунктуац','орфоэп','ударен','грамматич','словосочетан','орфограф','сложносочинен','сложноподчинен','гласные','лексич','егэ','огэ'];
 var LITNAMES=['щедрин','салтыков','дубровск','бирюк','тарас','муму','мцыри','шинель','зощенко','тэффи','толстой','достоевск','чехов','гоголь','тургенев','лермонтов','пушкин','есенин','ахматов','цветаев','шолохов','булгаков','платонов','одоевск','даль','некрасов','фет','тютчев','крылов','лесков','шмел','григорович','гончаров','островск','куприн','бунин','горьки','маяковск','гумилев'];
 
@@ -706,24 +737,25 @@ function audit(){
     var a=c.querySelector('.btn'),href=a?a.getAttribute('href'):'';
     if(href&&href!=='#'){var key=href.toLowerCase();if(seen[key]){errs.push('Файл «'+href+'» указан у двух карточек: «'+seen[key]+'» и «'+name+'».');}else{seen[key]=name;}}
     if(!cat){errs.push('У карточки «'+name+'» не объявлена колонка (data-cat).');continue;}
-    if(also&&also===cat){errs.push('У карточки «'+name+'» вторая бирка совпала с главной ('+also+') — это бессмысленно, уберите data-also.');continue;}
+    if(also&&also===cat){errs.push('У карточки «'+name+'» вторая бирка совпала с главной ('+also+') — уберите data-also.');continue;}
     var gramH=hasAny(h,GRAM),litH=hasAny(h,LITNAMES);
-    if(cat==='rus'&&litH&&!also){soft.push('«'+name+'» — в заголовке имя произведения. Если это грамматика по литературному тексту (как Щедринский блок), добавьте data-also="lit".');}
-    if(cat==='lit'&&gramH&&also!=='rus'){soft.push('«'+name+'» — в заголовке грамматический термин. Если это разбор грамматики, сделайте data-cat="rus" + data-also="lit"; если грамматика лишь упоминается — ничего не меняйте.');}
+    if(cat==='rus'&&litH&&!also){soft.push('«'+name+'» — в заголовке имя произведения. Если это грамматика по литературному тексту, добавьте data-also="lit".');}
+    if(cat==='lit'&&gramH&&also!=='rus'){soft.push('«'+name+'» — в заголовке грамматический термин. Если это разбор грамматики, сделайте data-cat="rus" + data-also="lit".');}
   }
   var g=document.getElementById('guard'),t2=document.getElementById('guardTxt');
   var op=document.getElementById('orphans');if(op&&op.parentNode){op.parentNode.removeChild(op);}
   var ic=g?g.querySelector('.ic'):null;
   if(g){g.className=errs.length?'guard warn':'guard ok';}
   if(!t2)return;
+  var cats=presentCats(),summary=cats.map(function(k){return (CAT[k]||k)+' '+countOf(k);}).join(', ');
   if(errs.length){
     if(ic)ic.textContent='⚠';
     t2.innerHTML='<b>Проверьте раскладку:</b><br>· '+errs.map(esc).join('<br>· ');
     if(soft.length){t2.innerHTML+='<div class="soft"><b>Также взгляните (это не ошибка):</b><br>· '+soft.map(esc).join('<br>· ')+'</div>';}
   }else{
     if(ic)ic.textContent='✓';
-    t2.innerHTML='<b>Раскладка чистая.</b> '+cs.length+' работ: русский язык '+countOf('rus')+', литература '+countOf('lit')+', лексика '+countOf('lex')+', мастерские '+countOf('art')+'. Колонка объявлена в теге каждой карточки, поэтому перепутать её нечем.';
-    if(soft.length){t2.innerHTML+='<div class="soft"><b>Стоит взглянуть (это не ошибка, а напоминание про вторую бирку):</b><br>· '+soft.map(esc).join('<br>· ')+'</div>';}
+    t2.innerHTML='<b>Раскладка чистая.</b> '+cs.length+' работ: '+summary+'. Вкладки рождаются из самих материалов — пустых разделов не бывает, потерянных тоже.';
+    if(soft.length){t2.innerHTML+='<div class="soft"><b>Стоит взглянуть (напоминание про вторую бирку):</b><br>· '+soft.map(esc).join('<br>· ')+'</div>';}
   }
 }
 
@@ -805,7 +837,7 @@ if(bp){bp.addEventListener('click',function(){
   var tmp=document.createElement('div');tmp.innerHTML=blockOf(v,'—');var node=tmp.firstElementChild;
   if(!node||!grid)return;node.classList.add('draft');node.setAttribute('data-roman','?');
   var slot2=document.getElementById('addSlot');grid.insertBefore(node,slot2||null);
-  safe('бирки',function(){paintBadgesNow();});applyView();safe('страж',function(){audit();});
+  safe('бирки',function(){paintBadgesNow();});safe('фильтры',function(){buildFiltersNow();});applyView();safe('страж',function(){audit();});
   toast('Пробная карточка в сетке. В файл она не попадёт — удалится при следующей попытке.');
 });}
 function paintBadgesNow(){
