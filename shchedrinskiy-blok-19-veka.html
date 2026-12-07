@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Щедринский блок · История одного города · 30 + 30 оборотов</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f3e3c5'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Georgia' text-anchor='middle' fill='%238b2e2a'%3E%D0%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --amber:#a87b32; --orange:#b7791f; --cyan:#1f4e79; --green:#2d6a4f;
+  --red:#a33131; --violet:#5b3a8e; --blue:#1f4e79; --ink:#2b1c12;
+  --ok:#2d6a4f; --bad:#a33131; --warn:#a87b32; --info:#1f4e79;
+}
+body[data-theme="parchment"]{
+  --bgA:#e5d2ae; --bgB:#f7eddc; --board:#fffaf0; --board2:#f8efdd;
+  --panel:#f0dfc2; --panel2:#fbf3e3; --line:#cdb28a; --tx:#2b1c12; --dim:#75624b;
+  --btn:#eadbc0; --btn2:#f7edd8; --btn-line:#c9ad85;
+  --accent:#8b2e2a; --c-subj:#1f4e79; --c-pred:#a87b32; --c-def:#2d6a4f;
+  --c-obj:#a33131; --c-adv:#5b3a8e; --c-turn:#8b2e2a;
+  --ph-bg:rgba(139,46,42,.13); --turn-bg:rgba(139,46,42,.12);
+  --grid:rgba(43,28,18,.08); --scrim:rgba(60,42,25,.45);
+  --shadow:0 10px 28px rgba(80,55,30,.18);
+}
+body[data-theme="ledger"]{
+  --bgA:#211a14; --bgB:#2d241b; --board:#3a2d22; --board2:#33271e;
+  --panel:#2f251d; --panel2:#392c22; --line:#5d4936; --tx:#f0dfc0; --dim:#b8a17d;
+  --btn:#3b2d22; --btn2:#463528; --btn-line:#6a513a;
+  --accent:#d8a24a; --c-subj:#7fb3d5; --c-pred:#e0b15a; --c-def:#82c39a;
+  --c-obj:#e07a7a; --c-adv:#b794d6; --c-turn:#d8a24a;
+  --ph-bg:rgba(216,162,74,.16); --turn-bg:rgba(216,162,74,.14);
+  --grid:rgba(240,223,192,.08); --scrim:rgba(10,8,6,.65);
+  --shadow:0 12px 32px rgba(0,0,0,.35);
+}
+body[data-theme="paper"]{
+  --bgA:#d8d0c2; --bgB:#f8f6f1; --board:#ffffff; --board2:#fbfaf7;
+  --panel:#f0ece4; --panel2:#fbf9f5; --line:#d6cec0; --tx:#222; --dim:#666;
+  --btn:#eee8dc; --btn2:#f8f5ef; --btn-line:#cfc5b5;
+  --accent:#7a1f1f; --c-subj:#174a70; --c-pred:#8b6914; --c-def:#1f6b42;
+  --c-obj:#a52a2a; --c-adv:#5a2d82; --c-turn:#7a1f1f;
+  --ph-bg:rgba(122,31,31,.10); --turn-bg:rgba(122,31,31,.10);
+  --grid:rgba(0,0,0,.06); --scrim:rgba(40,35,30,.45);
+  --shadow:0 10px 28px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--tx); overflow:hidden;
+  background:
+    radial-gradient(900px at 10% -10%,rgba(255,255,255,.28),transparent 60%),
+    radial-gradient(900px at 110% 110%,rgba(0,0,0,.10),transparent 60%),
+    linear-gradient(150deg,var(--bgA),var(--bgB));
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.055; mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+#topbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),transparent),var(--panel);
+  border-bottom:1px solid var(--line); box-shadow:0 2px 0 var(--line),0 6px 18px rgba(0,0,0,.10);
+}
+.brand{display:flex;align-items:center;gap:10px;margin-right:4px}
+.seal{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:radial-gradient(circle at 30% 25%,#fff7e8,var(--accent));
+  color:#fff8ea;font:700 23px Georgia,serif;border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+}
+.bt1{font:700 19px Georgia,serif;letter-spacing:.02em}
+.bt2{font:400 12px system-ui;color:var(--dim);margin-top:1px}
+.tabs{display:flex;gap:3px;background:var(--btn);border:1px solid var(--btn-line);border-radius:12px;padding:3px}
+.tab{border:0;background:none;color:var(--dim);font:700 14px system-ui;padding:8px 16px;border-radius:9px;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--tx)}
+.tab.on{background:linear-gradient(135deg,var(--accent),var(--warn));color:#fff8ea;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.spacer{flex:1}
+.ibtn{
+  min-width:40px;height:40px;border-radius:11px;border:1px solid var(--btn-line);background:var(--btn);
+  color:var(--tx);font-size:17px;cursor:pointer;transition:.15s;display:grid;place-items:center;padding:0 8px;
+}
+.ibtn:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.ibtn.wide{width:auto;padding:0 12px;font:700 13px system-ui;gap:6px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 382px;gap:14px;padding:14px}
+#stage{display:flex;min-width:0;min-height:0}
+#board{
+  position:relative;flex:1;display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line); background:linear-gradient(160deg,var(--board),var(--board2));
+  box-shadow:var(--shadow),inset 0 0 0 7px rgba(255,255,255,.18),inset 0 0 40px rgba(0,0,0,.05);
+  animation:rise .5s both;
+}
+#board::before{
+  content:"❦"; position:absolute; right:16px; top:8px; z-index:6; color:var(--dim); opacity:.45; font-size:22px; pointer-events:none;
+}
+#boardHead{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px 6px;
+  font:600 13px system-ui;color:var(--dim);border-bottom:1px dashed var(--line);
+}
+#bhNum{background:var(--btn);border:1px solid var(--btn-line);border-radius:8px;padding:3px 9px;font-weight:700;color:var(--tx)}
+#bhType{display:none;align-items:center;gap:7px;font-weight:700;font-size:13.5px;color:var(--tx);border:1.5px solid var(--btn-line);border-radius:10px;padding:4px 11px;background:var(--btn)}
+#bhType i{width:10px;height:10px;border-radius:50%}
+#boardView{flex:1;min-height:0;overflow:auto;position:relative}
+#content{position:relative;min-height:100%;padding:22px 34px 54px;--sf:64px}
+body.grid-on #content{
+  background-image:repeating-linear-gradient(180deg,transparent 0 51px,var(--grid) 51px 52px);
+}
+.sentence{margin:0 0 .75em;animation:rise .35s both}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font:700 12px system-ui;color:var(--dim)}
+.snum{background:var(--btn);border:1px solid var(--btn-line);border-radius:7px;padding:2px 8px;color:var(--tx)}
+.typechip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--tc,#888);border-radius:9px;padding:4px 10px;background:var(--btn);color:var(--tx);font:700 12.5px system-ui}
+.typechip i{width:9px;height:9px;border-radius:50%;background:var(--tc,#888)}
+.typechip.prich{--tc:var(--c-subj)} .typechip.deepr{--tc:var(--c-pred)}
+.text{
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:var(--sf);line-height:1.34;
+  color:var(--tx);letter-spacing:.01em;user-select:none;-webkit-user-select:none;
+}
+.w{
+  position:relative;display:inline-block;line-height:1.34;padding:0 .1em .36em;margin:.02em .04em;
+  border-radius:8px;border-left:3px solid transparent;border-right:3px solid transparent;transition:background-color .12s;
+}
+body[data-mark="1"] .w{cursor:pointer}
+.ph{background:var(--ph-bg);box-shadow:inset 0 -0.08em 0 var(--accent)}
+body.hide-phrase .ph{background:none;box-shadow:none}
+.r-subj{background-image:linear-gradient(var(--c-subj),var(--c-subj));background-repeat:no-repeat;background-size:100% max(3px,.06em);background-position:0 100%}
+.r-pred{
+  background-image:linear-gradient(var(--c-pred),var(--c-pred)),linear-gradient(var(--c-pred),var(--c-pred));
+  background-repeat:no-repeat;background-size:100% max(3px,.06em),100% max(3px,.06em);
+  background-position:0 100%,0 calc(100% - max(7px,.16em));
+}
+.r-def{background-image:var(--wave-def);background-repeat:repeat-x;background-size:.42em .22em;background-position:0 100%}
+.r-obj{background-image:repeating-linear-gradient(90deg,var(--c-obj) 0 .24em,transparent .24em .4em);background-repeat:no-repeat;background-size:100% max(3px,.06em);background-position:0 100%}
+.r-adv{background-image:repeating-linear-gradient(90deg,var(--c-adv) 0 .3em,transparent .3em .44em,var(--c-adv) .44em .52em,transparent .52em .66em);background-repeat:no-repeat;background-size:100% max(3px,.06em);background-position:0 100%}
+.t-on{background-color:var(--turn-bg)}
+.ts{border-left-color:var(--c-turn)} .te{border-right-color:var(--c-turn)}
+.pv{background-color:rgba(120,90,50,.16)}
+#ink{position:absolute;top:0;left:0;z-index:5;touch-action:none}
+#listWrap{display:none;gap:12px;grid-template-columns:1fr;position:relative;z-index:2}
+body[data-mode="list"] #sentWrap{display:none}
+body[data-mode="list"] #listWrap{display:grid}
+body[data-mode="list"] #ink{display:none}
+.lc{background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:13px 16px;animation:rise .35s both;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.lc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.lc-num{margin-left:auto;font:700 12px system-ui;color:var(--dim)}
+.lc .text{font-size:max(21px,calc(var(--sf)*.42));line-height:1.42}
+.lc .bbtn{margin-top:9px}
+
+#boardFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px 16px;border-top:1px solid var(--line)}
+.bbtn{
+  border:1px solid var(--btn-line);background:var(--btn);color:var(--tx);font:700 14px system-ui;
+  padding:9px 14px;border-radius:11px;cursor:pointer;transition:.15s;
+}
+.bbtn:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.bbtn.nav{font-size:18px;padding:7px 16px}
+.bbtn[disabled]{opacity:.35;pointer-events:none}
+#counter{font:700 14px ui-monospace,Consolas,monospace;color:var(--dim);min-width:86px;text-align:center}
+.vsep{width:1px;height:24px;background:var(--line);margin:0 2px}
+
+#panel{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:3px}
+.pcard{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;animation:rise .5s both;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.pcard:nth-child(2){animation-delay:.07s}.pcard:nth-child(3){animation-delay:.12s}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.phead h3{font:800 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.mini{border:1px solid var(--btn-line);background:var(--btn);color:var(--dim);font:600 11.5px system-ui;border-radius:8px;padding:4px 9px;cursor:pointer}
+.mini:hover{color:var(--tx);border-color:var(--accent)}
+#toolGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 3px 7px;border-radius:11px;border:1.5px solid var(--btn-line);background:var(--btn);color:var(--tx);cursor:pointer;transition:.13s}
+.tool:hover{transform:translateY(-1px);border-color:var(--dim)}
+.tool.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--btn));box-shadow:0 0 0 1px var(--accent),0 3px 12px rgba(0,0,0,.12)}
+.tool .tlab{font:600 10.5px system-ui;color:var(--dim);text-align:center;line-height:1.15}
+.tool.on .tlab{color:var(--tx)}
+.tico{height:20px;display:grid;place-items:center;color:var(--tx)}
+.tico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dm{display:inline-block;width:36px;height:13px}
+.dm-subj{background:linear-gradient(var(--c-subj),var(--c-subj)) no-repeat 0 100%/100% 2.5px}
+.dm-pred{background:linear-gradient(var(--c-pred),var(--c-pred)) no-repeat 0 100%/100% 2.5px,linear-gradient(var(--c-pred),var(--c-pred)) no-repeat 0 calc(100% - 5px)/100% 2.5px}
+.dm-def{background:var(--wave-def) repeat-x 0 100%/12px 6px}
+.dm-obj{background:repeating-linear-gradient(90deg,var(--c-obj) 0 7px,transparent 7px 12px) no-repeat 0 100%/100% 2.5px}
+.dm-adv{background:repeating-linear-gradient(90deg,var(--c-adv) 0 9px,transparent 9px 13px,var(--c-adv) 13px 16px,transparent 16px 20px) no-repeat 0 100%/100% 2.5px}
+.dm-turn{background:var(--turn-bg);border-left:3px solid var(--c-turn);border-right:3px solid var(--c-turn);border-radius:4px;height:15px}
+#colorRow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.csw{width:27px;height:27px;border-radius:50%;border:2px solid rgba(0,0,0,.18);cursor:pointer;transition:.13s;box-shadow:inset 0 -3px 5px rgba(0,0,0,.12)}
+.csw:hover{transform:scale(1.12)}
+.csw.on{box-shadow:0 0 0 2.5px var(--panel2),0 0 0 5px var(--accent)}
+.ctrl{margin-top:11px}
+.ctrl label{display:flex;justify-content:space-between;font:600 12.5px system-ui;color:var(--dim);margin-bottom:5px}
+.ctrl output{color:var(--tx);font-weight:800}
+input[type=range]{width:100%;height:22px;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:5px;background:var(--btn-line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6.5px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--warn));border:1px solid rgba(0,0,0,.22);box-shadow:0 2px 6px rgba(0,0,0,.22)}
+input[type=range]::-moz-range-track{height:7px;border-radius:5px;background:var(--btn-line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:6px;background:var(--accent);border:1px solid rgba(0,0,0,.22)}
+#themeRow{display:flex;gap:6px;margin-top:6px}
+.thchip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 4px;border-radius:10px;border:1.5px solid var(--btn-line);background:var(--btn);color:var(--dim);font:700 12px system-ui;cursor:pointer}
+.thchip i{width:12px;height:12px;border-radius:4px;border:1px solid rgba(0,0,0,.22)}
+.thchip.on{border-color:var(--accent);color:var(--tx);background:color-mix(in srgb,var(--accent) 12%,var(--btn))}
+.tgls{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.tgl{display:flex;align-items:center;gap:8px;font:600 13px system-ui;color:var(--tx);cursor:pointer}
+.tgl input{position:absolute;opacity:0;width:0}
+.tgl .pill{width:36px;height:20px;border-radius:11px;background:var(--btn-line);position:relative;transition:.15s;flex:none}
+.tgl .pill::after{content:"";position:absolute;top:2.5px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--dim);transition:.15s}
+.tgl input:checked+.pill{background:linear-gradient(135deg,var(--accent),var(--warn))}
+.tgl input:checked+.pill::after{left:18px;background:#fff8ea}
+.actrow{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.actrow .bbtn{flex:1;min-width:72px;padding:8px 6px;font-size:13px}
+.legend{margin-top:13px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px;font-size:12px;color:var(--dim);font-family:system-ui}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend .dm{flex:none;width:30px}
+.listctl{display:grid;gap:8px}
+.listctl select,.listctl input{
+  width:100%;border:1.5px solid var(--btn-line);border-radius:10px;background:var(--btn);color:var(--tx);
+  font:700 14px system-ui;padding:9px 12px;
+}
+.listctl input:focus,.listctl select:focus{border-color:var(--accent)}
+
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:var(--scrim);backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.modal-card{position:relative;width:min(820px,100%);max-height:86vh;overflow-y:auto;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .3s both;font-family:system-ui}
+.modal-card h2{font:700 22px Georgia,serif;margin-bottom:14px;padding-right:36px;color:var(--tx)}
+.modal-card h4{font:800 14px system-ui;color:var(--warn);margin:16px 0 7px}
+.modal-card p,.modal-card li{font-size:14.5px;line-height:1.62;color:var(--tx)}
+.modal-card ul{padding-left:20px;display:grid;gap:5px}
+.mclose{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--btn-line);background:var(--btn);color:var(--tx);font-size:15px;cursor:pointer}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13.5px;margin-top:6px}
+.keys kbd{background:var(--btn);border:1px solid var(--btn-line);border-bottom-width:2.5px;border-radius:6px;padding:2px 8px;font:700 12px ui-monospace,monospace;white-space:nowrap;justify-self:start}
+.rulecard{border:1px solid var(--line);border-left:5px solid var(--rc,#888);border-radius:13px;padding:13px 16px;margin-top:11px;background:var(--btn)}
+.rulecard h5{font:800 15px system-ui;margin-bottom:7px;color:var(--tx)}
+.rulecard .ex{font:600 14.5px/1.5 Georgia,serif;margin-top:5px}
+.ex.good{color:var(--ok)}.ex.badx{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:130;background:var(--panel2);border:1px solid var(--accent);color:var(--tx);font:600 14px system-ui;border-radius:12px;padding:11px 18px;box-shadow:0 8px 26px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;max-width:min(620px,92vw);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#panel,#boardView,.modal-card{scrollbar-width:thin;scrollbar-color:var(--accent) var(--btn)}
+#panel::-webkit-scrollbar,#boardView::-webkit-scrollbar,.modal-card::-webkit-scrollbar{width:10px;height:10px}
+#panel::-webkit-scrollbar-track,#boardView::-webkit-scrollbar-track,.modal-card::-webkit-scrollbar-track{background:var(--btn);border-radius:6px}
+#panel::-webkit-scrollbar-thumb,#boardView::-webkit-scrollbar-thumb,.modal-card::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--warn));border-radius:6px;border:2px solid var(--btn)}
+@media (max-width:1240px){main{grid-template-columns:1fr 338px}}
+@media (max-width:980px){
+  body{overflow:auto}
+  #app{height:auto;min-height:100%}
+  main{display:flex;flex-direction:column}
+  #board{min-height:58vh}
+  #boardView{max-height:66vh}
+  #panel{overflow:visible}
+  #toolGrid{grid-template-columns:repeat(5,1fr)}
+  .bt2{display:none}
+  #content{padding:16px 18px 46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{overflow:visible;background:#fff;color:#000}
+  #topbar,#panel,#boardFoot,.modal,#toast{display:none!important}
+  main{display:block;padding:0}
+  #board{border:0;box-shadow:none;background:#fff;border-radius:0}
+  #boardView{overflow:visible;max-height:none}
+  #content{padding:0;--sf:30pt!important}
+  #ink{display:none}
+  .sentence{break-inside:avoid;margin-bottom:18pt}
+  .text{color:#000}
+  .ph{background:rgba(0,0,0,.08)!important;box-shadow:inset 0 -2px 0 #000!important}
+}
+</style>
+</head>
+<body data-theme="parchment" data-mode="board" class="">
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="seal">Щ</div>
+      <div>
+        <div class="bt1">Щедринский блок</div>
+        <div class="bt2">«История одного города» · 30 причастных + 30 деепричастных оборотов · XIX век</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab on" id="tabBoard" title="Крупная доска">🖋 Доска</button>
+      <button class="tab" id="tabList" title="Все 60 оборотов">📜 Список</button>
+    </nav>
+    <div class="spacer"></div>
+    <button class="ibtn wide" id="btnRules" title="Правила и памятка">📖 <span>Памятка</span></button>
+    <button class="ibtn" id="btnSound" title="Звук вкл/выкл (M)" aria-pressed="true">🔊</button>
+    <button class="ibtn" id="btnFull" title="На весь экран (F)">⛶</button>
+    <button class="ibtn" id="btnHelp" title="Как пользоваться">?</button>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div id="board">
+        <div id="boardHead">
+          <span id="bhPrompt">Найдите оборот. Подчеркните подлежащее и сказуемое.</span>
+          <span id="bhNum">№ 1</span>
+          <span id="bhType"></span>
+        </div>
+        <div id="boardView">
+          <div id="content">
+            <div id="sentWrap"></div>
+            <div id="listWrap"></div>
+            <canvas id="ink"></canvas>
+          </div>
+        </div>
+        <div id="boardFoot">
+          <button class="bbtn nav" id="btnPrev" title="Предыдущее (←)">←</button>
+          <span id="counter">1 / 60</span>
+          <button class="bbtn nav" id="btnNext" title="Следующее (→)">→</button>
+          <span class="vsep"></span>
+          <button class="bbtn" id="btnPhrase" title="Показать/скрыть подсветку оборота">🔦 Оборот</button>
+          <button class="bbtn" id="btnShuffle" title="Перемешать">🔀</button>
+          <div class="spacer"></div>
+          <button class="bbtn" id="btnPng" title="Сохранить доску картинкой">🖼 PNG</button>
+          <button class="bbtn" id="btnPrint" title="Печать / PDF">🖨 Печать</button>
+          <button class="bbtn" id="btnWord" title="Скопировать для Word">📄 Word</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <div class="pcard">
+        <div class="phead"><h3>Пенал архивариуса</h3><button class="mini" id="btnResetView" title="Вернуть оформление по умолчанию">Сброс</button></div>
+        <div id="toolGrid"></div>
+        <div id="colorRow"></div>
+        <div class="ctrl"><label>Буквы на доске <output id="fontOut">64 px</output></label>
+          <input type="range" id="fontRange" min="28" max="120" step="1" value="64"></div>
+        <div class="ctrl"><label>Толщина пера <output id="widthOut">5</output></label>
+          <input type="range" id="widthRange" min="2" max="16" step="1" value="5"></div>
+        <div class="ctrl"><label>Тема листа</label>
+          <div id="themeRow">
+            <button class="thchip on" data-th="parchment"><i style="background:#fffaf0"></i>Пергамент</button>
+            <button class="thchip" data-th="ledger"><i style="background:#3a2d22"></i>Летопись</button>
+            <button class="thchip" data-th="paper"><i style="background:#ffffff"></i>Бумага</button>
+          </div></div>
+        <div class="tgls">
+          <label class="tgl"><input type="checkbox" id="tglGrid"><span class="pill"></span>Линовка</label>
+          <label class="tgl"><input type="checkbox" id="tglPair"><span class="pill"></span>Пара листов</label>
+          <label class="tgl"><input type="checkbox" id="tglPhrase" checked><span class="pill"></span>Подсветка</label>
+        </div>
+        <div class="actrow">
+          <button class="bbtn" id="btnUndo" title="Отменить (Ctrl+Z)">↩</button>
+          <button class="bbtn" id="btnRedo" title="Вернуть (Ctrl+Y)">↪</button>
+          <button class="bbtn" id="btnClear" title="Очистить пометки">🧹</button>
+        </div>
+        <div class="legend">
+          <div><span class="dm dm-subj"></span>подлежащее — одна черта</div>
+          <div><span class="dm dm-pred"></span>сказуемое — две черты</div>
+          <div><span class="dm dm-def"></span>определение — волнистая</div>
+          <div><span class="dm dm-obj"></span>дополнение — пунктир</div>
+          <div><span class="dm dm-adv"></span>обстоятельство — штрихпунктир</div>
+          <div><span class="dm dm-turn"></span>оборот — рамка</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="phead"><h3>Поиск по архиву</h3><button class="mini" id="btnAll">Все</button></div>
+        <div class="listctl">
+          <select id="filterSel">
+            <option value="all">Все обороты</option>
+            <option value="prich">Только причастные</option>
+            <option value="deepr">Только деепричастные</option>
+          </select>
+          <input id="searchInp" placeholder="Слово из Щедрина: головотяпы, органчик, Угрюм…">
+          <button class="bbtn" id="btnToList">📜 Открыть список</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal" id="helpModal">
+  <div class="modal-card">
+    <button class="mclose" data-close>✕</button>
+    <h2>Как пользоваться щедринским блоком</h2>
+    <ul>
+      <li><b>Доска</b>: одно или два предложения крупно. Ползунок «Буквы» — до 120 px, видно с задней парты.</li>
+      <li>Инструменты: карандаш, маркер, ластик, рука; затем подчёркивания: подлежащее, сказуемое, определение, дополнение, обстоятельство, рамка оборота.</li>
+      <li>Чтобы подчеркнуть: выберите инструмент и проведите по словам. Повторно — снимете помету.</li>
+      <li>Карандашом и маркером можно писать поверх текста: исправлять, выводить, рисовать стрелки. Ластик стирает только рисунок.</li>
+      <li><b>Список</b>: все 60 оборотов, фильтр и поиск. Кнопка «На доску» выводит выбранное предложение.</li>
+      <li><b>PNG</b> сохраняет доску со всеми пометками. <b>Печать</b> даёт А4/PDF. <b>Word</b> копирует текущий лист в буфер обмена.</li>
+    </ul>
+    <h4>Клавиши</h4>
+    <div class="keys">
+      <kbd>← →</kbd><span>листать предложения</span>
+      <kbd>1…4</kbd><span>карандаш, маркер, ластик, рука</span>
+      <kbd>5…0</kbd><span>подлежащее, сказуемое, определение, дополнение, обстоятельство, оборот</span>
+      <kbd>Ctrl+Z / Ctrl+Y</kbd><span>отменить / вернуть</span>
+      <kbd>P</kbd><span>подсветка оборота</span>
+      <kbd>F</kbd><span>весь экран</span>
+      <kbd>M</kbd><span>звук</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="rulesModal">
+  <div class="modal-card">
+    <button class="mclose" data-close>✕</button>
+    <h2>Памятка: причастие и деепричастие у Щедрина</h2>
+    <div class="rulecard" style="--rc:#1f4e79">
+      <h5>Причастный оборот</h5>
+      <p>Причастие с зависимыми словами. Отвечает на вопрос <i>какой? какая? какое? какие?</i> и согласуется с определяемым словом.</p>
+      <div class="ex good">«…девица Штокфиш, <b>сопровождаемая шестью пьяными солдатами</b>…»</div>
+      <div class="ex">Определяемое слово — <i>девица Штокфиш</i>; оборот стоит после него и обособляется запятыми.</div>
+    </div>
+    <div class="rulecard" style="--rc:#a87b32">
+      <h5>Деепричастный оборот</h5>
+      <p>Деепричастие с зависимыми словами. Обозначает добавочное действие и относится к подлежащему. Отвечает на вопросы <i>что делая? что сделав?</i></p>
+      <div class="ex good">«…<b>держа под мышками кульки</b>, теснились во дворе…»</div>
+      <div class="ex">Держали и теснились одни и те же лица — обыватели.</div>
+    </div>
+    <div class="rulecard" style="--rc:#5b3a8e">
+      <h5>Старинные формы на -вши / -ши</h5>
+      <p>У Щедрина живы архаические деепричастия: <i>сказавши, сделавши, распустивши, прибывши, заложивши, наказавши, съевши, вспахавши, посеявши, собравши</i>. Они стилизуют летопись под старину.</p>
+      <div class="ex good">«И, <b>сказавши это</b>, заплакал.»</div>
+    </div>
+    <p style="margin-top:14px;color:var(--dim)">Банк собран по приложенному тексту «Истории одного города»: 30 причастных и 30 деепричастных оборотов. Некоторые предложения даны фрагментами, как в архивной выборке.</p>
+  </div>
+</div>
+
+<div id="toast"></div>
+<noscript><p style="padding:20px">Для работы архива включите JavaScript.</p></noscript>
+
+<script>
+"use strict";
+const BANK=[
+{type:"prich",q:"В это время к толпе подъехала на белом коне девица Штокфиш, сопровождаемая шестью пьяными солдатами, которые вели взятую в плен беспутную Клемантинку.",p:"сопровождаемая шестью пьяными солдатами"},
+{type:"prich",q:"В это время к толпе подъехала на белом коне девица Штокфиш, сопровождаемая шестью пьяными солдатами, которые вели взятую в плен беспутную Клемантинку.",p:"взятую в плен"},
+{type:"prich",q:"Не только страна, но и град всякий, и даже всякая малая весь, — и та своих доблестью сияющих и от начальства поставленных Ахиллов имеет, и не иметь не может.",p:"доблестью сияющих"},
+{type:"prich",q:"Не только страна, но и град всякий, и даже всякая малая весь, — и та своих доблестью сияющих и от начальства поставленных Ахиллов имеет, и не иметь не может.",p:"от начальства поставленных"},
+{type:"prich",q:"Что же, по-твоему, доблестнее: глава ли твоя, хотя и легкою начинкою начиненная, но изо всем тем горе́ устремляющаяся, или же стремящееся до́лу брюхо, на то только и пригодное, чтобы изготовлять смрадный твой кал?",p:"легкою начинкою начиненная"},
+{type:"prich",q:"Что же, по-твоему, доблестнее: глава ли твоя, хотя и легкою начинкою начиненная, но изо всем тем горе́ устремляющаяся, или же стремящееся до́лу брюхо, на то только и пригодное, чтобы изготовлять смрадный твой кал?",p:"горе устремляющаяся"},
+{type:"prich",q:"Что же, по-твоему, доблестнее: глава ли твоя, хотя и легкою начинкою начиненная, но изо всем тем горе́ устремляющаяся, или же стремящееся до́лу брюхо, на то только и пригодное, чтобы изготовлять смрадный твой кал?",p:"стремящееся долу"},
+{type:"prich",q:"Что же, по-твоему, доблестнее: глава ли твоя, хотя и легкою начинкою начиненная, но изо всем тем горе́ устремляющаяся, или же стремящееся до́лу брюхо, на то только и пригодное, чтобы изготовлять смрадный твой кал?",p:"пригодное, чтобы изготовлять смрадный твой кал"},
+{type:"prich",q:"Таковы-то были мысли, которые побудили меня, смиренного городового архивариуса (получающего в месяц два рубля содержания, но и за всем тем славословящего), купно с троими моими предшественниками, неумытными устами воспеть хвалу славных оных Неронов.",p:"получающего в месяц два рубля содержания"},
+{type:"prich",q:"Сие намерение — есть изобразить преемственно градоначальников, в город Глупов от российского правительства в разное время поставленных.",p:"в город Глупов от российского правительства в разное время поставленных"},
+{type:"prich",q:"В сем виде взятая, задача делается доступною даже смиреннейшему из смиренных, потому что он изображает собой лишь скудельный сосуд, в котором замыкается разлитое повсюду в изобилии славословие.",p:"разлитое повсюду в изобилии"},
+{type:"prich",q:"И чем тот сосуд скудельнее, тем краше и вкуснее покажется содержимая в нем сладкая славословная влага.",p:"содержимая в нем"},
+{type:"prich",q:"В сем виде взятая, задача делается доступною даже смиреннейшему из смиренных, потому что он изображает собой лишь скудельный сосуд, в котором замыкается разлитое повсюду в изобилии славословие.",p:"В сем виде взятая"},
+{type:"prich",q:"Среди всех этих толков и пересудов вдруг как с неба упала повестка, приглашавшая именитейших представителей глуповской интеллигенции, в такой-то день и час, прибыть к градоначальнику для внушения.",p:"приглашавшая именитейших представителей глуповской интеллигенции"},
+{type:"prich",q:"женщины устраивали сзади возвышения, имевшие прообразовательный смысл и возбуждавшие в прохожих вольные мысли.",p:"имевшие прообразовательный смысл"},
+{type:"prich",q:"женщины устраивали сзади возвышения, имевшие прообразовательный смысл и возбуждавшие в прохожих вольные мысли.",p:"возбуждавшие в прохожих вольные мысли"},
+{type:"prich",q:"Перед глазами зрителя восстает чистейший тип идиота, принявшего какое-то мрачное решение и давшего себе клятву привести его в исполнение.",p:"принявшего какое-то мрачное решение"},
+{type:"prich",q:"Перед глазами зрителя восстает чистейший тип идиота, принявшего какое-то мрачное решение и давшего себе клятву привести его в исполнение.",p:"давшего себе клятву привести его в исполнение"},
+{type:"prich",q:"Разума он не признавал вовсе, и даже считал его злейшим врагом, опутывающим человека сетью обольщений и опасных колебаний.",p:"опутывающим человека сетью обольщений и опасных колебаний"},
+{type:"prich",q:"Прямая линия, отсутствие пестроты, простота, доведенная до наготы, — вот идеалы, которые он знал и к осуществлению которых стремился.",p:"доведенная до наготы"},
+{type:"prich",q:"его представление о «простоте» не переступало далее простоты зверя, обличавшей совершенную наготу потребностей.",p:"обличавшей совершенную наготу потребностей"},
+{type:"prich",q:"а, подобно всякой другой бессознательно действующей силе природы, шел вперед, сметая с лица земли все, что не успевало посторониться с дороги.",p:"бессознательно действующей"},
+{type:"prich",q:"которое гонит укрывающегося в другой угол и там, в свою очередь, опять настигает его.",p:"укрывающегося в другой угол"},
+{type:"prich",q:"Это была какая-то дикая энергия, лишенная всякого содержания, так что даже трудно было понять, куда она направится.",p:"лишенная всякого содержания"},
+{type:"prich",q:"Это был тоже бред, но бред, точь-в-точь совпадавший с тем бредом, который гнездился в его голове...",p:"совпадавший с тем бредом"},
+{type:"prich",q:"стараясь выводить сохами вензеля, изображающие начальные буквы имен тех исторических деятелей, которые наиболее прославились неуклонностию.",p:"изображающие начальные буквы имен тех исторических деятелей"},
+{type:"prich",q:"Посреди этих взмахов, нагибаний и выпрямлений прохаживается по прямой линии сам Угрюм-Бурчеев, весь покрытый потом, весь преисполненный казарменным запахом, и затягивает:",p:"покрытый потом"},
+{type:"prich",q:"Посреди этих взмахов, нагибаний и выпрямлений прохаживается по прямой линии сам Угрюм-Бурчеев, весь покрытый потом, весь преисполненный казарменным запахом, и затягивает:",p:"преисполненный казарменным запахом"},
+{type:"prich",q:"Таким образом составилась довольно объемистая тетрадь, заключавшая в себе три тысячи шестьсот пятьдесят две строчки (два года было високосных), на которую он не без гордости указывал посетителям, прибавляя при том:",p:"заключавшая в себе три тысячи шестьсот пятьдесят две строчки"},
+{type:"prich",q:"Нивелляторство, упрощенное до определенной дачи черного хлеба, — вот сущность этой кантонистской фантазии...",p:"упрощенное до определенной дачи черного хлеба"},
+
+{type:"deepr",q:"Пятый Ивашко стоял ни жив ни мертв перед раскатом, машинально кланяясь на все стороны.",p:"машинально кланяясь на все стороны"},
+{type:"deepr",q:"Скорым шагом удалялся он прочь от города, а за ним, понурив головы и едва поспевая, следовали обыватели.",p:"понурив головы"},
+{type:"deepr",q:"Скорым шагом удалялся он прочь от города, а за ним, понурив головы и едва поспевая, следовали обыватели.",p:"едва поспевая"},
+{type:"deepr",q:"Один же из них, взяв гусли, запел:",p:"взяв гусли"},
+{type:"deepr",q:"А вор-новотор, сделавши такое пакостное дело, стоит, брюхо поглаживает да в бороду усмехается.",p:"сделавши такое пакостное дело"},
+{type:"deepr",q:"И, сказавши это, заплакал.",p:"сказавши это"},
+{type:"deepr",q:"Заметив в себе желание исправить эту погрешность и получив на то согласие господина градоначальника, я с должным рачением завернул голову в салфетку и отправился домой.",p:"получив на то согласие господина градоначальника"},
+{type:"deepr",q:"Читая в «Летописце» описание происшествия столь неслыханного, мы, свидетели и участники иных времен и иных событий, конечно, имеем полную возможность отнестись к нему хладнокровно.",p:"Читая в «Летописце» описание происшествия столь неслыханного"},
+{type:"deepr",q:"Не имея дара стихослагательного, мы не решились прибегнуть к бряцанию и, положась на волю Божию, стали излагать достойные деяния недостойным, но свойственным нам языком, избегая лишь подлых слов.",p:"Не имея дара стихослагательного"},
+{type:"deepr",q:"Не имея дара стихослагательного, мы не решились прибегнуть к бряцанию и, положась на волю Божию, стали излагать достойные деяния недостойным, но свойственным нам языком, избегая лишь подлых слов.",p:"положась на волю Божию"},
+{type:"deepr",q:"Думаю, впрочем, что таковая дерзостная наша затея простится нам ввиду того особливого намерения, которое мы имели, приступая к ней.",p:"приступая к ней"},
+{type:"deepr",q:"Но, предпринимая столь важную материю, я, по крайней мере, не раз вопрошал себя: по силам ли будет мне сие бремя?",p:"предпринимая столь важную материю"},
+{type:"deepr",q:"Отец Ионки, Семен Козырь, был простой мусорщик, который, воспользовавшись смутными временами, нажил себе значительное состояние.",p:"воспользовавшись смутными временами"},
+{type:"deepr",q:"Посему, находя, что все ныне существующие мундиры лишь в слабой степени удовлетворяют этой важной цели, я полагал бы необходимым составить специальную на сей предмет комиссию, которой и препоручить начертать план градоначальнического мундира.",p:"находя, что все ныне существующие мундиры лишь в слабой степени удовлетворяют этой важной цели"},
+{type:"deepr",q:"Заметив в себе желание исправить эту погрешность и получив на то согласие господина градоначальника, я с должным рачением завернул голову в салфетку и отправился домой.",p:"Заметив в себе желание исправить эту погрешность"},
+{type:"deepr",q:"Распустивши волосы по ветру, в одном утреннем неглиже, они бегали по городским улицам, словно исступленные, плевались, кусались и произносили неподобные слова.",p:"Распустивши волосы по ветру"},
+{type:"deepr",q:"— Куда глаза глядят! — бормотал он, очевидно припоминая эти слова из своего маршрута.",p:"припоминая эти слова из своего маршрута"},
+{type:"deepr",q:"И, сказав это, вывел Домашку к толпе.",p:"сказав это"},
+{type:"deepr",q:"Сначала бичевал я себя с некоторою уклончивостью, но, постепенно разгораясь, позвал под конец денщика и сказал ему: «Хлещи!»",p:"постепенно разгораясь"},
+{type:"deepr",q:"Я знал одного градоначальника, который, приготовляясь к сей должности, нарочно поселился на берегу моря и там во всю мочь кричал.",p:"приготовляясь к сей должности"},
+{type:"deepr",q:"Может показаться странным, каким образом Грустилов, будучи одним из гривуазнейших поклонников мамоны, столь быстро обратился в аскета.",p:"будучи одним из гривуазнейших поклонников мамоны"},
+{type:"deepr",q:"— Одумайся, старче! Оставь свою дурость! — продолжали глуповцы, видя, что бригадир винится.",p:"видя, что бригадир винится"},
+{type:"deepr",q:"Простите меня, ради Христа, атаманы-молодцы! — говорил он, кланяясь миру в ноги.",p:"кланяясь миру в ноги"},
+{type:"deepr",q:"Едва успев продрать глаза, Угрюм-Бурчеев тотчас же поспешил полюбоваться на произведение своего гения, но, приблизившись к реке, встал как вкопанный.",p:"приблизившись к реке"},
+{type:"deepr",q:"Едва успев продрать глаза, Угрюм-Бурчеев тотчас же поспешил полюбоваться на произведение своего гения, но, приблизившись к реке, встал как вкопанный.",p:"Едва успев продрать глаза"},
+{type:"deepr",q:"Прибывши домой, головотяпы немедленно выбрали болотину и, заложив на ней город, назвали Глуповым, а себя по тому городу глуповцами.",p:"Прибывши домой"},
+{type:"deepr",q:"Прибывши домой, головотяпы немедленно выбрали болотину и, заложив на ней город, назвали Глуповым, а себя по тому городу глуповцами.",p:"заложив на ней город"},
+{type:"deepr",q:"Нахмуренный идиот бродил между грудами и вел им счет, как бы опасаясь, чтоб кто-нибудь не похитил драгоценного материала.",p:"как бы опасаясь, чтоб кто-нибудь не похитил драгоценного материала"},
+{type:"deepr",q:"И, наказав жезлом, отпустил с честью.",p:"наказав жезлом"},
+{type:"deepr",q:"стараясь выводить сохами вензеля, изображающие начальные буквы имен тех исторических деятелей, которые наиболее прославились неуклонностию.",p:"стараясь выводить сохами вензеля"}
+];
+const TYPES={prich:{label:"Причастный оборот",color:"var(--c-subj)"},deepr:{label:"Деепричастный оборот",color:"var(--c-pred)"}};
+const TOOLS=[
+ {k:"pencil",n:"Карандаш",svg:"<path d='M4 20l1-4L16 5l3 3L8 19l-4 1z'/><path d='M14 7l3 3'/>"},
+ {k:"marker",n:"Маркер",svg:"<path d='M5 19l-1 2 4-1 11-11-3-3L5 17v2z'/><path d='M13 6l5 5'/>"},
+ {k:"eraser",n:"Ластик",svg:"<path d='M7 19l-4-4 9-9 6 6-7 7H7z'/><path d='M6 12l6 6'/><path d='M11 19h9'/>"},
+ {k:"hand",n:"Рука",svg:"<path d='M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5v-1a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13m0-3a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-4l-2-4a1.6 1.6 0 0 1 2.7-1.6L8 14'/>"},
+ {k:"subj",n:"Подлежащее",dm:"subj"},{k:"pred",n:"Сказуемое",dm:"pred"},{k:"def",n:"Определение",dm:"def"},
+ {k:"obj",n:"Дополнение",dm:"obj"},{k:"adv",n:"Обстоятельство",dm:"adv"},{k:"turn",n:"Оборот",dm:"turn"}
+];
+const COLORS=["#2b1c12","#6b4a2b","#8b2e2a","#1f4e79","#2d6a4f","#a87b32","#5b3a8e","#a33131"];
+const MARKTOOLS=new Set(["subj","pred","def","obj","adv","turn"]);
+const DRAWTOOLS=new Set(["pencil","marker","eraser"]);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const deep=o=>JSON.parse(JSON.stringify(o));
+function stripTok(s){return String(s).toLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]/gu,"");}
+function normText(s){return String(s).toLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();}
+function findRange(tokens,phrase){
+  const pw=phrase.split(/\s+/).map(stripTok).filter(Boolean);
+  const tw=tokens.map(stripTok);
+  for(let i=0;i+pw.length<=tw.length;i++){
+    let ok=true;
+    for(let j=0;j<pw.length;j++) if(tw[i+j]!==pw[j]){ok=false;break;}
+    if(ok) return [i,i+pw.length-1];
+  }
+  return null;
+}
+BANK.forEach((it,i)=>{it.id=i; it.tokens=it.q.split(/\s+/).filter(Boolean); it.range=findRange(it.tokens,it.p);});
+
+const S={mode:"board",theme:"parchment",font:64,width:5,color:"#8b2e2a",grid:false,sound:true,pair:false,showPhrase:true,tool:"subj",order:BANK.map(b=>b.id),pos:0,filter:"all",query:""};
+const marksByItem={}, strokesByView={};
+let strokes=[], history=[], future=[], viewKey="";
+let W=0,H=0,live=null,drag=null,toastT=null,AC=null,master=null;
+const sentWrap=$("#sentWrap"), listWrap=$("#listWrap"), content=$("#content"), ink=$("#ink"), ictx=ink.getContext("2d"), boardView=$("#boardView");
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+function persist(){try{localStorage.setItem("shch19",JSON.stringify({theme:S.theme,font:S.font,width:S.width,color:S.color,grid:S.grid,sound:S.sound}));}catch(e){}}
+function loadPersist(){try{const d=JSON.parse(localStorage.getItem("shch19")||"null");if(d){S.theme=d.theme||S.theme;S.font=d.font||S.font;S.width=d.width||S.width;S.color=d.color||S.color;S.grid=d.grid===true;S.sound=d.sound!==false;}}catch(e){}}
+function ensureAudio(){if(!S.sound)return;try{if(!AC){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;AC=new Ctx();master=AC.createGain();master.gain.value=.45;master.connect(AC.destination);}if(AC.state==="suspended")AC.resume();}catch(e){}}
+function tone(f,delay,dur,type,vol){const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.15,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);}
+function sfx(n){if(!S.sound)return;try{ensureAudio();if(!AC)return;if(n==="click")tone(820,0,.05,"triangle",.06);else if(n==="mark")tone(520,0,.06,"sine",.08);else if(n==="ok"){tone(660,0,.12,"sine",.15);tone(880,.09,.16,"sine",.15);}}catch(e){}}
+function waveURI(color){const svg="<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'><path d='M0 4.5 Q3 1 6 4.5 T12 4.5' fill='none' stroke='"+color+"' stroke-width='1.7' stroke-linecap='round'/></svg>";return "url(\"data:image/svg+xml,"+encodeURIComponent(svg)+"\")";}
+function getVar(n){return getComputedStyle(document.body).getPropertyValue(n).trim();}
+function applyTheme(th){S.theme=th;document.body.dataset.theme=th;$$(".thchip").forEach(b=>b.classList.toggle("on",b.dataset.th===th));requestAnimationFrame(()=>{document.body.style.setProperty("--wave-def",waveURI(getVar("--c-def")||"#2d6a4f"));redrawInk();});persist();}
+function applyFont(v){S.font=v;content.style.setProperty("--sf",v+"px");$("#fontRange").value=v;$("#fontOut").textContent=v+" px";persist();}
+function applyWidth(v){S.width=v;$("#widthRange").value=v;$("#widthOut").textContent=v;persist();}
+function applyColor(c){S.color=c;$$(".csw").forEach(b=>b.classList.toggle("on",b.dataset.c===c));persist();}
+function applyGrid(on){S.grid=on;document.body.classList.toggle("grid-on",on);$("#tglGrid").checked=on;persist();}
+function applySound(){const b=$("#btnSound");b.textContent=S.sound?"🔊":"🔇";b.setAttribute("aria-pressed",S.sound);if(master)master.gain.value=S.sound?.45:0;persist();}
+function applyPhrase(on){S.showPhrase=on;document.body.classList.toggle("hide-phrase",!on);$("#tglPhrase").checked=on;$("#btnPhrase").textContent=on?"🔦 Оборот":"🙈 Оборот";}
+
+function buildTools(){
+  $("#toolGrid").innerHTML=TOOLS.map(t=>{
+    const ic=t.svg?("<span class='tico'><svg viewBox='0 0 24 24'>"+t.svg+"</svg></span>") : ("<span class='tico'><span class='dm dm-"+t.dm+"'></span></span>");
+    return "<button class='tool' data-tool='"+t.k+"' title='"+t.n+"'>"+ic+"<span class='tlab'>"+t.n+"</span></button>";
+  }).join("");
+}
+function buildColors(){$("#colorRow").innerHTML=COLORS.map(c=>"<button class='csw' data-c='"+c+"' style='background:"+c+"' title='Цвет пера'></button>").join("");}
+function setTool(k){
+  S.tool=k;$$(".tool").forEach(b=>b.classList.toggle("on",b.dataset.tool===k));
+  const draw=DRAWTOOLS.has(k), mark=MARKTOOLS.has(k);
+  ink.style.pointerEvents=draw?"auto":"none";
+  ink.style.cursor=draw?"crosshair":"default";
+  content.style.touchAction=k==="hand"?"auto":"none";
+  document.body.dataset.mark=mark?"1":"0";
+}
+function getFiltered(){
+  const q=normText(S.query);
+  return BANK.filter(it=>(S.filter==="all"||it.type===S.filter)&&(!q||normText(it.q+" "+it.p).includes(q))).map(it=>it.id);
+}
+function currentItems(){
+  if(S.mode!=="board")return [];
+  const n=S.pair?2:1;
+  return S.order.slice(S.pos,S.pos+n).map(i=>BANK[i]);
+}
+function keyFor(items){return "b"+items.map(i=>i.id).join("-");}
+function getMarks(it){if(!marksByItem[it.id])marksByItem[it.id]=it.tokens.map(()=>({r:null,t:false}));return marksByItem[it.id];}
+function sentenceBlock(it,interactive){
+  const block=document.createElement("div");block.className="sentence";block.dataset.id=it.id;
+  const meta=document.createElement("div");meta.className="meta";
+  meta.innerHTML="<span class='snum'>№ "+(it.id+1)+"</span><span class='typechip "+it.type+"'><i></i>"+TYPES[it.type].label+"</span>";
+  block.appendChild(meta);
+  const text=document.createElement("div");text.className="text";
+  it.tokens.forEach((w,i)=>{
+    const sp=document.createElement("span");sp.className="w";sp.dataset.i=i;sp.textContent=w;
+    if(it.range&&i>=it.range[0]&&i<=it.range[1])sp.classList.add("ph");
+    text.appendChild(sp);
+    if(i<it.tokens.length-1)text.appendChild(document.createTextNode(" "));
+  });
+  block.appendChild(text);
+  if(interactive)renderWordClasses(block,it);
+  return block;
+}
+function renderWordClasses(block,it){
+  const mk=getMarks(it);
+  block.querySelectorAll(".w").forEach(el=>{
+    const i=+el.dataset.i,m=mk[i];let c="w";
+    if(it.range&&i>=it.range[0]&&i<=it.range[1])c+=" ph";
+    if(m.r)c+=" r-"+m.r;
+    if(m.t){c+=" t-on";if(i===0||!mk[i-1].t)c+=" ts";if(i===mk.length-1||!mk[i+1].t)c+=" te";}
+    el.className=c;
+  });
+}
+function renderBoard(){
+  sentWrap.innerHTML="";
+  currentItems().forEach(it=>{getMarks(it);sentWrap.appendChild(sentenceBlock(it,true));});
+  updateHead();updateNav();resizeInk();
+}
+function renderList(){
+  listWrap.innerHTML="";
+  getFiltered().forEach(id=>{
+    const it=BANK[id];
+    const card=document.createElement("div");card.className="lc";
+    card.innerHTML="<div class='lc-head'><span class='typechip "+it.type+"'><i></i>"+TYPES[it.type].label+"</span><span class='lc-num'>№ "+(id+1)+"</span></div>";
+    card.appendChild(sentenceBlock(it,false));
+    const btn=document.createElement("button");btn.className="bbtn";btn.textContent="На доску";
+    btn.addEventListener("click",()=>{S.order=[id];S.pos=0;setMode("board");loadView();sfx("click");});
+    card.appendChild(btn);
+    listWrap.appendChild(card);
+  });
+}
+function updateHead(){
+  const items=currentItems();
+  if(!items.length){$("#bhNum").textContent="—";$("#bhType").style.display="none";return;}
+  $("#bhNum").textContent=items.length>1?("№ "+(items[0].id+1)+" и № "+(items[1].id+1)):("№ "+(items[0].id+1));
+  const bt=$("#bhType");bt.style.display="inline-flex";bt.style.borderColor=TYPES[items[0].type].color;
+  bt.innerHTML="<i style='background:"+TYPES[items[0].type].color+"'></i>"+TYPES[items[0].type].label;
+}
+function updateNav(){
+  if(S.mode==="board")$("#counter").textContent=(S.pos+1)+" / "+S.order.length;
+  else $("#counter").textContent=getFiltered().length+" лист.";
+  $("#btnUndo").disabled=history.length<2;$("#btnRedo").disabled=!future.length;
+}
+function snap(){const marks={};currentItems().forEach(it=>marks[it.id]=deep(getMarks(it)));return{strokes:strokes.slice(),marks};}
+function pushH(){history.push(snap());if(history.length>60)history.shift();future=[];updateNav();}
+function restore(s){strokes=s.strokes.slice();strokesByView[viewKey]=strokes;Object.keys(s.marks).forEach(id=>marksByItem[id]=deep(s.marks[id]));$$(".sentence").forEach(b=>{const it=BANK[+b.dataset.id];if(it)renderWordClasses(b,it);});redrawInk();updateNav();}
+function undo(){if(history.length>1){future.push(history.pop());restore(history[history.length-1]);sfx("click");}}
+function redo(){if(future.length){const s=future.pop();history.push(s);restore(s);sfx("click");}}
+function clearBoard(){strokes=[];strokesByView[viewKey]=strokes;currentItems().forEach(it=>marksByItem[it.id]=it.tokens.map(()=>({r:null,t:false})));$$(".sentence").forEach(b=>renderWordClasses(b,BANK[+b.dataset.id]));redrawInk();pushH();sfx("click");toast("Лист очищен");}
+function loadView(){
+  const items=currentItems();viewKey=keyFor(items);
+  if(!strokesByView[viewKey])strokesByView[viewKey]=[];
+  strokes=strokesByView[viewKey];history=[];future=[];
+  renderBoard();history=[snap()];updateNav();boardView.scrollTop=0;
+}
+function resizeInk(){
+  W=content.clientWidth;H=content.clientHeight;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  ink.width=Math.max(1,W*dpr);ink.height=Math.max(1,H*dpr);
+  ink.style.width=W+"px";ink.style.height=H+"px";
+  ictx.setTransform(dpr,0,0,dpr,0,0);redrawInk();
+}
+function strokeSettings(ctx,s){
+  ctx.lineCap="round";ctx.lineJoin="round";
+  if(s.tool==="eraser"){ctx.globalCompositeOperation="destination-out";ctx.globalAlpha=1;ctx.lineWidth=s.width*4;ctx.strokeStyle="#000";}
+  else if(s.tool==="marker"){ctx.globalCompositeOperation="source-over";ctx.globalAlpha=.30;ctx.lineWidth=s.width*3;ctx.strokeStyle=s.color;}
+  else{ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.lineWidth=s.width;ctx.strokeStyle=s.color;}
+}
+function drawStroke(ctx,s,w){
+  const pts=s.pts;if(!pts.length)return;strokeSettings(ctx,s);ctx.beginPath();ctx.moveTo(pts[0].x*w,pts[0].y);
+  if(pts.length<3){const last=pts[pts.length-1];ctx.lineTo(last.x*w+.01,last.y+.01);}
+  else{for(let i=1;i<pts.length-1;i++){const mx=(pts[i].x*w+pts[i+1].x*w)/2,my=(pts[i].y+pts[i+1].y)/2;ctx.quadraticCurveTo(pts[i].x*w,pts[i].y,mx,my);}const last=pts[pts.length-1];ctx.lineTo(last.x*w,last.y);}
+  ctx.stroke();ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+}
+function redrawInk(){ictx.clearRect(0,0,W,H);strokes.forEach(s=>drawStroke(ictx,s,W));if(live)drawStroke(ictx,live,W);}
+function ptOf(e){const r=content.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/Math.max(1,W),0,1),y:clamp(e.clientY-r.top,0,H)};}
+ink.addEventListener("pointerdown",e=>{if(S.mode!=="board"||!DRAWTOOLS.has(S.tool)||e.button!==0)return;ensureAudio();ink.setPointerCapture(e.pointerId);live={tool:S.tool,color:S.color,width:S.width,pts:[ptOf(e)]};redrawInk();e.preventDefault();});
+ink.addEventListener("pointermove",e=>{if(!live)return;const p=ptOf(e),q=live.pts[live.pts.length-1];if(Math.hypot(p.x*W-q.x*W,p.y-q.y)>1.2){live.pts.push(p);strokeSettings(ictx,live);ictx.beginPath();ictx.moveTo(q.x*W,q.y);ictx.lineTo(p.x*W,p.y);ictx.stroke();ictx.globalCompositeOperation="source-over";ictx.globalAlpha=1;}});
+function endStroke(){if(!live)return;strokes.push(live);strokesByView[viewKey]=strokes;live=null;redrawInk();pushH();}
+ink.addEventListener("pointerup",endStroke);ink.addEventListener("pointercancel",endStroke);
+function clearPv(){$$(".w.pv").forEach(el=>el.classList.remove("pv"));}
+function preview(){clearPv();const a=Math.min(drag.start,drag.cur),b=Math.max(drag.start,drag.cur);drag.block.querySelectorAll(".w").forEach(el=>{const i=+el.dataset.i;if(i>=a&&i<=b)el.classList.add("pv");});}
+sentWrap.addEventListener("pointerdown",e=>{
+  if(S.mode!=="board"||!MARKTOOLS.has(S.tool)||e.button!==0)return;
+  const w=e.target.closest(".w");if(!w)return;ensureAudio();
+  const block=w.closest(".sentence"),id=+block.dataset.id,it=BANK[id],i=+w.dataset.i,mk=getMarks(it);
+  const mode=S.tool==="turn"?(mk[i].t?"clear":"set"):(mk[i].r===S.tool?"clear":"set");
+  drag={block,id,start:i,cur:i,mode};sentWrap.setPointerCapture(e.pointerId);preview();e.preventDefault();
+});
+sentWrap.addEventListener("pointermove",e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY);const w=el&&el.closest?el.closest(".w"):null;if(w&&w.closest(".sentence")===drag.block){drag.cur=+w.dataset.i;preview();}});
+function commitDrag(){
+  if(!drag)return;const it=BANK[drag.id],mk=getMarks(it),a=Math.min(drag.start,drag.cur),b=Math.max(drag.start,drag.cur);
+  for(let i=a;i<=b;i++){if(S.tool==="turn")mk[i].t=drag.mode==="set";else mk[i].r=drag.mode==="set"?S.tool:null;}
+  const block=drag.block;drag=null;clearPv();renderWordClasses(block,it);pushH();sfx("mark");
+}
+sentWrap.addEventListener("pointerup",commitDrag);sentWrap.addEventListener("pointercancel",()=>{drag=null;clearPv();});
+function nav(dir){if(S.mode!=="lesson"&&S.mode!=="board")return;if(!S.order.length)return;const step=S.pair?2:1,len=S.order.length;S.pos=(S.pos+dir*step+len)%len;loadView();sfx("click");}
+function shuffleLesson(){S.order=shuffle(getFiltered());S.pos=0;loadView();sfx("click");toast("Листы перемешаны");}
+function setMode(m){
+  S.mode=m;document.body.dataset.mode=m;
+  $("#tabBoard").classList.toggle("on",m==="board");$("#tabList").classList.toggle("on",m==="list");
+  if(m==="board"){loadView();}else{renderList();updateNav();}
+}
+function openModal(m){m.classList.add("open");}
+function closeModal(m){m.classList.remove("open");}
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))closeModal(m);}));
+function roundRectPath(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wavyLine(ctx,x,y,w,amp,wl,color,th){ctx.strokeStyle=color;ctx.lineWidth=th;ctx.lineCap="round";ctx.beginPath();for(let px=0;px<=w;px+=2){const yy=y+Math.sin(px/wl*Math.PI*2)*amp;if(px===0)ctx.moveTo(x+px,yy);else ctx.lineTo(x+px,yy);}ctx.stroke();}
+function exportPNG(){
+  try{
+    const s=2,c=document.createElement("canvas");c.width=W*s;c.height=H*s;const x=c.getContext("2d");x.scale(s,s);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,getVar("--board"));g.addColorStop(1,getVar("--board2"));x.fillStyle=g;x.fillRect(0,0,W,H);
+    if(S.grid){x.strokeStyle=getVar("--grid");x.lineWidth=1;for(let y=52;y<H;y+=52){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}}
+    const base=content.getBoundingClientRect();
+    const rel=el=>{const r=el.getBoundingClientRect();return{l:r.left-base.left,t:r.top-base.top,w:r.width,h:r.height,b:r.bottom-base.top};};
+    const phBg=getVar("--ph-bg"),turnBg=getVar("--turn-bg"),accent=getVar("--accent"),turnC=getVar("--c-turn");
+    $$("#sentWrap .w").forEach(el=>{
+      const r=rel(el);
+      if(el.classList.contains("ph")&&S.showPhrase){x.fillStyle=phBg;roundRectPath(x,r.l,r.t,r.w,r.h-4,7);x.fill();x.fillStyle=accent;x.fillRect(r.l,r.b-max(3,parseFloat(getComputedStyle(el).fontSize)*.06),r.w,max(3,parseFloat(getComputedStyle(el).fontSize)*.06));}
+      if(el.classList.contains("t-on")){x.fillStyle=turnBg;roundRectPath(x,r.l,r.t,r.w,r.h-4,7);x.fill();x.fillStyle=turnC;if(el.classList.contains("ts"))x.fillRect(r.l,r.t,3,r.h-4);if(el.classList.contains("te"))x.fillRect(r.l+r.w-3,r.t,3,r.h-4);}
+    });
+    x.textBaseline="middle";
+    $$("#sentWrap .w").forEach(el=>{
+      const st=getComputedStyle(el),r=rel(el),fs=parseFloat(st.fontSize);
+      x.font=st.fontWeight+" "+st.fontSize+" "+st.fontFamily;x.fillStyle=st.color;
+      x.fillText(el.textContent,r.l+3+fs*.1,r.t+fs*1.34/2);
+      const th=Math.max(3,fs*.06),inner=r.w-6,x0=r.l+3;
+      const role=["subj","pred","def","obj","adv"].find(k=>el.classList.contains("r-"+k));
+      if(role){const col=getVar("--c-"+role);
+        if(role==="subj"){x.fillStyle=col;x.fillRect(x0,r.b-th,inner,th);}
+        else if(role==="pred"){x.fillStyle=col;const gap=Math.max(7,fs*.16);x.fillRect(x0,r.b-th,inner,th);x.fillRect(x0,r.b-gap-th,inner,th);}
+        else if(role==="def"){wavyLine(x,x0,r.b-th*1.4,inner,th*.9,fs*.42,col,Math.max(2,th*.6));}
+        else if(role==="obj"){x.fillStyle=col;const seg=fs*.24,gap=fs*.16;for(let px=0;px<inner;px+=seg+gap)x.fillRect(x0+px,r.b-th,Math.min(seg,inner-px),th);}
+        else{x.fillStyle=col;const a=fs*.3,b=fs*.14,d=fs*.08,e2=fs*.14,cyc=a+b+d+e2;for(let px=0;px<inner;px+=cyc){x.fillRect(x0+px,r.b-th,Math.min(a,inner-px),th);if(px+a+b<inner)x.fillRect(x0+px+a+b,r.b-th,Math.min(d,inner-px-a-b),th);}}
+      }
+    });
+    strokes.forEach(st=>drawStroke(x,st,W));
+    x.font="600 13px system-ui";x.fillStyle=getVar("--dim");x.fillText("Щедринский блок · XIX век",W-210,H-16);
+    const a=document.createElement("a");a.download="shchedrinskiy-blok.png";a.href=c.toDataURL("image/png");a.click();
+    toast("PNG сохранён");sfx("ok");
+  }catch(e){toast("PNG недоступен в этом браузере");}
+}
+function highlightHTML(it){
+  const q=esc(it.q), p=esc(it.p);
+  if(q.includes(p)) return q.replace(p,"<strong style='border-bottom:3px double #8b2e2a;'>"+p+"</strong>");
+  return q;
+}
+async function copyWord(){
+  const items=currentItems().length?currentItems():getFiltered().slice(0,4).map(i=>BANK[i]);
+  const html="<html><body style=\"font-family:Georgia,'Times New Roman',serif;font-size:16pt;line-height:1.5;color:#222\">"+
+    items.map(it=>"<p><b>"+TYPES[it.type].label+"</b><br>"+highlightHTML(it)+"</p>").join("")+
+    "</body></html>";
+  const plain=items.map(it=>TYPES[it.type].label+": "+it.q).join("\n\n");
+  try{
+    const bi=new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})});
+    await navigator.clipboard.write([bi]);toast("Скопировано для Word");sfx("ok");
+  }catch(e){
+    const ta=document.createElement("textarea");ta.value=plain;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("Скопирован текст. Для оформления используйте Печать.");}catch(_){toast("Не удалось скопировать");}
+    ta.remove();
+  }
+}
+$("#tabBoard").addEventListener("click",()=>{sfx("click");setMode("board");});
+$("#tabList").addEventListener("click",()=>{sfx("click");setMode("list");});
+$("#btnRules").addEventListener("click",()=>{sfx("click");openModal($("#rulesModal"));});
+$("#btnHelp").addEventListener("click",()=>{sfx("click");openModal($("#helpModal"));});
+$("#btnSound").addEventListener("click",()=>{S.sound=!S.sound;applySound();if(S.sound)sfx("click");toast(S.sound?"Звук включён":"Звук выключен");});
+$("#btnFull").addEventListener("click",()=>{sfx("click");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>toast("Полный экран недоступен"));});
+document.addEventListener("fullscreenchange",()=>{$("#btnFull").textContent=document.fullscreenElement?"🗗":"⛶";setTimeout(resizeInk,120);});
+$("#btnPrev").addEventListener("click",()=>nav(-1));$("#btnNext").addEventListener("click",()=>nav(1));
+$("#btnShuffle").addEventListener("click",shuffleLesson);
+$("#btnPhrase").addEventListener("click",()=>{applyPhrase(!S.showPhrase);sfx("click");});
+$("#btnPng").addEventListener("click",exportPNG);$("#btnPrint").addEventListener("click",()=>window.print());$("#btnWord").addEventListener("click",copyWord);
+$("#btnUndo").addEventListener("click",undo);$("#btnRedo").addEventListener("click",redo);$("#btnClear").addEventListener("click",clearBoard);
+$("#btnResetView").addEventListener("click",()=>{applyTheme("parchment");applyFont(64);applyWidth(5);applyColor("#8b2e2a");applyGrid(false);applyPhrase(true);toast("Оформление сброшено");sfx("click");});
+$("#toolGrid").addEventListener("click",e=>{const b=e.target.closest(".tool");if(!b)return;setTool(b.dataset.tool);sfx("click");});
+$("#colorRow").addEventListener("click",e=>{const b=e.target.closest(".csw");if(!b)return;applyColor(b.dataset.c);sfx("click");});
+$("#themeRow").addEventListener("click",e=>{const b=e.target.closest(".thchip");if(!b)return;applyTheme(b.dataset.th);sfx("click");});
+$("#fontRange").addEventListener("input",e=>applyFont(+e.target.value));
+$("#widthRange").addEventListener("input",e=>applyWidth(+e.target.value));
+$("#tglGrid").addEventListener("change",e=>applyGrid(e.target.checked));
+$("#tglPair").addEventListener("change",e=>{S.pair=e.target.checked;if(S.pos>=S.order.length)S.pos=0;loadView();sfx("click");toast(S.pair?"На доске два листа":"Один лист");});
+$("#tglPhrase").addEventListener("change",e=>applyPhrase(e.target.checked));
+$("#filterSel").addEventListener("change",e=>{S.filter=e.target.value;S.order=getFiltered();S.pos=0;if(S.mode==="board")loadView();else renderList();updateNav();sfx("click");});
+$("#searchInp").addEventListener("input",e=>{S.query=e.target.value;S.order=getFiltered();S.pos=0;if(S.mode==="board")loadView();else renderList();updateNav();});
+$("#btnAll").addEventListener("click",()=>{S.filter="all";S.query="";$("#filterSel").value="all";$("#searchInp").value="";S.order=BANK.map(b=>b.id);S.pos=0;if(S.mode==="board")loadView();else renderList();updateNav();sfx("click");});
+$("#btnToList").addEventListener("click",()=>{setMode("list");sfx("click");});
+document.addEventListener("pointerdown",function unlock(){ensureAudio();document.removeEventListener("pointerdown",unlock);});
+document.addEventListener("keydown",e=>{
+  const openM=$(".modal.open");
+  if(e.key==="Escape"&&openM){closeModal(openM);return;}
+  if(openM)return;
+  if(e.target.closest("input,textarea,select"))return;
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo();return;}
+  if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo();return;}
+  const toolKeys={"1":"pencil","2":"marker","3":"eraser","4":"hand","5":"subj","6":"pred","7":"def","8":"obj","9":"adv","0":"turn"};
+  if(toolKeys[e.key]){setTool(toolKeys[e.key]);sfx("click");return;}
+  if(e.key==="ArrowLeft"){e.preventDefault();nav(-1);}
+  else if(e.key==="ArrowRight"){e.preventDefault();nav(1);}
+  else if(k==="p"||k==="з"){applyPhrase(!S.showPhrase);sfx("click");}
+  else if(k==="f"||k==="а")$("#btnFull").click();
+  else if(k==="m"||k==="ь")$("#btnSound").click();
+});
+window.addEventListener("resize",resizeInk);
+if(typeof ResizeObserver!=="undefined"){let roPending=false;new ResizeObserver(()=>{if(roPending)return;roPending=true;requestAnimationFrame(()=>{roPending=false;resizeInk();});}).observe(content);}
+loadPersist();
+buildTools();buildColors();
+applyTheme(S.theme);
+document.body.style.setProperty("--wave-def",waveURI(getVar("--c-def")||"#2d6a4f"));
+applyFont(window.innerWidth<700?clamp(Math.round(window.innerWidth/11),32,48):S.font);
+applyWidth(S.width);applyColor(S.color);applyGrid(S.grid);applySound();applyPhrase(true);
+setTool("subj");
+S.order=getFiltered();S.pos=0;
+setMode("board");
+setTimeout(()=>toast("Выберите инструмент и проведите по словам. Карандашом можно писать поверх щед­ринского текста."),700);
+</script>
+</body>
+</html>
