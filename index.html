@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Сообщество «Страница» — интерактивные работы по литературе и русскому языку</title>
-<meta name="description" content="Независимая страница сообщества «Страница»: интерактивные работы по литературе и русскому языку. А. С. Пушкин «Дубровский» (6 класс), И. С. Тургенев «Бирюк» (7 класс), орфоэпический минимум / сорбонки и контрольная по ударениям (ЕГЭ), два тренажёра задания 6 ЕГЭ — лексические нормы (9–11 класс). Одна попытка, автопроверка, оценка по нормам Минпросвещения.">
+<meta name="description" content="Независимая страница сообщества «Страница»: интерактивные работы по литературе и русскому языку. А. С. Пушкин «Дубровский» (6 класс), И. С. Тургенев «Бирюк» (7 класс), орфоэпический минимум / сорбонки и контрольная по ударениям (ЕГЭ), два тренажёра задания 6 ЕГЭ — лексические нормы (9–11 класс), задание 8 ЕГЭ на доске и щедринский блок оборотов. Одна попытка, автопроверка, оценка по нормам Минпросвещения.">
 <meta property="og:title" content="Сообщество «Страница» — интерактивные работы по литературе и русскому языку">
-<meta property="og:description" content="«Дубровский» (6 класс), «Бирюк» (7 класс), орфоэпия: сорбонки и контрольная по ударениям, задание 6 ЕГЭ: лексические нормы — два тренажёра. Работы с автопроверкой и разбором после финиша.">
+<meta property="og:description" content="«Дубровский» (6 класс), «Бирюк» (7 класс), орфоэпия, задание 6 и задание 8 ЕГЭ, щедринский блок оборотов, дальские игры. Работы с автопроверкой и разбором после финиша.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <style>
 :root{--bg0:#0b1810;--bg1:#12251a;--panel:#16281c;--line:#2e4a33;--line-gold:rgba(216,180,90,.35);
 --gold:#d8b45a;--gold-b:#f0cf7a;--gold-d:#a08339;--ink:#e9e4d6;--ink-mut:#b9c4b4;--ink-dim:#8fa08c;
+--cat-rus:#8fbfa8;--cat-lit:#d8b45a;--cat-lex:#c79a6a;--cat-art:#b79ad0;
 --serif:"Playfair Display",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:var(--serif);line-height:1.6;
 background:radial-gradient(1100px 650px at 70% -10%,#1d3a26 0%,transparent 60%),
@@ -34,7 +35,15 @@ box-shadow:0 16px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;transit
 animation:rise .65s cubic-bezier(.2,.7,.25,1) backwards}
 .work:hover{transform:translateY(-6px);border-color:var(--line-gold);box-shadow:0 22px 48px rgba(0,0,0,.42),0 6px 28px rgba(216,180,90,.14)}
 .work::after{content:attr(data-roman);position:absolute;top:-16px;right:10px;font-size:110px;color:rgba(216,180,90,.07);font-weight:700;line-height:1}
-.cls{align-self:flex-start;border:1px solid var(--gold-d);color:var(--gold);padding:3px 11px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:14px}
+.cls{align-self:flex-start;border:1px solid var(--gold-d);color:var(--gold);padding:3px 11px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:8px}
+.catb{align-self:flex-start;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
+font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:2px;transform:rotate(1.2deg);
+margin-bottom:14px;border:1px solid currentColor}
+.catb.rus{color:var(--cat-rus);background:rgba(143,191,168,.10)}
+.catb.lit{color:var(--cat-lit);background:rgba(216,180,90,.10)}
+.catb.lex{color:var(--cat-lex);background:rgba(199,154,106,.10)}
+.catb.art{color:var(--cat-art);background:rgba(183,154,208,.10)}
+.catb.also{transform:rotate(-1.4deg);opacity:.85;font-size:9px;letter-spacing:.1em;padding:2px 8px}
 .work h2{margin:0 0 8px;font-size:26px;color:var(--ink);line-height:1.2}
 .work .theme{color:var(--ink-mut);font-size:15px;font-style:italic;margin:0 0 16px;flex:1}
 .meta{list-style:none;margin:0 0 20px;padding:0;font-size:13.5px;color:var(--ink-dim)}
@@ -44,7 +53,9 @@ animation:rise .65s cubic-bezier(.2,.7,.25,1) backwards}
 color:#241a06;font-weight:700;font-size:16px;padding:13px 18px;box-shadow:0 8px 24px rgba(216,180,90,.25);transition:transform .12s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible{outline:2px solid var(--gold-b);outline-offset:3px}
-.soon{border:1px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--ink-dim);font-style:italic;padding:40px 26px}
+.soon{border:1px dashed var(--line);background:transparent;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--ink-dim);font-style:italic;padding:40px 26px;cursor:pointer}
+.soon:hover{border-color:var(--line-gold);color:var(--gold-b)}
+.soon b{display:block;font-style:normal;font-size:22px;color:var(--gold);margin-bottom:8px;font-family:var(--serif)}
 .how{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:46px 0 0}
 .how span{border:1px solid var(--line);padding:9px 16px;font-size:13.5px;color:var(--ink-mut);background:rgba(12,24,16,.5)}
 footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--ink-dim);font-size:13.5px}
@@ -72,6 +83,79 @@ footer{animation:fadeIn .9s ease .94s backwards}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== поиск (ваш) ===== */
+.search-wrap{margin:0 0 18px;text-align:center}
+.search-input{width:100%;max-width:520px;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(12,24,16,.6);color:var(--ink);font-family:var(--serif);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-input::placeholder{color:var(--ink-dim);font-style:italic}
+.search-input:focus{border-color:var(--line-gold);box-shadow:0 0 0 3px rgba(216,180,90,.12)}
+.search-count{margin:12px 0 0;font-size:13.5px;color:var(--ink-mut);font-style:italic;min-height:1.2em}
+.work.is-hidden{display:none}
+@media (max-width:620px){.search-input{font-size:15px}}
+
+/* ===== фильтр по колонкам ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.fchip{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:12.5px;
+letter-spacing:.04em;border:1px solid var(--line);background:rgba(12,24,16,.5);color:var(--ink-mut);
+padding:8px 15px;border-radius:999px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.fchip i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.fchip:hover{border-color:var(--line-gold);color:var(--ink)}
+.fchip.on{color:#241a06;background:linear-gradient(180deg,var(--gold-b),var(--gold));border-color:transparent;box-shadow:0 6px 18px rgba(216,180,90,.22)}
+.fchip .n{font-size:11px;opacity:.75}
+.fchip.rus i{color:var(--cat-rus)} .fchip.lit i{color:var(--cat-lit)}
+.fchip.lex i{color:var(--cat-lex)} .fchip.art i{color:var(--cat-art)}
+.fchip.rus.on i,.fchip.lit.on i,.fchip.lex.on i,.fchip.art.on i{background:#241a06}
+
+/* ===== сторож раскладки ===== */
+.guard{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13.5px;line-height:1.55;
+border-radius:3px;padding:12px 16px;margin:0 0 26px;display:flex;gap:10px;align-items:flex-start;border:1px solid}
+.guard.ok{color:var(--cat-rus);border-color:rgba(143,191,168,.4);background:rgba(143,191,168,.07)}
+.guard.warn{color:#e6a3a3;border-color:rgba(200,90,90,.45);background:rgba(200,90,90,.08)}
+.guard .ic{font-size:16px;line-height:1.3;flex:none}
+.guard b{color:var(--ink)}
+.guard .orphans{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.guard .ochip{font-weight:700;font-size:12px;font-family:ui-monospace,Consolas,monospace;border:1px solid currentColor;
+border-radius:2px;padding:3px 9px;cursor:pointer;background:rgba(0,0,0,.2)}
+.guard .ochip:hover{background:rgba(255,255,255,.1)}
+
+/* ===== панель управления ===== */
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 0 22px}
+.tbtn{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:13px;
+border:1px solid var(--line);background:rgba(12,24,16,.55);color:var(--ink-mut);padding:9px 16px;border-radius:999px;
+cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.tbtn:hover{border-color:var(--line-gold);color:var(--gold-b);transform:translateY(-1px)}
+.tbtn.pr{background:linear-gradient(180deg,var(--gold-b),var(--gold));color:#241a06;border-color:transparent;box-shadow:0 6px 18px rgba(216,180,90,.22)}
+.tbtn.pr:hover{color:#241a06;filter:brightness(1.05)}
+
+/* ===== форма добавления ===== */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,14,9,.72);backdrop-filter:blur(5px)}
+.modal.open{display:flex}
+.mcard{position:relative;width:min(720px,100%);max-height:88vh;overflow-y:auto;background:var(--panel);
+border:1px solid var(--line);padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:rise .3s both}
+.mcard h2{font-size:24px;color:var(--gold);margin:0 0 4px;padding-right:40px}
+.mcard .lead{font-style:italic;color:var(--ink-mut);font-size:14px;margin:0 0 18px}
+.mclose{position:absolute;top:14px;right:14px;width:32px;height:32px;border:1px solid var(--line);background:rgba(12,24,16,.6);
+color:var(--ink-mut);font-size:15px;cursor:pointer;border-radius:2px}
+.mclose:hover{color:var(--gold-b);border-color:var(--line-gold)}
+.frow{display:grid;gap:5px;margin-bottom:13px}
+.frow.two{grid-template-columns:1fr 1fr;gap:12px}
+.frow label{font-family:system-ui,Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.frow input,.frow select,.frow textarea{width:100%;border:1px solid var(--line);background:rgba(12,24,16,.6);color:var(--ink);
+font-family:var(--serif);font-size:15px;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.frow textarea{min-height:74px;resize:vertical;line-height:1.5}
+.frow input:focus,.frow select:focus,.frow textarea:focus{border-color:var(--line-gold);box-shadow:0 0 0 3px rgba(216,180,90,.12)}
+.frow select{font-family:system-ui,Arial,sans-serif;font-size:14px;cursor:pointer}
+.fhint{font-family:system-ui,Arial,sans-serif;font-size:12px;color:var(--ink-dim);line-height:1.45}
+.out{background:rgba(12,24,16,.75);border:1px solid var(--line);padding:13px 15px;font-family:ui-monospace,Consolas,monospace;
+font-size:12px;line-height:1.6;color:var(--cat-rus);white-space:pre-wrap;word-break:break-all;margin-top:4px;max-height:230px;overflow:auto}
+.mrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.mnote{font-family:system-ui,Arial,sans-serif;font-size:12.5px;color:var(--ink-dim);line-height:1.5;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.mnote b{color:var(--gold-b)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:300;background:var(--panel);
+border:1px solid var(--line-gold);color:var(--ink);font-family:system-ui,Arial,sans-serif;font-size:13.5px;font-weight:600;
+padding:12px 18px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;max-width:min(640px,92vw);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:620px){.frow.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -83,45 +167,22 @@ footer{animation:fadeIn .9s ease .94s backwards}
     <p class="sub">Независимая страница наших интерактивных работ: читай текст, выполняй задания, получай разбор и оценку по нормам Минпросвещения.</p>
   </header>
 
- <style>
-.search-wrap{margin:0 0 26px;text-align:center}
-.search-input{width:100%;max-width:520px;padding:13px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(12,24,16,.6);color:var(--ink);font-family:var(--serif);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
-.search-input::placeholder{color:var(--ink-dim);font-style:italic}
-.search-input:focus{border-color:var(--line-gold);box-shadow:0 0 0 3px rgba(216,180,90,.12)}
-.search-count{margin:12px 0 0;font-size:13.5px;color:var(--ink-mut);font-style:italic;min-height:1.2em}
-.work.is-hidden{display:none}
-@media (max-width:620px){.search-input{font-size:15px}}
-</style>
-<div class="search-wrap">
-  <input type="search" id="searchBox" class="search-input" placeholder="Поиск по витрине: автор, класс, задание…" autocomplete="off" aria-label="Поиск по витрине">
-  <p class="search-count" id="searchCount"></p>
-</div>
-<script>
-document.addEventListener("DOMContentLoaded",function(){
-  var box=document.getElementById("searchBox");
-  var count=document.getElementById("searchCount");
-  var works=Array.prototype.slice.call(document.querySelectorAll(".work:not(.soon)"));
-  function norm(s){return (s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim();}
-  function render(){
-    var q=norm(box.value);
-    var shown=0;
-    works.forEach(function(w){
-      if(!q){w.classList.remove("is-hidden");shown++;return;}
-      var hit=norm(w.textContent).indexOf(q)>=0;
-      w.classList.toggle("is-hidden",!hit);
-      if(hit)shown++;
-    });
-    if(!q){count.textContent="Всего работ: "+works.length+" · ищите по автору, классу или заданию";}
-    else if(shown===0){count.textContent="Ничего не найдено · попробуйте другое слово";}
-    else{count.textContent="Найдено: "+shown+" из "+works.length;}
-  }
-  box.addEventListener("input",render);
-  render();
-});
-</script>
+  <div class="search-wrap">
+    <input type="search" id="searchBox" class="search-input" placeholder="Поиск по витрине: автор, класс, задание…" autocomplete="off" aria-label="Поиск по витрине">
+    <p class="search-count" id="searchCount"></p>
+  </div>
 
-  <div class="grid">
-    <article class="work" data-roman="I">
+  <div class="filters" id="filters"></div>
+
+  <div class="tools">
+    <button class="tbtn pr" id="btnAdd">＋ Добавить материал</button>
+    <button class="tbtn" id="btnScan">🔍 Проверить папку</button>
+  </div>
+
+  <div class="guard ok" id="guard"><span class="ic">✓</span><span id="guardTxt"></span></div>
+
+  <div class="grid" id="grid">
+    <article class="work" data-roman="I" data-cat="lit">
       <span class="cls">6 класс</span>
       <h2>А. С. Пушкин<br>«Дубровский»</h2>
       <p class="theme">Смысл финала романа: трагедия невозможного счастья и нравственный выбор героя.</p>
@@ -133,7 +194,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="dubrovsky-final-6class.html">Открыть работу →</a>
     </article>
 
-    <article class="work" data-roman="II">
+    <article class="work" data-roman="II" data-cat="lit">
       <span class="cls">7 класс</span>
       <h2>И. С. Тургенев<br>«Бирюк»</h2>
       <p class="theme">Лесник, отпустивший вора: одиночество, долг и пробуждение совести.</p>
@@ -145,7 +206,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="biryuk-7class.html">Открыть работу →</a>
     </article>
 
-    <article class="work" data-roman="III">
+    <article class="work" data-roman="III" data-cat="rus">
       <span class="cls">8–11 класс</span>
       <h2>Русский язык<br>Орфоэпический минимум</h2>
       <p class="theme">Сорбонки: ударения и трудные произношения. Тренажёр к заданию 4 ЕГЭ-2027.</p>
@@ -157,7 +218,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="EGE_2027_Zadanie_4_Sorbonki.html">Открыть работу →</a>
     </article>
 
-    <article class="work" data-roman="IV">
+    <article class="work" data-roman="IV" data-cat="rus">
       <span class="cls">8–11 класс</span>
       <h2>Русский язык<br>Контрольная: ударения</h2>
       <p class="theme">Орфоэпический минимум на проверку. Задание 4 ЕГЭ: расставь ударения верно.</p>
@@ -169,7 +230,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="Контрольная_Задание_4_ЕГЭ_Ударения.html">Открыть работу →</a>
     </article>
 
-    <article class="work" data-roman="V">
+    <article class="work" data-roman="V" data-cat="rus">
       <span class="cls">9–11 класс</span>
       <h2>Русский язык<br>Задание 6 ЕГЭ · колоды</h2>
       <p class="theme">Лексические нормы: кликни слово с ошибкой, при замене впиши верное, переверни карточку — пояснение.</p>
@@ -181,7 +242,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="zadanie6-ege.html">Открыть работу →</a>
     </article>
 
-    <article class="work" data-roman="VI">
+    <article class="work" data-roman="VI" data-cat="rus">
       <span class="cls">9–11 класс</span>
       <h2>Русский язык<br>Задание 6 ЕГЭ · второй набор</h2>
       <p class="theme">Лексические нормы: ещё один тренажёр к заданию 6 ЕГЭ — другой набор предложений.</p>
@@ -193,7 +254,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="egoraevazadanie6-ege.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="VII">
+    <article class="work" data-roman="VII" data-cat="lit">
       <span class="cls">7 класс</span>
       <h2>Н. В. Гоголь<br>«Тарас Бульба»</h2>
       <p class="theme">Товарищество, долг и нравственный выбор героев повести.</p>
@@ -205,7 +266,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="taras7.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="VIII">
+    <article class="work" data-roman="VIII" data-cat="rus">
       <span class="cls">8–9 класс</span>
       <h2>Русский язык<br>Задание 9 ОГЭ</h2>
       <p class="theme">Словосочетание</p>
@@ -217,7 +278,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="slovosotetanie.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="IX">
+    <article class="work" data-roman="IX" data-cat="lit">
       <span class="cls">5 класс</span>
       <h2>И. С. Тургенев<br>«Муму»</h2>
       <p class="theme">История создания и прототипы героев.</p>
@@ -229,7 +290,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="mymy.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="X">
+    <article class="work" data-roman="X" data-cat="lex">
       <span class="cls">[5-11 КЛАССЫ]</span>
       <h2>В. И. Даль<br>«Восстанови пословицу»</h2>
       <p class="theme">30 130 пословиц Даля: верни пропущенное слово — и проверь, чья память точнее, твоя или словарная.</p>
@@ -241,7 +302,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="viktorina.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XI">
+    <article class="work" data-roman="XI" data-cat="lex">
       <span class="cls">[КЛАСС 5-9]</span>
       <h2>В. И. Даль<br>«Сорбонки»</h2>
       <p class="theme">Тридцать слов, которые Даль записал, а мы забыли: угадай значение — и переверни карточку, чтобы услышать старину.</p>
@@ -253,7 +314,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="sorboki.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XII">
+    <article class="work" data-roman="XII" data-cat="lit">
       <span class="cls">8 класс</span>
       <h2>М. Ю. Лермонтов<br>«Мцыри»</h2>
       <p class="theme">Романтическая поэма: три дня вольности стоят целой жизни в неволе — трагедия пленника и тоска по свободе.</p>
@@ -265,7 +326,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="Mtsyri_worksheet_8klass.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XIII">
+    <article class="work" data-roman="XIII" data-cat="rus">
       <span class="cls">9–11 класс</span>
       <h2>Русский язык<br>ЕГЭ · Задание 7 · 10 заданий</h2>
       <p class="theme">Грамматические нормы: исправь ошибку и запиши слово правильно.</p>
@@ -277,7 +338,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="ege_task7_5_variants.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XIV">
+    <article class="work" data-roman="XIV" data-cat="lit">
       <span class="cls">6 класс</span>
       <h2>М. Ю. Лермонтов<br>«Утёс» и «Листок»</h2>
       <p class="theme">История создания, тематика и средства выразительности двух стихотворений: теория и практика.</p>
@@ -289,7 +350,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="lit_6_lermontov_utes_listok.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XV">
+    <article class="work" data-roman="XV" data-cat="rus">
       <span class="cls">10–11 класс</span>
       <h2>Русский язык<br>Колесо удачи · Задание 7 ЕГЭ</h2>
       <p class="theme">Грамматические нормы: крути рулетку — в каждом ряду пять форм, найди ошибочную. Разминка из четырёх испытаний.</p>
@@ -301,7 +362,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="koleso7-ege.html">Открыть колесо →</a>
     </article>
 
-       <article class="work" data-roman="XVI">
+    <article class="work" data-roman="XVI" data-cat="rus">
       <span class="cls">10–11 класс</span>
       <h2>Русский язык<br>Колесо удачи · Задание 7 ЕГЭ</h2>
       <p class="theme">Грамматические нормы: крути рулетку — в каждом ряду пять форм, найди ошибочную. Разминка из восьми испытаний.</p>
@@ -313,7 +374,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="koleso77-ege.html">Открыть колесо →</a>
     </article>
 
-       <article class="work" data-roman="XVII">
+    <article class="work" data-roman="XVII" data-cat="lex">
       <span class="cls">все классы</span>
       <h2>В. И. Даль<br>«Десять свершений»</h2>
       <p class="theme">Викторина к 225-летию лексикографа: от моряка до собирателя слова — десять свершений, двадцать вопросов.</p>
@@ -325,7 +386,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="decem-gesta-dalii.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XVIII">
+    <article class="work" data-roman="XVIII" data-cat="lit">
       <span class="cls">[КЛАСС?]</span>
       <h2>Тэффи<br>«Мой первый Пушкин»</h2>
       <p class="theme">Шестилетняя девочка, золотое слово «Пушкин» на конфетной коробке и стихи, которые меняют человека навсегда.</p>
@@ -337,7 +398,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="pushkin7.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XIX">
+    <article class="work" data-roman="XIX" data-cat="rus">
       <span class="cls">7–9 класс</span>
       <h2>Русский язык<br>Задание 7 ОГЭ · Раскраска</h2>
       <p class="theme">Четыре картины-сезона на гласные: «Осенний сад» (А), «Зимняя сказка» (О), «Весенний городок» (И), «Летний вечер» (Е).</p>
@@ -349,7 +410,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="raskraska.html">Открыть раскраску →</a>
     </article>
 
-       <article class="work" data-roman="XX">
+    <article class="work" data-roman="XX" data-cat="lit">
       <span class="cls">7 класс</span>
       <h2>М. М. Зощенко<br>«История болезни»</h2>
       <p class="theme">Олимпиадная работа 1936 года: человек, который предпочитает хворать дома, но попадает в больницу, где у трупов приёмные часы. Читаем медленно и слушаем, как казённый язык выдаёт героя.</p>
@@ -361,7 +422,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="zoshchenko-istoriya-bolezni-razbor-7kl.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XXI">
+    <article class="work" data-roman="XXI" data-cat="lit">
       <span class="cls">8 класс</span>
       <h2>Н. В. Гоголь<br>«Шинель»</h2>
       <p class="theme">Тема, идея и особенности конфликта: интерактивный рабочий лист по повести Н. В. Гоголя.</p>
@@ -373,7 +434,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="shinel_8_list_v3.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XXII">
+    <article class="work" data-roman="XXII" data-cat="rus">
       <span class="cls">10–11 класс</span>
       <h2>Русский язык<br>Задание 8 ЕГЭ · Мозаика</h2>
       <p class="theme">«Мозаика грамматических ошибок»: определи тип ошибки — и правильный ответ заполнит свою ячейку.</p>
@@ -385,7 +446,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="zadanie8.html">Открыть работу →</a>
     </article>
 
-       <article class="work" data-roman="XXIII">
+    <article class="work" data-roman="XXIII" data-cat="rus">
       <span class="cls">7-11</span>
       <h2>Русский язык<br>«Новогодняя раскраска · причастия»</h2>
       <p class="theme">Краска — награда за верную форму причастия: ночная сцена из 18 участков, где правильный ответ открывает цвет, а ошибочный ждёт выбора и правила.</p>
@@ -397,7 +458,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="raskraska-prichastiya.html">Открыть раскраску →</a>
     </article>
 
-       <article class="work" data-roman="XXIV">
+    <article class="work" data-roman="XXIV" data-cat="art">
       <span class="cls">9–11 класс</span>
       <h2>Мастерская путёвок<br>«Счастливая путёвка в 2027 год»</h2>
       <p class="theme">Новогодний билет для учеников: пожелание, корешок с номером и лента-девиз. Меняйте оформление — лист пересобирается сразу.</p>
@@ -409,7 +470,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <a class="btn" href="putyovka-2027.html">Открыть мастерскую →</a>
     </article>
 
-       <article class="work" data-roman="XXV">
+    <article class="work" data-roman="XXV" data-cat="rus">
       <span class="cls">9–10 класс</span>
       <h2>Русский язык<br>«ССП-РИНГ» · игра на доску</h2>
       <p class="theme">Сложносочинённое предложение как игра-контрольная: 66 предложений, три раунда, разбор после каждого ответа. Крупно, видно с последней парты.</p>
@@ -422,9 +483,35 @@ document.addEventListener("DOMContentLoaded",function(){
       </ul>
       <a class="btn" href="ssp-ring.html">Открыть игру →</a>
     </article>
-   
-    <article class="work soon">
-      <p>Свободный слот:<br>следующая работа появится здесь.<br>(«Капитанская дочка»? «Муму»? Решать вам.)</p>
+
+    <article class="work" data-roman="XXVI" data-cat="rus">
+      <span class="cls">9–11 класс</span>
+      <h2>Русский язык<br>Задание 8 ЕГЭ · «Мелом по оборотам»</h2>
+      <p class="theme">Причастные и деепричастные обороты: доска для разбора и игра по рядам. Подчёркиваете члены предложения, исправляете карандашом прямо по тексту.</p>
+      <ul class="meta">
+        <li>26 предложений · три типа ловушек · пары-двойники «ошибочное ↔ верное»</li>
+        <li>Инструменты: подлежащее, сказуемое, определение, дополнение, обстоятельство, рамка оборота</li>
+        <li>Игра: +1 за тип ошибки, +2 за исправление · слово учителя решающее</li>
+        <li>PNG с пометками · темы «Доска / Ночь / Бумага» · работает без интернета</li>
+      </ul>
+      <a class="btn" href="melom-po-oborotam.html">Открыть доску →</a>
+    </article>
+
+    <article class="work" data-roman="XXVII" data-cat="rus" data-also="lit">
+      <span class="cls">9–11 класс</span>
+      <h2>М. Е. Салтыков-Щедрин<br>«История одного города» · обороты</h2>
+      <p class="theme">Тридцать причастных и тридцать деепричастных оборотов прямо из летописи Глупова: пергамент, архаические формы на -вши, разбор у доски.</p>
+      <ul class="meta">
+        <li>60 оборотов · фильтр по виду · поиск по слову из текста</li>
+        <li>Подсветка оборота, ручное подчёркивание, карандаш поверх щедринской строки</li>
+        <li>Печать А4 / PDF · PNG · блок для Word</li>
+        <li>Грамматика на литературном материале: главный предмет — русский язык</li>
+      </ul>
+      <a class="btn" href="shchedrinskiy-blok-19-veka.html">Открыть блок →</a>
+    </article>
+
+    <article class="work soon" id="addSlot" tabindex="0" role="button" aria-label="Добавить материал">
+      <p><b>＋</b>Свободный слот:<br>нажмите, чтобы собрать карточку.<br>Файл появится здесь после вставки.</p>
     </article>
   </div>
 
@@ -440,17 +527,329 @@ document.addEventListener("DOMContentLoaded",function(){
     <div>Интерактивные работы по литературе и русскому языку · публикуются независимо от платформ</div>
   </footer>
 </div>
+
+<!-- ===== ФОРМА ДОБАВЛЕНИЯ ===== -->
+<div class="modal" id="addModal">
+  <div class="mcard">
+    <button class="mclose" id="mClose" aria-label="Закрыть">✕</button>
+    <h2>Новая карточка</h2>
+    <p class="lead">Заполните поля — внизу появится готовый блок <code>&lt;article&gt;</code> в разметке витрины. Вставьте его перед слотом «Свободный слот».</p>
+
+    <div class="frow two">
+      <div>
+        <label for="fCls">Классы (бирка сверху)</label>
+        <input id="fCls" maxlength="24" placeholder="9–11 класс">
+      </div>
+      <div>
+        <label for="fCat">Колонка — главный предмет</label>
+        <select id="fCat">
+          <option value="rus">Русский язык</option>
+          <option value="lit">Литература</option>
+          <option value="lex">Лексика и словарь</option>
+          <option value="art">Мастерские и визуал</option>
+        </select>
+      </div>
+    </div>
+    <p class="fhint" style="margin:-6px 0 13px">Колонка объявляется здесь и никогда не угадывается по тексту. Грамматика по литературному произведению — «Русский язык» плюс вторая бирка ниже.</p>
+
+    <div class="frow two">
+      <div>
+        <label for="fAlso">Вторая бирка (гибрид)</label>
+        <select id="fAlso">
+          <option value="">нет</option>
+          <option value="lit">+ Литература</option>
+          <option value="rus">+ Русский язык</option>
+          <option value="lex">+ Лексика и словарь</option>
+        </select>
+      </div>
+      <div>
+        <label for="fHref">Имя файла рядом с витриной</label>
+        <input id="fHref" maxlength="80" placeholder="melom-po-oborotam.html">
+      </div>
+    </div>
+
+    <div class="frow">
+      <label for="fH2">Заголовок (символ | разобьёт на две строки)</label>
+      <input id="fH2" maxlength="120" placeholder="Русский язык|Задание 8 ЕГЭ · «Мелом по оборотам»">
+    </div>
+
+    <div class="frow">
+      <label for="fTheme">Тема — одна фраза курсивом</label>
+      <textarea id="fTheme" maxlength="260" placeholder="Причастные и деепричастные обороты: доска для разбора и игра по рядам."></textarea>
+    </div>
+
+    <div class="frow">
+      <label for="fMeta">Строки списка (одна строка = один пункт)</label>
+      <textarea id="fMeta" maxlength="600" placeholder="26 предложений · три типа ловушек&#10;Инструменты подчёркивания и рамка оборота&#10;Игра по рядам · PNG с пометками"></textarea>
+    </div>
+
+    <div class="frow">
+      <label for="fBtn">Текст кнопки</label>
+      <input id="fBtn" maxlength="30" value="Открыть работу →">
+    </div>
+
+    <div class="frow">
+      <label>Готовый блок для вставки</label>
+      <div class="out" id="fOut">Заполните заголовок — блок появится здесь.</div>
+    </div>
+
+    <div class="mrow">
+      <button class="tbtn pr" id="btnCopyBlock">Скопировать блок</button>
+      <button class="tbtn" id="btnPreviewCard">Показать карточку здесь</button>
+      <button class="tbtn" id="btnClearForm">Очистить</button>
+    </div>
+
+    <div class="mnote">
+      <b>Порядок действий:</b> скопировать блок → открыть <code>index.html</code> в Блокноте → вставить перед слотом «Свободный слот» → сохранить (UTF-8) → выложить. Римский номер подставляется сам, сторож сверху проверит колонку. Кнопка «Показать карточку здесь» рисует пробную карточку в сетке, чтобы оценить место, — она помечена как черновик и не попадёт в файл.
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
 (function(){
+  "use strict";
+  /* ---------- листья (ваши, без изменений) ---------- */
   var cols=["#8a6d2f","#6b7a3a","#a3542f","#c9a227","#4f5d2f"];
-  var box=document.getElementById("leaves");
+  var leafBox=document.getElementById("leaves");
   for(var i=0;i<12;i++){
     var d=document.createElement("div");d.className="leaf";
     var s=12+Math.random()*18;
     d.style.cssText="--x:"+Math.random()*100+"%;--d:"+(12+Math.random()*14)+"s;--dl:"+(-Math.random()*20)+"s;--s:"+s+"px;--o:"+(.2+Math.random()*.35)+";--dr:"+((Math.random()*2-1)*20)+"vw;--rr:"+((Math.random()*2-1)*540)+"deg";
     d.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20C4 9 11 4 20 4c0 9-5 16-16 16z" fill="'+cols[i%cols.length]+'"/></svg>';
-    box.appendChild(d);
+    leafBox.appendChild(d);
   }
+
+  /* ---------- справочник колонок ---------- */
+  var CAT={rus:"Русский язык",lit:"Литература",lex:"Лексика и словарь",art:"Мастерские"};
+  var grid=document.getElementById("grid");
+  var filter="all";
+
+  function cards(){return Array.prototype.slice.call(grid.querySelectorAll(".work:not(.soon):not(.draft)"));}
+  function drafts(){return Array.prototype.slice.call(grid.querySelectorAll(".work.draft"));}
+  function allWorks(){return cards().concat(drafts());}
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function norm(s){return (s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim();}
+  function toRoman(n){var m=[[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],r="";
+    for(var i=0;i<m.length;i++){while(n>=m[i][0]){r+=m[i][1];n-=m[i][0];}}return r||"I";}
+  function nextRoman(){var mx=0,cs=allWorks();
+    for(var i=0;i<cs.length;i++){var t=cs[i].getAttribute("data-roman")||"";var v=0;
+      for(var j=0;j<t.length;j++){var c=t[j];var map={I:1,V:5,X:10,L:50,C:100};var x=map[c]||0;v+=x;}
+      if(v>mx)mx=v;}
+    return toRoman(mx+1);}
+
+  /* ---------- бирки колонок на карточках ---------- */
+  function paintBadges(){
+    allWorks().forEach(function(c){
+      var old=c.querySelectorAll(".catb");for(var i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);
+      var cat=c.getAttribute("data-cat")||"";
+      if(!cat)return;
+      var cls=c.querySelector(".cls");
+      var b=document.createElement("span");b.className="catb "+cat;b.textContent=CAT[cat]||cat;
+      if(cls&&cls.parentNode){cls.parentNode.insertBefore(b,cls.nextSibling);}else{c.insertBefore(b,c.firstChild);}
+      var also=c.getAttribute("data-also");
+      if(also&&CAT[also]){
+        var b2=document.createElement("span");b2.className="catb also "+also;b2.textContent="+ "+CAT[also];
+        b.parentNode.insertBefore(b2,b.nextSibling);
+      }
+      if(c.classList.contains("draft")){
+        var b3=document.createElement("span");b3.className="catb art";b3.textContent="черновик";
+        b.parentNode.insertBefore(b3,b.nextSibling);
+      }
+    });
+  }
+
+  /* ---------- фильтр ---------- */
+  function counts(){
+    var c={all:cards().length,rus:0,lit:0,lex:0,art:0};
+    cards().forEach(function(k){var v=k.getAttribute("data-cat");if(c[v]!==undefined)c[v]++;});
+    return c;
+  }
+  function buildFilters(){
+    var c=counts(),host=document.getElementById("filters"),order=["all","rus","lit","lex","art"];
+    var html="";
+    order.forEach(function(k){
+      var label=k==="all"?"Все работы":CAT[k];
+      html+='<button class="fchip '+k+(filter===k?" on":"")+'" data-f="'+k+'">'+
+        (k==="all"?"":'<i></i>')+label+' <span class="n">'+c[k]+'</span></button>';
+    });
+    host.innerHTML=html;
+  }
+  document.getElementById("filters").addEventListener("click",function(e){
+    var b=e.target.closest(".fchip");if(!b)return;
+    filter=b.getAttribute("data-f");buildFilters();applyView();
+  });
+
+  /* ---------- поиск + фильтр вместе ---------- */
+  var box=document.getElementById("searchBox"),countEl=document.getElementById("searchCount");
+  function applyView(){
+    var q=norm(box.value),shown=0,total=allWorks().length;
+    allWorks().forEach(function(w){
+      var cat=w.getAttribute("data-cat")||"";
+      var okCat=(filter==="all")||cat===filter||(w.getAttribute("data-also")===filter);
+      var okQ=!q||norm(w.textContent).indexOf(q)>=0;
+      var vis=okCat&&okQ;
+      w.classList.toggle("is-hidden",!vis);
+      if(vis)shown++;
+    });
+    if(!q&&filter==="all"){countEl.textContent="Всего работ: "+total+" · ищите по автору, классу или заданию";}
+    else if(shown===0){countEl.textContent="Ничего не найдено · снимите фильтр или измените слово";}
+    else{
+      var part=filter==="all"?"":""+(CAT[filter]||"")+" · ";
+      countEl.textContent="Показано: "+shown+" из "+total+(q?" · запрос «"+box.value.trim()+"»":"")+part;
+    }
+  }
+  box.addEventListener("input",applyView);
+
+  /* ---------- сторож раскладки ---------- */
+  var GRAM=/оборот|причаст|деепричаст|синтаксис|пунктуаци|орфоэп|ударени|грамматическ|лексическ|словосочетан|орфограф|задание\s*(4|6|7|8|9)|сложносочинён|сложноподчинён|гласные\s*[аоие]/i;
+  var LITNAME=/щедрин|салтыков|история одного города|дубровск|бирюк|тарас|муму|мцыри|шинель|зощенко|тэффи|толстой|достоевск|чехов|гоголь|тургенев|лермонтов|пушкин|есенин|блок|ахматова|цветаев|шолохов|булгаков|платонов|одоевск|даль|некрасов|фет|тютчев|крылов|лесков|шмелёв|григорович|гончаров|островский|куприн|бунин|горький|маяковск|гумилёв/i;
+  var LITHINT=/текст|произведени|по мотивам|разбор|цитат|глава|повест|роман|поэма|рассказ|стихотвор/i;
+  function audit(){
+    var bad=[],cs=cards(),seen={};
+    cs.forEach(function(c){
+      var cat=c.getAttribute("data-cat")||"",also=c.getAttribute("data-also")||"";
+      var txt=norm(c.textContent),name=(c.querySelector("h2")||{}).textContent||"работа";
+      var href=(c.querySelector(".btn")||{}).getAttribute?c.querySelector(".btn").getAttribute("href"):"";
+      if(href&&href!=="#"){if(seen[href])bad.push("Файл «"+href+"» указан у двух карточек: «"+seen[href]+"» и «"+name.trim()+"».");else seen[href]=name.trim();}
+      if(!cat){bad.push("У карточки «"+name.trim()+"» не объявлена колонка (data-cat).");return;}
+      var gram=GRAM.test(txt),lit=LITNAME.test(txt);
+      if(cat==="lit"&&gram){bad.push("«"+name.trim()+"» стоит в литературе, но текст о грамматике. Верно: data-cat=\"rus\""+(lit?", вторая бирка data-also=\"lit\"":"")+".");}
+      if(cat==="rus"&&lit&&LITHINT.test(txt)&&also!=="lit"){bad.push("«"+name.trim()+"» — грамматика на литературном материале: добавьте data-also=\"lit\", чтобы двойное назначение было видно.");}
+      if(cat==="lex"&&/задание\s*(7|8|9)|оборот|причаст/i.test(txt)){bad.push("«"+name.trim()+"» помечена как лексика, но внутри грамматика. Проверьте data-cat.");}
+      if(cat==="art"&&/задание\s*\d|ЕГЭ|ОГЭ/i.test(txt)){bad.push("«"+name.trim()+"» помечена как мастерская, но это экзаменационный тренажёр. Проверьте data-cat.");}
+      if(cat==="rus"&&/раскраск|открытк|мастерск/i.test(txt)&&!/причаст|гласные|орфограф|задание/i.test(txt)){bad.push("«"+name.trim()+"» — оформление, а не грамматика: возможно, data-cat=\"art\".");}
+    });
+    var g=document.getElementById("guard"),t=document.getElementById("guardTxt");
+    if(!bad.length){
+      g.className="guard ok";
+      t.innerHTML="<b>Раскладка чистая.</b> "+cs.length+" работ: русский язык "+countOf("rus")+", литература "+countOf("lit")+", лексика "+countOf("lex")+", мастерские "+countOf("art")+". Колонка объявлена в теге каждой карточки, поэтому перепутать её нечем.";
+    }else{
+      g.className="guard warn";
+      t.innerHTML="<b>Проверьте раскладку:</b><br>· "+bad.map(esc).join("<br>· ");
+    }
+    var op=document.getElementById("orphans");if(op)op.parentNode.removeChild(op);
+  }
+  function countOf(k){var n=0;cards().forEach(function(c){if(c.getAttribute("data-cat")===k)n++;});return n;}
+
+  /* ---------- проверка папки на GitHub Pages ---------- */
+  function ghInfo(){
+    var h=location.hostname,p=location.pathname;
+    if(!/\.github\.io$/i.test(h))return null;
+    var parts=p.split("/").filter(Boolean);
+    if(!parts.length)return null;
+    return{owner:h.split(".")[0],repo:parts[0],dir:parts.slice(1).join("/")};
+  }
+  document.getElementById("btnScan").addEventListener("click",function(){
+    var info=ghInfo();
+    if(!info){toast("Проверка папки работает, когда витрина открыта с GitHub Pages. С флешки — пропуск.");return;}
+    if(!navigator.onLine){toast("Нет интернета — проверку папки пропускаю.");return;}
+    toast("Смотрю папку репозитория…");
+    fetch("https://api.github.com/repos/"+info.owner+"/"+info.repo+"/contents/"+(info.dir?info.dir+"/":""),{headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(data){
+      if(!Array.isArray(data))throw 0;
+      var known={};cards().forEach(function(c){var a=c.querySelector(".btn");if(a){var h=a.getAttribute("href");if(h)known[decodeURIComponent(h).toLowerCase()]=1;}});
+      var files=data.filter(function(e){
+        return e.type==="file"&&/\.html?$/i.test(e.name)&&e.name.toLowerCase()!=="index.html"&&!known[e.name.toLowerCase()];
+      });
+      if(!files.length){toast("Все файлы в папке учтены в витрине.");return;}
+      var g=document.getElementById("guard");
+      var d=document.createElement("div");d.className="orphans";d.id="orphans";
+      d.innerHTML="<b>В папке есть, в витрине нет:</b>"+files.map(function(f){
+        return '<span class="ochip" data-fn="'+esc(f.name)+'">'+esc(f.name)+'</span>';}).join("")+
+        "<span>— клик по имени подставит файл в форму.</span>";
+      g.appendChild(d);
+      Array.prototype.slice.call(d.querySelectorAll(".ochip")).forEach(function(ch){
+        ch.addEventListener("click",function(){openForm({href:ch.getAttribute("data-fn")});toast("Файл подставлен. Дописите заголовок и выберите колонку.");});
+      });
+      toast("Найдено неучтённых файлов: "+files.length);
+    })
+    .catch(function(){toast("Папку проверить не удалось (нет доступа к API GitHub) — витрина работает как обычно.");});
+  });
+
+  /* ---------- форма ---------- */
+  var modal=document.getElementById("addModal");
+  function openForm(pref){
+    modal.classList.add("open");
+    document.getElementById("fCls").value=pref&&pref.cls||"";
+    document.getElementById("fCat").value=pref&&pref.cat||"rus";
+    document.getElementById("fAlso").value=pref&&pref.also||"";
+    document.getElementById("fHref").value=pref&&pref.href||"";
+    document.getElementById("fH2").value=pref&&pref.h2||"";
+    document.getElementById("fTheme").value=pref&&pref.theme||"";
+    document.getElementById("fMeta").value=pref&&pref.meta||"";
+    document.getElementById("fBtn").value=pref&&pref.btn||"Открыть работу →";
+    refreshBlock();document.getElementById("fH2").focus();
+  }
+  function closeForm(){modal.classList.remove("open");}
+  function vals(){
+    return{cls:document.getElementById("fCls").value.trim(),cat:document.getElementById("fCat").value,
+      also:document.getElementById("fAlso").value,href:document.getElementById("fHref").value.trim(),
+      h2:document.getElementById("fH2").value.trim(),theme:document.getElementById("fTheme").value.trim(),
+      meta:document.getElementById("fMeta").value,btn:document.getElementById("fBtn").value.trim()||"Открыть работу →"};
+  }
+  function h2HTML(s){return esc(s).split("|").map(function(x){return x.trim();}).filter(Boolean).join("<br>");}
+  function metaLis(s){
+    return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).map(function(x){return "        <li>"+esc(x)+"</li>";}).join("\n");
+  }
+  function blockOf(v,roman){
+    var lis=metaLis(v.meta)||"        <li>Одна попытка · подсказок нет";
+    return '    <article class="work" data-roman="'+roman+'" data-cat="'+v.cat+'"'+(v.also?' data-also="'+v.also+'"':"')+'>\n'+
+      '      <span class="cls">'+esc(v.cls||"класс unspecified")+'</span>\n'+
+      '      <h2>'+h2HTML(v.h2||"Без названия")+'</h2>\n'+
+      '      <p class="theme">'+esc(v.theme||"Тема работы")+'</p>\n'+
+      '      <ul class="meta">\n'+lis+'\n      </ul>\n'+
+      '      <a class="btn" href="'+esc(v.href||"#")+'">'+esc(v.btn)+'</a>\n'+
+      '    </article>';
+  }
+  function refreshBlock(){
+    var v=vals(),out=document.getElementById("fOut");
+    out.textContent=v.h2?blockOf(v,nextRoman()):"Заполните заголовок — блок появится здесь.";
+  }
+  ["fCls","fCat","fAlso","fHref","fH2","fTheme","fMeta","fBtn"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",refreshBlock);
+    document.getElementById(id).addEventListener("change",refreshBlock);
+  });
+  document.getElementById("mClose").addEventListener("click",closeForm);
+  modal.addEventListener("click",function(e){if(e.target===modal)closeForm();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))closeForm();});
+  document.getElementById("btnAdd").addEventListener("click",function(){openForm(null);});
+  document.getElementById("addSlot").addEventListener("click",function(){openForm(null);});
+  document.getElementById("addSlot").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openForm(null);}});
+  document.getElementById("btnClearForm").addEventListener("click",function(){openForm(null);});
+  document.getElementById("btnCopyBlock").addEventListener("click",function(){
+    var v=vals();
+    if(!v.h2){toast("Нужен заголовок.");document.getElementById("fH2").focus();return;}
+    if(!v.href){toast("Впишите имя файла — иначе карточка никуда не ведёт.");document.getElementById("fHref").focus();return;}
+    var txt=blockOf(v,nextRoman());
+    function done(){toast("Блок скопирован. Вставьте его в index.html перед слотом «Свободный слот».");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+    else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(_){toast("Скопируйте блок вручную из поля под формой.");}ta.remove();}
+  });
+  document.getElementById("btnPreviewCard").addEventListener("click",function(){
+    var v=vals();
+    if(!v.h2){toast("Нужен заголовок.");document.getElementById("fH2").focus();return;}
+    drafts().forEach(function(d){d.parentNode.removeChild(d);});
+    var tmp=document.createElement("div");tmp.innerHTML=blockOf(v,"—");
+    var node=tmp.firstElementChild;node.classList.add("draft");node.setAttribute("data-roman","?");
+    var slot=document.getElementById("addSlot");
+    grid.insertBefore(node,slot);
+    paintBadges();applyView();audit();
+    toast("Пробная карточка в сетке. В файл она не попадёт — удалится при следующей попытке.");
+  });
+
+  /* ---------- тост ---------- */
+  var tt=null;
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+    clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},3800);}
+
+  /* ---------- старт ---------- */
+  paintBadges();buildFilters();applyView();audit();
+  setTimeout(function(){toast("Колонка каждой работы объявлена в теге. Добавить новую — кнопка «＋ Добавить материал».");},900);
 })();
 </script>
 </body>
