@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="parchment">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Составное именное сказуемое · 9 класс · памятка-лекция с интеллект-картой</title>
+<meta name="description" content="Памятка-лекция для 9 класса: составное именное сказуемое. Интеллект-карта, живой конструктор сказуемого, решалка по тире, тренажёр и викторина с разбором ошибок.">
+<style>
+/* ============================================================
+   ПАЛИТРА: чернильный индиго · пергамент · карамель · мёд
+   патина · киноварь · лазурь · слива
+   ============================================================ */
+:root{
+  --paper:#F4EBDA; --paper-2:#EFE3CC; --surface:#FFFDF7; --surface-2:#FBF4E6;
+  --ink:#1C2447; --ink-2:#39426E; --muted:#6E6857; --hair:#E0D2B6; --hair-2:#CDBB98;
+  --caramel:#B4693A; --caramel-soft:#F0DCC6;
+  --honey:#C08A22; --honey-soft:#F6E7C4;
+  --patina:#1F7A6C; --patina-soft:#D8EBE5;
+  --vermil:#C13A2B; --vermil-soft:#F7DDD7;
+  --lapis:#2C5FB8; --lapis-soft:#DCE5F7;
+  --plum:#7A3E86; --plum-soft:#EDDFF2;
+  --scrim:rgba(28,36,71,.55);
+  --shadow-1:0 1px 0 rgba(255,255,255,.7), 0 2px 10px rgba(28,36,71,.06);
+  --shadow-2:0 18px 44px -22px rgba(28,36,71,.45), 0 2px 0 rgba(255,255,255,.6) inset;
+  --shadow-3:0 30px 70px -30px rgba(28,36,71,.55);
+  --nav-h:66px; --fs:17px; --radius:16px;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+[data-theme="ink"]{
+  --paper:#111830; --paper-2:#0C1226; --surface:#1A2342; --surface-2:#212C51;
+  --ink:#F3EADA; --ink-2:#D5CBB6; --muted:#A79E8B; --hair:#2E3A61; --hair-2:#3C4A78;
+  --caramel:#E09A62; --caramel-soft:#3A2A1E;
+  --honey:#E7BE5C; --honey-soft:#3A3120;
+  --patina:#54C6AF; --patina-soft:#12332E;
+  --vermil:#F07A66; --vermil-soft:#3B1F1B;
+  --lapis:#84A9FF; --lapis-soft:#182446;
+  --plum:#C795D8; --plum-soft:#2C1F35;
+  --scrim:rgba(6,10,22,.66);
+  --shadow-1:0 1px 0 rgba(255,255,255,.04), 0 2px 12px rgba(0,0,0,.35);
+  --shadow-2:0 20px 48px -24px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.05) inset;
+  --shadow-3:0 34px 80px -34px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:var(--fs); line-height:1.62;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* ---------- фон: сетка тетради + дрейфующие световые поля + зерно ---------- */
+.bg{position:fixed; inset:0; z-index:-3; pointer-events:none;
+  background:
+    radial-gradient(1100px 700px at 12% -8%, color-mix(in srgb, var(--honey) 22%, transparent), transparent 62%),
+    radial-gradient(900px 620px at 92% 6%, color-mix(in srgb, var(--lapis) 18%, transparent), transparent 60%),
+    radial-gradient(1000px 800px at 78% 92%, color-mix(in srgb, var(--patina) 16%, transparent), transparent 62%),
+    linear-gradient(168deg, var(--paper) 0%, var(--paper-2) 52%, var(--paper) 100%);
+}
+.bg::after{content:""; position:absolute; inset:0;
+  background-image:linear-gradient(to right, color-mix(in srgb,var(--ink) 6%,transparent) 1px, transparent 1px),
+                   linear-gradient(to bottom, color-mix(in srgb,var(--ink) 5%,transparent) 1px, transparent 1px);
+  background-size:34px 34px; mask-image:radial-gradient(1200px 900px at 50% 20%, #000 20%, transparent 85%);
+  opacity:.55;
+}
+.aurora{position:fixed; inset:-20vh -10vw; z-index:-2; pointer-events:none; filter:blur(70px); opacity:.5}
+.aurora i{position:absolute; display:block; border-radius:50%; mix-blend-mode:multiply}
+[data-theme="ink"] .aurora i{mix-blend-mode:screen; opacity:.5}
+.aurora i:nth-child(1){width:44vw;height:44vw;left:-6vw;top:4vh;background:radial-gradient(circle,var(--caramel),transparent 66%);animation:drift1 34s ease-in-out infinite}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:-4vw;top:26vh;background:radial-gradient(circle,var(--lapis),transparent 66%);animation:drift2 41s ease-in-out infinite}
+.aurora i:nth-child(3){width:34vw;height:34vw;left:34vw;bottom:-8vh;background:radial-gradient(circle,var(--patina),transparent 66%);animation:drift3 47s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,7vh,0) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,-6vh,0) scale(.92)}}
+@keyframes drift3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-5vw,-9vh,0)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.42'/></svg>");
+  mix-blend-mode:multiply}
+[data-theme="ink"] .grain{mix-blend-mode:overlay;opacity:.22}
+/* ---------- скроллбары в собственной палитре ---------- */
+*{scrollbar-width:thin; scrollbar-color:var(--caramel) var(--paper-2)}
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:var(--paper-2);border-left:1px solid var(--hair)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--caramel),var(--honey));border:3px solid var(--paper-2);border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--vermil),var(--caramel))}
+::-webkit-scrollbar-corner{background:var(--paper-2)}
+/* ---------- шапка ---------- */
+header.top{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:60;
+  display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);
+  backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid var(--hair);
+  box-shadow:0 10px 30px -26px rgba(28,36,71,.8)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#FFF8EC;font-size:15px;
+  background:linear-gradient(140deg,var(--ink),var(--caramel));box-shadow:var(--shadow-1);font-family:var(--serif)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+nav.links{display:flex;gap:2px;overflow-x:auto;flex:1;padding:4px 2px;scrollbar-width:none}
+nav.links::-webkit-scrollbar{height:0}
+nav.links a{font-family:var(--sans);font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:8px 11px;border-radius:9px;white-space:nowrap;
+  border:1px solid transparent;transition:.18s}
+nav.links a:hover{background:var(--surface-2);border-color:var(--hair)}
+nav.links a.active{color:var(--surface);background:linear-gradient(140deg,var(--ink),var(--ink-2));border-color:var(--ink)}
+[data-theme="ink"] nav.links a.active{color:#12182E;background:linear-gradient(140deg,var(--honey),var(--caramel))}
+.tools{display:flex;align-items:center;gap:8px}
+.icobtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--hair-2);background:var(--surface-2);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;font-family:var(--sans);font-size:14px;transition:.18s}
+.icobtn:hover{transform:translateY(-2px);box-shadow:var(--shadow-1);border-color:var(--caramel)}
+.icobtn:active{transform:translateY(0)}
+.btn{font-family:var(--sans);font-size:13.5px;font-weight:600;border-radius:11px;padding:10px 15px;cursor:pointer;border:1px solid var(--hair-2);
+  background:var(--surface-2);color:var(--ink);transition:.18s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-1)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(140deg,var(--vermil),var(--caramel));color:#FFF6EA;border-color:transparent;box-shadow:0 10px 24px -14px var(--vermil)}
+.btn.dark{background:linear-gradient(140deg,var(--ink),var(--ink-2));color:var(--surface);border-color:transparent}
+[data-theme="ink"] .btn.dark{background:linear-gradient(140deg,var(--lapis),var(--plum));color:#0E1428}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.progress{position:fixed;top:var(--nav-h);left:0;height:3px;z-index:61;width:0;
+  background:linear-gradient(90deg,var(--caramel),var(--honey),var(--patina),var(--lapis));box-shadow:0 0 12px color-mix(in srgb,var(--honey) 60%,transparent)}
+/* ---------- каркас ---------- */
+main{max-width:1240px;margin:0 auto;padding:calc(var(--nav-h) + 26px) 20px 90px}
+section{scroll-margin-top:calc(var(--nav-h) + 22px);margin:0 0 74px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;margin:0 0 22px;padding-bottom:12px;border-bottom:2px solid var(--hair-2);position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-2px;width:120px;height:2px;background:linear-gradient(90deg,var(--caramel),var(--honey))}
+.sec-num{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:1.4px;color:var(--surface);background:var(--ink);
+  padding:6px 10px;border-radius:8px;white-space:nowrap}
+[data-theme="ink"] .sec-num{color:#12182E;background:var(--honey)}
+.sec-head h2{font-size:clamp(23px,3.1vw,33px);margin:0;line-height:1.15;letter-spacing:-.4px}
+.sec-head p{margin:0 0 3px;font-family:var(--sans);font-size:13px;color:var(--muted);flex:1;text-align:right}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px}
+.card.tint{background:linear-gradient(160deg,var(--surface),var(--surface-2))}
+.grid{display:grid;gap:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.aurora i{animation:none}}
+/* ---------- герой ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;margin-bottom:70px}
+.kicker{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--caramel);margin-bottom:12px}
+.hero h1{font-size:clamp(34px,5.6vw,60px);line-height:1.03;margin:0 0 16px;letter-spacing:-1.4px}
+.hero h1 em{font-style:normal;color:var(--caramel);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:color-mix(in srgb,var(--honey) 55%,transparent);z-index:-1}
+.lede{font-size:18px;color:var(--ink-2);max-width:56ch;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font-family:var(--sans);font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface-2);color:var(--ink-2)}
+.chip b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.formula-card{position:relative;background:var(--surface);border:1px solid var(--hair-2);border-radius:22px;padding:26px 24px 22px;box-shadow:var(--shadow-3);overflow:hidden}
+.formula-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--lapis) 16%,transparent) 31px 32px);opacity:.5;pointer-events:none}
+.formula-card::after{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--vermil) 45%,transparent);opacity:.6}
+.formula-inner{position:relative;padding-left:34px}
+.f-label{font-family:var(--sans);font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.f-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(19px,2.4vw,26px);margin-bottom:14px}
+.f-box{padding:7px 13px;border-radius:12px;border:2px solid;font-weight:700;position:relative}
+.f-box.link{border-color:var(--caramel);background:var(--caramel-soft);color:var(--caramel)}
+.f-box.name{border-color:var(--patina);background:var(--patina-soft);color:var(--patina)}
+.f-box.sis{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+[data-theme="ink"] .f-box.sis{color:#12182E;background:var(--honey);border-color:var(--honey)}
+.f-op{font-family:var(--sans);font-weight:800;color:var(--muted);font-size:22px}
+.f-note{font-family:var(--sans);font-size:13px;color:var(--ink-2);border-top:1px dashed var(--hair-2);padding-top:12px;margin-top:6px}
+.f-note b{color:var(--caramel)}
+.f-demo{font-size:22px;margin:14px 0 4px}
+.f-demo .lk{background:var(--caramel-soft);color:var(--caramel);border-bottom:2px solid var(--caramel);padding:1px 5px;border-radius:6px}
+.f-demo .nm{background:var(--patina-soft);color:var(--patina);border-bottom:2px solid var(--patina);padding:1px 5px;border-radius:6px}
+/* ---------- паспорт ---------- */
+.passport{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.p-item{background:var(--surface);border:1px solid var(--hair);border-left:4px solid var(--caramel);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-1)}
+.p-item:nth-child(2){border-left-color:var(--honey)} .p-item:nth-child(3){border-left-color:var(--patina)}
+.p-item:nth-child(4){border-left-color:var(--lapis)} .p-item:nth-child(5){border-left-color:var(--plum)}
+.p-item:nth-child(6){border-left-color:var(--vermil)}
+.p-item h4{margin:0 0 6px;font-family:var(--sans);font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.p-item p{margin:0;font-size:15.5px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.goal{display:flex;gap:11px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--hair);border-radius:12px;padding:13px 15px;font-size:15.5px}
+.goal span{flex:none;width:24px;height:24px;border-radius:7px;background:var(--patina);color:#fff;display:grid;place-items:center;font-family:var(--sans);font-size:12px;font-weight:700;margin-top:2px}
+/* ---------- интеллект-карта ---------- */
+.map-shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.map-stage{position:relative;background:
+   radial-gradient(700px 460px at 50% 45%, color-mix(in srgb,var(--surface) 92%,transparent), transparent 70%), var(--surface-2);
+  border:1px solid var(--hair-2);border-radius:20px;box-shadow:var(--shadow-2);overflow:hidden;min-height:430px}
+.map-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 13px;border-bottom:1px solid var(--hair);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.map-bar .sp{flex:1}
+.zoomval{font-family:var(--sans);font-size:12px;color:var(--muted);min-width:46px;text-align:center}
+.map-canvas{height:min(70vh,660px);touch-action:none;cursor:grab}
+.map-canvas.grabbing{cursor:grabbing}
+svg#mm{width:100%;height:100%;display:block}
+.mm-edge{fill:none;stroke-linecap:round;transition:opacity .3s,stroke-width .2s}
+.mm-node{cursor:pointer}
+.mm-node rect{transition:filter .2s, stroke-width .2s}
+.mm-node:hover rect{filter:brightness(1.04)}
+.mm-node text{font-family:var(--sans);pointer-events:none;user-select:none}
+.mm-node.sel rect{stroke-width:3.5}
+.mm-node.dim{opacity:.34}
+.mm-leaf.hide{opacity:0;pointer-events:none}
+.mm-edge.hide{opacity:0}
+.mm-toggle{cursor:pointer}
+.map-hint{font-family:var(--sans);font-size:12px;color:var(--muted);padding:9px 14px;border-top:1px solid var(--hair);display:flex;gap:14px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 13px;border-top:1px solid var(--hair)}
+.lg{font-family:var(--sans);font-size:11.5px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface)}
+.lg i{width:10px;height:10px;border-radius:3px;display:block}
+.detail{position:sticky;top:calc(var(--nav-h) + 18px);background:var(--surface);border:1px solid var(--hair-2);border-radius:18px;box-shadow:var(--shadow-2);overflow:hidden}
+.detail-head{padding:15px 17px;border-bottom:1px solid var(--hair);background:var(--surface-2)}
+.detail-head .tag{font-family:var(--sans);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
+.detail-head h3{margin:6px 0 0;font-size:21px;line-height:1.2}
+.detail-body{padding:16px 17px;max-height:min(58vh,560px);overflow:auto}
+.detail-body p{margin:0 0 12px;font-size:15.5px}
+.ex{background:var(--surface-2);border:1px solid var(--hair);border-left:3px solid var(--caramel);border-radius:10px;padding:10px 12px;margin:0 0 9px;font-size:16px}
+.ex em{font-style:normal;background:var(--honey-soft);border-bottom:2px solid var(--honey);padding:0 3px;border-radius:4px}
+.src{font-family:var(--sans);font-size:12px;color:var(--muted);border-top:1px dashed var(--hair-2);padding-top:10px;margin-top:12px}
+/* ---------- конструктор ---------- */
+.lab{display:grid;grid-template-columns:352px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--hair-2);border-radius:18px;box-shadow:var(--shadow-2);overflow:hidden;position:sticky;top:calc(var(--nav-h) + 16px)}
+.panel-head{padding:13px 16px;background:linear-gradient(140deg,var(--ink),var(--ink-2));color:var(--surface);display:flex;align-items:center;gap:9px}
+[data-theme="ink"] .panel-head{background:linear-gradient(140deg,var(--plum),var(--lapis));color:#0E1428}
+.panel-head h3{margin:0;font-size:16px;font-family:var(--sans);letter-spacing:.3px}
+.panel-head .dot{width:9px;height:9px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 4px color-mix(in srgb,var(--honey) 30%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--honey) 30%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--honey) 8%,transparent)}}
+.panel-body{padding:14px 16px 16px;max-height:min(74vh,760px);overflow:auto}
+.ctrl{margin-bottom:13px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:11.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.ctrl label b{color:var(--caramel);font-size:12px;letter-spacing:0;text-transform:none}
+select,input[type=text]{width:100%;font-family:var(--sans);font-size:14px;padding:9px 11px;border-radius:10px;border:1px solid var(--hair-2);
+  background:var(--surface-2);color:var(--ink);appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23B4693A' stroke-width='2' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center}
+select:focus,input:focus{outline:2px solid color-mix(in srgb,var(--lapis) 55%,transparent);outline-offset:1px}
+select option:disabled{color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:74px;font-family:var(--sans);font-size:12.5px;padding:8px 6px;border-radius:9px;border:1px solid var(--hair-2);background:var(--surface-2);color:var(--ink-2);cursor:pointer;transition:.16s}
+.seg button:hover{border-color:var(--caramel)}
+.seg button.on{background:linear-gradient(140deg,var(--caramel),var(--honey));color:#FFF7EC;border-color:transparent;font-weight:600}
+[data-theme="ink"] .seg button.on{color:#12182E}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:13.5px;padding:8px 0;border-top:1px dashed var(--hair)}
+.tgl{width:46px;height:26px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface-2);position:relative;cursor:pointer;flex:none;transition:.2s}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.tgl.on{background:linear-gradient(140deg,var(--patina),var(--lapis));border-color:transparent}
+.tgl.on::after{left:22px;background:#fff}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--caramel),var(--honey));outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--caramel);cursor:pointer;box-shadow:var(--shadow-1)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--caramel);cursor:pointer}
+.panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--hair)}
+.stage{background:var(--surface);border:1px solid var(--hair-2);border-radius:18px;box-shadow:var(--shadow-2);padding:24px;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 37px,color-mix(in srgb,var(--lapis) 12%,transparent) 37px 38px);opacity:.55;pointer-events:none}
+.stage-in{position:relative}
+.sentence{font-size:clamp(26px,4.2vw,44px);line-height:1.35;letter-spacing:-.5px;margin:6px 0 18px;min-height:1.4em}
+.sentence .sb{border-bottom:3px dotted var(--ink-2);padding-bottom:2px}
+.sentence .lk{background:var(--caramel-soft);color:var(--caramel);border-bottom:3px solid var(--caramel);padding:2px 7px;border-radius:8px;box-decoration-break:clone}
+.sentence .nm{background:var(--patina-soft);color:var(--patina);border-bottom:3px solid var(--patina);padding:2px 7px;border-radius:8px;box-decoration-break:clone}
+.sentence .dsh{color:var(--vermil);font-weight:700;padding:0 2px}
+.sentence .neg{color:var(--vermil)}
+.sentence.plain .lk,.sentence.plain .nm{background:none;color:inherit;border-bottom-color:var(--hair-2)}
+.sentence.plain .sb{border-bottom-color:var(--hair-2)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.badge{font-family:var(--sans);font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--hair-2);background:var(--surface-2)}
+.badge b{color:var(--ink)}
+.badge.k{background:var(--caramel-soft);border-color:var(--caramel);color:var(--caramel)}
+.badge.n{background:var(--patina-soft);border-color:var(--patina);color:var(--patina)}
+.badge.i{background:var(--lapis-soft);border-color:var(--lapis);color:var(--lapis)}
+.notebox{border-radius:12px;padding:13px 15px;font-size:15.5px;border:1px solid;margin-bottom:10px;display:flex;gap:11px;align-items:flex-start}
+.notebox .ic{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-family:var(--sans);font-weight:800;font-size:13px;color:#fff;margin-top:2px}
+.notebox.rule{background:var(--lapis-soft);border-color:color-mix(in srgb,var(--lapis) 45%,transparent)} .notebox.rule .ic{background:var(--lapis)}
+.notebox.warn{background:var(--honey-soft);border-color:color-mix(in srgb,var(--honey) 50%,transparent)} .notebox.warn .ic{background:var(--honey)}
+.notebox.err{background:var(--vermil-soft);border-color:color-mix(in srgb,var(--vermil) 45%,transparent)} .notebox.err .ic{background:var(--vermil)}
+.notebox.ok{background:var(--patina-soft);border-color:color-mix(in srgb,var(--patina) 45%,transparent)} .notebox.ok .ic{background:var(--patina)}
+.notebox b{font-family:var(--sans);font-size:13px;letter-spacing:.4px;display:block;margin-bottom:2px}
+/* ---------- таблицы ---------- */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font-family:var(--sans);font-size:13px;padding:9px 14px;border-radius:11px;border:1px solid var(--hair-2);background:var(--surface);cursor:pointer;color:var(--ink-2);transition:.16s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{color:#FFF7EC;border-color:transparent;font-weight:600}
+.tab.on[data-c=caramel]{background:var(--caramel)} .tab.on[data-c=honey]{background:var(--honey)}
+.tab.on[data-c=patina]{background:var(--patina)} .tab.on[data-c=lapis]{background:var(--lapis)}
+.tab.on[data-c=plum]{background:var(--plum)} .tab.on[data-c=vermil]{background:var(--vermil)}
+[data-theme="ink"] .tab.on{color:#12182E}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-1)}
+.tbl th{font-family:var(--sans);font-size:12px;letter-spacing:1px;text-transform:uppercase;text-align:left;padding:12px 14px;background:var(--ink);color:var(--surface)}
+[data-theme="ink"] .tbl th{background:var(--surface-2);color:var(--ink)}
+.tbl td{padding:12px 14px;border-top:1px solid var(--hair);vertical-align:top}
+.tbl tr:nth-child(even) td{background:var(--surface-2)}
+.tbl td b{color:var(--caramel)}
+.tbl .ex-cell{font-size:16px}
+.tbl .ex-cell em{font-style:normal;background:var(--patina-soft);border-bottom:2px solid var(--patina);padding:0 3px;border-radius:4px}
+.scrollx{overflow-x:auto;border-radius:14px}
+/* ---------- алгоритм ---------- */
+.algo{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;gap:12px;align-items:flex-start;text-align:left;font-family:var(--serif);font-size:15.5px;padding:13px 14px;border-radius:13px;
+  border:1px solid var(--hair-2);background:var(--surface);cursor:pointer;transition:.18s;color:var(--ink)}
+.step:hover{transform:translateX(3px);border-color:var(--caramel)}
+.step.on{background:linear-gradient(140deg,var(--surface),var(--caramel-soft));border-color:var(--caramel);box-shadow:var(--shadow-1)}
+.step i{flex:none;width:27px;height:27px;border-radius:9px;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-family:var(--sans);font-style:normal;font-weight:700;font-size:13px}
+.step.on i{background:var(--caramel)}
+.algo-view{background:var(--surface);border:1px solid var(--hair-2);border-radius:16px;padding:22px;box-shadow:var(--shadow-2);min-height:230px}
+.algo-sent{font-size:clamp(21px,2.7vw,29px);margin-bottom:14px}
+.algo-sent .hi{background:var(--honey-soft);border-bottom:3px solid var(--honey);padding:1px 6px;border-radius:7px}
+.algo-sent .hi2{background:var(--patina-soft);border-bottom:3px solid var(--patina);padding:1px 6px;border-radius:7px}
+.algo-txt{font-size:16px;color:var(--ink-2)}
+.algo-nav{display:flex;gap:8px;margin-top:16px}
+/* ---------- ловушки ---------- */
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:14px}
+.trap{border-radius:15px;border:1px solid var(--hair-2);background:var(--surface);padding:0;overflow:hidden;cursor:pointer;text-align:left;
+  font-family:var(--serif);color:var(--ink);transition:.2s;box-shadow:var(--shadow-1);width:100%}
+.trap:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.trap-top{padding:13px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair);background:var(--vermil-soft)}
+.trap.open .trap-top{background:var(--patina-soft)}
+.trap-top .st{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--vermil)}
+.trap.open .trap-top .st{color:var(--patina)}
+.trap-top .sent{font-size:17px;flex:1}
+.trap-body{padding:0 15px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+.trap.open .trap-body{max-height:340px;padding:14px 15px}
+.trap-body p{margin:0 0 8px;font-size:15.5px}
+.trap-body .src{margin-top:8px}
+/* ---------- тире ---------- */
+.dash-lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px;margin-top:18px}
+.dcard{background:var(--surface);border:1px solid var(--hair-2);border-radius:14px;padding:15px;box-shadow:var(--shadow-1);transition:.2s}
+.dcard.done-ok{border-color:var(--patina);background:linear-gradient(160deg,var(--surface),var(--patina-soft))}
+.dcard.done-no{border-color:var(--vermil);background:linear-gradient(160deg,var(--surface),var(--vermil-soft))}
+.dsent{font-size:18px;margin-bottom:12px;min-height:2.6em}
+.dsent .slot{display:inline-block;min-width:44px;text-align:center;border-bottom:2px dashed var(--hair-2);color:var(--muted);font-family:var(--sans)}
+.dsent .slot.filled{border-bottom:none;color:var(--vermil);font-weight:700}
+.dbtns{display:flex;gap:8px}
+.dbtns .btn{flex:1;justify-content:center}
+.dfeed{margin-top:11px;font-size:14.5px;display:none}
+.dcard.done-ok .dfeed,.dcard.done-no .dfeed{display:block}
+.dfeed .pg{font-family:var(--sans);font-size:12px;color:var(--muted);display:block;margin-top:5px}
+.scorebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--hair-2);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow-1)}
+.scorebar .num{font-family:var(--sans);font-weight:800;font-size:22px;color:var(--caramel)}
+.bar{flex:1;min-width:150px;height:9px;border-radius:999px;background:var(--paper-2);overflow:hidden;border:1px solid var(--hair)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--caramel),var(--honey),var(--patina));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+/* ---------- викторина ---------- */
+.quiz{background:var(--surface);border:1px solid var(--hair-2);border-radius:20px;box-shadow:var(--shadow-3);overflow:hidden}
+.quiz-head{padding:15px 20px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface-2)}
+.qdots{display:flex;gap:5px;flex:1;min-width:130px}
+.qdots i{width:100%;height:7px;border-radius:999px;background:var(--paper-2);border:1px solid var(--hair);display:block;transition:.3s}
+.qdots i.ok{background:var(--patina);border-color:var(--patina)}
+.qdots i.no{background:var(--vermil);border-color:var(--vermil)}
+.qdots i.cur{background:var(--honey);border-color:var(--honey);transform:scaleY(1.5)}
+.quiz-body{padding:24px 22px}
+.qtext{font-size:clamp(20px,2.6vw,27px);margin:0 0 18px;line-height:1.4}
+.qtext em{font-style:normal;background:var(--honey-soft);border-bottom:2px solid var(--honey);padding:0 4px;border-radius:5px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font-family:var(--serif);font-size:17px;padding:14px 16px;border-radius:13px;
+  border:1px solid var(--hair-2);background:var(--surface-2);cursor:pointer;color:var(--ink);transition:.16s;width:100%}
+.opt:hover:not([disabled]){transform:translateX(4px);border-color:var(--caramel);background:var(--surface)}
+.opt .key{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--hair-2);display:grid;place-items:center;font-family:var(--sans);font-size:12.5px;font-weight:700;background:var(--surface)}
+.opt.right{border-color:var(--patina);background:var(--patina-soft)} .opt.right .key{background:var(--patina);color:#fff;border-color:transparent}
+.opt.wrong{border-color:var(--vermil);background:var(--vermil-soft)} .opt.wrong .key{background:var(--vermil);color:#fff;border-color:transparent}
+.opt[disabled]{cursor:default}
+.qfeed{margin-top:16px;display:none}
+.qfeed.show{display:block;animation:fadeUp .4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.quiz-foot{padding:14px 20px;border-top:1px solid var(--hair);display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface-2)}
+.result{text-align:center;padding:12px 0 4px}
+.result .big{font-family:var(--sans);font-size:64px;font-weight:800;line-height:1;background:linear-gradient(140deg,var(--caramel),var(--patina));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .mark{font-size:22px;margin:8px 0 4px}
+.review{text-align:left;margin-top:20px;display:grid;gap:10px}
+.rv{border:1px solid var(--hair-2);border-left:4px solid var(--vermil);border-radius:12px;padding:13px 15px;background:var(--surface-2);font-size:15.5px}
+.rv.good{border-left-color:var(--patina)}
+.rv b{font-family:var(--sans);font-size:13px}
+/* ---------- шпаргалка ---------- */
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.cheat .card{border-top:4px solid var(--caramel)}
+.cheat .card:nth-child(2){border-top-color:var(--honey)} .cheat .card:nth-child(3){border-top-color:var(--patina)}
+.cheat .card:nth-child(4){border-top-color:var(--plum)} .cheat .card:nth-child(5){border-top-color:var(--lapis)}
+.cheat .card:nth-child(6){border-top-color:var(--vermil)}
+.cheat h3{margin:0 0 10px;font-size:18px}
+.cheat ul{margin:0;padding-left:19px} .cheat li{margin-bottom:6px;font-size:15.3px}
+.cheat li b{color:var(--caramel)}
+/* ---------- подвал / тост ---------- */
+footer{border-top:2px solid var(--hair-2);padding-top:22px;font-size:15px;color:var(--ink-2)}
+footer h3{font-size:18px;margin:0 0 10px;color:var(--ink)}
+footer ol{padding-left:20px;margin:0 0 14px} footer li{margin-bottom:7px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);z-index:90;opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--surface);font-family:var(--sans);font-size:14px;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow-3);transition:.3s;max-width:90vw}
+[data-theme="ink"] .toast{background:var(--honey);color:#12182E}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.print-only{display:none}
+/* ---------- адаптив ---------- */
+@media (max-width:1080px){
+  .map-shell{grid-template-columns:1fr} .detail{position:static}
+  .lab{grid-template-columns:1fr} .panel{position:static}
+  .algo{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--nav-h:60px}
+  nav.links{display:none} nav.links.open{display:flex;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;
+    background:var(--surface);border-bottom:1px solid var(--hair);padding:10px;box-shadow:var(--shadow-2);max-height:70vh;overflow:auto}
+  .menu-btn{display:grid!important}
+  main{padding-left:14px;padding-right:14px}
+  .sec-head{flex-wrap:wrap;gap:9px} .sec-head p{text-align:left;flex-basis:100%}
+  .map-canvas{height:56vh}
+  .panel-body{max-height:none}
+  .quiz-body{padding:18px 15px}
+  .brand small{display:none}
+}
+.menu-btn{display:none}
+/* ---------- печать ---------- */
+@page{size:A4;margin:14mm}
+@media print{
+  .bg,.aurora,.grain,header.top,.progress,.toast,.map-bar,.map-hint,.panel,.quiz-foot,.dbtns,.algo-nav,.tabs,.hero-cta,.legend,.no-print{display:none!important}
+  body{background:#fff;color:#000;font-size:11.4pt;line-height:1.45}
+  main{max-width:none;padding:0}
+  section{margin:0 0 12mm;break-inside:auto}
+  .sec-head{border-color:#999} .sec-num{background:#333;color:#fff}
+  .card,.stage,.quiz,.detail,.dcard,.trap,.formula-card,.tbl,.p-item{box-shadow:none!important;border-color:#bbb!important;background:#fff!important}
+  .hero{grid-template-columns:1fr;gap:8mm} .hero h1{font-size:26pt}
+  .map-shell{grid-template-columns:1fr} .map-canvas{height:150mm}
+  .lab{grid-template-columns:1fr}
+  .algo{grid-template-columns:1fr}
+  .trap-body{max-height:none!important;padding:10px 14px!important}
+  .trap-top{background:#eee!important}
+  .qfeed{display:block!important}
+  .print-only{display:block!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .cheat{grid-template-columns:1fr 1fr}
+  .pagebreak{break-before:page}
+  a{color:#000;text-decoration:none}
+  .sentence{font-size:20pt}
+  .opt{border-color:#999}
+  .opt.right{background:#eee!important}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header class="top">
+  <div class="brand"><span class="mark">С</span><span>Сказуемое<small>9 класс · памятка-лекция</small></span></div>
+  <button class="icobtn menu-btn" id="menuBtn" aria-label="Меню разделов">☰</button>
+  <nav class="links" id="navlinks">
+    <a href="#passport">Паспорт</a><a href="#map">Интеллект-карта</a><a href="#lab">Конструктор</a>
+    <a href="#links">Связки</a><a href="#parts">Именная часть</a><a href="#algo">Алгоритм</a>
+    <a href="#traps">Ловушки</a><a href="#dash">Тире</a><a href="#quiz">Викторина</a>
+    <a href="#cheat">Шпаргалка</a><a href="#sources">Источники</a>
+  </nav>
+  <div class="tools">
+    <button class="icobtn" id="fsDown" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">А−</button>
+    <button class="icobtn" id="fsUp" title="Увеличить шрифт" aria-label="Увеличить шрифт">А+</button>
+    <button class="icobtn" id="themeBtn" title="Сменить оформление" aria-label="Сменить оформление">◐</button>
+    <button class="btn primary no-print" id="printBtn">Печать А4</button>
+  </div>
+</header>
+
+<main>
+  <!-- ГЕРОЙ -->
+  <section class="hero" id="top">
+    <div>
+      <div class="kicker">Синтаксис простого предложения</div>
+      <h1>Составное <em>именное</em> сказуемое</h1>
+      <p class="lede">Памятка-лекция с интеллект-картой, живым конструктором сказуемого и тренажёром по тире. Всё, что нужно девятикласснику, чтобы не спутать «был врачом», «стал читать» и «буду готовить».</p>
+      <div class="chips">
+        <span class="chip"><b>6</b> ветвей карты</span>
+        <span class="chip"><b>12</b> предложений на тире</span>
+        <span class="chip"><b>10</b> вопросов с разбором</span>
+        <span class="chip">работает <b>без интернета</b></span>
+        <span class="chip">печать <b>А4</b> и Word</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn dark" href="#map">Открыть интеллект-карту</a>
+        <a class="btn" href="#lab">Собрать сказуемое</a>
+        <button class="btn ghost" id="wordBtn">Скачать для Word</button>
+        <button class="btn ghost" id="htmlBtn">Сохранить файл</button>
+      </div>
+    </div>
+    <div class="formula-card">
+      <div class="formula-inner">
+        <div class="f-label">Формула, с которой начинается разбор</div>
+        <div class="f-row">
+          <span class="f-box sis">СИС</span><span class="f-op">=</span>
+          <span class="f-box link">связка</span><span class="f-op">+</span>
+          <span class="f-box name">именная часть</span>
+        </div>
+        <div class="f-demo">Брат <span class="lk">был</span> <span class="nm">врачом</span>.</div>
+        <div class="f-note"><b>Связка</b> несёт грамматику: время, наклонение, род, число. <b>Именная часть</b> несёт смысл: кто это такой или каков он. Убери связку — и настоящее время вернётся само: «Брат — врач».</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 ПАСПОРТ -->
+  <section id="passport" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Паспорт темы</h2><p>что именно проверяется в 9 классе</p></div>
+    <div class="passport">
+      <div class="p-item"><h4>Тема</h4><p>Составное именное сказуемое: состав, виды связок, способы выражения именной части.</p></div>
+      <div class="p-item"><h4>Класс</h4><p>9 класс. Опора на курс 8 класса и повторение перед итоговым контролем.</p></div>
+      <div class="p-item"><h4>Раздел</h4><p>Синтаксис. Простое предложение. Главные члены предложения.</p></div>
+      <div class="p-item"><h4>Смежная пунктуация</h4><p>Тире между подлежащим и сказуемым; необособление имени при знаменательной связке.</p></div>
+      <div class="p-item"><h4>Формат работы</h4><p>Лекция-памятка, интеллект-карта, конструктор, тренажёр, викторина с разбором.</p></div>
+      <div class="p-item"><h4>Время</h4><p>25–30 минут на разбор, 10 минут на тренажёр и викторину.</p></div>
+    </div>
+    <div class="goals">
+      <div class="goal"><span>1</span><div>Различать простое глагольное, составное глагольное и составное именное сказуемое.</div></div>
+      <div class="goal"><span>2</span><div>Находить нулевую связку и объяснять, почему она «не видна».</div></div>
+      <div class="goal"><span>3</span><div>Определять, чем выражена именная часть, включая цельные сочетания.</div></div>
+      <div class="goal"><span>4</span><div>Ставить и не ставить тире между главными членами, называя правило.</div></div>
+      <div class="goal"><span>5</span><div>Не разрывать запятой сказуемое со знаменательной связкой.</div></div>
+      <div class="goal"><span>6</span><div>Выполнять полный разбор сказуемого по образцу.</div></div>
+    </div>
+    <div class="card tint" style="margin-top:16px">
+      <p style="margin:0"><b style="font-family:var(--sans);font-size:13px;letter-spacing:.6px;color:var(--caramel)">О ТОЧНОСТИ.</b> Все формулировки и примеры опираются на проверенные источники: школьный теоретический курс Е. И. Литневской, курс синтаксиса с классификацией связок, справочник Д. Э. Розенталя (§ 177, § 92) и академический справочник под ред. В. В. Лопатина (§§ 10–15, 17, 25). Там, где норма допускает выбор, это отмечено отдельно — такие случаи не годятся для задания с единственным ответом.</p>
+    </div>
+  </section>
+
+  <!-- 02 ИНТЕЛЛЕКТ-КАРТА -->
+  <section id="map" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Интеллект-карта темы</h2><p>нажми на любой узел — справа появится правило и примеры</p></div>
+    <div class="map-shell">
+      <div class="map-stage">
+        <div class="map-bar no-print">
+          <button class="btn sm" id="mmExpand">Развернуть всё</button>
+          <button class="btn sm" id="mmCollapse">Свернуть ветви</button>
+          <button class="btn sm" id="mmFit">Вписать</button>
+          <span class="sp"></span>
+          <button class="icobtn" id="mmOut" aria-label="Уменьшить масштаб" style="width:32px;height:32px">−</button>
+          <span class="zoomval" id="mmZoom">100%</span>
+          <button class="icobtn" id="mmIn" aria-label="Увеличить масштаб" style="width:32px;height:32px">+</button>
+        </div>
+        <div class="map-canvas" id="mapCanvas"><svg id="mm" viewBox="0 0 1240 980" role="img" aria-label="Интеллект-карта: составное именное сказуемое"></svg></div>
+        <div class="legend" id="mmLegend"></div>
+        <div class="map-hint no-print"><span>Перетаскивание — двигать карту</span><span>Колесо — масштаб</span><span>Кружок у ветви — свернуть листья</span><span>Двойной клик — вписать</span></div>
+      </div>
+      <aside class="detail" id="mmDetail">
+        <div class="detail-head"><div class="tag" id="dTag">Центр карты</div><h3 id="dTitle">Составное именное сказуемое</h3></div>
+        <div class="detail-body" id="dBody"></div>
+      </aside>
+    </div>
+    <div class="print-only card" style="margin-top:12px"><h3 style="margin-top:0">Карта текстом (для конспекта)</h3><div id="mmOutline"></div></div>
+  </section>
+
+  <!-- 03 КОНСТРУКТОР -->
+  <section id="lab" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Конструктор сказуемого</h2><p>меняй параметры слева — предложение и разбор пересобираются сразу</p></div>
+    <div class="lab">
+      <div class="panel">
+        <div class="panel-head"><span class="dot"></span><h3>Пульт разбора</h3></div>
+        <div class="panel-body">
+          <div class="ctrl"><label>Подлежащее <b id="vSubj"></b></label><select id="cSubj"></select></div>
+          <div class="ctrl"><label>Время</label><div class="seg" id="cTense"></div></div>
+          <div class="ctrl"><label>Наклонение</label><div class="seg" id="cMood"></div></div>
+          <div class="ctrl"><label>Вид связки</label><select id="cGroup"></select></div>
+          <div class="ctrl"><label>Связка <b id="vLink"></b></label><select id="cLink"></select></div>
+          <div class="ctrl"><label>Именная часть</label><select id="cPart"></select></div>
+          <div class="ctrl"><label>Падеж именной части <b id="vCase"></b></label><div class="seg" id="cCase"></div></div>
+          <div class="ctrl"><label>Размер предложения <b id="vSize">38 px</b></label><input type="range" id="cSize" min="24" max="56" value="38"></div>
+          <div class="switch"><span>Отрицание «не»</span><button class="tgl" id="cNeg" role="switch" aria-checked="false" aria-label="Отрицание"></button></div>
+          <div class="switch"><span>Подсветка частей</span><button class="tgl on" id="cHi" role="switch" aria-checked="true" aria-label="Подсветка"></button></div>
+          <div class="switch"><span>Показывать разбор</span><button class="tgl on" id="cAn" role="switch" aria-checked="true" aria-label="Разбор"></button></div>
+          <div class="panel-actions">
+            <button class="btn sm" id="cReset">Сбросить</button>
+            <button class="btn sm" id="cRandom">Случайно</button>
+            <button class="btn sm" id="cCopy">Копировать</button>
+            <button class="btn sm dark" id="cWord">В Word</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stage">
+          <div class="stage-in">
+            <div class="f-label">Живое предложение</div>
+            <div class="sentence" id="labSentence"></div>
+            <div class="badges" id="labBadges"></div>
+            <div id="labNotes"></div>
+          </div>
+        </div>
+        <div class="card tint" style="margin-top:14px">
+          <h3 style="margin:0 0 8px;font-size:17px">Как читать подсветку</h3>
+          <p style="margin:0;font-size:15.5px"><span class="chip" style="border-color:var(--ink-2)">подчёркнуто точками</span> — подлежащее; <span class="chip" style="background:var(--caramel-soft);border-color:var(--caramel);color:var(--caramel)">карамель</span> — связка (грамматика); <span class="chip" style="background:var(--patina-soft);border-color:var(--patina);color:var(--patina)">патина</span> — именная часть (смысл). Красный знак — тире на месте отсутствующей связки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 СВЯЗКИ -->
+  <section id="links" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Три вида связок</h2><p>переключи вкладку и время — примеры меняются</p></div>
+    <div class="tabs" id="linkTabs"></div>
+    <div class="card tint" style="margin-bottom:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <span style="font-family:var(--sans);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)">Время примеров</span>
+      <div class="seg" id="linkTense" style="max-width:420px"></div>
+    </div>
+    <div id="linkPane"></div>
+  </section>
+
+  <!-- 05 ИМЕННАЯ ЧАСТЬ -->
+  <section id="parts" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Чем выражена именная часть</h2><p>восемь способов, все с проверенными примерами</p></div>
+    <div class="tabs" id="partTabs"></div>
+    <div class="scrollx"><table class="tbl" id="partTable"><thead><tr><th style="width:26%">Способ</th><th style="width:44%">Примеры</th><th>На что смотреть при разборе</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- 06 АЛГОРИТМ -->
+  <section id="algo" class="reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Алгоритм: как определить тип сказуемого</h2><p>четыре шага и учебные примеры</p></div>
+    <div class="algo">
+      <div class="steps" id="algoSteps"></div>
+      <div class="algo-view">
+        <div class="f-label" id="algoLabel"></div>
+        <div class="algo-sent" id="algoSent"></div>
+        <div class="algo-txt" id="algoTxt"></div>
+        <div class="algo-nav no-print"><button class="btn sm" id="algoPrev">← Шаг назад</button><button class="btn sm dark" id="algoNext">Шаг вперёд →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ЛОВУШКИ -->
+  <section id="traps" class="reveal">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Ловушки</h2><p>нажми на карточку — откроется верный разбор</p></div>
+    <div class="traps" id="trapGrid"></div>
+    <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap" class="no-print">
+      <button class="btn sm" id="trapAll">Открыть все</button><button class="btn sm" id="trapNone">Закрыть все</button>
+    </div>
+  </section>
+
+  <!-- 08 ТИРЕ -->
+  <section id="dash" class="reveal">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Тире между подлежащим и сказуемым</h2><p>решалка по академическому справочнику и тренажёр</p></div>
+    <div class="scrollx"><table class="tbl" id="dashTable"><thead><tr><th style="width:44%">Ситуация</th><th style="width:16%">Тире</th><th style="width:14%">Параграф</th><th>Пример</th></tr></thead><tbody></tbody></table></div>
+    <div class="notebox warn" style="margin-top:14px"><span class="ic">!</span><div><b>ЗАПОМНИ ОБЯЗАТЕЛЬНОЕ</b>Тире неизбежно при сопоставлении («Моя сестра — учительница, а брат — зоотехник») и при возможной двусмысленности («Брат — мой учитель» и «Брат мой — учитель»). Это примечание к § 10.</div></div>
+    <h3 style="margin:22px 0 10px;font-size:20px">Тренажёр: тире или ничего</h3>
+    <div class="scorebar">
+      <span class="num" id="dashScore">0 / 12</span>
+      <div class="bar"><i id="dashBar"></i></div>
+      <span style="font-family:var(--sans);font-size:13px;color:var(--muted)" id="dashMsg">Реши все двенадцать — каждый ответ подтверждён параграфом.</span>
+      <button class="btn sm no-print" id="dashReset">Начать заново</button>
+    </div>
+    <div class="dash-lab" id="dashLab"></div>
+  </section>
+
+  <!-- 09 ВИКТОРИНА -->
+  <section id="quiz" class="reveal">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Викторина с разбором ошибок</h2><p>мгновенная проверка и объяснение после каждого ответа</p></div>
+    <div class="quiz">
+      <div class="quiz-head">
+        <span style="font-family:var(--sans);font-size:13px;font-weight:700" id="qCounter">Вопрос 1 из 10</span>
+        <div class="qdots" id="qDots"></div>
+        <span class="chip" id="qScore">Верно: 0</span>
+      </div>
+      <div class="quiz-body" id="quizBody"></div>
+      <div class="quiz-foot no-print" id="quizFoot"></div>
+    </div>
+  </section>
+
+  <!-- 10 ШПАРГАЛКА -->
+  <section id="cheat" class="reveal pagebreak">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Шпаргалка на один лист</h2><p>эту часть удобно распечатать и вклеить в тетрадь</p></div>
+    <div class="cheat">
+      <div class="card"><h3>Формула</h3><ul>
+        <li><b>СИС = связка + именная часть.</b></li>
+        <li>Связка — время, наклонение, род, число.</li>
+        <li>Именная часть — кто это такой, каков он.</li>
+        <li>В настоящем времени связка нулевая: «Брат — врач».</li>
+        <li>Проверка: поставь в прошедшее. Появилось <b>был</b> — значит именная часть.</li>
+      </ul></div>
+      <div class="card"><h3>Связки</h3><ul>
+        <li><b>Отвлечённая:</b> быть (= являться), нулевая.</li>
+        <li><b>Полузнаменательная:</b> являться, стать, становиться, сделаться, остаться, бывать, оказаться, казаться, представляться, считаться, слыть, называться, зваться.</li>
+        <li><b>Знаменательная:</b> сидеть, стоять, лежать, идти, вернуться, приехать, работать, жить, родиться, умереть.</li>
+        <li>Проверка знаменательной: замени на <b>быть</b> и сделай нулевой.</li>
+      </ul></div>
+      <div class="card"><h3>Именная часть</h3><ul>
+        <li>Существительное, прилагательное (полное, краткое, степени сравнения), причастие, местоимение, числительное, наречие.</li>
+        <li>Предложно-падежная форма: «Юбка была в клетку».</li>
+        <li>Цельное сочетание: «мастер на все руки», «пальчики оближешь».</li>
+        <li>Именная часть бывает <b>однословной и неоднословной</b>.</li>
+      </ul></div>
+      <div class="card"><h3>Тире: ставим</h3><ul>
+        <li>сущ. им. п. + сущ. им. п. — § 10;</li>
+        <li>перед <b>вот, это, это есть</b> — § 11;</li>
+        <li>инфинитив, в том числе с <b>не</b> и <b>значит</b> — § 12;</li>
+        <li>числительные — § 13;</li>
+        <li>фразеологизм — § 14;</li>
+        <li>при сопоставлении и двусмысленности — всегда.</li>
+      </ul></div>
+      <div class="card"><h3>Тире: не ставим</h3><ul>
+        <li>подлежащее — личное или указательное местоимение — § 15, п. 1;</li>
+        <li>вопросительное местоимение — п. 2;</li>
+        <li><b>не</b> при сказуемом-существительном — п. 3 (но при «не… а» ставим);</li>
+        <li>прилагательное или причастие — п. 4;</li>
+        <li>оборот с <b>как, словно, точно</b> — п. 5;</li>
+        <li>между главными членами вводное слово, обстоятельство, дополнение, союз, частица — п. 6.</li>
+      </ul></div>
+      <div class="card"><h3>Не перепутай</h3><ul>
+        <li><b>буду читать</b> — простое глагольное;</li>
+        <li><b>был в Москве</b>, <b>у него было три сына</b> — простое глагольное;</li>
+        <li><b>стал читать</b>, <b>был готов подождать</b> — составное глагольное;</li>
+        <li><b>болен, взят</b> — составное именное с нулевой связкой;</li>
+        <li>«вернулся домой усталый» — запятая не нужна.</li>
+      </ul></div>
+    </div>
+    <div class="card tint" style="margin-top:16px">
+      <h3 style="margin:0 0 8px;font-size:18px">Образец полного разбора</h3>
+      <p style="margin:0;font-size:16.5px"><b>«Ночь была тихая и звёздная».</b> Подлежащее — <i>ночь</i> (существительное в именительном падеже). Сказуемое — <i>была тихая и звёздная</i>: составное именное; отвлечённая связка <i>была</i> (прошедшее время, изъявительное наклонение, единственное число, женский род — согласована с подлежащим) плюс две однородные именные части, выраженные полными прилагательными в именительном падеже. Тире не ставится: сказуемое выражено прилагательными (§ 15, п. 4).</p>
+    </div>
+    <div class="print-only card" style="margin-top:14px">
+      <h3 style="margin-top:0">Ключи к тренажёру и викторине</h3>
+      <div id="printKeys"></div>
+    </div>
+  </section>
+
+  <!-- ИСТОЧНИКИ -->
+  <section id="sources" class="reveal">
+    <footer>
+      <h3>Источники, по которым выверена памятка</h3>
+      <ol>
+        <li>Е. И. Литневская. Русский язык: краткий теоретический курс для школьников. Раздел «Простое предложение. Главные члены предложения» — структура сказуемого, виды приименной части, способы выражения именной части, составное глагольное сказуемое с краткими прилагательными.</li>
+        <li>Курс русского языка: синтаксис и пунктуация, раздел «Составное именное сказуемое» — классификация связок по значению, условия знаменательной связки, типичные ошибки разбора.</li>
+        <li>Д. Э. Розенталь. Справочник по правописанию и стилистике: § 177, п. 3 (именительный и творительный в именной части), § 92, п. 1, примечание «в» (необособление определений, входящих в состав сказуемого), § 177, п. 1 и § 83 (осложнённые формы сказуемого).</li>
+        <li>Правила русской орфографии и пунктуации. Полный академический справочник под ред. В. В. Лопатина: §§ 10–15 (тире между подлежащим и сказуемым), § 17 (предложно-падежная форма в роли сказуемого), § 25 (сочетания, которые не являются однородными сказуемыми).</li>
+      </ol>
+      <p style="margin:0 0 10px"><b>Где норма допускает выбор.</b> Падеж именной части при связке «быть» (Розенталь прямо говорит о непоследовательности разграничения «постоянный — временный признак»); тире при нулевой связке в нейтральном контексте (§ 10, примечание: возможен отказ от тире при логическом ударении на сказуемом); обособление имени при глаголе движения, когда структура читается двояко (§ 92). Эти случаи не вынесены в задания с единственным ответом.</p>
+      <p style="margin:0;font-family:var(--sans);font-size:13px;color:var(--muted)">Материал для учебных целей. Файл автономный: работает без интернета, сохраняет оформление при печати на А4 и при экспорте в Word.</p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px" class="no-print">
+        <button class="btn primary" id="printBtn2">Печать памятки</button>
+        <button class="btn" id="wordBtn2">Скачать для Word</button>
+        <button class="btn" id="htmlBtn2">Сохранить HTML-файл</button>
+        <button class="btn ghost" id="outlineBtn">Копировать конспект карты</button>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+var toastEl=$("#toast"),toastT=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},2600)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+
+/* ---------- оформление: тема, шрифт, меню, прогресс, появление ---------- */
+var theme=store("sis-theme")||"parchment";document.documentElement.setAttribute("data-theme",theme);
+$("#themeBtn").addEventListener("click",function(){
+  theme=document.documentElement.getAttribute("data-theme")==="parchment"?"ink":"parchment";
+  document.documentElement.setAttribute("data-theme",theme);store("sis-theme",theme);
+  toast(theme==="ink"?"Тёмное оформление: чернила":"Светлое оформление: пергамент");
+});
+var fs=parseInt(store("sis-fs")||"17",10);
+function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px");store("sis-fs",fs)}
+applyFs();
+$("#fsUp").addEventListener("click",function(){fs=Math.min(21,fs+1);applyFs();toast("Размер текста: "+fs+" px")});
+$("#fsDown").addEventListener("click",function(){fs=Math.max(14,fs-1);applyFs();toast("Размер текста: "+fs+" px")});
+$("#menuBtn").addEventListener("click",function(){$("#navlinks").classList.toggle("open")});
+$$("#navlinks a").forEach(function(a){a.addEventListener("click",function(){$("#navlinks").classList.remove("open")})});
+var prog=$("#progress");
+function onScroll(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?Math.min(100,(window.scrollY/h)*100):0)+"%";
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+if("IntersectionObserver" in window){
+  var ro=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}})},{threshold:.08});
+  $$(".reveal").forEach(function(el){ro.observe(el)});
+  var secs=$$("main section[id]"),links=$$("#navlinks a");
+  var so=new IntersectionObserver(function(en){
+    en.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id)})}
+    })
+  },{rootMargin:"-30% 0px -60% 0px"});
+  secs.forEach(function(s){so.observe(s)});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in")})}
+
+/* ============================================================
+   ИНТЕЛЛЕКТ-КАРТА
+   ============================================================ */
+var BR={
+  struct:{name:"Структура",color:"var(--caramel)",hex:"#B4693A"},
+  links:{name:"Виды связок",color:"var(--honey)",hex:"#C08A22"},
+  parts:{name:"Именная часть",color:"var(--patina)",hex:"#1F7A6C"},
+  diff:{name:"Отличия",color:"var(--lapis)",hex:"#2C5FB8"},
+  dash:{name:"Тире",color:"var(--plum)",hex:"#7A3E86"},
+  traps:{name:"Ловушки",color:"var(--vermil)",hex:"#C13A2B"}
+};
+var NODES=[
+ {id:"center",x:620,y:490,w:266,h:88,kind:"center",br:"struct",label:"Составное именное сказуемое",
+  title:"Составное именное сказуемое",tag:"Центр карты",
+  text:"СИС состоит из двух частей: связка выражает грамматическое значение (время, наклонение, род, число), именная часть — лексическое: кто это такой, каков он, что о нём сообщается.",
+  ex:["Брат <em>был врачом</em>.","Ночь <em>была тихая</em>.","Брат — <em>врач</em> (связка нулевая)."],
+  src:"Литневская, «Простое предложение. Главные члены предложения»"},
+
+ {id:"b-struct",x:430,y:150,w:200,h:50,kind:"branch",br:"struct",label:"Структура",title:"Структура сказуемого",tag:"Ветвь · структура",
+  text:"Формула: связка + именная часть. Если убрать связку, останется настоящее время изъявительного наклонения — это и есть нулевая связка.",
+  ex:["Он <em>был студентом</em> → Он <em>студент</em>.","Она <em>казалась усталой</em>."],src:"Литневская; курс синтаксиса, «Составное именное сказуемое»"},
+ {id:"l-link",x:200,y:78,w:224,h:42,kind:"leaf",br:"struct",parent:"b-struct",label:"Связка — грамматика",title:"Связка: грамматическое значение",tag:"Структура",
+  text:"Связка показывает время, наклонение, лицо или род и число. Своего предметного значения у отвлечённой связки нет.",
+  ex:["Брат <em>был</em> врачом — прошедшее время.","Брат <em>будет</em> врачом — будущее время.","Брат <em>был бы</em> врачом — условное наклонение."],src:"Литневская"},
+ {id:"l-name",x:200,y:150,w:224,h:42,kind:"leaf",br:"struct",parent:"b-struct",label:"Именная часть — смысл",title:"Именная часть: лексическое значение",tag:"Структура",
+  text:"Именная часть называет признак, состояние или лицо. Она бывает однословной и неоднословной: цельное сочетание входит в сказуемое целиком.",
+  ex:["Он был <em>врачом</em>.","Пирог — <em>пальчики оближешь</em>.","Он у нас <em>мастер на все руки</em>."],src:"Литневская; Лопатин, § 14"},
+ {id:"l-zero",x:200,y:222,w:224,h:42,kind:"leaf",br:"struct",parent:"b-struct",label:"Нулевая связка",title:"Нулевая связка",tag:"Структура",
+  text:"Отсутствие связки указывает на настоящее время изъявительного наклонения. Приём проверки: поставь сказуемое в прошедшее время — появится был, была, было, были.",
+  ex:["Он <em>болен</em> → Он <em>был болен</em>.","Город <em>взят</em> → Город <em>был взят</em>.","Он <em>болеет</em> → Он болел (это глагол, другое сказуемое)."],src:"Курс синтаксиса: типичные ошибки разбора"},
+
+ {id:"b-links",x:430,y:404,w:200,h:50,kind:"branch",br:"links",label:"Виды связок",title:"Три вида связок",tag:"Ветвь · связки",
+  text:"По значению связки делят на отвлечённые (грамматические), полузнаменательные и знаменательные. В разных пособиях названия групп slightly различаются, поэтому в заданиях спрашивай состав, а не название группы.",
+  ex:["Он <em>был</em> врачом — отвлечённая.","Он <em>стал</em> врачом — полузнаменательная.","Он <em>работал</em> врачом — знаменательная."],src:"Литневская; курс синтаксиса"},
+ {id:"l-abs",x:200,y:332,w:224,h:42,kind:"leaf",br:"links",parent:"b-links",label:"Отвлечённая: быть",title:"Отвлечённая связка",tag:"Связки",
+  text:"Глагол быть в значении «являться», а не «находиться» или «иметься». Выражает только грамматику; в настоящем времени выступает в нулевой форме.",
+  ex:["Он <em>был</em> студентом.","Он <em>будет</em> студентом.","Он студент — связка нулевая."],src:"Литневская"},
+ {id:"l-semi",x:200,y:404,w:224,h:42,kind:"leaf",br:"links",parent:"b-links",label:"Полузнаменательная",title:"Полузнаменательная связка",tag:"Связки",
+  text:"Даёт грамматику и добавляет оттенок значения; без именной части в этом значении не употребляется: являться, стать, становиться, сделаться, остаться, бывать, оказаться, казаться, представляться, считаться, слыть, называться, зваться.",
+  ex:["Он <em>оказался</em> студентом.","Она <em>казалась</em> усталой.","Он <em>слыл</em> больным."],src:"Литневская; курс синтаксиса"},
+ {id:"l-full",x:200,y:476,w:224,h:42,kind:"leaf",br:"links",parent:"b-links",label:"Знаменательная",title:"Знаменательная связка",tag:"Связки",
+  text:"Глагол с полным значением: движения, положения, состояния — сидеть, стоять, лежать, идти, вернуться, приехать, работать, жить, родиться, умереть. Имя при нём характеризует подлежащее.",
+  ex:["Она <em>сидела усталая</em>.","Он <em>вернулся расстроенный</em>.","Он <em>жил отшельником</em>.","Он <em>умер героем</em>."],src:"Курс синтаксиса; Литневская"},
+
+ {id:"b-parts",x:430,y:742,w:200,h:50,kind:"branch",br:"parts",label:"Именная часть",title:"Способы выражения именной части",tag:"Ветвь · именная часть",
+  text:"Именная часть может быть выражена именем, местоимением, числительным, наречием, предложно-падежной формой и цельным сочетанием.",
+  ex:["Он был <em>восьмым</em> в очереди.","Этот карандаш <em>мой</em>!","Разговор будет <em>начистоту</em>."],src:"Литневская"},
+ {id:"l-noun",x:200,y:598,w:224,h:42,kind:"leaf",br:"parts",parent:"b-parts",label:"Существительное",title:"Существительное",tag:"Именная часть",
+  text:"Чаще в именительном или творительном падеже. Именительный обычно указывает на постоянный признак, творительный — на временный, но разграничение проводится непоследовательно.",
+  ex:["Он <em>дворник</em> / был <em>дворником</em>.","Германн был <em>сын обрусевшего немца</em>.","Бопре был <em>парикмахером</em>, потом <em>солдатом</em>."],src:"Литневская; Розенталь, § 177, п. 3"},
+ {id:"l-adj",x:200,y:670,w:224,h:42,kind:"leaf",br:"parts",parent:"b-parts",label:"Прилагательное",title:"Прилагательное",tag:"Именная часть",
+  text:"Полная и краткая форма, любая степень сравнения. Падеж — именительный или творительный, независимо от типа связки.",
+  ex:["Слова его были <em>глупы</em>.","Он стал <em>выше отца</em>.","Он <em>самый высокий</em> в классе.","Я бываю <em>гадкая</em> — Когда же я бываю <em>любезным</em>?"],src:"Литневская; Розенталь, § 177, п. 3"},
+ {id:"l-part",x:200,y:742,w:224,h:42,kind:"leaf",br:"parts",parent:"b-parts",label:"Причастие",title:"Причастие",tag:"Именная часть",
+  text:"Полное и краткое причастие. Краткую форму легко принять за глагол — проверяй прошедшим временем: появится связка был.",
+  ex:["Письмо не было <em>распечатано</em>.","Город <em>взят</em> → Город был взят."],src:"Литневская; курс синтаксиса"},
+ {id:"l-other",x:200,y:814,w:224,h:42,kind:"leaf",br:"parts",parent:"b-parts",label:"Местоим., числ., наречие",title:"Местоимение, числительное, наречие",tag:"Именная часть",
+  text:"Местоимение, порядковое числительное и наречие тоже бывают именной частью сказуемого.",
+  ex:["Этот карандаш <em>мой</em>!","Он был <em>восьмым</em> в очереди.","Разговор будет <em>начистоту</em>."],src:"Литневская"},
+ {id:"l-whole",x:200,y:886,w:224,h:42,kind:"leaf",br:"parts",parent:"b-parts",label:"Цельное сочетание",title:"Предложная форма и цельное сочетание",tag:"Именная часть",
+  text:"Предложно-падежная форма существительного и фразеологический оборот входят в сказуемое целиком, их нельзя разрывать при разборе.",
+  ex:["Юбка была <em>в клетку</em>.","Концерт — <em>для скрипки с оркестром</em>.","Пирог — <em>пальчики оближешь</em>.","Он <em>мастер на все руки</em>."],src:"Литневская; Лопатин, §§ 14, 17"},
+
+ {id:"b-diff",x:810,y:150,w:200,h:50,kind:"branch",br:"diff",label:"Отличия",title:"Чем СИС отличается от других сказуемых",tag:"Ветвь · отличия",
+  text:"Простое глагольное называет действие одной спрягаемой формой. Составное глагольное — вспомогательная часть плюс инфинитив. Составное именное — связка плюс имя.",
+  ex:["Он <em>читал</em> — простое глагольное.","Он <em>стал читать</em> — составное глагольное.","Он <em>стал врачом</em> — составное именное."],src:"Литневская"},
+ {id:"l-pgs",x:1040,y:78,w:224,h:42,kind:"leaf",br:"diff",parent:"b-diff",label:"ПГС: одно действие",title:"Простое глагольное сказуемое",tag:"Отличия",
+  text:"Глагол в спрягаемой форме, в том числе сложная форма будущего времени. Быть в значении «находиться» или «иметься» тоже даёт простое глагольное сказуемое.",
+  ex:["Он читал / читает / <em>будет читать</em> / читал бы.","У него <em>было</em> три сына.","Он <em>оказался</em> в центре города.","Он <em>стал</em> у стены."],src:"Литневская; курс синтаксиса"},
+ {id:"l-sgs",x:1040,y:150,w:224,h:42,kind:"leaf",br:"diff",parent:"b-diff",label:"СГС:helpers + инфинитив",title:"Составное глагольное сказуемое",tag:"Отличия",
+  text:"Приинфинитивная часть (фазисное или модальное значение) плюс инфинитив, который называет основное действие.",
+  ex:["Он <em>стал перечитывать</em> письмо.","Он <em>хотел помочь</em>.","Я <em>был готов подождать</em>.","Я <em>не прочь подождать</em>."],src:"Литневская"},
+ {id:"l-sis",x:1040,y:222,w:224,h:42,kind:"leaf",br:"diff",parent:"b-diff",label:"СИС: связка + имя",title:"Составное именное сказуемое",tag:"Отличия",
+  text:"Инфинитива основного действия нет, есть имя при связке — в том числе при нулевой.",
+  ex:["Он <em>стал врачом</em>.","Ночь <em>была тихая</em>.","Мой отец — <em>врач</em>."],src:"Литневская"},
+
+ {id:"b-dash",x:810,y:440,w:200,h:50,kind:"branch",br:"dash",label:"Тире",title:"Тире между подлежащим и сказуемым",tag:"Ветвь · тире",
+  text:"Пунктуация зависит от того, чем выражены главные члены. Правила даны по академическому справочнику под ред. В. В. Лопатина, §§ 10–15.",
+  ex:["Дуб — дерево.","Бедность не порок.","Жизнь прожить — не поле перейти."],src:"Лопатин, §§ 10–15"},
+ {id:"l-d1",x:1040,y:332,w:224,h:42,kind:"leaf",br:"dash",parent:"b-dash",label:"Ставим: §§ 10–14",title:"Когда тире ставится",tag:"Тире",
+  text:"Существительное плюс существительное в именительном падеже; перед вот, это, это есть; при инфинитиве; при числительных; при сказуемом-фразеологизме.",
+  ex:["Пушкинский край — край камней.","Уважение к минувшему — вот черта…","Жизнь прожить — не поле перейти.","Пирог — пальчики оближешь."],src:"Лопатин, §§ 10, 11, 12, 13, 14"},
+ {id:"l-d2",x:1040,y:404,w:224,h:42,kind:"leaf",br:"dash",parent:"b-dash",label:"Не ставим: § 15",title:"Когда тире не ставится",tag:"Тире",
+  text:"Подлежащее — личное или указательное местоимение; вопросительное местоимение; отрицание не при сказуемом-существительном; сказуемое-прилагательное или причастие; сравнительный оборот; между главными членами вводное слово, обстоятельство, дополнение, союз или частица.",
+  ex:["Она его дочь.","Кто ваш защитник?","Старость не радость.","Погода несносная.","Жизнь как легенда.","Москва теперь порт пяти морей."],src:"Лопатин, § 15, пп. 1–6"},
+ {id:"l-d3",x:1040,y:476,w:224,h:42,kind:"leaf",br:"dash",parent:"b-dash",label:"Обязательное тире",title:"Когда тире обязательно",tag:"Тире",
+  text:"При сопоставлении и при возможной синтаксической или смысловой двусмысленности тире необходимо. При противопоставлении не… а тире тоже ставится.",
+  ex:["Моя сестра — учительница, а брат — зоотехник.","Брат — мой учитель / Брат мой — учитель.","Он — не господин в своём доме, а лишь составная часть его."],src:"Лопатин, § 10, примечание; § 15, п. 3"},
+ {id:"l-d4",x:1040,y:548,w:224,h:42,kind:"leaf",br:"dash",parent:"b-dash",label:"Исключения и оттенки",title:"Исключения и оттенки",tag:"Тире",
+  text:"Тире возможно при вопросе с удивлением, при подчёркивании указания, при противопоставлении; при сказуемом-прилагательном — при структурном параллелизме; при сравнительном обороте — при акцентировании сказуемого.",
+  ex:["Она — его дочь?!","Это — кабинет.","Я — учитель, а ты — инженер.","…взгляд — острый, причёска — мальчишеская.","Луна в небе — как среднеазиатская дыня."],src:"Лопатин, § 15, примечания к пп. 1, 4, 5"},
+
+ {id:"b-traps",x:810,y:778,w:200,h:50,kind:"branch",br:"traps",label:"Ловушки",title:"Ловушки разбора",tag:"Ветвь · ловушки",
+  text:"Пять ошибок, которые чаще всего стоят баллов: краткая форма вместо глагола, потерянная нулевая связка, лишняя запятая, разорванный фразеологизм, тире перед прилагательным.",
+  ex:["Он болен — не глагол.","Он вернулся домой усталый — без запятой."],src:"Курс синтаксиса; Розенталь, § 92"},
+ {id:"l-t1",x:1040,y:670,w:224,h:42,kind:"leaf",br:"traps",parent:"b-traps",label:"Краткая форма ≠ глагол",title:"Краткое прилагательное и причастие",tag:"Ловушки",
+  text:"Краткую форму принимают за глагол и пишут «простое глагольное». Проверка прошедшим временем: у глагола появится суффикс -л, у краткой формы — связка был.",
+  ex:["Он болеет → болел (глагол).","Он болен → был болен (именная часть).","Город взят → был взят (именная часть)."],src:"Курс синтаксиса: типичные ошибки"},
+ {id:"l-t2",x:1040,y:742,w:224,h:42,kind:"leaf",br:"traps",parent:"b-traps",label:"Запятая внутри СИС",title:"Запятая внутри сказуемого",tag:"Ловушки",
+  text:"Если имя входит в состав сказуемого при глаголе движения или состояния, запятая не ставится. Если же глагол сам служит сказуемым, определение обособляется.",
+  ex:["Луна взошла <em>багровая и хмурая</em> — без запятой.","Он ушёл, <em>весьма довольный своей победой</em> — с запятой."],src:"Розенталь, § 92, п. 1, примечание «в»"},
+ {id:"l-t3",x:1040,y:814,w:224,h:42,kind:"leaf",br:"traps",parent:"b-traps",label:"Падеж: им. или тв.",title:"Падеж именной части",tag:"Ловушки",
+  text:"Именительный обычно даёт постоянный признак, творительный — временный, но это тенденция, а не правило. Жёстко: при нулевой связке — именительный; при считаться в литературной речи — творительный.",
+  ex:["Мой отец врач.","Рощин считался хорошим стрелком.","У меня мать здесь учительницей (разговорная форма)."],src:"Розенталь, § 177, п. 3"},
+ {id:"l-t4",x:1040,y:886,w:224,h:42,kind:"leaf",br:"traps",parent:"b-traps",label:"Тире перед прилагательным",title:"Лишнее тире",tag:"Ловушки",
+  text:"Перед сказуемым-прилагательным тире не ставится. Исключение — структурный параллелизм с ударением на обоих членах.",
+  ex:["Погода несносная, дорога скверная.","…взгляд — острый, причёска — мальчишеская, одежда — современная."],src:"Лопатин, § 15, п. 4"}
+];
+/* правим случайные иноязычные вкрапления в текстах узлов */
+NODES.forEach(function(n){
+  if(n.text){n.text=n.text.replace("slightly различаются","несколько различаются")}
+  if(n.label){n.label=n.label.replace("helpers + инфинитив","вспом. часть + инфинитив")}
+});
+var byId={};NODES.forEach(function(n){byId[n.id]=n});
+var svg=$("#mm"),NS="http://www.w3.org/2000/svg";
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a){e.setAttribute(k,a[k])}return e}
+var gRoot=el("g",{}),gEdges=el("g",{}),gNodes=el("g",{});
+gRoot.appendChild(gEdges);gRoot.appendChild(gNodes);svg.appendChild(gRoot);
+var collapsed={};
+function edgePath(a,b){
+  var sx=a.x+(b.x>a.x?a.w/2:-a.w/2),ex=b.x+(b.x>a.x?-b.w/2:b.w/2);
+  var mx=(sx+ex)/2;
+  return "M"+sx+","+a.y+" C"+mx+","+a.y+" "+mx+","+b.y+" "+ex+","+b.y;
+}
+function buildMap(){
+  gEdges.textContent="";gNodes.textContent="";
+  NODES.forEach(function(n){
+    if(n.kind==="leaf"){
+      var p=byId[n.parent];
+      var path=el("path",{d:edgePath(p,n),class:"mm-edge","data-parent":n.parent,stroke:BR[n.br].hex,"stroke-width":2.4,opacity:.55});
+      gEdges.appendChild(path);
+    }else if(n.kind==="branch"){
+      var c=byId.center;
+      var path2=el("path",{d:edgePath(c,n),class:"mm-edge","data-branch":n.id,stroke:BR[n.br].hex,"stroke-width":4.2,opacity:.75});
+      gEdges.appendChild(path2);
+    }
+  });
+  NODES.forEach(function(n){
+    var g=el("g",{class:"mm-node "+(n.kind==="leaf"?"mm-leaf":""),"data-id":n.id,tabindex:"0",role:"button","aria-label":n.label});
+    if(n.kind==="leaf")g.setAttribute("data-parent",n.parent);
+    var fill,stroke,tc,fw,fz;
+    if(n.kind==="center"){fill="var(--ink)";stroke=BR.struct.hex;tc="var(--surface)";fw=700;fz=17}
+    else if(n.kind==="branch"){fill="var(--surface)";stroke=BR[n.br].hex;tc="var(--ink)";fw=700;fz=15}
+    else{fill="var(--surface-2)";stroke=BR[n.br].hex;tc="var(--ink-2)";fw=500;fz=13.4}
+    g.appendChild(el("rect",{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:n.kind==="center"?18:12,
+      fill:fill,stroke:stroke,"stroke-width":n.kind==="leaf"?1.6:2.4}));
+    if(n.kind!=="center"){
+      g.appendChild(el("rect",{x:n.x-n.w/2,y:n.y-n.h/2,width:6,height:n.h,rx:3,fill:BR[n.br].hex,opacity:.9}));
+    }
+    var words=n.label.split(" "),lines=[],cur="";
+    var maxc=n.kind==="center"?22:(n.kind==="branch"?18:24);
+    words.forEach(function(w){
+      if((cur+" "+w).trim().length>maxc){if(cur)lines.push(cur);cur=w}else{cur=(cur+" "+w).trim()}
+    });
+    if(cur)lines.push(cur);
+    var lh=fz+3.5,startY=n.y-((lines.length-1)*lh)/2+fz/3;
+    lines.forEach(function(ln,i){
+      var t=el("text",{x:n.x+(n.kind==="center"?0:4),y:startY+i*lh,"text-anchor":"middle",fill:tc,
+        "font-size":fz,"font-weight":fw});t.textContent=ln;g.appendChild(t);
+    });
+    if(n.kind==="branch"){
+      var tg=el("g",{class:"mm-toggle","data-toggle":n.id,role:"button","aria-label":"Свернуть ветвь"});
+      var cx=n.x+(n.x<620?-n.w/2-16:n.w/2+16);
+      tg.appendChild(el("circle",{cx:cx,cy:n.y,r:11,fill:"var(--surface)",stroke:BR[n.br].hex,"stroke-width":2}));
+      var sign=el("text",{x:cx,y:n.y+4.6,"text-anchor":"middle",fill:BR[n.br].hex,"font-size":15,"font-weight":700,"data-sign":n.id});
+      sign.textContent="−";tg.appendChild(sign);
+      g.appendChild(tg);
+    }
+    gNodes.appendChild(g);
+  });
+}
+buildMap();
+var view={s:1,x:0,y:0};
+function applyView(){
+  gRoot.setAttribute("transform","translate("+view.x+","+view.y+") scale("+view.s+")");
+  $("#mmZoom").textContent=Math.round(view.s*100)+"%";
+}
+function fitView(){view={s:1,x:0,y:0};applyView()}
+applyView();
+function zoomAt(f,cx,cy){
+  var ns=Math.max(.45,Math.min(3,view.s*f));
+  var r=svg.getBoundingClientRect(),vb=1240/r.width;
+  var px=(cx-r.left)*vb,py=(cy-r.top)*(980/r.height);
+  view.x=px-(px-view.x)*(ns/view.s);view.y=py-(py-view.y)*(ns/view.s);view.s=ns;applyView();
+}
+$("#mmIn").addEventListener("click",function(){var r=svg.getBoundingClientRect();zoomAt(1.2,r.left+r.width/2,r.top+r.height/2)});
+$("#mmOut").addEventListener("click",function(){var r=svg.getBoundingClientRect();zoomAt(1/1.2,r.left+r.width/2,r.top+r.height/2)});
+$("#mmFit").addEventListener("click",fitView);
+var canvas=$("#mapCanvas"),drag=null;
+canvas.addEventListener("pointerdown",function(e){
+  if(e.target.closest(".mm-node")||e.target.closest(".mm-toggle"))return;
+  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};canvas.classList.add("grabbing");
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",function(e){
+  if(!drag)return;var r=svg.getBoundingClientRect();
+  view.x=drag.vx+(e.clientX-drag.x)*(1240/r.width);view.y=drag.vy+(e.clientY-drag.y)*(980/r.height);applyView();
+});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){canvas.addEventListener(ev,function(){drag=null;canvas.classList.remove("grabbing")})});
+canvas.addEventListener("wheel",function(e){e.preventDefault();zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY)},{passive:false});
+canvas.addEventListener("dblclick",fitView);
+function setCollapsed(id,val){
+  collapsed[id]=val;
+  $$('.mm-leaf[data-parent="'+id+'"]').forEach(function(g){g.classList.toggle("hide",val)});
+  $$('.mm-edge[data-parent="'+id+'"]').forEach(function(p){p.classList.toggle("hide",val)});
+  var sign=$('[data-sign="'+id+'"]');if(sign)sign.textContent=val?"+":"−";
+}
+gNodes.addEventListener("click",function(e){
+  var tg=e.target.closest(".mm-toggle");
+  if(tg){var id=tg.getAttribute("data-toggle");setCollapsed(id,!collapsed[id]);return}
+  var g=e.target.closest(".mm-node");if(g)selectNode(g.getAttribute("data-id"));
+});
+gNodes.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  var g=e.target.closest(".mm-node");if(g){e.preventDefault();selectNode(g.getAttribute("data-id"))}
+});
+function selectNode(id){
+  var n=byId[id];if(!n)return;
+  $$(".mm-node").forEach(function(g){
+    var m=byId[g.getAttribute("data-id")];
+    g.classList.toggle("sel",m.id===id);
+    var same=m.id===id||m.br===n.br;
+    g.classList.toggle("dim",!same);
+  });
+  $("#dTag").textContent=n.tag;$("#dTag").style.color=BR[n.br].hex;
+  $("#dTitle").textContent=n.title;
+  var html="<p>"+n.text+"</p>";
+  (n.ex||[]).forEach(function(x){html+='<div class="ex">'+x+"</div>"});
+  html+='<div class="src">Источник: '+n.src+"</div>";
+  $("#dBody").innerHTML=html;
+}
+selectNode("center");
+$("#mmExpand").addEventListener("click",function(){Object.keys(byId).forEach(function(k){if(byId[k].kind==="branch")setCollapsed(k,false)});$$(".mm-node").forEach(function(g){g.classList.remove("dim")});toast("Все ветви развёрнуты")});
+$("#mmCollapse").addEventListener("click",function(){Object.keys(byId).forEach(function(k){if(byId[k].kind==="branch")setCollapsed(k,true)});toast("Листья свёрнуты — остались шесть ветвей")});
+var lg=$("#mmLegend");
+Object.keys(BR).forEach(function(k){var s=document.createElement("span");s.className="lg";s.innerHTML='<i style="background:'+BR[k].hex+'"></i>'+BR[k].name;lg.appendChild(s)});
+var outline="<ul>";
+["b-struct","b-links","b-parts","b-diff","b-dash","b-traps"].forEach(function(bid){
+  outline+="<li><b>"+byId[bid].title+"</b><ul>";
+  NODES.forEach(function(n){if(n.parent===bid)outline+="<li>"+n.title+" — "+n.text+"</li>"});
+  outline+="</ul></li>";
+});
+outline+="</ul>";
+$("#mmOutline").innerHTML=outline;
+
+/* ============================================================
+   КОНСТРУКТОР СКАЗУЕМОГО
+   ============================================================ */
+var SUBJ=[
+ {id:"brat",w:"Брат",g:"m",n:"s",anim:true},
+ {id:"sestra",w:"Сестра",g:"f",n:"s",anim:true},
+ {id:"rebenok",w:"Дитя",g:"n",n:"s",anim:true},
+ {id:"deti",w:"Дети",g:"m",n:"p",anim:true},
+ {id:"karandash",w:"Карандаш",g:"m",n:"s",anim:false},
+ {id:"kniga",w:"Книга",g:"f",n:"s",anim:false},
+ {id:"pismo",w:"Письмо",g:"n",n:"s",anim:false},
+ {id:"veshchi",w:"Вещи",g:"m",n:"p",anim:false},
+ {id:"pirog",w:"Пирог",g:"m",n:"s",anim:false}
+];
+var TENSES=[{id:"pres",n:"Настоящее"},{id:"past",n:"Прошедшее"},{id:"fut",n:"Будущее"}];
+var MOODS=[{id:"ind",n:"Изъявит."},{id:"cond",n:"Условное"},{id:"imp",n:"Повелит."}];
+var GROUPS=[{id:"abs",n:"Отвлечённая (быть)"},{id:"semi",n:"Полузнаменательная"},{id:"full",n:"Знаменательная"}];
+var LINKS={
+ zero:{id:"zero",g:"abs",inf:"нулевая связка",onlyPres:true,f:{pres:{s:{m:"",f:"",n:"",p:""}}}},
+ byt:{id:"byt",g:"abs",inf:"быть",f:{
+   pres:{s:{m:"есть",f:"есть",n:"есть",p:"есть"}},
+   past:{s:{m:"был",f:"была",n:"было",p:"были"}},
+   fut:{s:{m:"буду",f:"буду",n:"буду",p:"будут"}},
+   cond:{s:{m:"был",f:"была",n:"было",p:"были"}},
+   imp:{s:{m:"будь",f:"будь",n:"будь",p:"будьте"}}}},
+ yav:{id:"yav",g:"semi",inf:"являться",f:{
+   pres:{s:{m:"является",f:"является",n:"является",p:"являются"}},
+   past:{s:{m:"являлся",f:"являлась",n:"являлось",p:"являлись"}},
+   fut:{s:{m:"будет являться",f:"будет являться",n:"будет являться",p:"будут являться"}},
+   cond:{s:{m:"являлся",f:"являлась",n:"являлось",p:"являлись"}}}},
+ stat:{id:"stat",g:"semi",inf:"стать",f:{
+   pres:{s:{m:"станет",f:"станет",n:"станет",p:"станут"}},
+   past:{s:{m:"стал",f:"стала",n:"стало",p:"стали"}},
+   fut:{s:{m:"станет",f:"станет",n:"станет",p:"станут"}},
+   cond:{s:{m:"стал",f:"стала",n:"стало",p:"стали"}},
+   imp:{s:{m:"стань",f:"стань",n:"стань",p:"станьте"}}}},
+ stanov:{id:"stanov",g:"semi",inf:"становиться",f:{
+   pres:{s:{m:"становится",f:"становится",n:"становится",p:"становятся"}},
+   past:{s:{m:"становился",f:"становилась",n:"становилось",p:"становились"}},
+   fut:{s:{m:"будет становиться",f:"будет становиться",n:"будет становиться",p:"будут становиться"}},
+   cond:{s:{m:"становился",f:"становилась",n:"становилось",p:"становились"}}}},
+ kaz:{id:"kaz",g:"semi",inf:"казаться",f:{
+   pres:{s:{m:"кажется",f:"кажется",n:"кажется",p:"кажутся"}},
+   past:{s:{m:"казался",f:"казалась",n:"казалось",p:"казались"}},
+   fut:{s:{m:"будет казаться",f:"будет казаться",n:"будет казаться",p:"будут казаться"}},
+   cond:{s:{m:"казался",f:"казалась",n:"казалось",p:"казались"}}}},
+ okaz:{id:"okaz",g:"semi",inf:"оказаться",f:{
+   pres:{s:{m:"окажется",f:"окажется",n:"окажется",p:"окажутся"}},
+   past:{s:{m:"оказался",f:"оказалась",n:"оказалось",p:"оказались"}},
+   fut:{s:{m:"окажется",f:"окажется",n:"окажется",p:"окажутся"}},
+   cond:{s:{m:"оказался",f:"оказалась",n:"оказалось",p:"оказались"}}}},
+ ost:{id:"ost",g:"semi",inf:"остаться",f:{
+   pres:{s:{m:"останется",f:"останется",n:"останется",p:"останутся"}},
+   past:{s:{m:"остался",f:"осталась",n:"осталось",p:"остались"}},
+   fut:{s:{m:"останется",f:"останется",n:"останется",p:"останутся"}},
+   cond:{s:{m:"остался",f:"осталась",n:"осталось",p:"остались"}},
+   imp:{s:{m:"останься",f:"останься",n:"останься",p:"останьтесь"}}}},
+ schit:{id:"schit",g:"semi",inf:"считаться",f:{
+   pres:{s:{m:"считается",f:"считается",n:"считается",p:"считаются"}},
+   past:{s:{m:"считался",f:"считалась",n:"считалось",p:"считались"}},
+   fut:{s:{m:"будет считаться",f:"будет считаться",n:"будет считаться",p:"будут считаться"}},
+   cond:{s:{m:"считался",f:"считалась",n:"считалось",p:"считались"}}}},
+ nazyv:{id:"nazyv",g:"semi",inf:"называться",f:{
+   pres:{s:{m:"называется",f:"называется",n:"называется",p:"называются"}},
+   past:{s:{m:"назывался",f:"называлась",n:"называлось",p:"назывались"}},
+   fut:{s:{m:"будет называться",f:"будет называться",n:"будет называться",p:"будут называться"}},
+   cond:{s:{m:"назывался",f:"называлась",n:"называлось",p:"назывались"}}}},
+ sid:{id:"sid",g:"full",inf:"сидеть",f:{
+   pres:{s:{m:"сидит",f:"сидит",n:"сидит",p:"сидят"}},
+   past:{s:{m:"сидел",f:"сидела",n:"сидело",p:"сидели"}},
+   fut:{s:{m:"будет сидеть",f:"будет сидеть",n:"будет сидеть",p:"будут сидеть"}},
+   cond:{s:{m:"сидел",f:"сидела",n:"сидело",p:"сидели"}},
+   imp:{s:{m:"сиди",f:"сиди",n:"сиди",p:"сидите"}}}},
+ vern:{id:"vern",g:"full",inf:"вернуться",f:{
+   pres:{s:{m:"вернётся",f:"вернётся",n:"вернётся",p:"вернутся"}},
+   past:{s:{m:"вернулся",f:"вернулась",n:"вернулось",p:"вернулись"}},
+   fut:{s:{m:"вернётся",f:"вернётся",n:"вернётся",p:"вернутся"}},
+   cond:{s:{m:"вернулся",f:"вернулась",n:"вернулось",p:"вернулись"}},
+   imp:{s:{m:"вернись",f:"вернись",n:"вернись",p:"вернитесь"}}}},
+ rab:{id:"rab",g:"full",inf:"работать",f:{
+   pres:{s:{m:"работает",f:"работает",n:"работает",p:"работают"}},
+   past:{s:{m:"работал",f:"работала",n:"работало",p:"работали"}},
+   fut:{s:{m:"будет работать",f:"будет работать",n:"будет работать",p:"будут работать"}},
+   cond:{s:{m:"работал",f:"работала",n:"работало",p:"работали"}},
+   imp:{s:{m:"работай",f:"работай",n:"работай",p:"работайте"}}}},
+ zhiv:{id:"zhiv",g:"full",inf:"жить",f:{
+   pres:{s:{m:"живёт",f:"живёт",n:"живёт",p:"живут"}},
+   past:{s:{m:"жил",f:"жила",n:"жило",p:"жили"}},
+   fut:{s:{m:"будет жить",f:"будет жить",n:"будет жить",p:"будут жить"}},
+   cond:{s:{m:"жил",f:"жила",n:"жило",p:"жили"}},
+   imp:{s:{m:"живи",f:"живи",n:"живи",p:"живите"}}}}
+};
+var PARTS=[
+ {id:"prof",n:"Существительное: род занятий",kind:"noun",anim:true,
+  nom:{m:"врач",f:"врач",n:"—",p:"врачи"},ins:{m:"врачом",f:"врачом",n:"—",p:"врачами"}},
+ {id:"prof2",n:"Существительное: положение в обществе",kind:"noun",anim:true,
+  nom:{m:"студент",f:"студентка",n:"—",p:"студенты"},ins:{m:"студентом",f:"студенткой",n:"—",p:"студентами"}},
+ {id:"adj",n:"Прилагательное полное: спокойный",kind:"adj",anim:null,
+  nom:{m:"спокойный",f:"спокойная",n:"спокойное",p:"спокойные"},ins:{m:"спокойным",f:"спокойной",n:"спокойным",p:"спокойными"}},
+ {id:"adj2",n:"Прилагательное полное: усталый",kind:"adj",anim:null,
+  nom:{m:"усталый",f:"усталая",n:"усталое",p:"усталые"},ins:{m:"усталым",f:"усталой",n:"усталым",p:"усталыми"}},
+ {id:"short",n:"Прилагательное краткое: болен",kind:"short",anim:null,onlyNom:true,
+  nom:{m:"болен",f:"больна",n:"больно",p:"больны"}},
+ {id:"shortp",n:"Причастие краткое: распечатан",kind:"shortp",anim:false,onlyNom:true,
+  nom:{m:"распечатан",f:"распечатана",n:"распечатано",p:"распечатаны"}},
+ {id:"ord",n:"Числительное порядковое: первый",kind:"ord",anim:null,
+  nom:{m:"первый",f:"первая",n:"первое",p:"первые"},ins:{m:"первым",f:"первой",n:"первым",p:"первыми"}},
+ {id:"pron",n:"Местоимение: мой",kind:"pron",anim:false,onlyNom:true,
+  nom:{m:"мой",f:"моя",n:"моё",p:"мои"}},
+ {id:"phr",n:"Фразеологизм: мастер на все руки",kind:"phr",anim:true,onlyNom:true,
+  nom:{m:"мастер на все руки",f:"мастер на все руки",n:"—",p:"мастера на все руки"}},
+ {id:"phr2",n:"Фразеологизм: пальчики оближешь",kind:"phr",anim:false,onlyNom:true,subj:["pirog"],
+  nom:{m:"пальчики оближешь",f:"пальчики оближешь",n:"пальчики оближешь",p:"пальчики оближешь"}}
+];
+var ALLOW={
+ abs:["prof","prof2","adj","adj2","short","shortp","ord","pron","phr","phr2"],
+ yav:["prof","prof2","adj","adj2","ord"],stat:["prof","prof2","adj","adj2","short","ord"],
+ stanov:["prof","prof2","adj","adj2","ord"],kaz:["adj","adj2","short","prof","prof2"],
+ okaz:["prof","prof2","adj","adj2","short"],ost:["adj","adj2","short","prof","prof2"],
+ schit:["prof","prof2","adj","adj2","ord"],nazyv:["prof","prof2","adj","adj2"],
+ sid:["adj","adj2","short"],vern:["adj","adj2","short"],rab:["prof","prof2"],zhiv:["prof","prof2"]
+};
+var S={subj:"brat",tense:"past",mood:"ind",group:"abs",link:"byt",part:"prof",cas:"ins",neg:false,hi:true,an:true,size:38};
+function sub(){return SUBJ.filter(function(x){return x.id===S.subj})[0]}
+function lnk(){return LINKS[S.link]}
+function prt(){return PARTS.filter(function(x){return x.id===S.part})[0]}
+function key(s){return s.n==="p"?"p":s.g}
+function fillSelect(sel,items,val,disabledFn){
+  sel.innerHTML="";
+  items.forEach(function(it){
+    var o=document.createElement("option");o.value=it.id;o.textContent=it.n||it.w||it.inf;
+    if(disabledFn&&disabledFn(it)){o.disabled=true;o.textContent+=" — недоступно"}
+    if(it.id===val)o.selected=true;sel.appendChild(o);
+  });
+}
+function segFill(host,items,val,cb){
+  host.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");b.type="button";b.textContent=it.n;
+    b.className=it.id===val?"on":"";b.addEventListener("click",function(){cb(it.id)});host.appendChild(b);
+  });
+}
+function linksOfGroup(g){
+  return Object.keys(LINKS).map(function(k){return LINKS[k]}).filter(function(l){
+    if(l.id==="zero")return g==="abs"&&S.tense==="pres"&&S.mood==="ind";
+    if(l.g!==g)return false;
+    if(S.mood==="imp"&&!l.f.imp)return false;
+    return true;
+  });
+}
+function normalize(msgs){
+  var L=lnk();
+  if(L.onlyPres&&(S.tense!=="pres"||S.mood!=="ind")){S.link="byt";L=LINKS.byt;msgs.push("Нулевая связка возможна только в настоящем времени изъявительного наклонения — связка заменена на «быть».")}
+  if(S.mood==="cond"&&S.tense==="pres"){S.tense="past";msgs.push("Условное наклонение образуется от формы прошедшего времени: время переключено на прошедшее.")}
+  if(!L.f[S.tense]&&S.tense!=="pres"){S.tense="past";msgs.push("У этой связки нет нужной формы — взято прошедшее время.")}
+  if(S.mood==="imp"&&!L.f.imp){S.mood="ind";msgs.push("У связки «"+L.inf+"» нет формы повелительного наклонения — взято изъявительное.")}
+  var allow=ALLOW[L.id]||ALLOW.abs;
+  if(allow.indexOf(S.part)<0){S.part=allow[0];msgs.push("Эта связка не сочетается с выбранной именной частью — подобрана допустимая.")}
+  var P=prt();
+  if(P.onlyNom&&S.cas==="ins"){S.cas="nom";msgs.push("Эта именная часть употребляется только в именительном падеже.")}
+  if(P.subj&&P.subj.indexOf(S.subj)<0){S.subj=P.subj[0];msgs.push("Для этого фразеологизма подобрано подходящее подлежащее.")}
+  if(P.anim!==null&&P.anim!==undefined&&P.anim!==sub().anim){
+    var ok=SUBJ.filter(function(x){return x.anim===P.anim&&(!P.subj||P.subj.indexOf(x.id)>=0)})[0];
+    if(ok){S.subj=ok.id;msgs.push("Именная часть подобрана к подлежащему по значению: одушевлённость согласована.")}
+  }
+  P=prt();
+  if(P.nom[key(sub())]==="—"||!P.nom[key(sub())]){
+    var ok2=SUBJ.filter(function(x){return P.nom[key(x)]&&P.nom[key(x)]!=="—"&&(P.anim===null||P.anim===undefined||P.anim===x.anim)&&(!P.subj||P.subj.indexOf(x.id)>=0)})[0];
+    if(ok2){S.subj=ok2.id;msgs.push("У этой именной части нет формы для выбранного подлежащего — подлежащее заменено.")}
+  }
+  if(L.id==="nazyv"||L.id==="schit"){
+    if(!P.onlyNom&&S.cas!=="ins"){S.cas="ins";msgs.push("При связках «называться» и «считаться» литературная норма — творительный падеж (Розенталь, § 177, п. 3).")}
+  }
+}
+function linkForm(){
+  var L=lnk(),s=sub(),f=L.f[S.tense];
+  if(!f)return "";
+  var form=f.s[key(s)];
+  if(S.mood==="cond"&&form)form+=" бы";
+  return form;
+}
+function dashRule(){
+  var L=lnk(),P=prt(),s=sub();
+  var isZero=(L.id==="zero")||(L.id==="byt"&&S.tense==="pres"&&S.mood==="ind"&&linkForm()==="");
+  if(!isZero)return{dash:false,txt:"Связка выражена словом, поэтому тире между главными членами не нужно: место связки занято.",src:"Лопатин, § 10: тире ставится на месте отсутствующей связки."};
+  if(S.neg&&P.kind==="noun")return{dash:false,txt:"При сказуемом-существительном есть отрицание «не» — тире не ставится.",src:"Лопатин, § 15, п. 3."};
+  if(P.kind==="noun")return{dash:true,txt:"Оба главных члена — существительные в именительном падеже, связка нулевая: тире ставится.",src:"Лопатин, § 10."};
+  if(P.kind==="phr")return{dash:true,txt:"Сказуемое выражено фразеологическим оборотом при нулевой связке: тире ставится.",src:"Лопатин, § 14."};
+  if(P.kind==="adj"||P.kind==="short"||P.kind==="shortp")return{dash:false,txt:"Сказуемое выражено прилагательным или причастием — тире не ставится.",src:"Лопатин, § 15, п. 4."};
+  if(P.kind==="ord")return{dash:false,txt:"Именная часть — порядковое числительное, оно ведёт себя как прилагательное: тире не ставится.",src:"Лопатин, § 15, п. 4."};
+  if(P.kind==="pron")return{dash:false,txt:"Именная часть — местоимение: тире не ставится.",src:"Лопатин, § 15, п. 4."};
+  return{dash:false,txt:"Тире не требуется.",src:"Лопатин, § 15."};
+}
+function render(msgs){
+  msgs=msgs||[];
+  normalize(msgs);
+  var s=sub(),L=lnk(),P=prt(),lf=linkForm(),dr=dashRule();
+  var nameForm=(S.cas==="ins"&&P.ins?P.ins:P.nom)[key(s)];
+  fillSelect($("#cSubj"),SUBJ.map(function(x){return{id:x.id,n:x.w}}),S.subj);
+  segFill($("#cTense"),TENSES,S.tense,function(v){S.tense=v;render([])});
+  segFill($("#cMood"),MOODS,S.mood,function(v){S.mood=v;render([])});
+  fillSelect($("#cGroup"),GROUPS,S.group);
+  var ls=linksOfGroup(S.group).map(function(l){return{id:l.id,n:l.id==="zero"?"нулевая (нет слова)":l.inf}});
+  if(!ls.filter(function(x){return x.id===S.link}).length){S.link=ls[0].id;return render(msgs)}
+  fillSelect($("#cLink"),ls,S.link);
+  fillSelect($("#cPart"),PARTS.map(function(p){return{id:p.id,n:p.n}}),S.part,function(p){
+    var allow=ALLOW[lnk().id]||ALLOW.abs;return allow.indexOf(p.id)<0;
+  });
+  segFill($("#cCase"),[{id:"nom",n:"Именительный"},{id:"ins",n:"Творительный"}],S.cas,function(v){S.cas=v;render([])});
+  $("#vSubj").textContent=s.g==="m"?"муж. род":s.g==="f"?"жен. род":"ср. род";
+  $("#vLink").textContent=L.id==="zero"?"нет слова":L.inf;
+  $("#vCase").textContent=P.onlyNom?"только им.":(S.cas==="nom"?"им. п.":"тв. п.");
+  $("#vSize").textContent=S.size+" px";
+  var html='<span class="sb">'+esc(s.w)+"</span> ";
+  if(dr.dash)html+='<span class="dsh">—</span> ';
+  if(lf)html+='<span class="lk">'+esc(lf)+"</span> ";
+  if(S.neg)html+='<span class="neg">не</span> ';
+  html+='<span class="nm">'+esc(nameForm)+"</span>.";
+  var sent=$("#labSentence");sent.innerHTML=html;sent.style.fontSize=S.size+"px";
+  sent.classList.toggle("plain",!S.hi);
+  var gn={abs:"отвлечённая",semi:"полузнаменательная",full:"знаменательная"}[L.g];
+  var tn={pres:"настоящее",past:"прошедшее",fut:"будущее"}[S.tense];
+  var mn={ind:"изъявительное",cond:"условное",imp:"повелительное"}[S.mood];
+  var kn={noun:"существительное",adj:"прилагательное полное",short:"прилагательное краткое",shortp:"причастие краткое",ord:"числительное порядковое",pron:"местоимение",phr:"фразеологизм"}[P.kind];
+  $("#labBadges").innerHTML=
+   '<span class="badge"><b>Тип:</b> составное именное</span>'+
+   '<span class="badge k"><b>Связка:</b> '+gn+(L.id==="zero"?" (нулевая)":"")+'</span>'+
+   '<span class="badge n"><b>Именная часть:</b> '+kn+'</span>'+
+   '<span class="badge i"><b>Время:</b> '+tn+'</span>'+
+   '<span class="badge i"><b>Наклонение:</b> '+mn+'</span>'+
+   '<span class="badge"><b>Падеж:</b> '+(S.cas==="nom"?"именительный":"творительный")+'</span>'+
+   '<span class="badge"><b>Число / род:</b> '+(s.n==="p"?"мн. ч.":(s.g==="m"?"ед. ч., м. р.":s.g==="f"?"ед. ч., ж. р.":"ед. ч., ср. р."))+'</span>';
+  var notes="";
+  if(S.an){
+    notes+='<div class="notebox '+(dr.dash?"ok":"rule")+'"><span class="ic">'+(dr.dash?"—":"i")+'</span><div><b>'+(dr.dash?"ТИРЕ СТАВИТСЯ":"ТИРЕ НЕ СТАВИТСЯ")+'</b>'+dr.txt+' <span style="font-family:var(--sans);font-size:12.5px;color:var(--muted)">'+dr.src+'</span></div></div>';
+    if(L.id==="zero")notes+='<div class="notebox rule"><span class="ic">0</span><div><b>НУЛЕВАЯ СВЯЗКА</b>Связки нет в письме, но грамматическое значение есть: настоящее время, изъявительное наклонение. Проверка: подставь «был» — форма появится.</div></div>';
+    if(L.g==="full")notes+='<div class="notebox ok"><span class="ic">✓</span><div><b>ПРОВЕРКА ЗНАМЕНАТЕЛЬНОЙ СВЯЗКИ</b>«'+esc(s.w+" "+lf+" "+nameForm)+'» → «'+esc(s.w)+" был "+esc(P.nom[key(s)])+'» → «'+esc(s.w+" "+P.nom[key(s)])+'». Обе подстановки работают, значит это составное именное сказуемое, и запятая внутри него не нужна.</div></div>';
+    if(P.kind==="short"||P.kind==="shortp")notes+='<div class="notebox warn"><span class="ic">!</span><div><b>НЕ ПУТАЙ С ГЛАГОЛОМ</b>Краткая форма — именная часть. Проверка прошедшим временем: «'+esc(s.w+" "+nameForm)+'» → «'+esc(s.w)+" был "+esc(nameForm)+'».</div></div>';
+    if(L.id==="zero"&&S.cas==="ins"&&P.kind==="noun")notes+='<div class="notebox warn"><span class="ic">!</span><div><b>РАЗГОВОРНАЯ ФОРМА</b>Творительный падеж при нулевой связке встречается в разговорной речи и только у существительных со значением рода деятельности, профессии, состояния: «У меня мать здесь учительницей» (Розенталь, § 177, п. 3).</div></div>';
+    if(P.kind==="phr")notes+='<div class="notebox rule"><span class="ic">§</span><div><b>ЦЕЛЬНОЕ СОЧЕТАНИЕ</b>Фразеологизм входит в сказуемое целиком: при разборе подчёркиваем все слова оборота (Лопатин, § 14).</div></div>';
+  }
+  msgs.forEach(function(m){notes+='<div class="notebox warn"><span class="ic">↺</span><div><b>ПОДБОР ИСПРАВЛЕН</b>'+m+'</div></div>'});
+  $("#labNotes").innerHTML=notes;
+  $("#cNeg").classList.toggle("on",S.neg);$("#cNeg").setAttribute("aria-checked",S.neg);
+  $("#cHi").classList.toggle("on",S.hi);$("#cHi").setAttribute("aria-checked",S.hi);
+  $("#cAn").classList.toggle("on",S.an);$("#cAn").setAttribute("aria-checked",S.an);
+}
+$("#cSubj").addEventListener("change",function(){S.subj=this.value;render([])});
+$("#cGroup").addEventListener("change",function(){
+  S.group=this.value;var ls=linksOfGroup(S.group);S.link=ls[0].id;render([]);
+});
+$("#cLink").addEventListener("change",function(){S.link=this.value;render([])});
+$("#cPart").addEventListener("change",function(){S.part=this.value;render([])});
+$("#cSize").addEventListener("input",function(){S.size=parseInt(this.value,10);$("#labSentence").style.fontSize=S.size+"px";$("#vSize").textContent=S.size+" px"});
+$("#cNeg").addEventListener("click",function(){S.neg=!S.neg;render([])});
+$("#cHi").addEventListener("click",function(){S.hi=!S.hi;render([])});
+$("#cAn").addEventListener("click",function(){S.an=!S.an;render([])});
+$("#cReset").addEventListener("click",function(){S={subj:"brat",tense:"past",mood:"ind",group:"abs",link:"byt",part:"prof",cas:"ins",neg:false,hi:true,an:true,size:38};$("#cSize").value=38;render([]);toast("Конструктор сброшен к исходному примеру")});
+$("#cRandom").addEventListener("click",function(){
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+  S.subj=pick(SUBJ).id;S.tense=pick(TENSES).id;S.mood=pick(MOODS).id;
+  var g=pick(GROUPS).id;S.group=g;var ls=linksOfGroup(g);S.link=pick(ls).id;
+  var allow=ALLOW[S.link]||ALLOW.abs;S.part=pick(allow);S.cas=Math.random()<.5?"nom":"ins";S.neg=Math.random()<.25;
+  render([]);toast("Собран новый пример — разбери его вслух");
+});
+function plainSentence(){
+  var s=sub(),lf=linkForm(),P=prt(),dr=dashRule();
+  var nf=(S.cas==="ins"&&P.ins?P.ins:P.nom)[key(s)];
+  return s.w+" "+(dr.dash?"— ":"")+(lf?lf+" ":"")+(S.neg?"не ":"")+nf+".";
+}
+$("#cCopy").addEventListener("click",function(){
+  var t=plainSentence();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Предложение скопировано: "+t)},fallback)}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Предложение скопировано")}catch(e){toast("Скопируй вручную: "+t)}document.body.removeChild(ta)}
+});
+render([]);
+
+/* ============================================================
+   СВЯЗКИ: вкладки и живые примеры
+   ============================================================ */
+var LINKDATA=[
+ {id:"abs",c:"caramel",name:"Отвлечённая (грамматическая)",
+  desc:"Выражает только грамматику: время, наклонение, род, число. Глагол быть в значении «являться», а не «находиться» или «иметься». В настоящем времени — нулевая форма.",
+  verbs:"быть; нулевая связка",
+  ex:{pres:["Брат — врач.","Сестра — врач.","Дети — врачи."],past:["Брат был врачом.","Сестра была врачом.","Дети были врачами."],fut:["Брат будет врачом.","Сестра будет врачом.","Дети будут врачами."]},
+  src:"Литневская; курс синтаксиса"},
+ {id:"semi",c:"honey",name:"Полузнаменательная",
+  desc:"Даёт грамматику и добавляет оттенок значения, но без именной части в этом значении не употребляется. Оттенки: возникновение признака, сохранение, обнаружение, оценка реальности, называние.",
+  verbs:"являться, стать, становиться, сделаться, делаться, остаться, оставаться, бывать, оказаться, казаться, представляться, считаться, слыть, называться, зваться",
+  ex:{pres:["Сестра становится врачом.","Брат считается врачом.","Она кажется усталой."],past:["Брат стал врачом.","Сестра оказалась врачом.","Он слыл больным."],fut:["Брат станет врачом.","Сестра будет считаться врачом.","Он будет казаться усталым."]},
+  src:"Литневская; курс синтаксиса"},
+ {id:"full",c:"patina",name:"Знаменательная (полнозначная)",
+  desc:"Глагол сохраняет своё значение, а имя при нём характеризует подлежащее. Проверка: глагол можно заменить на быть, а связку сделать нулевой. Запятая внутри такого сказуемого не ставится.",
+  verbs:"сидеть, стоять, лежать, идти, ходить, бежать, вернуться, приехать, работать, жить, родиться, умереть",
+  ex:{pres:["Сестра сидит усталая.","Брат работает врачом.","Дети живут отшельниками."],past:["Она сидела усталая.","Он вернулся расстроенный.","Он умер героем."],fut:["Сестра будет сидеть усталая.","Брат будет работать врачом.","Он вернётся расстроенный."]},
+  src:"Курс синтаксиса; Литневская; Розенталь, § 92"}
+];
+var linkTab="abs",linkTense="past";
+var lt=$("#linkTabs");
+LINKDATA.forEach(function(d){
+  var b=document.createElement("button");b.className="tab"+(d.id===linkTab?" on":"");b.setAttribute("data-c",d.c);b.textContent=d.name;
+  b.addEventListener("click",function(){linkTab=d.id;drawLinks()});lt.appendChild(b);
+});
+segFill($("#linkTense"),TENSES,linkTense,function(v){linkTense=v;drawLinks()});
+function drawLinks(){
+  $$("#linkTabs .tab").forEach(function(b,i){b.classList.toggle("on",LINKDATA[i].id===linkTab)});
+  segFill($("#linkTense"),TENSES,linkTense,function(v){linkTense=v;drawLinks()});
+  var d=LINKDATA.filter(function(x){return x.id===linkTab})[0];
+  var html='<div class="card tint" style="margin-bottom:14px"><p style="margin:0 0 10px;font-size:16.5px">'+d.desc+'</p>'+
+    '<p style="margin:0;font-size:15.5px"><b style="font-family:var(--sans);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--caramel)">Глаголы: </b>'+d.verbs+'</p></div>';
+  html+='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">';
+  d.ex[linkTense].forEach(function(x){html+='<div class="ex" style="margin:0;font-size:17px">'+esc(x)+"</div>"});
+  html+="</div>";
+  html+='<div class="src" style="margin-top:12px">Источник: '+d.src+"</div>";
+  $("#linkPane").innerHTML=html;
+}
+drawLinks();
+
+/* ============================================================
+   ИМЕННАЯ ЧАСТЬ: таблица с фильтром
+   ============================================================ */
+var PARTROWS=[
+ {g:"Имена",t:"Существительное",ex:"Он дворник / был дворником.",note:"Чаще именительный или творительный падеж. Именительный обычно даёт постоянный признак, творительный — временный; это тенденция, а не правило (Розенталь, § 177, п. 3)."},
+ {g:"Имена",t:"Прилагательное полное и краткое",ex:"Слова его были глупы. Ночь была тихая.",note:"Падеж — именительный или творительный при любой связке. Краткую форму проверяй прошедшим временем: появится связка был."},
+ {g:"Имена",t:"Степени сравнения",ex:"Он стал выше отца. Он самый высокий в классе.",note:"Сравнительная и составная превосходная степень тоже бывают именной частью."},
+ {g:"Имена",t:"Причастие полное и краткое",ex:"Письмо не было распечатано. Город взят.",note:"Краткое причастие легко спутать с глаголом: «взят» → «был взят», значит именная часть."},
+ {g:"Другие части речи",t:"Местоимение",ex:"Этот карандаш мой!",note:"Именная часть может быть местоимением; связка при этом нулевая."},
+ {g:"Другие части речи",t:"Числительное",ex:"Он был восьмым в очереди.",note:"Порядковое числительное ведёт себя как прилагательное: тире перед ним не ставится."},
+ {g:"Другие части речи",t:"Наречие",ex:"Разговор будет начистоту.",note:"Наречие в роли именной части — редкий, но регулярный способ выражения."},
+ {g:"Цельные сочетания",t:"Предложно-падежная форма",ex:"Юбка была в клетку. Концерт — для скрипки с оркестром.",note:"Предложно-падежная форма может быть сказуемым; отличай её от определения: «концерт для скрипки с оркестром состоится завтра» (Лопатин, § 17, примечание)."},
+ {g:"Цельные сочетания",t:"Фразеологический оборот",ex:"Пирог — пальчики оближешь. Он мастер на все руки.",note:"Оборот входит в сказуемое целиком; при нём тире ставится (Лопатин, § 14). Частица не и вводные слова постановке тире мешают, но не запрещают."}
+];
+var partFilter="Все";
+var pt=$("#partTabs");
+["Все","Имена","Другие части речи","Цельные сочетания"].forEach(function(n){
+  var b=document.createElement("button");b.className="tab"+(n===partFilter?" on":"");b.setAttribute("data-c","patina");b.textContent=n;
+  b.addEventListener("click",function(){partFilter=n;drawParts()});pt.appendChild(b);
+});
+function drawParts(){
+  $$("#partTabs .tab").forEach(function(b){b.classList.toggle("on",b.textContent===partFilter)});
+  var tb=$("#partTable tbody");tb.innerHTML="";
+  PARTROWS.filter(function(r){return partFilter==="Все"||r.g===partFilter}).forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><b>"+esc(r.t)+"</b></td><td class='ex-cell'><em>"+esc(r.ex)+"</em></td><td>"+esc(r.note)+"</td>";
+    tb.appendChild(tr);
+  });
+}
+drawParts();
+
+/* ============================================================
+   АЛГОРИТМ
+   ============================================================ */
+var STEPS=[
+ {n:"Найди грамматическую основу",sent:'Ночь <span class="hi">была тихая и звёздная</span>.',
+  txt:"Подлежащее — ночь. Всё, что сообщает о подлежащем, относим к сказуемому: была тихая и звёздная. Однородные именные части входят в одно сказуемое."},
+ {n:"Проверь инфинитив",sent:'Он <span class="hi">стал перечитывать</span> письмо.',
+  txt:"Есть инфинитив основного действия, а перед ним компонент со значением начала действия. Это составное глагольное сказуемое, а не составное именное. Сравни: «Он стал врачом» — инфинитива нет, есть имя."},
+ {n:"Найди имя при связке",sent:'Брат <span class="hi">был</span> <span class="hi2">врачом</span>.',
+  txt:"Инфинитива нет, есть существительное при связке. Значит сказуемое составное именное: связка была несёт время и род, именная часть врачом называет признак."},
+ {n:"Проверь знаменательный глагол",sent:'Мальчик <span class="hi">вернулся</span> домой <span class="hi2">усталый</span>.',
+  txt:"Две подстановки: «Мальчик был усталый» и «Мальчик усталый». Обе работают — значит это составное именное сказуемое со знаменательной связкой, и запятая внутри него не ставится (Розенталь, § 92, примечание «в»)."}
+];
+var stepI=0,sh=$("#algoSteps");
+STEPS.forEach(function(s,i){
+  var b=document.createElement("button");b.className="step"+(i===0?" on":"");b.innerHTML="<i>"+(i+1)+"</i><span>"+s.n+"</span>";
+  b.addEventListener("click",function(){stepI=i;drawStep()});sh.appendChild(b);
+});
+function drawStep(){
+  $$("#algoSteps .step").forEach(function(b,i){b.classList.toggle("on",i===stepI)});
+  $("#algoLabel").textContent="Шаг "+(stepI+1)+" из 4 · "+STEPS[stepI].n;
+  $("#algoSent").innerHTML=STEPS[stepI].sent;
+  $("#algoTxt").textContent=STEPS[stepI].txt;
+}
+$("#algoPrev").addEventListener("click",function(){stepI=(stepI+STEPS.length-1)%STEPS.length;drawStep()});
+$("#algoNext").addEventListener("click",function(){stepI=(stepI+1)%STEPS.length;drawStep()});
+drawStep();
+
+/* ============================================================
+   ЛОВУШКИ
+   ============================================================ */
+var TRAPS=[
+ {s:"Он болен.",wrong:"Простое глагольное",right:"Составное именное с нулевой связкой",
+  t:"Краткое прилагательное — не глагол. Проверка прошедшим временем: «Он был болен». У глагола появился бы суффикс -л: «Он болеет → болел».",src:"Курс синтаксиса: типичные ошибки"},
+ {s:"Мы будем готовить доклад.",wrong:"Составное глагольное",right:"Простое глагольное",
+  t:"Это сложная форма будущего времени одного глагола. В школьном курсе «буду читать» отнесено к простому глагольному сказуемому.",src:"Литневская"},
+ {s:"У него было три сына.",wrong:"Составное именное",right:"Простое глагольное",
+  t:"Глагол быть в значении бытия или обладания — самостоятельное сказуемое, а не связка. Связка — только быть в значении «являться».",src:"Курс синтаксиса; Литневская"},
+ {s:"Он оказался в центре города.",wrong:"Составное именное",right:"Простое глагольное",
+  t:"Полузнаменательный глагол без именной части выступает самостоятельным сказуемым. Сравни: «Он оказался врачом» — составное именное.",src:"Курс синтаксиса"},
+ {s:"Я был готов подождать.",wrong:"Составное именное",right:"Составное глагольное",
+  t:"Краткие прилагательные рад, готов, обязан, должен, намерен, способен вместе с инфинитивом образуют составное глагольное сказуемое. Без инфинитива «Я был готов» — составное именное.",src:"Литневская"},
+ {s:"Мальчик вернулся домой усталый.",wrong:"Нужна запятая перед «усталый»",right:"Запятая не нужна",
+  t:"Имя входит в состав сказуемого при глаголе движения, работающем знаменательной связкой. Если же глагол сам сказуемое, определение обособляется: «ушёл, весьма довольный своей победой».",src:"Розенталь, § 92, п. 1, примечание «в»"},
+ {s:"Погода — несносная.",wrong:"Тире нужно",right:"Тире не ставится",
+  t:"Сказуемое выражено прилагательным. Исключение — структурный параллелизм с ударением на обоих членах: «взгляд — острый, причёска — мальчишеская».",src:"Лопатин, § 15, п. 4"},
+ {s:"Он мастер.",wrong:"Разбор закончен",right:"Он мастер на все руки",
+  t:"Фразеологизм входит в сказуемое целиком, разрывать его нельзя. При сказуемом-фразеологизме ставится тире: «Он — мастер на все руки».",src:"Лопатин, § 14"}
+];
+var tg=$("#trapGrid");
+TRAPS.forEach(function(t,i){
+  var b=document.createElement("button");b.className="trap";b.setAttribute("aria-expanded","false");
+  b.innerHTML='<div class="trap-top"><span class="st">Ошибка</span><span class="sent">'+esc(t.s)+'</span></div>'+
+    '<div class="trap-body"><p><b style="color:var(--vermil)">Часто пишут:</b> '+esc(t.wrong)+'</p>'+
+    '<p><b style="color:var(--patina)">Верно:</b> '+esc(t.right)+'</p><p>'+esc(t.t)+'</p>'+
+    '<div class="src">Источник: '+esc(t.src)+'</div></div>';
+  b.addEventListener("click",function(){
+    var open=b.classList.toggle("open");b.setAttribute("aria-expanded",open);
+    b.querySelector(".st").textContent=open?"Верно":"Ошибка";
+  });
+  tg.appendChild(b);
+});
+$("#trapAll").addEventListener("click",function(){$$("#trapGrid .trap").forEach(function(b){b.classList.add("open");b.setAttribute("aria-expanded","true");b.querySelector(".st").textContent="Верно"})});
+$("#trapNone").addEventListener("click",function(){$$("#trapGrid .trap").forEach(function(b){b.classList.remove("open");b.setAttribute("aria-expanded","false");b.querySelector(".st").textContent="Ошибка"})});
+
+/* ============================================================
+   ТИРЕ: решалка и тренажёр
+   ============================================================ */
+var DASHROWS=[
+ ["Существительное в им. п. + существительное в им. п.","ставится","§ 10","Пушкинский край — край камней."],
+ ["Перед словами вот, это, это есть","ставится","§ 11","Уважение к минувшему — вот черта…"],
+ ["Инфинитив в одном или обоих главных членах, в том числе с не и значит","ставится","§ 12","Жизнь прожить — не поле перейти."],
+ ["Числительные (или словосочетание с числительным)","ставится","§ 13","Девятью сорок — триста шестьдесят."],
+ ["Сказуемое — фразеологический оборот","ставится","§ 14","Пирог — пальчики оближешь."],
+ ["Подлежащее — личное или указательное местоимение","не ставится","§ 15, п. 1","Она его дочь. Это кабинет?"],
+ ["Один из главных членов — вопросительное местоимение","не ставится","§ 15, п. 2","Кто ваш защитник?"],
+ ["Отрицание не при сказуемом-существительном","не ставится","§ 15, п. 3","Старость не радость."],
+ ["Противопоставление не… а","ставится","§ 15, п. 3","Он — не господин в своём доме, а лишь составная часть его."],
+ ["Сказуемое — прилагательное или причастие","не ставится","§ 15, п. 4","Погода несносная."],
+ ["Структурный параллелизм с ударением на обоих членах","ставится","§ 15, п. 4","Взгляд — острый, причёска — мальчишеская."],
+ ["Оборот с как, словно, точно, вроде как","не ставится","§ 15, п. 5","Жизнь как легенда."],
+ ["Между главными членами вводное слово, обстоятельство, дополнение, союз, частица","не ставится","§ 15, п. 6","Москва теперь порт пяти морей."]
+];
+var dtb=$("#dashTable tbody");
+DASHROWS.forEach(function(r){
+  var tr=document.createElement("tr");
+  var col=r[1]==="ставится"?"var(--patina)":"var(--vermil)";
+  tr.innerHTML="<td>"+esc(r[0])+"</td><td><b style='color:"+col+"'>"+esc(r[1])+"</b></td><td style='font-family:var(--sans);font-size:13px'>"+esc(r[2])+"</td><td class='ex-cell'>"+esc(r[3])+"</td>";
+  dtb.appendChild(tr);
+});
+var DASHQ=[
+ {l:"Дуб",r:"дерево",a:true,p:"§ 10",e:"Оба главных члена — существительные в именительном падеже, связка нулевая."},
+ {l:"Бедность",r:"не порок",a:false,p:"§ 15, п. 3",e:"При сказуемом-существительном есть отрицание не."},
+ {l:"Кто",r:"твой отец",a:false,p:"§ 15, п. 2",e:"Один из главных членов выражен вопросительным местоимением."},
+ {l:"Он",r:"мой друг",a:false,p:"§ 15, п. 1",e:"Подлежащее выражено личным местоимением."},
+ {l:"Жизнь прожить",r:"не поле перейти",a:true,p:"§ 12",e:"Главные члены выражены инфинитивом; отрицание знака не снимает."},
+ {l:"Уважение к минувшему",r:"вот черта, отличающая образованность от дикости",a:true,p:"§ 11",e:"Сказуемое присоединяется словом вот."},
+ {l:"Погода",r:"несносная",a:false,p:"§ 15, п. 4",e:"Сказуемое выражено прилагательным, параллелизма нет."},
+ {l:"Москва",r:"теперь порт пяти морей",a:false,p:"§ 15, п. 6",e:"Между главными членами стоит обстоятельство теперь."},
+ {l:"Пирог",r:"пальчики оближешь",a:true,p:"§ 14",e:"Сказуемое выражено фразеологическим оборотом."},
+ {l:"Жизнь",r:"как легенда",a:false,p:"§ 15, п. 5",e:"Сказуемое — оборот со сравнительной частицей как."},
+ {l:"Моя сестра",r:"учительница, а брат — зоотехник",a:true,p:"§ 10, примечание",e:"Есть сопоставление, поэтому тире обязательно."},
+ {l:"Старость",r:"не радость",a:false,p:"§ 15, п. 3",e:"Отрицание не при сказуемом-существительном; противопоставления нет."}
+];
+var dashState={};
+function drawDash(){
+  var host=$("#dashLab");host.innerHTML="";
+  DASHQ.forEach(function(q,i){
+    var st=dashState[i];
+    var card=document.createElement("div");
+    card.className="dcard"+(st?(st.ok?" done-ok":" done-no"):"");
+    var slot=st?(q.a?"—":"·"):"␣";
+    card.innerHTML='<div class="dsent">'+esc(q.l)+' <span class="slot'+(st?" filled":"")+'">'+slot+"</span> "+esc(q.r)+".</div>"+
+      '<div class="dbtns"><button class="btn sm" data-i="'+i+'" data-v="1">Тире</button><button class="btn sm" data-i="'+i+'" data-v="0">Без тире</button></div>'+
+      '<div class="dfeed">'+(st?(st.ok?"<b style='color:var(--patina)'>Верно.</b> ":"<b style='color:var(--vermil)'>Не так.</b> Правильно: "+(q.a?"тире":"без тире")+". "):"")+esc(q.e)+'<span class="pg">Лопатин, '+esc(q.p)+"</span></div>";
+    host.appendChild(card);
+  });
+  $$("#dashLab .dbtns .btn").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=parseInt(b.getAttribute("data-i"),10),v=b.getAttribute("data-v")==="1";
+      if(dashState[i])return;
+      dashState[i]={ok:v===DASHQ[i].a,ans:v};drawDash();updateDash();
+    });
+  });
+  updateDash();
+}
+function updateDash(){
+  var done=Object.keys(dashState).length,ok=0;
+  Object.keys(dashState).forEach(function(k){if(dashState[k].ok)ok++});
+  $("#dashScore").textContent=done+" / "+DASHQ.length;
+  $("#dashBar").style.width=(done/DASHQ.length*100)+"%";
+  $("#dashMsg").textContent=done<DASHQ.length?"Верных ответов: "+ok+". Осталось: "+(DASHQ.length-done)+".":
+    (ok===DASHQ.length?"Все двенадцать верно — правило тире освоено.":ok>=10?"Верно "+ok+" из 12. Посмотри карточки с красной рамкой.":"Верно "+ok+" из 12. Вернись к решалке выше и пройди ещё раз.");
+}
+$("#dashReset").addEventListener("click",function(){dashState={};drawDash();toast("Тренажёр начат заново")});
+drawDash();
+
+/* ============================================================
+   ВИКТОРИНА
+   ============================================================ */
+var QUIZ=[
+ {q:'Определи тип сказуемого: «Ночь <em>была тихая</em>».',o:["Простое глагольное","Составное глагольное","Составное именное"],a:2,
+  e:"Связка была плюс прилагательное тихая. Инфинитива основного действия нет, значит сказуемое составное именное.",s:"Литневская"},
+ {q:'Определи тип сказуемого: «Мы <em>будем готовить</em> доклад».',o:["Простое глагольное","Составное глагольное","Составное именное"],a:0,
+  e:"Это сложная форма будущего времени одного глагола. В школьном курсе «буду читать» отнесено к простому глагольному сказуемому.",s:"Литневская"},
+ {q:'Определи тип сказуемого: «Он <em>стал врачом</em>».',o:["Простое глагольное","Составное глагольное","Составное именное"],a:2,
+  e:"Полузнаменательная связка стал плюс существительное в творительном падеже.",s:"Литневская; курс синтаксиса"},
+ {q:'Определи тип сказуемого: «Он <em>стал перечитывать</em> письмо».',o:["Простое глагольное","Составное глагольное","Составное именное"],a:1,
+  e:"Компонент со значением начала действия плюс инфинитив, который называет основное действие.",s:"Литневская"},
+ {q:"Какая связка называется нулевой?",o:["Связка, выраженная местоимением","Отсутствие связки в настоящем времени изъявительного наклонения","Связка, выраженная наречием"],a:1,
+  e:"Отсутствие связки указывает на настоящее время изъявительного наклонения: «Он врач», «Город взят».",s:"Курс синтаксиса"},
+ {q:'Чем выражена именная часть: «Этот карандаш <em>мой</em>!»?',o:["Существительным","Прилагательным","Местоимением"],a:2,
+  e:"Местоимение мой — именная часть сказуемого при нулевой связке.",s:"Литневская"},
+ {q:'Нужно ли тире: «Бедность … не порок»?',o:["Да, оба главных члена — существительные","Нет, при сказуемом-существительном есть отрицание","Да, есть противопоставление"],a:1,
+  e:"Отрицание не при сказуемом-существительном снимает тире. При противопоставлении не… а тире, наоборот, ставится.",s:"Лопатин, § 15, п. 3"},
+ {q:'Нужно ли тире: «Жизнь прожить … не поле перейти»?',o:["Да, главные члены выражены инфинитивом","Нет, есть отрицание","Нет, это фразеологизм"],a:0,
+  e:"При инфинитиве тире ставится, и наличие отрицания знака не снимает.",s:"Лопатин, § 12"},
+ {q:'Нужна ли запятая: «Мальчик вернулся домой … усталый»?',o:["Да, это обособленное определение","Нет, имя входит в состав сказуемого","Да, это уточнение"],a:1,
+  e:"Глагол движения работает знаменательной связкой, имя входит в сказуемое. Если бы глагол сам был сказуемым, определение обособлялось бы.",s:"Розенталь, § 92, п. 1, примечание «в»"},
+ {q:'Определи тип сказуемого: «У него <em>было</em> три сына».',o:["Простое глагольное","Составное глагольное","Составное именное"],a:0,
+  e:"Глагол быть в значении бытия или обладания — самостоятельное сказуемое, а не связка.",s:"Курс синтаксиса; Литневская"}
+];
+var qi=0,qAns=[],qDone=false;
+function drawDots(){
+  var h=$("#qDots");h.innerHTML="";
+  QUIZ.forEach(function(_,i){
+    var d=document.createElement("i");
+    if(qAns[i]!==undefined)d.className=qAns[i].ok?"ok":"no";
+    else if(i===qi&&!qDone)d.className="cur";
+    h.appendChild(d);
+  });
+}
+function drawQuiz(){
+  drawDots();
+  var ok=qAns.filter(function(x){return x&&x.ok}).length;
+  $("#qScore").textContent="Верно: "+ok;
+  $("#qCounter").textContent=qDone?"Итог":"Вопрос "+(qi+1)+" из "+QUIZ.length;
+  var body=$("#quizBody"),foot=$("#quizFoot");
+  if(qDone){
+    var pct=Math.round(ok/QUIZ.length*100);
+    var mark=pct>=90?"Отлично: тема освоена":pct>=70?"Хорошо, но повтори отмеченное":pct>=50?"Нужно вернуться к карте и ловушкам":"Пройди лекцию заново — начни с интеллект-карты";
+    var html='<div class="result"><div class="big">'+pct+'%</div><div class="mark">'+mark+'</div>'+
+      '<p style="margin:6px 0 0;color:var(--muted);font-family:var(--sans);font-size:14px">Верных ответов: '+ok+" из "+QUIZ.length+'</p></div><div class="review">';
+    QUIZ.forEach(function(q,i){
+      var a=qAns[i];
+      html+='<div class="rv'+(a.ok?" good":"")+'"><b>'+(i+1)+". "+(a.ok?"Верно":"Ошибка")+'</b><div style="margin:5px 0">'+q.q+"</div>"+
+        '<div>Твой ответ: '+esc(q.o[a.pick])+". Верный ответ: <b>"+esc(q.o[q.a])+"</b>.</div>"+
+        '<div style="margin-top:5px">'+esc(q.e)+'</div><div class="src">Источник: '+esc(q.s)+"</div></div>";
+    });
+    html+="</div>";
+    body.innerHTML=html;
+    foot.innerHTML='<button class="btn primary" id="qAgain">Пройти заново</button><button class="btn" id="qErrors">Показать только ошибки</button><a class="btn ghost" href="#map">Вернуться к карте</a>';
+    $("#qAgain").addEventListener("click",function(){qi=0;qAns=[];qDone=false;drawQuiz();toast("Викторина начата заново")});
+    $("#qErrors").addEventListener("click",function(){
+      var bad=[];QUIZ.forEach(function(q,i){if(!qAns[i].ok)bad.push(i)});
+      if(!bad.length){toast("Ошибок нет — все ответы верные");return}
+      $$("#quizBody .rv").forEach(function(el,i){el.style.display=bad.indexOf(i)>=0?"":"none"});
+      toast("Показаны только ошибки: "+bad.length);
+    });
+    return;
+  }
+  var q=QUIZ[qi],a=qAns[qi];
+  var html='<p class="qtext">'+q.q+'</p><div class="opts">';
+  q.o.forEach(function(o,i){
+    var cls="opt";
+    if(a){if(i===q.a)cls+=" right";else if(i===a.pick)cls+=" wrong"}
+    html+='<button class="'+cls+'" data-i="'+i+'"'+(a?" disabled":"")+'><span class="key">'+(i+1)+"</span><span>"+esc(o)+"</span></button>";
+  });
+  html+="</div>";
+  html+='<div class="qfeed'+(a?" show":"")+'">'+(a?'<div class="notebox '+(a.ok?"ok":"err")+'"><span class="ic">'+(a.ok?"✓":"×")+'</span><div><b>'+(a.ok?"ВЕРНО":"НЕ ВЕРНО. ВЕРНЫЙ ОТВЕТ: "+esc(q.o[q.a]).toUpperCase())+"</b>"+esc(q.e)+' <span style="font-family:var(--sans);font-size:12.5px;color:var(--muted)">Источник: '+esc(q.s)+"</span></div></div>":"")+"</div>";
+  body.innerHTML=html;
+  $$("#quizBody .opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(qAns[qi])return;
+      var pick=parseInt(b.getAttribute("data-i"),10);
+      qAns[qi]={pick:pick,ok:pick===q.a};drawQuiz();
+    });
+  });
+  foot.innerHTML=(a?'<button class="btn primary" id="qNext">'+(qi===QUIZ.length-1?"Показать итог":"Следующий вопрос →")+"</button>":"")+
+    '<button class="btn ghost" id="qRestart">Начать заново</button>'+
+    '<span style="font-family:var(--sans);font-size:13px;color:var(--muted)">'+(a?"Ответ принят. Читай объяснение и иди дальше.":"Выбери один вариант — проверка мгновенная.")+"</span>";
+  if(a)$("#qNext").addEventListener("click",function(){if(qi===QUIZ.length-1){qDone=true}else{qi++}drawQuiz()});
+  $("#qRestart").addEventListener("click",function(){qi=0;qAns=[];qDone=false;drawQuiz()});
+}
+drawQuiz();
+
+/* ---------- ключи для печати ---------- */
+(function(){
+  var h="<p style='margin:0 0 6px'><b>Тренажёр по тире.</b> ";
+  DASHQ.forEach(function(q,i){h+=(i+1)+") "+(q.a?"тире":"без тире")+" — "+q.p+"; "});
+  h+="</p><p style='margin:0'><b>Викторина.</b> ";
+  QUIZ.forEach(function(q,i){h+=(i+1)+") "+q.o[q.a]+"; "});
+  h+="</p>";
+  $("#printKeys").innerHTML=h;
+})();
+
+/* ============================================================
+   ЭКСПОРТ: печать, Word, HTML, конспект
+   ============================================================ */
+function doPrint(){toast("Открываю печать: выбери «Сохранить как PDF» или принтер");setTimeout(function(){window.print()},260)}
+$("#printBtn").addEventListener("click",doPrint);
+$("#printBtn2").addEventListener("click",doPrint);
+function download(name,mime,content){
+  var blob=new Blob(["\ufeff"+content],{type:mime});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);document.body.removeChild(a)},400);
+}
+function theoryHTML(){
+  var h="<h1>Составное именное сказуемое. 9 класс. Памятка-лекция</h1>";
+  h+="<p><b>Формула.</b> СИС = связка + именная часть. Связка выражает грамматическое значение (время, наклонение, род, число), именная часть — лексическое.</p>";
+  h+="<h2>1. Интеллект-карта темы (текстом)</h2>"+outline;
+  h+="<h2>2. Три вида связок</h2><table border='1' cellspacing='0' cellpadding='6'><tr><th>Вид</th><th>Глаголы</th><th>Примеры</th></tr>";
+  LINKDATA.forEach(function(d){h+="<tr><td>"+d.name+"</td><td>"+d.verbs+"</td><td>"+d.ex.past.join(" ")+"</td></tr>"});
+  h+="</table>";
+  h+="<h2>3. Чем выражена именная часть</h2><table border='1' cellspacing='0' cellpadding='6'><tr><th>Способ</th><th>Пример</th><th>На что смотреть</th></tr>";
+  PARTROWS.forEach(function(r){h+="<tr><td>"+r.t+"</td><td>"+r.ex+"</td><td>"+r.note+"</td></tr>"});
+  h+="</table>";
+  h+="<h2>4. Алгоритм определения типа сказуемого</h2><ol>";
+  STEPS.forEach(function(s){h+="<li><b>"+s.n+".</b> "+s.txt+"</li>"});
+  h+="</ol>";
+  h+="<h2>5. Ловушки</h2><table border='1' cellspacing='0' cellpadding='6'><tr><th>Предложение</th><th>Часто пишут</th><th>Верно</th><th>Объяснение</th></tr>";
+  TRAPS.forEach(function(t){h+="<tr><td>"+t.s+"</td><td>"+t.wrong+"</td><td>"+t.right+"</td><td>"+t.t+" ("+t.src+")</td></tr>"});
+  h+="</table>";
+  h+="<h2>6. Тире между подлежащим и сказуемым</h2><table border='1' cellspacing='0' cellpadding='6'><tr><th>Ситуация</th><th>Тире</th><th>Параграф</th><th>Пример</th></tr>";
+  DASHROWS.forEach(function(r){h+="<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"});
+  h+="</table><p><b>Обязательно:</b> тире при сопоставлении и при возможной двусмысленности (§ 10, примечание).</p>";
+  h+="<h2>7. Образец разбора</h2><p><b>«Ночь была тихая и звёздная».</b> Подлежащее — ночь. Сказуемое — была тихая и звёздная: составное именное; отвлечённая связка была (прошедшее время, изъявительное наклонение, ед. ч., ж. р.) плюс две однородные именные части — полные прилагательные в именительном падеже. Тире не ставится (§ 15, п. 4).</p>";
+  h+="<h2>8. Тренажёр по тире</h2><ol>";
+  DASHQ.forEach(function(q){h+="<li>"+q.l+" … "+q.r+".</li>"});
+  h+="</ol><p><b>Ключи:</b> ";
+  DASHQ.forEach(function(q,i){h+=(i+1)+") "+(q.a?"тире":"без тире")+" ("+q.p+"); "});
+  h+="</p>";
+  h+="<h2>9. Викторина</h2><ol>";
+  QUIZ.forEach(function(q){h+="<li>"+q.q.replace(/<em>/g,"«").replace(/<\/em>/g,"»")+"<br>"+q.o.map(function(o,i){return (i+1)+") "+o}).join("; ")+"</li>"});
+  h+="</ol><p><b>Ключи:</b> ";
+  QUIZ.forEach(function(q,i){h+=(i+1)+") "+q.o[q.a]+"; "});
+  h+="</p>";
+  h+="<h2>Источники</h2><ol><li>Е. И. Литневская. Русский язык: краткий теоретический курс для школьников. Раздел «Простое предложение. Главные члены предложения».</li>"+
+     "<li>Курс русского языка: синтаксис и пунктуация, раздел «Составное именное сказуемое».</li>"+
+     "<li>Д. Э. Розенталь. Справочник по правописанию и стилистике: § 177, п. 3; § 92, п. 1, примечание «в»; § 83.</li>"+
+     "<li>Правила русской орфографии и пунктуации. Полный академический справочник под ред. В. В. Лопатина: §§ 10–15, 17, 25.</li></ol>";
+  h+="<p><i>Где норма допускает выбор:</i> падеж именной части при связке быть; тире при нулевой связке в нейтральном контексте (§ 10, примечание); обособление имени при глаголе движения (§ 92). Эти случаи не годятся для задания с единственным ответом.</p>";
+  return h;
+}
+function wordExport(){
+  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+   '<head><meta charset="utf-8"><title>Составное именное сказуемое. 9 класс</title>'+
+   '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->'+
+   '<style>@page{size:A4;margin:2cm}body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.45;color:#1C2447}'+
+   'h1{font-size:20pt;color:#B4693A}h2{font-size:14pt;color:#1C2447;border-bottom:1px solid #C08A22;padding-bottom:3px;margin-top:18pt}'+
+   'table{border-collapse:collapse;width:100%;font-size:10.5pt}th{background:#EFE3CC;text-align:left}td,th{border:1px solid #CDBB98;padding:5pt}'+
+   'ul,ol{margin:6pt 0 6pt 18pt}li{margin-bottom:3pt}</style></head><body>'+theoryHTML()+"</body></html>";
+  download("Составное-именное-сказуемое-9класс.doc","application/msword;charset=utf-8",doc);
+  toast("Файл для Word сохранён — открой его в Word");
+}
+$("#wordBtn").addEventListener("click",wordExport);
+$("#wordBtn2").addEventListener("click",wordExport);
+$("#cWord").addEventListener("click",function(){
+  var s=sub(),L=lnk(),P=prt(),dr=dashRule();
+  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+  '<head><meta charset="utf-8"><title>Разбор сказуемого</title><style>@page{size:A4;margin:2cm}body{font-family:Georgia,serif;font-size:13pt;color:#1C2447}'+
+  'h1{font-size:18pt;color:#B4693A}</style></head><body><h1>Разбор составного именного сказуемого</h1>'+
+  "<p style='font-size:18pt'>"+esc(plainSentence())+"</p>"+
+  "<p><b>Тип сказуемого:</b> составное именное.<br><b>Связка:</b> "+(L.id==="zero"?"нулевая":L.inf)+" ("+
+  {abs:"отвлечённая",semi:"полузнаменательная",full:"знаменательная"}[L.g]+").<br>"+
+  "<b>Именная часть:</b> "+esc((S.cas==="ins"&&P.ins?P.ins:P.nom)[key(s)])+" — "+P.n+".<br>"+
+  "<b>Время:</b> "+{pres:"настоящее",past:"прошедшее",fut:"будущее"}[S.tense]+". "+
+  "<b>Наклонение:</b> "+{ind:"изъявительное",cond:"условное",imp:"повелительное"}[S.mood]+".</p>"+
+  "<p><b>Тире:</b> "+(dr.dash?"ставится":"не ставится")+". "+dr.txt+" "+dr.src+"</p></body></html>";
+  download("Разбор-сказуемого.doc","application/msword;charset=utf-8",doc);
+  toast("Разбор текущего примера сохранён для Word");
+});
+function htmlExport(){
+  var clone=document.documentElement.cloneNode(true);
+  var t=clone.querySelector("#toast");if(t){t.className="toast";t.textContent=""}
+  download("Составное-именное-сказуемое-9класс.html","text/html;charset=utf-8","<!DOCTYPE html>\n"+clone.outerHTML);
+  toast("HTML-файл сохранён — он работает без интернета");
+}
+$("#htmlBtn").addEventListener("click",htmlExport);
+$("#htmlBtn2").addEventListener("click",htmlExport);
+$("#outlineBtn").addEventListener("click",function(){
+  var tmp=document.createElement("div");tmp.innerHTML=outline;
+  var text=tmp.textContent.replace(/\s+\n/g,"\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Конспект карты скопирован")},fb)}else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Конспект карты скопирован")}catch(e){toast("Выдели текст в блоке «Карта текстом»")}document.body.removeChild(ta)}
+});
+/* клавиши 1–3 в викторине */
+document.addEventListener("keydown",function(e){
+  if(qDone)return;
+  var qz=$("#quiz");if(!qz)return;
+  var r=qz.getBoundingClientRect();if(r.top>window.innerHeight*.8||r.bottom<0)return;
+  var n=parseInt(e.key,10);
+  if(n>=1&&n<=3){var b=$$("#quizBody .opt")[n-1];if(b&&!b.disabled)b.click()}
+  if(e.key==="Enter"){var nx=$("#qNext");if(nx)nx.click()}
+});
+})();
+</script>
+</body>
+</html>
