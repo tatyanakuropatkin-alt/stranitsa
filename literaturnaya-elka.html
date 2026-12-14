@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Литературная ёлка — итоговый урок: Лермонтов, Кольцов, Тютчев, Фет</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F5B942' d='M12 2l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 15.6 6.4 19.2l1.7-6.4L3 8.6l6.6-.4z'/%3E%3C/svg%3E">
+<style>
+:root{
+  --night0:#07131C; --night1:#0C2230; --night2:#143646; --pine:#175247; --pine-deep:#0E3B33;
+  --gold:#F5B942; --gold-soft:#FFD98A; --amber:#E8912D; --berry:#E14B4B; --berry-deep:#B23A48;
+  --ice:#8FD8EA; --ice-soft:#C9ECF6; --snow:#F4FAFF; --paper:#FFF7E8; --paper-deep:#F6EAD2;
+  --ink:#1F3340; --ink-soft:#4A5D68; --ok:#3FA97C; --ok-soft:#DDF2E7; --bad:#D9534F; --bad-soft:#FBE3E1;
+  --warn:#E8A13C; --info:#5FB7D4; --violet:#9B7FD4; --rose:#E86FA4;
+  --hh:64px; --serif:Georgia,"Times New Roman",serif; --sans:"Segoe UI",Arial,Helvetica,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--night0);color:var(--snow);min-height:100vh;overflow-x:hidden;
+  background-image:linear-gradient(178deg,#07131C 0%,#0C2230 34%,#123240 62%,#0E2B33 100%);background-attachment:fixed}
+::selection{background:var(--gold);color:var(--night0)}
+html{scrollbar-color:#C99B3F #0C2230;scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:#0C2230}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#F5B942,#B87A2E);border-radius:8px;border:2px solid #0C2230}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#FFD98A,#D89A3E)}
+.paper ::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:#F0E4C8}
+.paper ::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2E6B75,#175247);border-color:#F0E4C8}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.bg-aurora{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.5}
+.bg-a1{width:60vw;height:60vw;left:-18vw;top:-20vw;background:radial-gradient(circle,#1E5C4F 0%,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bg-a2{width:52vw;height:52vw;right:-16vw;top:22vh;background:radial-gradient(circle,#2A5A72 0%,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7vw,-6vh) scale(.92)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:80;pointer-events:none}
+/* ---------- HEADER ---------- */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(7,19,28,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(245,185,66,.28);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.tb-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--snow);flex:0 0 auto}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand b{font-family:var(--serif);font-size:1.06rem;letter-spacing:.02em;white-space:nowrap}
+.brand small{display:block;font-size:.66rem;color:var(--ice);letter-spacing:.14em;text-transform:uppercase}
+#navLinks{display:flex;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+#navLinks::-webkit-scrollbar{height:5px}
+#navLinks a{color:#B9CDD6;text-decoration:none;font-size:.84rem;padding:7px 10px;border-radius:8px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
+#navLinks a:hover{color:var(--gold-soft);background:rgba(245,185,66,.08)}
+#navLinks a.act{color:var(--gold);border-bottom-color:var(--gold)}
+#bulbs{display:flex;align-items:flex-end;gap:9px;padding:0 6px;flex:0 0 auto;position:relative}
+#bulbs::before{content:"";position:absolute;left:4px;right:4px;top:5px;border-top:2px dashed rgba(201,236,246,.35)}
+.bulb{width:17px;height:17px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:#28414D;border:1px solid #3C5A66;position:relative;top:4px;transition:.35s;padding:0}
+.bulb::before{content:"";position:absolute;top:-5px;left:5px;width:5px;height:5px;background:#55707C;border-radius:2px}
+.bulb.lit{background:var(--c);border-color:rgba(255,255,255,.55);box-shadow:0 0 10px var(--c),0 0 22px var(--c);animation:tw 2.2s ease-in-out infinite alternate}
+.bulb.star{border-radius:0;background:none;border:none;width:20px;height:20px;top:2px}
+.bulb.star::before{display:none}
+.bulb.star svg{width:20px;height:20px;fill:#28414D;transition:.35s}
+.bulb.star.lit{background:none;box-shadow:none;animation:none}
+.bulb.star.lit svg{fill:var(--gold);filter:drop-shadow(0 0 6px var(--gold)) drop-shadow(0 0 14px var(--amber));animation:tw 1.8s ease-in-out infinite alternate}
+@keyframes tw{from{filter:brightness(.86)}to{filter:brightness(1.18)}}
+.tb-ctl{display:flex;gap:6px;flex:0 0 auto}
+.icobtn{display:flex;align-items:center;gap:6px;background:rgba(143,216,234,.08);border:1px solid rgba(143,216,234,.25);color:var(--ice-soft);
+  border-radius:9px;padding:7px 9px;font-size:.78rem;transition:.2s}
+.icobtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.icobtn:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-1px)}
+.icobtn.off{opacity:.55}
+.icobtn.off .on-ic{display:none}.icobtn:not(.off) .off-ic{display:none}
+.icobtn span{display:none}
+@media(min-width:1120px){.icobtn span{display:inline}}
+/* ---------- LAYOUT ---------- */
+main{position:relative;z-index:3;max-width:1000px;margin:0 auto;padding:calc(var(--hh) + 26px) 18px 40px}
+section{scroll-margin-top:calc(var(--hh) + 18px)}
+/* ---------- HERO ---------- */
+#hero{display:grid;grid-template-columns:1.25fr .9fr;gap:30px;align-items:center;padding:26px 0 44px}
+.kicker{color:var(--ice);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;margin-bottom:14px;animation:rise .7s .05s both}
+#hero h1{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;color:var(--snow);animation:rise .7s .15s both}
+#hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 26px rgba(245,185,66,.4)}
+.lead{margin:18px 0 20px;color:#C7D9E2;font-size:1.02rem;line-height:1.65;max-width:56ch;animation:rise .7s .25s both}
+.poetchips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;animation:rise .7s .35s both}
+.pchip{background:rgba(255,247,232,.06);border:1px solid rgba(255,247,232,.16);border-left:4px solid var(--pc);border-radius:10px;padding:8px 12px;font-size:.8rem;color:#DCE9F0}
+.pchip b{display:block;font-family:var(--serif);font-size:.92rem;color:var(--snow)}
+.pchip i{font-style:normal;color:var(--pc);font-size:.7rem;letter-spacing:.06em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;animation:rise .7s .45s both}
+.btn{border:none;border-radius:12px;padding:13px 22px;font-size:.95rem;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--amber));color:#241505;box-shadow:0 6px 20px rgba(232,145,45,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,185,66,.5)}
+.btn-gold:disabled{background:#33505C;color:#7E97A1;box-shadow:none;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;border:1.5px solid rgba(143,216,234,.5);color:var(--ice-soft)}
+.btn-ghost:hover{border-color:var(--ice);background:rgba(143,216,234,.1)}
+.btn-paper{background:linear-gradient(135deg,var(--pine),#2E6B75);color:#fff;box-shadow:0 4px 14px rgba(23,82,71,.35)}
+.btn-paper:hover{transform:translateY(-2px)}
+.btn-berry{background:linear-gradient(135deg,var(--berry),var(--berry-deep));color:#fff}
+.btn-sm{padding:9px 15px;font-size:.83rem;border-radius:10px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-tree{background:rgba(9,26,36,.6);border:1px solid rgba(245,185,66,.25);border-radius:20px;padding:18px 14px 12px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 60px rgba(23,82,71,.25);animation:rise .8s .3s both}
+.hero-tree .tree{width:min(280px,72vw);height:auto;display:block;margin:0 auto}
+.tree-cap{font-family:var(--serif);color:var(--gold-soft);font-size:1rem;margin-top:6px}
+#heroProgress{color:var(--ice);font-size:.8rem;margin-top:3px}
+details.rules{grid-column:1/-1;background:rgba(255,247,232,.05);border:1px solid rgba(255,247,232,.14);border-radius:14px;padding:0;animation:rise .7s .55s both}
+details.rules summary{padding:14px 18px;cursor:pointer;color:var(--gold-soft);font-weight:600;font-size:.92rem;list-style:none;display:flex;align-items:center;gap:9px}
+details.rules summary::before{content:"▸";color:var(--gold);transition:.25s}
+details.rules[open] summary::before{transform:rotate(90deg)}
+.rules-body{padding:0 18px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rule{background:rgba(12,34,48,.65);border:1px solid rgba(143,216,234,.18);border-radius:12px;padding:13px;font-size:.84rem;color:#C7D9E2;line-height:1.5}
+.rule b{color:var(--ice-soft);display:block;margin-bottom:4px}
+.rule .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#241505;font-weight:700;align-items:center;justify-content:center;font-size:.78rem;margin-right:7px}
+/* ---------- STATIONS ---------- */
+.station{margin:0 0 46px}
+.paper{background:linear-gradient(180deg,var(--paper) 0%,#FDF2DE 100%);color:var(--ink);border-radius:18px;position:relative;
+  box-shadow:0 22px 60px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.35) inset;overflow:hidden}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E")}
+.band{background:linear-gradient(120deg,var(--acc-soft),var(--paper) 70%);border-bottom:2px solid var(--acc);padding:20px 24px 16px 92px;position:relative}
+.seal{position:absolute;left:20px;top:16px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F07A6A,var(--berry) 45%,var(--berry-deep));
+  box-shadow:0 4px 10px rgba(178,58,72,.5),inset 0 -3px 6px rgba(0,0,0,.28),inset 0 3px 5px rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;color:var(--gold-soft);font-family:var(--serif);font-weight:700;font-size:1.35rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed rgba(255,217,138,.6)}
+.band .tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.band h2{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.7rem);color:var(--ink);margin:2px 0}
+.band h2 span{color:var(--acc-deep)}
+.band .years{font-size:.8rem;color:var(--ink-soft)}
+.homework{margin:14px 24px 0;padding:10px 14px;border-left:4px solid var(--acc);background:rgba(255,255,255,.55);border-radius:0 10px 10px 0;font-size:.85rem;color:var(--ink-soft);font-style:italic;line-height:1.5}
+.st-body{padding:18px 24px 24px}
+.step{border:1.5px solid #E4D5B4;border-radius:14px;padding:16px 16px 18px;margin-top:16px;background:rgba(255,255,255,.45);position:relative}
+.step-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.step-chip{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--acc-soft);color:var(--acc-deep);border:1px solid var(--acc);border-radius:20px;padding:4px 11px}
+.step-head h3{font-family:var(--serif);font-size:1.08rem;color:var(--ink);flex:1 1 auto}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid #C9B98F;display:flex;align-items:center;justify-content:center;color:transparent;font-size:.8rem;font-weight:700;transition:.3s;flex:0 0 auto}
+.step.done .dot{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 0 10px rgba(63,169,124,.5)}
+.step.done{border-color:rgba(63,169,124,.55)}
+.hintline{font-size:.85rem;color:var(--ink-soft);line-height:1.55;margin-bottom:10px}
+.poem{background:#FBF1DC;border:1px solid #E8D9B8;border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;font-family:var(--serif);font-size:1.02rem;line-height:1.75;color:var(--ink);margin:10px 0}
+.poem .pt{font-size:.78rem;font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-deep);margin-bottom:8px;font-weight:700}
+.pl{white-space:pre-wrap}
+.pgap{height:12px}
+.src{font-size:.72rem;color:#8A7A56;font-family:var(--sans);margin-top:8px}
+.poem-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tok{border-bottom:2px dotted var(--amber);cursor:pointer;border-radius:4px;padding:0 2px;transition:.18s;background:rgba(245,185,66,.07)}
+.tok:hover{background:rgba(245,185,66,.3)}
+.tok.found{background:var(--ok-soft);border-bottom:2px solid var(--ok);cursor:default}
+.tok.miss{animation:shake .4s;background:var(--bad-soft)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.note-line{min-height:38px;font-size:.85rem;background:rgba(143,216,234,.16);border:1px dashed var(--info);border-radius:9px;padding:8px 12px;color:var(--ink);line-height:1.45;margin-top:8px}
+.note-line b{color:#1E5C6E}
+.count-badge{display:inline-block;background:var(--acc-soft);border:1px solid var(--acc);color:var(--acc-deep);border-radius:20px;padding:4px 13px;font-size:.8rem;font-weight:700;margin:6px 0}
+/* quiz */
+.quiz{margin-top:6px}
+.q-dots{display:flex;gap:6px;margin-bottom:10px}
+.q-dots i{width:10px;height:10px;border-radius:50%;background:#D9C9A4;transition:.3s}
+.q-dots i.cur{background:var(--amber);transform:scale(1.25)}
+.q-dots i.ok{background:var(--ok)}.q-dots i.half{background:var(--warn)}
+.q-quote{font-family:var(--serif);font-size:1.12rem;line-height:1.65;background:#FBF1DC;border-left:4px solid var(--acc);border-radius:8px;padding:14px 16px;white-space:pre-line;margin-bottom:12px}
+.q-opts{display:grid;gap:8px}
+.q-opt{text-align:left;background:#fff;border:1.5px solid #DCCDA9;border-radius:10px;padding:11px 14px;font-size:.92rem;color:var(--ink);display:flex;gap:10px;align-items:center;transition:.18s}
+.q-opt .L{width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc-deep);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.q-opt:hover:not(:disabled){border-color:var(--amber);transform:translateX(4px)}
+.q-opt.good{background:var(--ok-soft);border-color:var(--ok)}
+.q-opt.good .L{background:var(--ok);color:#fff}
+.q-opt.bad{background:var(--bad-soft);border-color:var(--bad);opacity:.75}
+.q-opt:disabled{cursor:default}
+.q-fb{margin-top:10px;font-size:.87rem;line-height:1.5;min-height:20px}
+.q-fb .fact{color:#1E5C4F;font-style:italic}
+.q-fb .hint{color:#9A5B1E}
+.q-sum{font-family:var(--serif);font-size:1.05rem;color:var(--pine);background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:12px 15px;margin-top:10px}
+/* chips */
+.chipbank{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.chip{background:#fff;border:1.5px solid #D8C8A2;border-radius:22px;padding:9px 15px;font-size:.86rem;color:var(--ink);transition:.18s;line-height:1.35}
+.chip:hover{border-color:var(--amber);transform:translateY(-2px)}
+.chip.picked{background:linear-gradient(135deg,var(--acc-soft),#fff);border-color:var(--acc-deep);box-shadow:0 3px 10px rgba(0,0,0,.12);font-weight:600}
+.chip.sel{outline:3px solid var(--amber);outline-offset:1px}
+.chip.good{background:var(--ok-soft);border-color:var(--ok)}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad)}
+.checkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.resline{font-size:.87rem;font-weight:600}
+.resline.ok{color:#1E6B4F}.resline.no{color:#A33B37}
+/* model answers */
+details.model{margin-top:12px;border:1.5px dashed var(--acc);border-radius:11px;background:rgba(255,255,255,.6)}
+details.model summary{padding:11px 15px;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--acc-deep);list-style:none;display:flex;gap:8px;align-items:center}
+details.model summary::before{content:"▸";transition:.25s;color:var(--acc-deep)}
+details.model[open] summary::before{transform:rotate(90deg)}
+.model-body{padding:2px 16px 14px;font-size:.92rem;line-height:1.7;color:var(--ink);font-family:var(--serif)}
+/* trainer */
+.tr-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tr-tab{background:#fff;border:1.5px solid #D8C8A2;border-radius:9px;padding:8px 14px;font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+.tr-tab.act{background:var(--pine);border-color:var(--pine);color:#fff}
+.st-tabs{display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.st-tab{width:34px;height:34px;border-radius:50%;border:1.5px solid #D8C8A2;background:#fff;font-weight:700;color:var(--ink-soft);font-size:.85rem}
+.st-tab.act{background:var(--amber);border-color:var(--amber);color:#fff}
+.st-tab.solved{background:var(--ok);border-color:var(--ok);color:#fff}
+.tr-frame{background:#FBF1DC;border:1px solid #E8D9B8;border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1rem;line-height:1.8;min-height:120px}
+.tr-frame .placed{animation:rise .35s both}
+.tr-frame .expect{color:#B9A87F;font-size:.85rem;font-family:var(--sans)}
+.tiles{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.tile{text-align:left;background:#fff;border:1.5px solid #DCCDA9;border-radius:9px;padding:10px 13px;font-family:var(--serif);font-size:.95rem;color:var(--ink);transition:.15s}
+.tile:hover{border-color:var(--amber);transform:translateX(4px)}
+.tile.miss{animation:shake .4s;background:var(--bad-soft);border-color:var(--bad)}
+.blanks-poem input{font-family:var(--serif);font-size:.98rem;border:none;border-bottom:2px solid var(--amber);background:rgba(245,185,66,.12);border-radius:5px 5px 0 0;padding:1px 6px;color:var(--ink);text-align:center;margin:0 2px}
+.blanks-poem input.ok{border-bottom-color:var(--ok);background:var(--ok-soft)}
+.blanks-poem input.bad{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.tr-done{margin-top:10px;font-size:.9rem;font-weight:700;color:#1E6B4F;background:var(--ok-soft);border:1px solid var(--ok);border-radius:9px;padding:9px 13px}
+/* writing */
+textarea#writeBox{width:100%;min-height:150px;border:1.5px solid #DCCDA9;border-radius:11px;padding:13px 15px;font-family:var(--serif);font-size:1rem;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+textarea#writeBox:focus{border-color:var(--amber)}
+.w-meta{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.w-badge{border-radius:20px;padding:5px 13px;font-size:.8rem;font-weight:700;background:#EFE6CE;color:var(--ink-soft);border:1px solid #D8C8A2}
+.w-badge.ok{background:var(--ok-soft);color:#1E6B4F;border-color:var(--ok)}
+.w-badge.no{background:var(--bad-soft);color:#A33B37;border-color:var(--bad)}
+.starters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.starter{background:rgba(143,216,234,.18);border:1px dashed var(--info);border-radius:18px;padding:6px 12px;font-size:.8rem;color:#1E5C6E}
+.starter:hover{background:rgba(143,216,234,.35)}
+.w-checks{list-style:none;display:grid;gap:6px;margin-top:8px}
+.w-checks li{font-size:.86rem;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.w-checks li::before{content:"○";color:#B9A87F;font-weight:700}
+.w-checks li.ok{color:#1E6B4F}
+.w-checks li.ok::before{content:"✓";color:var(--ok)}
+/* mood zones */
+.mood-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.zone{border:2px dashed #C9B98F;border-radius:12px;padding:12px;min-height:130px;background:rgba(255,255,255,.5);transition:.2s}
+.zone.hot{border-color:var(--amber);background:rgba(245,185,66,.12)}
+.zone h4{font-family:var(--serif);font-size:.92rem;color:var(--ink);margin-bottom:9px;line-height:1.4}
+.zone .chip{margin:0 6px 7px 0}
+/* table */
+.ftable{display:grid;gap:11px;margin-top:8px}
+.frow{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr;gap:10px;align-items:center;background:#fff;border:1.5px solid #E0D1AF;border-radius:12px;padding:12px 14px}
+.frow .who b{font-family:var(--serif);display:block;font-size:.95rem}
+.frow .who i{font-style:normal;font-size:.8rem;color:var(--ink-soft)}
+.frow label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:3px}
+.frow select{width:100%;border:1.5px solid #D8C8A2;border-radius:8px;padding:8px 9px;font-size:.85rem;color:var(--ink);background:#FDFBF4;font-family:inherit}
+.frow select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.frow select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fhead{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr;gap:10px;padding:0 14px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+/* station footer */
+.st-foot{margin-top:18px}
+.ribbon{display:none;align-items:center;gap:12px;background:linear-gradient(120deg,var(--acc-soft),#fff);border:1.5px solid var(--acc);border-radius:12px;padding:13px 16px;flex-wrap:wrap}
+.station.lit .ribbon{display:flex;animation:rise .5s both}
+.ribbon .flame{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#FFE9B0,var(--acc) 70%);box-shadow:0 0 16px var(--acc);flex:0 0 auto;animation:tw 1.8s infinite alternate}
+.ribbon b{font-family:var(--serif);font-size:1.02rem;color:var(--ink);flex:1 1 auto}
+/* finale */
+#starBtn{font-size:1.08rem;padding:16px 30px}
+.fin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.fstat{background:rgba(255,255,255,.55);border:1.5px solid #E0D1AF;border-radius:12px;padding:12px;text-align:center}
+.fstat b{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--pine)}
+.fstat span{font-size:.72rem;color:var(--ink-soft);letter-spacing:.05em}
+#certWrap{display:none;margin-top:20px}
+#certWrap.show{display:block;animation:rise .7s both}
+.cert{background:linear-gradient(160deg,#FFFDF6,#FFF3DA);border:3px double var(--amber);border-radius:16px;padding:30px 28px;text-align:center;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.cert .corner{position:absolute;width:44px;height:44px;stroke:var(--amber);fill:none;stroke-width:1.4;opacity:.8}
+.cert .c-tl{top:10px;left:10px}.cert .c-tr{top:10px;right:10px;transform:rotate(90deg)}
+.cert .c-br{bottom:10px;right:10px;transform:rotate(180deg)}.cert .c-bl{bottom:10px;left:10px;transform:rotate(270deg)}
+.cert .c-kick{letter-spacing:.3em;font-size:.66rem;text-transform:uppercase;color:var(--berry-deep)}
+.cert h3{font-family:var(--serif);font-size:1.9rem;color:var(--ink);margin:8px 0 2px}
+.cert .c-name{font-family:var(--serif);font-size:1.5rem;color:var(--berry-deep);border-bottom:2px solid var(--gold);display:inline-block;min-width:260px;padding:2px 18px 5px;margin:10px 0}
+.cert p{font-size:.92rem;line-height:1.65;color:var(--ink-soft);max-width:56ch;margin:8px auto}
+.cert .c-stats{font-size:.82rem;color:var(--pine);font-weight:600;margin-top:10px}
+.cert .c-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--amber));color:#241505;border-radius:20px;padding:5px 15px;font-size:.78rem;font-weight:700;margin-top:8px}
+.cert .c-date{margin-top:14px;font-size:.82rem;color:var(--ink-soft)}
+.cert .c-sign{font-family:var(--serif);font-style:italic;color:var(--pine);margin-top:4px;font-size:.9rem}
+.name-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.name-row input{flex:1 1 240px;border:1.5px solid #D8C8A2;border-radius:10px;padding:11px 14px;font-size:.95rem;font-family:var(--serif);color:var(--ink);background:#fff}
+/* teacher */
+#teacher .paper{background:linear-gradient(180deg,#F2F7F9,#E9F1F4)}
+#teacher .band{background:linear-gradient(120deg,#DCEBF1,#F2F7F9 70%);border-bottom-color:var(--info)}
+.t-details{border:1.5px solid #C6D8DF;border-radius:12px;background:#fff;margin-top:12px}
+.t-details summary{padding:13px 16px;cursor:pointer;font-weight:700;color:#1E5C6E;font-size:.93rem;list-style:none;display:flex;gap:9px;align-items:center}
+.t-details summary::before{content:"▸";transition:.25s;color:var(--info)}
+.t-details[open] summary::before{transform:rotate(90deg)}
+.t-body{padding:2px 18px 16px;font-size:.88rem;line-height:1.65;color:var(--ink)}
+.t-body h4{font-family:var(--serif);margin:12px 0 5px;color:var(--pine)}
+.t-body ul,.t-body ol{padding-left:20px;display:grid;gap:4px}
+.t-body .rep{background:#F0F7F3;border:1px solid var(--ok);border-radius:10px;padding:12px 14px;margin-top:8px}
+.t-body .rep b{color:#1E6B4F}
+footer.site{position:relative;z-index:3;text-align:center;padding:26px 18px 40px;color:#7E97A1;font-size:.78rem;line-height:1.7}
+footer.site b{color:var(--ice)}
+/* toasts */
+#toasts{position:fixed;right:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:10px;max-width:min(360px,88vw)}
+.toast{background:rgba(10,28,38,.96);border:1px solid rgba(143,216,234,.3);border-left:5px solid var(--info);border-radius:12px;padding:13px 15px;color:var(--snow);font-size:.87rem;line-height:1.5;box-shadow:0 12px 34px rgba(0,0,0,.5);animation:toastin .35s both;display:flex;gap:10px;align-items:flex-start}
+.toast.ok{border-left-color:var(--ok)}.toast.warn{border-left-color:var(--warn)}.toast.gold{border-left-color:var(--gold)}
+.toast button{background:var(--gold);border:none;color:#241505;border-radius:8px;padding:6px 12px;font-weight:700;font-size:.8rem;margin-top:6px}
+@keyframes toastin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.toast.bye{animation:toastout .3s both}
+@keyframes toastout{to{opacity:0;transform:translateX(30px)}}
+/* modal */
+#modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;background:rgba(4,12,18,.75);backdrop-filter:blur(4px);padding:18px}
+#modal.show{display:flex}
+.m-card{background:var(--paper);color:var(--ink);border-radius:16px;padding:26px 24px;max-width:400px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.6);animation:rise .3s both}
+.m-card h3{font-family:var(--serif);margin-bottom:8px}
+.m-card p{font-size:.9rem;color:var(--ink-soft);line-height:1.55;margin-bottom:16px}
+.m-row{display:flex;gap:10px;justify-content:flex-end}
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+/* print */
+#printSheet{display:none}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block;font-family:Georgia,serif;color:#111;padding:6mm}
+  #printSheet h1{font-size:20pt;margin-bottom:4pt}
+  #printSheet h2{font-size:13pt;margin:12pt 0 4pt;border-bottom:1pt solid #999;padding-bottom:2pt}
+  #printSheet p,#printSheet li{font-size:10.5pt;line-height:1.5}
+  #printSheet ul{padding-left:16pt}
+  #printSheet .ps-meta{font-size:10pt;color:#444}
+  @page{size:A4;margin:15mm}
+}
+/* responsive */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:20px}
+  .hero-tree{order:-1;padding:12px}
+  .hero-tree .tree{width:190px}
+  .rules-body{grid-template-columns:1fr}
+  .poem-grid,.mood-cols{grid-template-columns:1fr}
+  .fhead{display:none}
+  .frow{grid-template-columns:1fr}
+  .fin-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .tb-in{padding:8px 10px;gap:8px}
+  .brand b{font-size:.92rem}
+  #navLinks{order:3;flex-basis:100%;padding-bottom:2px}
+  #bulbs{margin-left:auto}
+  .band{padding:16px 16px 13px 78px}
+  .seal{left:13px;top:13px;width:48px;height:48px;font-size:1.15rem}
+  .st-body{padding:14px 14px 18px}
+  .homework{margin:12px 14px 0}
+  .step{padding:13px 12px 15px}
+  #toasts{right:10px;left:10px;bottom:10px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-aurora bg-a1"></div><div class="bg-aurora bg-a2"></div>
+<div class="grain"></div>
+<canvas id="snow"></canvas><canvas id="fx"></canvas>
+
+<!-- ===== ЕЛЬ (общий символ) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gPine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7A63"/><stop offset="1" stop-color="#0E3B33"/></linearGradient>
+<linearGradient id="gTrunk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5230"/><stop offset="1" stop-color="#4A3018"/></linearGradient>
+<filter id="fGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<symbol id="treeSym" viewBox="0 0 300 380">
+  <ellipse cx="150" cy="336" rx="118" ry="15" fill="#DDEBF2" opacity=".9"/>
+  <rect x="138" y="284" width="24" height="42" rx="4" fill="url(#gTrunk)"/>
+  <circle cx="118" cy="128" r="21" fill="var(--b1,#2E4A54)" opacity="var(--h1,0)" filter="url(#fGlow)"/>
+  <circle cx="184" cy="134" r="21" fill="var(--b2,#2E4A54)" opacity="var(--h2,0)" filter="url(#fGlow)"/>
+  <circle cx="99" cy="198" r="21" fill="var(--b3,#2E4A54)" opacity="var(--h3,0)" filter="url(#fGlow)"/>
+  <circle cx="200" cy="200" r="21" fill="var(--b4,#2E4A54)" opacity="var(--h4,0)" filter="url(#fGlow)"/>
+  <circle cx="150" cy="256" r="21" fill="var(--b5,#2E4A54)" opacity="var(--h5,0)" filter="url(#fGlow)"/>
+  <polygon points="150,52 90,142 210,142" fill="url(#gPine)"/>
+  <polygon points="150,102 70,208 230,208" fill="url(#gPine)"/>
+  <polygon points="150,162 50,288 250,288" fill="url(#gPine)"/>
+  <path d="M90 142 Q120 150 150 146 Q185 151 210 142 L206 136 Q150 146 94 136 Z" fill="#EAF4F8" opacity=".85"/>
+  <path d="M70 208 Q110 218 150 212 Q195 219 230 208 L225 201 Q150 214 75 201 Z" fill="#EAF4F8" opacity=".85"/>
+  <path d="M50 288 Q100 300 150 293 Q205 301 250 288 L244 280 Q150 296 56 280 Z" fill="#EAF4F8" opacity=".85"/>
+  <path d="M96 128 Q150 150 205 132" stroke="#FFD98A" stroke-width="1.6" fill="none" opacity=".7"/>
+  <path d="M76 196 Q150 222 224 198" stroke="#FFD98A" stroke-width="1.6" fill="none" opacity=".7"/>
+  <path d="M58 276 Q150 304 242 278" stroke="#FFD98A" stroke-width="1.6" fill="none" opacity=".7"/>
+  <g>
+    <circle class="tw" cx="112" cy="136" r="3" fill="#F5B942" style="animation:tw 2.1s infinite alternate"/>
+    <circle class="tw" cx="150" cy="143" r="3" fill="#8FD8EA" style="animation:tw 2.6s .4s infinite alternate"/>
+    <circle class="tw" cx="190" cy="136" r="3" fill="#E14B4B" style="animation:tw 2.3s .8s infinite alternate"/>
+    <circle class="tw" cx="95" cy="205" r="3" fill="#E86FA4" style="animation:tw 2.5s .2s infinite alternate"/>
+    <circle class="tw" cx="150" cy="215" r="3" fill="#F5B942" style="animation:tw 2.2s .6s infinite alternate"/>
+    <circle class="tw" cx="207" cy="206" r="3" fill="#8FD8EA" style="animation:tw 2.7s 1s infinite alternate"/>
+    <circle class="tw" cx="75" cy="283" r="3" fill="#E14B4B" style="animation:tw 2.4s .3s infinite alternate"/>
+    <circle class="tw" cx="122" cy="293" r="3" fill="#8FD8EA" style="animation:tw 2.1s .9s infinite alternate"/>
+    <circle class="tw" cx="178" cy="293" r="3" fill="#E86FA4" style="animation:tw 2.6s .5s infinite alternate"/>
+    <circle class="tw" cx="226" cy="283" r="3" fill="#F5B942" style="animation:tw 2.3s 1.2s infinite alternate"/>
+  </g>
+  <g font-family="Georgia,serif" font-weight="bold" font-size="13" text-anchor="middle">
+    <circle cx="118" cy="128" r="14" fill="var(--b1,#2E4A54)" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+    <rect x="114" y="110" width="8" height="6" rx="2" fill="#C9A05A"/>
+    <text x="118" y="133" fill="var(--l1,#9FB6BE)">Л</text>
+    <circle cx="184" cy="134" r="14" fill="var(--b2,#2E4A54)" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+    <rect x="180" y="116" width="8" height="6" rx="2" fill="#C9A05A"/>
+    <text x="184" y="139" fill="var(--l2,#9FB6BE)">К</text>
+    <circle cx="99" cy="198" r="14" fill="var(--b3,#2E4A54)" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+    <rect x="95" y="180" width="8" height="6" rx="2" fill="#C9A05A"/>
+    <text x="99" y="203" fill="var(--l3,#9FB6BE)">Т</text>
+    <circle cx="200" cy="200" r="14" fill="var(--b4,#2E4A54)" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+    <rect x="196" y="182" width="8" height="6" rx="2" fill="#C9A05A"/>
+    <text x="200" y="205" fill="var(--l4,#9FB6BE)">Ф</text>
+    <circle cx="150" cy="256" r="14" fill="var(--b5,#2E4A54)" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+    <rect x="146" y="238" width="8" height="6" rx="2" fill="#C9A05A"/>
+    <text x="150" y="261" fill="var(--l5,#9FB6BE)">И</text>
+  </g>
+  <circle cx="150" cy="30" r="26" fill="#F5B942" opacity="var(--starG,0)" filter="url(#fGlow)"/>
+  <path d="M150 10 L156 24 L171 25 L159 35 L163 50 L150 42 L137 50 L141 35 L129 25 L144 24 Z"
+    fill="var(--starF,#2E4A54)" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+  <g>
+    <rect x="86" y="312" width="42" height="30" rx="4" fill="#B23A48"/>
+    <rect x="103" y="312" width="8" height="30" fill="#FFD98A"/>
+    <rect x="86" y="323" width="42" height="7" fill="#FFD98A"/>
+    <rect x="176" y="316" width="36" height="26" rx="4" fill="#2A6E82"/>
+    <rect x="190" y="316" width="7" height="26" fill="#E86FA4"/>
+    <path d="M107 312 q-8 -9 -13 -2 q-3 5 13 2 M107 312 q8 -9 13 -2 q3 5 -13 2" fill="#FFD98A"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+
+<!-- ===== ШАПКА ===== -->
+<header id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#hero">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5B942" d="M12 1.6l2.5 6.4 6.9.4-5.4 4.4 1.8 6.7L12 15.8 6.2 19.5 8 12.8 2.6 8.4l6.9-.4z"/></svg>
+      <span><small>Страница • 9 класс</small><b>Литературная ёлка</b></span>
+    </a>
+    <nav id="navLinks" aria-label="Огоньки урока">
+      <a href="#lermontov" data-nav="lermontov">Лермонтов</a>
+      <a href="#koltsov" data-nav="koltsov">Кольцов</a>
+      <a href="#tyutchev" data-nav="tyutchev">Тютчев</a>
+      <a href="#fet" data-nav="fet">Фет</a>
+      <a href="#final" data-nav="final">Финал</a>
+      <a href="#teacher" data-nav="teacher">Учителю</a>
+    </nav>
+    <div id="bulbs" aria-label="Прогресс: пять огоньков">
+      <button class="bulb" data-st="lermontov" style="--c:#9B7FD4" title="Огонёк 1: Лермонтов"></button>
+      <button class="bulb" data-st="koltsov" style="--c:#F5B942" title="Огонёк 2: Кольцов"></button>
+      <button class="bulb" data-st="tyutchev" style="--c:#E8912D" title="Огонёк 3: Тютчев"></button>
+      <button class="bulb" data-st="fet" style="--c:#E86FA4" title="Огонёк 4: Фет"></button>
+      <button class="bulb" data-st="final" style="--c:#8FD8EA" title="Огонёк 5: Итог"></button>
+      <button class="bulb star" id="starBulb" title="Итоговая звезда"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 15.6 6.4 19.2l1.7-6.4L3 8.6l6.6-.4z"/></svg></button>
+    </div>
+    <div class="tb-ctl">
+      <button class="icobtn" id="btnSound" title="Звук: включить/выключить" aria-pressed="true">
+        <svg class="on-ic" viewBox="0 0 24 24"><path d="M6 9v6h4l5 4V5L10 9H6z"/><path d="M17.5 8.5a5 5 0 010 7"/></svg>
+        <svg class="off-ic" viewBox="0 0 24 24"><path d="M6 9v6h4l5 4V5L10 9H6z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span>Звук</span></button>
+      <button class="icobtn" id="btnSnow" title="Снегопад: включить/выключить" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3l2 3M12 22l-2-3m2 3l2-3"/></svg>
+        <span>Снег</span></button>
+      <button class="icobtn off" id="btnHints" title="Подсказки в тренажёрах наизусть" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0012 3z"/></svg>
+        <span>Подсказки</span></button>
+      <button class="icobtn" id="btnReset" title="Сбросить прогресс">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.5 9.5 0 00-7 3.3M3 3v5h5"/></svg>
+        <span>Сброс</span></button>
+      <button class="icobtn" id="btnPrint" title="Печать листа итогов">
+        <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z"/></svg>
+        <span>Печать</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===== ГЕРОЙ ===== -->
+<section id="hero">
+  <div>
+    <div class="kicker">Новогоднее литературное расследование • итоговый урок</div>
+    <h1>Четыре поэта —<br>четыре сезона, <em>одна ёлка</em></h1>
+    <p class="lead">Год заканчивается — пора подводить итоги и зажигать огни. На нашей ёлке пять игрушек: Лермонтов, Кольцов, Тютчев, Фет и итоговая звезда. Выполни задания каждого огонька — ёлка засияет, а ты получишь грамоту знатока поэзии.</p>
+    <div class="poetchips">
+      <div class="pchip" style="--pc:#9B7FD4"><b>М. Ю. Лермонтов</b>1814–1841 <i>• звёздная ночь</i></div>
+      <div class="pchip" style="--pc:#F5B942"><b>А. В. Кольцов</b>1809–1842 <i>• лето</i></div>
+      <div class="pchip" style="--pc:#E8912D"><b>Ф. И. Тютчев</b>1803–1873 <i>• осень</i></div>
+      <div class="pchip" style="--pc:#E86FA4"><b>А. А. Фет</b>1820–1892 <i>• весна и зима</i></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#lermontov" id="btnStart"><svg viewBox="0 0 24 24"><path d="M12 3v14m0 0l-5-5m5 5l5-5"/></svg>Зажечь первый огонёк</a>
+      <a class="btn btn-ghost" href="#teacher">Блок «Учителю»</a>
+    </div>
+  </div>
+  <div class="hero-tree" data-tree>
+    <svg class="tree" viewBox="0 0 300 380" role="img" aria-label="Ёлка знаний: пять игрушек зажигаются за выполненные задания"><use href="#treeSym" xlink:href="#treeSym"/></svg>
+    <div class="tree-cap">Ёлка знаний</div>
+    <div id="heroProgress">Огоньков зажжено: 0 из 5</div>
+  </div>
+  <details class="rules">
+    <summary>Как играть — три правила новогоднего расследования</summary>
+    <div class="rules-body">
+      <div class="rule"><b><span class="n">1</span>Читай первоисточник</b>Все фрагменты стихотворений — прямо на листе. Задания решаются по тексту, а не по догадкам.</div>
+      <div class="rule"><b><span class="n">2</span>Выполняй шаги огонька</b>У каждого поэта 2–3 шага. Выполнил все — игрушка на ёлке загорается. Порядок огоньков свободный.</div>
+      <div class="rule"><b><span class="n">3</span>Береги честь мундира</b>Подсказки можно включить кнопкой в шапке. Но если справишься без них, на грамоте появится особая отметка.</div>
+    </div>
+  </details>
+</section>
+
+<!-- ===== ОГОНЁК 1: ЛЕРМОНТОВ ===== -->
+<section class="station reveal" id="lermontov" data-st="lermontov" style="--acc:#9B7FD4;--acc-soft:#EFEAFB;--acc-deep:#5B4494">
+  <div class="paper">
+    <div class="band"><div class="seal">1</div>
+      <div class="tag">Огонёк первый • разминка</div>
+      <h2>Михаил Лермонтов. <span>Узнай стихотворение</span></h2>
+      <div class="years">1814–1841 • мятежный парус, утёс, тучи, листок</div>
+    </div>
+    <p class="homework">Из домашнего задания: «Повторить стихотворения Лермонтова, Кольцова, Тютчева, Фета. Подготовить чтение наизусть одного стихотворения по выбору».</p>
+    <div class="st-body">
+      <div class="step" data-step="ler-quiz">
+        <div class="step-head"><span class="step-chip">Шаг 1</span><h3>Пять строк — пять названий</h3><span class="dot">✓</span></div>
+        <p class="hintline">Перед тобой начальные строки. Узнай стихотворение. После верного ответа — короткая заметка о теме и настроении: она пригодится в итоговой таблице.</p>
+        <div class="quiz" id="quizLer"></div>
+      </div>
+      <div class="st-foot"><div class="ribbon"><span class="flame"></span><b>Огонёк Лермонтова зажжён!</b><a class="btn btn-paper btn-sm" href="#koltsov">Дальше — Кольцов →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОГОНЁК 2: КОЛЬЦОВ ===== -->
+<section class="station reveal" id="koltsov" data-st="koltsov" style="--acc:#F5B942;--acc-soft:#FCF0D6;--acc-deep:#8A5E12">
+  <div class="paper">
+    <div class="band"><div class="seal">2</div>
+      <div class="tag">Огонёк второй • песенная мастерская</div>
+      <h2>Алексей Кольцов. <span>«Косарь» и «Соловей»</span></h2>
+      <div class="years">1809–1842 • песни воронежского поля</div>
+    </div>
+    <p class="homework">Из домашнего задания: «Выписать из стихотворений Кольцова постоянные эпитеты, сравнения, повторы. Подготовить устный ответ: что сближает эти стихотворения с народной песней?»</p>
+    <div class="st-body">
+      <div class="step" data-step="kol-find">
+        <div class="step-head"><span class="step-chip">Шаг 1</span><h3>Читальня: найди шесть песенных примет</h3><span class="dot">✓</span></div>
+        <p class="hintline">Нажимай на подчёркнутые слова и строки — каждое откроет секрет песенного стиля. Найди все шесть.</p>
+        <span class="count-badge" id="kolCount">Найдено: 0 из 6</span>
+        <div class="poem-grid">
+          <div>
+            <div class="poem">
+              <div class="pt">«Косарь» • начало</div>
+              <div class="pl"><span class="tok" data-k="k1">Разгулялась младость</span></div>
+              <div class="pl">В поле, на просторе;</div>
+              <div class="pl">Что ей за преграда,</div>
+              <div class="pl"><span class="tok" data-k="k4">Что ей за раздолье?</span></div>
+              <div class="pgap"></div>
+              <div class="pl">Пышет силой тело,</div>
+              <div class="pl">Кровь в лице играет;</div>
+              <div class="pl">Сердце так и рвётся</div>
+              <div class="pl"><span class="tok" data-k="k2">Силушку</span> изведать.</div>
+              <div class="pgap"></div>
+              <div class="pl"><span class="tok" data-k="k3">Эй ты, доля, доля!</span></div>
+              <div class="pl"><span class="tok" data-k="k6">Ты лихое поле!</span></div>
+              <div class="pl">Дай-ка я раздолье</div>
+              <div class="pl">По тебе раздвиню!</div>
+              <div class="src">А. В. Кольцов. Общественное достояние.</div>
+            </div>
+            <div class="note-line" id="kolNote1">Здесь появится объяснение находки…</div>
+          </div>
+          <div>
+            <div class="poem">
+              <div class="pt">«Соловей» • начало</div>
+              <div class="pl">Не шуми ты, рожь,</div>
+              <div class="pl">Спелым колосом!</div>
+              <div class="pl">Ты не пой, косарь,</div>
+              <div class="pl">Про <span class="tok" data-k="k5">широку степь</span>!</div>
+              <div class="src">А. В. Кольцов. Общественное достояние.</div>
+            </div>
+            <div class="note-line" id="kolNote2">Здесь появится объяснение находки…</div>
+            <p class="hintline" style="margin-top:10px">Полные тексты обоих стихотворений прочитай в учебнике: там ты выпишешь и сравнения — в приведённых началах их нет, и это наша «ловушка внимания» (проверим в шаге 2).</p>
+          </div>
+        </div>
+      </div>
+      <div class="step" data-step="kol-quiz">
+        <div class="step-head"><span class="step-chip">Шаг 2</span><h3>Четыре вопроса мастера</h3><span class="dot">✓</span></div>
+        <div class="quiz" id="quizKol"></div>
+      </div>
+      <div class="step" data-step="kol-thesis">
+        <div class="step-head"><span class="step-chip">Шаг 3</span><h3>Собери устный ответ о народной песне</h3><span class="dot">✓</span></div>
+        <p class="hintline">Отметь <b>все пять</b> верных тезисов для устного ответа «Что сближает „Косаря“ и „Соловья“ с народной песней?» — и отсеки два лишних.</p>
+        <div class="chipbank" id="thesisBank"></div>
+        <div class="checkrow"><button class="btn btn-paper btn-sm" id="thesisCheck" type="button">Проверить тезисы</button><span class="resline" id="thesisResult"></span></div>
+        <details class="model" id="thesisModel">
+          <summary>Образец устного ответа (откроется после верного выбора)</summary>
+          <div class="model-body">Стихотворения Кольцова близки народной песне прежде всего языком: поэт берёт слова живой крестьянской речи — «доля», «силушка», «раздолье», «широку степь». Как в песне, строки короткие и напевные, а мысль движется повторами: «Что ей за преграда, / Что ей за раздолье?» Поэт обращается к природе и к доле, как обращаются в протяжных и плясовых песнях. Сам герой — человек труда: в «Косаре» звучат удаль и радость силы, в «Соловье» — тоска, которую будят песни природы. Не случайно многие стихотворения Кольцова стали песнями и романсами: народная основа слышна в самом их ритме.</div>
+        </details>
+      </div>
+      <div class="st-foot"><div class="ribbon"><span class="flame"></span><b>Огонёк Кольцова зажжён!</b><a class="btn btn-paper btn-sm" href="#tyutchev">Дальше — Тютчев →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОГОНЁК 3: ТЮТЧЕВ ===== -->
+<section class="station reveal" id="tyutchev" data-st="tyutchev" style="--acc:#E8912D;--acc-soft:#FBE8D2;--acc-deep:#9A5B1E">
+  <div class="paper">
+    <div class="band"><div class="seal">3</div>
+      <div class="tag">Огонёк третий • осенняя лазурь и вольный коршун</div>
+      <h2>Фёдор Тютчев. <span>Дивная пора и высота</span></h2>
+      <div class="years">1803–1873 • «Есть в осени первоначальной…», «С поляны коршун поднялся…»</div>
+    </div>
+    <p class="homework">Из домашнего задания: «Выучить наизусть „Есть в осени первоначальной…“. Письменный ответ (5–7 предложений): как изображён коршун и что ему противопоставлено? Выписать эпитеты и метафоры».</p>
+    <div class="st-body">
+      <div class="step" data-step="tyu-memory">
+        <div class="step-head"><span class="step-chip">Шаг 1</span><h3>Тренажёр наизусть: «Есть в осени первоначальной…»</h3><span class="dot">✓</span></div>
+        <p class="hintline">Два способа выучить: собери строфы по порядку строк <b>или</b> впиши пропущенные слова. Засчитывается любой — выбери свой.</p>
+        <div id="trainerTyu"></div>
+      </div>
+      <div class="step" data-step="tyu-eagle">
+        <div class="step-head"><span class="step-chip">Шаг 2</span><h3>«С поляны коршун поднялся…»: эпитеты и метафоры</h3><span class="dot">✓</span></div>
+        <p class="hintline" id="eaglePhaseLabel"><b>Часть А.</b> Нажми на <b>два эпитета</b> — какие крылья дала коршуну природа-мать?</p>
+        <span class="count-badge" id="eagleCount">Эпитеты: 0 из 2</span>
+        <div class="poem" id="eaglePoem">
+          <div class="pt">«С поляны коршун поднялся…»</div>
+          <div class="pl">С <span class="tok" data-e="d1">поляны</span> коршун поднялся,</div>
+          <div class="pl">Высоко к <span class="tok" data-e="d2">небу</span> он взвился;</div>
+          <div class="pl">Всё выше, дале вьётся он —</div>
+          <div class="pl">И вот ушёл за <span class="tok" data-e="d3">небосклон</span>.</div>
+          <div class="pgap"></div>
+          <div class="pl"><span class="tok" data-e="m1">Природа-мать</span> ему дала</div>
+          <div class="pl">Два <span class="tok" data-e="e1">могучих</span>, два <span class="tok" data-e="e2">живых</span> крыла —</div>
+          <div class="pl">А я здесь в поте и в пыли,</div>
+          <div class="pl">Я, <span class="tok" data-e="m2">царь земли</span>, <span class="tok" data-e="m3">прирос к земли</span>!..</div>
+          <div class="src">Ф. И. Тютчев. Общественное достояние.</div>
+        </div>
+        <div class="note-line" id="eagleNote">Нажимай на подчёркнутые слова…</div>
+        <div class="quiz" id="eagleQuiz" style="display:none;margin-top:14px"></div>
+      </div>
+      <div class="step" data-step="tyu-write">
+        <div class="step-head"><span class="step-chip">Шаг 3</span><h3>Письменный ответ: коршун и человек (5–7 предложений)</h3><span class="dot">✓</span></div>
+        <p class="hintline">Как изображён коршун и что ему противопоставлено? Опирайся на эпитеты «могучих», «живых» и метафору «прирос к земли». Начало фразы можно взять из подсказок-заготовок ниже.</p>
+        <div class="starters">
+          <button class="starter" type="button" data-text="Коршун изображён ">«Коршун изображён…»</button>
+          <button class="starter" type="button" data-text="Ему противопоставлен ">«Ему противопоставлен…»</button>
+          <button class="starter" type="button" data-text="Эпитеты «могучих» и «живых» подчёркивают ">«Эпитеты подчёркивают…»</button>
+          <button class="starter" type="button" data-text="Метафора «прирос к земли» показывает ">«Метафора показывает…»</button>
+          <button class="starter" type="button" data-text="Так поэт выражает мысль о ">«Так поэт выражает мысль…»</button>
+        </div>
+        <textarea id="writeBox" placeholder="Пиши здесь: 5–7 предложений. Предложение засчитывается по завершающему знаку — точке, восклицательному или вопросительному знаку, многоточию." spellcheck="false"></textarea>
+        <div class="w-meta">
+          <span class="w-badge" id="wSent">Предложений: 0 (нужно 5–7)</span>
+          <span class="w-badge" id="wWords">Слов: 0</span>
+          <span class="w-badge" id="wRange">Цель: 5–7 предложений и не меньше 40 слов</span>
+        </div>
+        <ul class="w-checks">
+          <li id="wc1">Названы эпитеты «могучих» и/или «живых»</li>
+          <li id="wc2">Объяснена метафора «прирос к земли»</li>
+          <li id="wc3">Сказано о противопоставлении коршуна и человека («царь земли»)</li>
+        </ul>
+        <details class="model" id="writeModel">
+          <summary>Образец ответа (сначала попробуй сам!)</summary>
+          <div class="model-body">В стихотворении коршун изображён свободным и могучим: он высоко взвивает над поляной и уходит за небосклон. Природа-мать щедро одарила его «двумя могучими, двумя живыми крыльями». Этому вольному полёту противопоставлен лирический герой: человек, названный «царём земли», прикован к земле. Метафора «прирос к земли» передаёт его тяжесть, усталость, невозможность оторваться от труда «в поте и в пыли». В эпитетах «могучих» и «живых» слышится восхищение силой природы. Стихотворение звучит как горькая дума о том, что человек, владея землёй, лишён её свободы.</div>
+        </details>
+      </div>
+      <div class="st-foot"><div class="ribbon"><span class="flame"></span><b>Огонёк Тютчева зажжён!</b><a class="btn btn-paper btn-sm" href="#fet">Дальше — Фет →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОГОНЁК 4: ФЕТ ===== -->
+<section class="station reveal" id="fet" data-st="fet" style="--acc:#E86FA4;--acc-soft:#FBE7F0;--acc-deep:#A03A6B">
+  <div class="paper">
+    <div class="band"><div class="seal">4</div>
+      <div class="tag">Огонёк четвёртый • весенний восторг и зимняя стойкость</div>
+      <h2>Афанасий Фет. <span>«Я пришёл к тебе с приветом…» и «Учись у них…»</span></h2>
+      <div class="years">1820–1892 • новогоднее послание: «Но верь весне»</div>
+    </div>
+    <p class="homework">Из домашнего задания: «Выписать олицетворения; подготовить выразительное чтение одного из стихотворений. Выучить наизусть „Я пришёл к тебе с приветом…“. Подготовить устное сравнение настроения двух стихотворений Фета».</p>
+    <div class="st-body">
+      <div class="step" data-step="fet-person">
+        <div class="step-head"><span class="step-chip">Шаг 1</span><h3>Охота за олицетворениями: найди все восемь</h3><span class="dot">✓</span></div>
+        <p class="hintline">Олицетворение — неживое ведёт себя как живое. Нажимай на подчёркнутые слова: олицетворение вспыхнет зелёным, а другой приём — подскажу, какой именно.</p>
+        <span class="count-badge" id="huntCount">Олицетворений найдено: 0 из 8</span>
+        <div class="poem-grid">
+          <div>
+            <div class="poem" id="fetPoemA">
+              <div class="pt">«Я пришёл к тебе с приветом…»</div>
+              <div class="pl">Я пришёл к тебе с приветом,</div>
+              <div class="pl">Рассказать, что <span class="tok" data-f="a1">солнце встало</span>,</div>
+              <div class="pl">Что оно <span class="tok" data-f="da1">горячим светом</span></div>
+              <div class="pl">По листам затрепетало;</div>
+              <div class="pgap"></div>
+              <div class="pl">Рассказать, что <span class="tok" data-f="a2">лес проснулся</span>,</div>
+              <div class="pl">Весь проснулся, веткой каждой,</div>
+              <div class="pl">Каждой птицей <span class="tok" data-f="a3">встрепенулся</span></div>
+              <div class="pl">И весенней полон жаждой;</div>
+              <div class="pgap"></div>
+              <div class="pl">Рассказать, что <span class="tok" data-f="da2">с той же страстью</span>,</div>
+              <div class="pl"><span class="tok" data-f="da3">Как вчера</span>, пришёл я снова,</div>
+              <div class="pl">Что душа всё так же счастью</div>
+              <div class="pl">И тебе <span class="tok" data-f="a4">служить готова</span>;</div>
+              <div class="pgap"></div>
+              <div class="pl">Рассказать, что отовсюду</div>
+              <div class="pl">На меня весельем веет,</div>
+              <div class="pl">Что не знаю сам, что буду</div>
+              <div class="pl">Петь, — но только песня зреет.</div>
+              <div class="src">А. А. Фет, 1843. Общественное достояние.</div>
+            </div>
+            <div class="note-line" id="fetNoteA">Нажимай на подчёркнутые слова…</div>
+          </div>
+          <div>
+            <div class="poem" id="fetPoemB">
+              <div class="pt">«Учись у них — у дуба, у берёзы…»</div>
+              <div class="pl">Учись у них — у дуба, у берёзы.</div>
+              <div class="pl">Кругом зима. <span class="tok" data-f="db1">Жестокая пора</span>!</div>
+              <div class="pl"><span class="tok" data-f="db2">Напрасные</span> на них застыли слёзы,</div>
+              <div class="pl">И треснула, сжимаяся, кора.</div>
+              <div class="pgap"></div>
+              <div class="pl">Всё злей метель и с каждою минутой</div>
+              <div class="pl"><span class="tok" data-f="b1">Сердито рвёт</span> последние листы,</div>
+              <div class="pl">И <span class="tok" data-f="b2">за сердце хватает</span> <span class="tok" data-f="db3">холод лютый</span>;</div>
+              <div class="pl">Они <span class="tok" data-f="b3">стоят, молчат</span>; молчи и ты!</div>
+              <div class="pgap"></div>
+              <div class="pl">Но верь весне. Её <span class="tok" data-f="b4">промчится гений</span>,</div>
+              <div class="pl">Опять теплом и жизнию дыша.</div>
+              <div class="pl">Для ясных дней, для новых откровений</div>
+              <div class="pl">Переболит скорбящая душа.</div>
+              <div class="src">А. А. Фет, 1883. Общественное достояние.</div>
+            </div>
+            <div class="note-line" id="fetNoteB">Нажимай на подчёркнутые слова…</div>
+          </div>
+        </div>
+      </div>
+      <div class="step" data-step="fet-mood">
+        <div class="step-head"><span class="step-chip">Шаг 2</span><h3>Сравни настроение двух стихотворений</h3><span class="dot">✓</span></div>
+        <p class="hintline">Разложи шесть карточек настроения по двум стихотворениям: нажми карточку, затем — нужную колонку (можно и перетащить). Вернуть карточку — нажать её в колонке.</p>
+        <div class="chipbank" id="moodBank"></div>
+        <div class="mood-cols">
+          <div class="zone" id="zoneA" data-col="A"><h4>А. «Я пришёл к тебе с приветом…»</h4></div>
+          <div class="zone" id="zoneB" data-col="B"><h4>Б. «Учись у них — у дуба, у берёзы…»</h4></div>
+        </div>
+        <div class="checkrow"><button class="btn btn-paper btn-sm" id="moodCheck" type="button">Проверить сравнение</button><span class="resline" id="moodResult"></span></div>
+        <details class="model" id="moodModel">
+          <summary>Образец устного сравнения + партитура выразительного чтения</summary>
+          <div class="model-body">
+            <p>Оба стихотворения говорят о душевной жизни через природу, но настроение у них разное. «Я пришёл к тебе с приветом…» — весенний восторг: солнце, проснувшийся лес и влюблённый герой сливаются в одном ликующем порыве, а песня «зреет» сама собой. «Учись у них — у дуба, у берёзы…» звучит иначе: это зимняя пора испытаний, когда метель рвёт последние листы, а дуб и берёза учат молчаливой стойкости. Но и здесь есть свет: «Но верь весне» — обещание обновления. Так у Фета радость и терпение — две стороны одной любви к жизни.</p>
+            <p style="margin-top:10px"><b>Партитура чтения «Учись у них…» (новогодний выбор):</b> тон первой строфы — суровая сосредоточенность, чеканная строка; после «Кругом зима.» — заметная пауза; вторую строфу читай с нарастающей тревогой, но «молчи и ты!» — тише и твёрже; перед «Но верь весне.» — самая длинная пауза, а финал — теплее, светлее, с улыбкой в голосе.</p>
+          </div>
+        </details>
+      </div>
+      <div class="step" data-step="fet-memory">
+        <div class="step-head"><span class="step-chip">Шаг 3</span><h3>Тренажёр наизусть: «Я пришёл к тебе с приветом…»</h3><span class="dot">✓</span></div>
+        <p class="hintline">Снова два способа: порядок строк или пропущенные слова. Четыре строфы — четыре маленьких победы.</p>
+        <div id="trainerFet"></div>
+      </div>
+      <div class="st-foot"><div class="ribbon"><span class="flame"></span><b>Огонёк Фета зажжён!</b><a class="btn btn-paper btn-sm" href="#final">Дальше — итоговая звезда →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОГОНЁК 5: ФИНАЛ ===== -->
+<section class="station reveal" id="final" data-st="final" style="--acc:#8FD8EA;--acc-soft:#E3F4FA;--acc-deep:#1E5C6E">
+  <div class="paper">
+    <div class="band"><div class="seal">5</div>
+      <div class="tag">Огонёк пятый • итог расследования</div>
+      <h2>Таблица знатока <span>и звезда на ёлке</span></h2>
+      <div class="years">Поэт — стихотворение — тема — настроение</div>
+    </div>
+    <p class="homework">Из домашнего задания: «Заполнить таблицу „Поэт — стихотворение — тема — настроение“. Подготовить чтение наизусть одного стихотворения по выбору».</p>
+    <div class="st-body">
+      <div class="step" data-step="fin-table">
+        <div class="step-head"><span class="step-chip">Шаг 1</span><h3>Заполни итоговую таблицу</h3><span class="dot">✓</span></div>
+        <p class="hintline">Стихотворения уже расставлены по поэтам. Подбери каждому верные тему и настроение — помогут заметки из огонька Лермонтова и всё, что ты нашёл в текстах.</p>
+        <div class="fhead"><span>Поэт / стихотворение</span><span>Тема</span><span>Настроение</span></div>
+        <div class="ftable" id="finTable"></div>
+        <div class="checkrow"><button class="btn btn-paper btn-sm" id="tableCheck" type="button">Проверить таблицу</button><span class="resline" id="tableResult"></span></div>
+      </div>
+      <div class="step" data-step="fin-choice">
+        <div class="step-head"><span class="step-chip">Мой выбор</span><h3>Какое стихотворение читаешь наизусть?</h3></div>
+        <p class="hintline">Выбери одно — оно попадёт в твою грамоту. Это не проверяемое задание, а твоё личное решение к уроку.</p>
+        <div class="chipbank" id="choiceChips"></div>
+      </div>
+      <div class="step" data-step="fin-star">
+        <div class="step-head"><span class="step-chip">Шаг 2</span><h3>Зажги итоговую звезду</h3><span class="dot">✓</span></div>
+        <div class="fin-stats">
+          <div class="fstat"><b id="stLights">0/5</b><span>огоньков</span></div>
+          <div class="fstat"><b id="stScore">0/13</b><span>верных с первого раза</span></div>
+          <div class="fstat"><b id="stTime">00:00</b><span>время расследования</span></div>
+          <div class="fstat"><b id="stHints">—</b><span>режим подсказок</span></div>
+        </div>
+        <p class="hintline" id="starGate">Звезда зажжётся, когда горят все пять огоньков и таблица заполнена верно.</p>
+        <button class="btn btn-gold" id="starBtn" type="button" disabled><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L12 15.6 6.4 19.2l1.7-6.4L3 8.6l6.6-.4z"/></svg>Зажечь звезду</button>
+        <div id="certWrap">
+          <div class="name-row">
+            <input id="certName" type="text" maxlength="48" placeholder="Впиши имя и фамилию для грамоты" autocomplete="name">
+            <button class="btn btn-paper btn-sm" id="btnPng" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>Скачать грамоту (PNG)</button>
+            <button class="btn btn-ghost btn-sm" id="btnPrintCert" type="button" style="border-color:#8A7A56;color:#6B5C3A"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z"/></svg>Печать</button>
+          </div>
+          <div class="cert" id="certCard">
+            <svg class="corner c-tl" viewBox="0 0 44 44"><path d="M2 42V14Q2 2 14 2h28M8 42V18Q8 8 18 8h24M14 26l4-4 4 4-4 4z"/></svg>
+            <svg class="corner c-tr" viewBox="0 0 44 44"><path d="M2 42V14Q2 2 14 2h28M8 42V18Q8 8 18 8h24M14 26l4-4 4 4-4 4z"/></svg>
+            <svg class="corner c-br" viewBox="0 0 44 44"><path d="M2 42V14Q2 2 14 2h28M8 42V18Q8 8 18 8h24M14 26l4-4 4 4-4 4z"/></svg>
+            <svg class="corner c-bl" viewBox="0 0 44 44"><path d="M2 42V14Q2 2 14 2h28M8 42V18Q8 8 18 8h24M14 26l4-4 4 4-4 4z"/></svg>
+            <div class="c-kick">Страница • новогодняя грамота</div>
+            <h3>Грамота знатока поэзии</h3>
+            <div class="c-name" id="certNameOut">Знаток поэзии</div>
+            <p>за то, что под Новый год прошёл итоговое литературное расследование по творчеству М.&nbsp;Ю.&nbsp;Лермонтова, А.&nbsp;В.&nbsp;Кольцова, Ф.&nbsp;И.&nbsp;Тютчева и А.&nbsp;А.&nbsp;Фета и зажёг все пять огоньков литературной ёлки.</p>
+            <p id="certChoiceOut" style="font-style:italic"></p>
+            <div class="c-stats" id="certStatsOut"></div>
+            <div class="c-badge" id="certBadge" style="display:none">★ Справился без подсказок</div>
+            <div class="c-date" id="certDateOut"></div>
+            <div class="c-sign">«Страница. Русский язык и литература»</div>
+          </div>
+          <div class="checkrow" style="margin-top:14px">
+            <button class="btn btn-berry btn-sm" id="btnAgain" type="button">Пройти расследование заново</button>
+          </div>
+        </div>
+      </div>
+      <div class="st-foot"><div class="ribbon"><span class="flame"></span><b>Ёлка сияет! С наступающим Новым годом!</b><a class="btn btn-paper btn-sm" href="#teacher">Блок «Учителю» →</a></div></div>
+    </div>
+  </div>
+  <div class="hero-tree" data-tree style="margin-top:20px;animation:none">
+    <svg class="tree" viewBox="0 0 300 380" style="width:min(240px,64vw)" aria-hidden="true"><use href="#treeSym" xlink:href="#treeSym"/></svg>
+    <div class="tree-cap">Твоя ёлка знаний</div>
+  </div>
+</section>
+
+<!-- ===== УЧИТЕЛЮ ===== -->
+<section class="station reveal" id="teacher" data-st="teacher">
+  <div class="paper">
+    <div class="band" style="padding-left:24px">
+      <div class="tag" style="color:#1E5C6E">Методический блок</div>
+      <h2 style="color:#14424F">Учителю</h2>
+      <div class="years">ключи • хронометраж • источники • отчёт о проверке</div>
+    </div>
+    <div class="st-body" style="color:var(--ink)">
+      <details class="t-details"><summary>Как провести урок (45 минут)</summary>
+        <div class="t-body"><ol>
+          <li><b>3 мин</b> — вход: герой-страница, правила, распределение (индивидуально или по группам-«огонькам»).</li>
+          <li><b>7 мин</b> — огонёк Лермонтова: разминка «Узнай стихотворение».</li>
+          <li><b>8 мин</b> — огонёк Кольцова: находки, вопросы, конструктор устного ответа.</li>
+          <li><b>12 мин</b> — огонёк Тютчева: тренажёр наизусть, эпитеты/метафоры, письменный ответ 5–7 предложений.</li>
+          <li><b>10 мин</b> — огонёк Фета: олицетворения, сравнение настроений, тренажёр наизусть.</li>
+          <li><b>5 мин</b> — итоговая таблица, звезда, грамоты; выбор стихотворения для чтения наизусть фиксируется в грамоте.</li>
+        </ol><p style="margin-top:8px">Прогресс сохраняется в браузере устройства: урок можно продолжить дома. Кнопка «Печать» в шапке формирует лист итогов ученика (статусы, письменный ответ, выбор чтения, грамота).</p></div>
+      </details>
+      <details class="t-details"><summary>Ключи ко всем заданиям</summary>
+        <div class="t-body">
+          <h4>Лермонтов (порядок вопросов固定)</h4>
+          <ul><li>«Белеет парус одинокой…» — «Парус»; «Ночевала тучка золотая…» — «Утёс»; «Тучки небесные…» — «Тучи»; «Выхожу один я на дорогу…» — «Выхожу один я на дорогу…»; «Дубовый листок…» — «Листок».</li></ul>
+          <h4>Кольцов</h4>
+          <ul>
+            <li>Находки: «Разгулялась младость» — народное олицетворение; «Силушку» — ласковая народная форма; «Эй ты, доля, доля!» — повтор-обращение; «Что ей за раздолье?» — параллелизм с повтором (в паре со строкой «Что ей за преграда,»); «широку степь» — постоянный эпитет в народной форме; «Ты лихое поле!» — обращение, «лихое» в народном смысле «удалое, славное».</li>
+            <li>Вопросы: народнопоэтическая лексика; повтор; синтаксический параллелизм с повтором; во фрагментах нет развёрнутых сравнений с «как», «словно», «будто».</li>
+            <li>Тезисы: верны пять (лексика; повторы и параллелизм; обращения; напевная короткая строка; герой — человек труда: удаль в «Косаре», тоска в «Соловье»); лишние — сонетная строфа и античные образы.</li>
+          </ul>
+          <h4>Тютчев</h4>
+          <ul>
+            <li>Пропуски «Есть в осени…»: хрустальный, лучезарны, бодрый, праздной, лазурь, отдыхающее.</li>
+            <li>Коршун: эпитеты — «могучих», «живых»; образные выражения — «Природа-мать» (олицетворение-метафора), «царь земли» (ироническая метафора), «прирос к земли» (метафора). Противопоставлен лирический герой — человек, «царь земли», приросший к земле.</li>
+            <li>Письменный ответ: 5–7 предложений, не менее 40 слов, три содержательных пункта (эпитеты; метафора «прирос к земли»; противопоставление). Образец — в раскрывающемся блоке задания.</li>
+          </ul>
+          <h4>Фет</h4>
+          <ul>
+            <li>Олицетворения (8): «солнце встало», «лес проснулся», «встрепенулся» (лес), «служить готова» (душа); «Сердито рвёт» (метель), «за сердце хватает» (холод), «стоят, молчат» (дуб и берёза), «промчится гений» (весны). Ловушки: «горячим светом», «Жестокая пора», «холод лютый», «Напрасные» — эпитеты; «Как вчера» — сравнение; «с той же страстью» — чувство героя.</li>
+            <li>Настроение: А — ликующая влюблённость, восторг весеннего утра, песня «зреет» сама; Б — суровое испытание зимой, призыв к стойкости «молчи и ты», вера в весну и обновление.</li>
+            <li>Пропуски «Я пришёл…»: встало, затрепетало, проснулся, жаждой, страстью, готова, веет, зреет.</li>
+          </ul>
+          <h4>Итоговая таблица</h4>
+          <ul>
+            <li>Лермонтов, «Утёс» — мимолётная встреча и вечное одиночество — элегическая грусть.</li>
+            <li>Кольцов, «Косарь» — удаль труда на просторе — бодрость, удаль, раздолье.</li>
+            <li>Тютчев, «Есть в осени первоначальной…» — ранняя осень, «дивная пора» — умиротворение, светлая грусть.</li>
+            <li>Фет, «Я пришёл к тебе с приветом…» — весеннее утро и любовь — восторг, ликование.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="t-details"><summary>Соответствие домашним заданиям журнала</summary>
+        <div class="t-body"><ul>
+          <li><b>Кольцов, тематика и художественные средства:</b> выписывание эпитетов и повторов — шаг 1; устный ответ о народной песне — шаги 2–3. Задание журнала просит и сравнения: во фрагментах листа их нет (это проверяет вопрос 4), поиск сравнений в полных текстах ученик выполняет по учебнику.</li>
+          <li><b>Тютчев:</b> наизусть «Есть в осени первоначальной…» — тренажёр; эпитеты и метафоры «Коршуна» — интерактивный выбор; письменный ответ 5–7 предложений — с живым счётчиком и самопроверкой.</li>
+          <li><b>Фет:</b> олицетворения — «охота»; выразительное чтение — партитура в образце; наизусть «Я пришёл к тебе с приветом…» — тренажёр; устное сравнение настроений — сортировка и образец.</li>
+          <li><b>Итоговое повторение:</b> таблица «Поэт — стихотворение — тема — настроение»; чтение наизусть по выбору — личный выбор фиксируется в грамоте.</li>
+        </ul></div>
+      </details>
+      <details class="t-details"><summary>Источники и отчёт о проверке (протокол «Академический стандарт»)</summary>
+        <div class="t-body">
+          <p><b>Источники текстов.</b> Стихотворения М. Ю. Лермонтова (1814–1841), А. В. Кольцова (1809–1842), Ф. И. Тютчева (1803–1873), А. А. Фета (1820–1892) — общественное достояние: с момента смерти авторов прошло более 70 лет, прямое цитирование допустимо. Цитаты приведены по хрестоматийным текстам в объёме школьной программы; «Косарь» и «Соловей» даны начальными фрагментами, полные тексты читаются по учебнику.</p>
+          <div class="rep">
+            <p><b>Что проверено составителем:</b> все задания решены вручную, ответы единственны в предложенных вариантах; ключи соответствуют заданиям; счётчик предложений настроен на диапазон 5–7 и учитывает многоточие; спорные для классификации слова («скорбящая душа», «в поте и в пыли», «песня зреет» как олицетворение) исключены из интерактивного выбора, чтобы не было двусмысленности; хронометраж урока пересчитан — ровно 45 минут.</p>
+            <p style="margin-top:6px"><b>Что не проверено:</b> построчная сверка фрагментов с конкретным бумажным изданием учебника (тексты даны по канону хрестоматий); работа файла в браузерах школьных компьютеров — открой лист на рабочем устройстве перед уроком. Перед выдачей грамот проверь написание имени ученика.</p>
+            <p style="margin-top:6px"><b>Нерешённых вопросов нет.</b> Материал некоммерческий: для уроков и сообщества «Страница. Русский язык и литература», без платного распространения.</p>
+          </div>
+        </div>
+      </details>
+      <details class="t-details"><summary>Как сохранить и открыть этот лист</summary>
+        <div class="t-body"><ol>
+          <li>Скопируй весь код страницы в Блокнот.</li>
+          <li>«Сохранить как…» → имя <b>literaturnaya-elka.html</b>, тип файла «Все файлы», кодировка <b>UTF-8</b>.</li>
+          <li>Открой файл двойным щелчком — он работает в браузере полностью без интернета.</li>
+          <li>Файл можно выложить на GitHub Pages как есть и дать ссылку ученикам; прогресс каждого хранится в его браузере.</li>
+        </ol></div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <b>«Страница. Русский язык и литература»</b> • новогодний интерактивный лист к итоговому уроку, 9 класс<br>
+  Некоммерческий учебный материал • тексты стихотворений — общественное достояние • работает без интернета
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="m-card">
+    <h3 id="modalTitle">Сбросить весь прогресс?</h3>
+    <p>Погаснут все огоньки, сотрутся письменный ответ, выбор чтения и грамота. В течение нескольких секунд после сброса прогресс можно вернуть.</p>
+    <div class="m-row">
+      <button class="btn btn-ghost btn-sm" id="modalCancel" type="button" style="border-color:#8A7A56;color:#6B5C3A">Отмена</button>
+      <button class="btn btn-berry btn-sm" id="modalOk" type="button">Сбросить</button>
+    </div>
+  </div>
+</div>
+<div id="printSheet"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var KEY="stranitsa-ny-elka-v1",UNDO="stranitsa-ny-elka-undo";
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- STATE ---------- */
+var DEF={done:{},lit:{},first:{},settings:{sound:true,snow:!reduced,hints:false},name:"",choice:"",writing:"",elapsed:0,started:false,finished:false,hintsUsed:false};
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||typeof S!=="object")S=JSON.parse(JSON.stringify(DEF));
+for(var k in DEF)if(!(k in S))S[k]=JSON.parse(JSON.stringify(DEF[k]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var ST_STEPS={lermontov:["ler-quiz"],koltsov:["kol-find","kol-quiz","kol-thesis"],tyutchev:["tyu-memory","tyu-eagle","tyu-write"],fet:["fet-person","fet-mood","fet-memory"],final:["fin-table","fin-star"]};
+var STEP_ST={};for(var st in ST_STEPS)ST_STEPS[st].forEach(function(x){STEP_ST[x]=st});
+var ST_COLOR={lermontov:"#9B7FD4",koltsov:"#F5B942",tyutchev:"#E8912D",fet:"#E86FA4",final:"#8FD8EA"};
+var ST_NAME={lermontov:"Лермонтов",koltsov:"Кольцов",tyutchev:"Тютчев",fet:"Фет",final:"Итог"};
+var TREE_IDX={lermontov:1,koltsov:2,tyutchev:3,fet:4,final:5};
+/* ---------- AUDIO ---------- */
+var AC=null,master=null;
+function audio(){if(AC)return true;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;AC=new C();master=AC.createGain();master.gain.value=S.settings.sound?0.14:0;master.connect(AC.destination)}catch(e){AC=null}return !!AC}
+function bell(f,delay,dur,vol){if(!audio())return;if(AC.state==="suspended")AC.resume();var t=AC.currentTime+(delay||0);dur=dur||0.5;vol=vol||1;
+  var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;
+  var o2=AC.createOscillator(),g2=AC.createGain();o2.type="sine";o2.frequency.value=f*2.01;g2.gain.value=0.25;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.9*vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05)}
+function thud(){if(!audio())return;if(AC.state==="suspended")AC.resume();var t=AC.currentTime;var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(110,t+0.14);g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.2)}
+function tick(){bell(1180,0,0.07,0.35)}
+function sndOk(){bell(660,0,0.35,0.8);bell(880,0.08,0.4,0.7)}
+function sndLight(){bell(523,0,0.4,0.8);bell(659,0.12,0.4,0.8);bell(784,0.24,0.55,0.9)}
+function sndStar(){[523,659,784,1046,1318].forEach(function(f,i){bell(f,i*0.14,0.7,0.9)});bell(1568,0.8,1.1,0.6)}
+/* ---------- TOASTS ---------- */
+function toast(msg,type,action){var box=$("#toasts");var t=document.createElement("div");t.className="toast "+(type||"");
+  var span=document.createElement("span");span.innerHTML=msg;t.appendChild(span);
+  if(action){var b=document.createElement("button");b.type="button";b.textContent=action.label;b.onclick=function(){action.fn();kill()};span.appendChild(document.createElement("br"));span.appendChild(b)}
+  box.appendChild(t);var ttl=action?12000:3600;var to=setTimeout(kill,ttl);
+  function kill(){clearTimeout(to);if(!t.parentNode)return;t.classList.add("bye");setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},320)}
+  while(box.children.length>4)box.removeChild(box.firstChild)}
+/* ---------- TIMER ---------- */
+var timerInt=null;
+function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function ensureStarted(){if(S.started||S.finished)return;S.started=true;save();startTimer()}
+function startTimer(){if(timerInt||S.finished||!S.started)return;timerInt=setInterval(function(){if(document.hidden)return;S.elapsed++;var el=$("#stTime");if(el)el.textContent=fmt(S.elapsed);if(S.elapsed%5===0)save()},1000)}
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
+/* ---------- PROGRESS ---------- */
+function scoreCount(){var n=0;for(var k in S.first)if(S.first[k])n++;return n}
+function litCount(){var n=0;for(var k in ST_STEPS)if(S.lit[k])n++;return n}
+function setTree(){var vals={};for(var st in TREE_IDX){var i=TREE_IDX[st],lit=!!S.lit[st];vals["--b"+i]=lit?ST_COLOR[st]:"#2E4A54";vals["--h"+i]=lit?0.85:0;vals["--l"+i]=lit?"#14262E":"#9FB6BE"}
+  vals["--starF"]=S.finished?"#F5B942":"#2E4A54";vals["--starG"]=S.finished?0.9:0;
+  $$("[data-tree]").forEach(function(el){for(var v in vals)el.style.setProperty(v,vals[v])})}
+function updateStats(){$("#stLights").textContent=litCount()+"/5";$("#stScore").textContent=scoreCount()+"/13";$("#stTime").textContent=fmt(S.elapsed);
+  $("#stHints").textContent=S.hintsUsed?"включались":"без подсказок";
+  $("#heroProgress").textContent="Огоньков зажжено: "+litCount()+" из 5"+(S.finished?" • звезда горит!":"");
+  var ready=canStar();var btn=$("#starBtn");
+  if(S.finished){btn.disabled=true;btn.innerHTML="★ Звезда горит!"}
+  else{btn.disabled=!ready;$("#starGate").textContent=ready?"Все огоньки горят, таблица верна — осталось одно движение!":"Звезда зажжётся, когда горят все пять огоньков и таблица заполнена верно. Сейчас: "+litCount()+" из 5."}}
+function canStar(){for(var st in ST_STEPS){if(st==="final"){if(!S.done["fin-table"])return false}else if(!S.lit[st])return false}return true}
+function markStep(id){var el=document.querySelector('.step[data-step="'+id+'"]');if(el)el.classList.add("done")}
+function setDone(id){if(S.done[id])return;S.done[id]=1;markStep(id);save();
+  var st=STEP_ST[id];if(!st)return;
+  var all=ST_STEPS[st].every(function(x){return S.done[x]});
+  if(all&&!S.lit[st]){S.lit[st]=1;save();lightStation(st)}updateStats()}
+function lightStation(st){var sec=document.querySelector('.station[data-st="'+st+'"]');if(sec)sec.classList.add("lit");
+  var bulb=document.querySelector('.bulb[data-st="'+st+'"]');if(bulb)bulb.classList.add("lit");
+  setTree();sndLight();toast("Огонёк «"+ST_NAME[st]+"» зажжён на ёлке!","gold");
+  var tree=$(".hero-tree");if(tree){var r=tree.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)spawnBurst(r.left+r.width/2,r.top+r.height*0.45,ST_COLOR[st],26)}
+  updateStats()}
+function attempt(id,ok){if(!(id in S.first)){S.first[id]=ok?1:0;save();updateStats()}}
+function useHints(){if(!S.hintsUsed){S.hintsUsed=true;save();updateStats()}}
+/* ---------- HELPERS ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function norm(s){return s.toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9]/gi,"")}
+/* ---------- QUIZ ---------- */
+function mountQuiz(root,qs,stepId,prefix,onFinish){
+  var i=0,first=true,locked=false,good=0;
+  var dots=el("div","q-dots"),quote=el("div","q-quote"),opts=el("div","q-opts"),fb=el("div","q-fb");
+  root.innerHTML="";root.appendChild(dots);root.appendChild(quote);root.appendChild(opts);root.appendChild(fb);
+  function render(){locked=false;first=true;fb.innerHTML="";opts.innerHTML="";dots.innerHTML="";
+    qs.forEach(function(_,j){var d=el("i");if(j<i)d.className="ok";if(j===i)d.className="cur";dots.appendChild(d)});
+    var q=qs[i];quote.textContent="«"+q.q.replace(/\n/g,"\n")+"»";quote.style.whiteSpace="pre-line";
+    var order=shuffle(q.opts.map(function(_,j){return j}));
+    order.forEach(function(oi,pos){var b=el("button","q-opt",'<span class="L">'+"АБВГ"[pos]+"</span><span></span>");
+      b.type="button";b.lastChild.textContent=q.opts[oi];
+      b.onclick=function(){if(locked||b.disabled)return;ensureStarted();
+        if(oi===q.a){locked=true;b.classList.add("good");sndOk();attempt(prefix+i,first);if(first)good++;
+          fb.innerHTML='<span class="fact">'+q.fact+"</span>";
+          $$(".q-opt",opts);Array.prototype.forEach.call(opts.children,function(x){x.disabled=true});
+          setTimeout(function(){i++;if(i<qs.length)render();else finish()},1300)}
+        else{b.classList.add("bad");b.disabled=true;first=false;thud();fb.innerHTML='<span class="hint">Не совсем. '+q.hint+"</span>"}};
+      opts.appendChild(b)})}
+  function finish(){root.innerHTML="";var s=el("div","q-sum","Готово! С первого раза: "+good+" из "+qs.length+". "+(good===qs.length?"Блестяще — ни одной осечки!":"Ошибки — это ступеньки: перечитай заметки и иди дальше."));
+    root.appendChild(s);var again=el("button","btn btn-ghost btn-sm","Пройти ещё раз");again.type="button";again.style.marginTop="10px";again.style.borderColor="#8A7A56";again.style.color="#6B5C3A";
+    again.onclick=function(){i=0;good=0;mountQuiz(root,qs,stepId,prefix,onFinish)};root.appendChild(again);
+    if(stepId)setDone(stepId);if(onFinish)onFinish()}
+  render()}
+/* ---------- DATA: QUIZZES ---------- */
+var QUIZ_LER=[
+ {q:"Белеет парус одинокой\nВ тумане моря голубом!..",opts:["«Парус»","«Утёс»","«Тучи»","«Листок»"],a:0,hint:"Море, туман и мятежный герой, который «просит бури».",fact:"«Парус» (1832): мятежный поиск, тревога и жажда бури."},
+ {q:"Ночевала тучка золотая\nНа груди утёса-великана;",opts:["«Тучи»","«Утёс»","«Узник»","«Парус»"],a:1,hint:"Утром тучка умчалась, а тот, кто остался, стоит один в пустыне.",fact:"«Утёс» (1841): мимолётная встреча и вечное одиночество; элегическая грусть."},
+ {q:"Тучки небесные, вечные странники!\nСтепью лазурною, цепью жемчужною…",opts:["«Тучи»","«Утёс»","«Выхожу один я на дорогу…»","«Звезда»"],a:0,hint:"Странники и изгнанники — созвучие, которое даёт название.",fact:"«Тучи» (1840): странничество и изгнанничество; поэт уподобляет себя тучам."},
+ {q:"Выхожу один я на дорогу;\nСквозь туман кремнистый путь блестит…",opts:["«Листок»","«Парус»","«Выхожу один я на дорогу…»","«Когда волнуется желтеющая нива…»"],a:2,hint:"Здесь название — это и есть первая строка.",fact:"«Выхожу один я на дорогу…» (1841): ночная дорога, мечта о покое и единении с миром."},
+ {q:"Дубовый листок оторвался от ветки родимой\nИ в степь укатился, жестокою бурей гонимый…",opts:["«Листок»","«Утёс»","«Тучи»","«Три пальмы»"],a:0,hint:"Одинокий странник здесь — не человек, а часть дерева.",fact:"«Листок» (1841): одиночество изгнанника; антитеза родины и чужбины."}];
+var QUIZ_KOL=[
+ {q:"«Широку степь», «силушка», «раздолье» — что объединяет эти слова?",opts:["Народнопоэтическая лексика","Книжные метафоры","Устаревшие историзмы","Авторские неологизмы"],a:0,hint:"Эти слова живут в песнях и живой речи, а не в книжном слоге.",fact:"Народное слово — основа кольцовской песни."},
+ {q:"«Эй ты, доля, доля!» — какой приём звучит ярче всего?",opts:["Повтор","Сравнение","Гипербола","Литота"],a:0,hint:"Прислушайся: одно слово произносится дважды подряд.",fact:"Повтор-обращение — как в протяжной песне."},
+ {q:"«Что ей за преграда, / Что ей за раздолье?» — это…",opts:["Синтаксический параллелизм с повтором","Антитеза","Оксюморон","Градация"],a:0,hint:"Две соседние строки построены одинаково.",fact:"Параллелизм — любимая песенная фигура."},
+ {q:"Чего НЕТ в приведённых фрагментах «Косаря» и «Соловья»?",opts:["Развёрнутых сравнений с «как», «словно», «будто»","Обращений","Повторов","Слов с уменьшительными суффиксами"],a:0,hint:"Перечитай: обращения, повторы и «силушка» — на месте.",fact:"Ловушка внимания: песенность здесь строится не на сравнениях."}];
+mountQuiz($("#quizLer"),QUIZ_LER,"ler-quiz","ler-q");
+mountQuiz($("#quizKol"),QUIZ_KOL,"kol-quiz","kol-q");
+/* ---------- KOLTSOV FIND ---------- */
+var K_NOTES={
+ k1:{t:"<b>Народное олицетворение.</b> Младость «разгулялась» — как живой человек на воле. Так гуляет удали молодец в песне.",n:1},
+ k2:{t:"<b>Народная лексика.</b> Не «силу», а «силушку»: ласковый суффикс — примета песенного слова.",n:1},
+ k3:{t:"<b>Повтор и обращение.</b> «Доля, доля!» — удвоение слова и разговор с долей, как в протяжной песне.",n:1},
+ k4:{t:"<b>Синтаксический параллелизм.</b> «Что ей за преграда, / Что ей за раздолье?» — одинаковое строение соседних строк с повтором «что ей за».",n:1},
+ k5:{t:"<b>Постоянный эпитет.</b> «Широку степь» — народнопоэтическая пара «широка степь» в усечённой песенной форме.",n:2},
+ k6:{t:"<b>Обращение к полю.</b> «Ты лихое поле!» — поэт разговаривает с полем; «лихое» в народном смысле — «удалое, славное».",n:2}};
+var kolFound=0;
+$$(".tok[data-k]").forEach(function(t){t.addEventListener("click",function(){ensureStarted();
+  if(t.classList.contains("found"))return;t.classList.add("found");kolFound++;tick();
+  var d=K_NOTES[t.getAttribute("data-k")];$("#kolNote"+d.n).innerHTML=d.t;
+  $("#kolCount").textContent="Найдено: "+kolFound+" из 6";
+  if(kolFound===6){sndOk();setDone("kol-find");toast("Все шесть песенных примет найдены!","ok")}})});
+/* ---------- THESES ---------- */
+var THESES=[
+ {t:"Народнопоэтическая лексика: «доля», «силушка», «раздолье», «широку степь»",ok:true},
+ {t:"Повторы и синтаксический параллелизм соседних строк",ok:true},
+ {t:"Обращения к природе и к доле, как в песне",ok:true},
+ {t:"Короткая напевная строка, песенный ритм",ok:true},
+ {t:"Герой — человек труда: удаль в «Косаре», тоска в «Соловье»",ok:true},
+ {t:"Строгая сонетная строфа из 14 строк",ok:false},
+ {t:"Античные мифологические образы",ok:false}];
+var thesisFirst=true;
+shuffle(THESES).forEach(function(th){var c=el("button","chip");c.type="button";c.textContent=th.t;c._ok=th.ok;
+  c.onclick=function(){ensureStarted();c.classList.toggle("picked");c.classList.remove("good","bad");tick()};$("#thesisBank").appendChild(c)});
+$("#thesisCheck").onclick=function(){ensureStarted();var chips=$$("#thesisBank .chip");var perfect=true,any=false;
+  chips.forEach(function(c){c.classList.remove("good","bad");var p=c.classList.contains("picked");if(p)any=true;
+    if(p===c._ok){if(p)c.classList.add("good")}else{perfect=false;c.classList.add("bad")}});
+  if(!any){$("#thesisResult").textContent="Сначала отметь тезисы — их должно быть пять.";$("#thesisResult").className="resline no";thud();return}
+  attempt("kol-thesis",thesisFirst&&perfect);thesisFirst=false;
+  if(perfect){$("#thesisResult").textContent="Идеально: пять верных тезисов, два лишних отсеяны!";$("#thesisResult").className="resline ok";sndOk();setDone("kol-thesis");$("#thesisModel").open=true}
+  else{$("#thesisResult").textContent="Есть ошибки: красные карточки выбраны зря или пропущены верные. Попробуй ещё.";$("#thesisResult").className="resline no";thud()}};
+$("#thesisModel").addEventListener("toggle",function(){if(this.open&&!S.done["kol-thesis"])useHints()});
+/* ---------- TRAINER ---------- */
+function mountTrainer(root,cfg,stepId){
+  var solved=cfg.stanzas.map(function(){return false}),cur=0,mode="order",placed=0;
+  root.innerHTML="";
+  var tabs=el("div","tr-tabs"),tOrder=el("button","tr-tab act","Порядок строк"),tBlank=el("button","tr-tab","Пропущенные слова");
+  tOrder.type=tBlank.type="button";tabs.appendChild(tOrder);tabs.appendChild(tBlank);root.appendChild(tabs);
+  var body=el("div");root.appendChild(body);
+  var doneBox=el("div","tr-done","Строки стоят на своих местах — стихотворение звучит целиком. Отличная память!");doneBox.style.display="none";root.appendChild(doneBox);
+  function complete(){if(S.done[stepId])return;setDone(stepId);doneBox.style.display="block";sndOk()}
+  function checkAllSolved(){if(solved.every(Boolean))complete()}
+  tOrder.onclick=function(){mode="order";tOrder.classList.add("act");tBlank.classList.remove("act");renderOrder()};
+  tBlank.onclick=function(){mode="blanks";tBlank.classList.add("act");tOrder.classList.remove("act");renderBlanks()};
+  function renderOrder(){body.innerHTML="";
+    var stTabs=el("div","st-tabs");cfg.stanzas.forEach(function(_,i){var b=el("button","st-tab"+(i===cur?" act":"")+(solved[i]?" solved":""),solved[i]?"✓":String(i+1));b.type="button";
+      b.onclick=function(){cur=i;placed=0;renderOrder()};stTabs.appendChild(b)});body.appendChild(stTabs);
+    var lines=cfg.stanzas[cur];
+    var frame=el("div","tr-frame");body.appendChild(frame);
+    function paintFrame(){frame.innerHTML="";for(var j=0;j<placed;j++)frame.appendChild(el("div","pl placed",esc(lines[j])));
+      if(placed<lines.length)frame.appendChild(el("div","expect","…нажми следующую строку ("+(placed+1)+" из "+lines.length+")"))}
+    paintFrame();
+    if(solved[cur]){frame.innerHTML=lines.map(function(l){return '<div class="pl">'+esc(l)+"</div>"}).join("");
+      body.appendChild(el("p","hintline","Строфа собрана! Переходи к следующей вкладке-кружку."));return}
+    var tiles=el("div","tiles");var order=shuffle(lines.map(function(_,j){return j}));
+    if(order.every(function(v,i2){return v===i2}))order.reverse();
+    order.forEach(function(li){var b=el("button","tile",esc(lines[li]));b.type="button";
+      b.onclick=function(){ensureStarted();
+        if(li===placed){placed++;tick();b.parentNode.removeChild(b);paintFrame();
+          if(placed===lines.length){solved[cur]=true;sndOk();renderOrder();checkAllSolved()}}
+        else{b.classList.add("miss");thud();setTimeout(function(){b.classList.remove("miss")},450)}};
+      tiles.appendChild(b)});body.appendChild(tiles)}
+  function renderBlanks(){body.innerHTML="";var poem=el("div","poem blanks-poem");poem.appendChild(el("div","pt",cfg.title));
+    var inputs=[];
+    cfg.stanzas.forEach(function(lines,si){lines.forEach(function(line,li){var div=el("div","pl");
+        var bl=null;cfg.blanks.forEach(function(b){if(b.s===si&&b.l===li)bl=b});
+        if(bl){var parts=line.split(bl.w);div.appendChild(document.createTextNode(parts[0]));
+          var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
+          inp.style.width=Math.max(4,bl.w.length+1)+"ch";inp.setAttribute("data-w",bl.w);inp.setAttribute("aria-label","Пропущенное слово");
+          if(S.settings.hints){inp.placeholder=bl.w[0]+"…";inp.title="Подсказка: первая буква «"+bl.w[0]+"»"}
+          div.appendChild(inp);div.appendChild(document.createTextNode(parts.slice(1).join(bl.w)));inputs.push(inp)}
+        else div.textContent=line;poem.appendChild(div)});
+      if(si<cfg.stanzas.length-1)poem.appendChild(el("div","pgap"))});
+    body.appendChild(poem);
+    var row=el("div","checkrow");var btn=el("button","btn btn-paper btn-sm","Проверить слова");btn.type="button";var res=el("span","resline");
+    btn.onclick=function(){ensureStarted();var ok=0;inputs.forEach(function(inp){inp.classList.remove("ok","bad");
+        if(norm(inp.value)===norm(inp.getAttribute("data-w"))){inp.classList.add("ok");ok++}else inp.classList.add("bad")});
+      if(ok===inputs.length){res.textContent="Все "+inputs.length+" слов на месте!";res.className="resline ok";complete()}
+      else{res.textContent="Верно: "+ok+" из "+inputs.length+". Красные слова перечитай в тексте выше.";res.className="resline no";thud()}};
+    row.appendChild(btn);row.appendChild(res);body.appendChild(row);
+    body.appendChild(el("p","hintline","Подсказки (первая буква) включаются кнопкой в шапке страницы."))}
+  renderOrder();
+  root._refreshHints=function(){if(mode==="blanks")renderBlanks()}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var TYU_CFG={title:"«Есть в осени первоначальной…»",stanzas:[
+ ["Есть в осени первоначальной","Короткая, но дивная пора —","Весь день стоит как бы хрустальный,","И лучезарны вечера…"],
+ ["Где бодрый серп гулял и падал колос,","Теперь уж пусто всё — простор везде, —","Лишь паутины тонкий волос","Блестит на праздной борозде."],
+ ["Пустеет воздух, птиц не слышно боле,","Но далеко ещё до первых зимних бурь —","И льётся чистая и тёплая лазурь","На отдыхающее поле…"]],
+ blanks:[{s:0,l:2,w:"хрустальный"},{s:0,l:3,w:"лучезарны"},{s:1,l:0,w:"бодрый"},{s:1,l:3,w:"праздной"},{s:2,l:2,w:"лазурь"},{s:2,l:3,w:"отдыхающее"}]};
+var FET_CFG={title:"«Я пришёл к тебе с приветом…»",stanzas:[
+ ["Я пришёл к тебе с приветом,","Рассказать, что солнце встало,","Что оно горячим светом","По листам затрепетало;"],
+ ["Рассказать, что лес проснулся,","Весь проснулся, веткой каждой,","Каждой птицей встрепенулся","И весенней полон жаждой;"],
+ ["Рассказать, что с той же страстью,","Как вчера, пришёл я снова,","Что душа всё так же счастью","И тебе служить готова;"],
+ ["Рассказать, что отовсюду","На меня весельем веет,","Что не знаю сам, что буду","Петь, — но только песня зреет."]],
+ blanks:[{s:0,l:1,w:"встало"},{s:0,l:3,w:"затрепетало"},{s:1,l:0,w:"проснулся"},{s:1,l:3,w:"жаждой"},{s:2,l:0,w:"страстью"},{s:2,l:3,w:"готова"},{s:3,l:1,w:"веет"},{s:3,l:3,w:"зреет"}]};
+mountTrainer($("#trainerTyu"),TYU_CFG,"tyu-memory");
+mountTrainer($("#trainerFet"),FET_CFG,"fet-memory");
+/* ---------- EAGLE ---------- */
+var E_PHASE=1,eE=0,eM=0;
+var E_NOTES={
+ e1:{p:1,t:"<b>Эпитет «могучих».</b> Крылья полны силы — природа не поскупилась."},
+ e2:{p:1,t:"<b>Эпитет «живых».</b> Крылья живые, трепещущие — сама жизнь подняла коршуна."},
+ m1:{p:2,t:"<b>«Природа-мать»</b> — олицетворение-метафора: природа щедра, как мать, одаряющая ребёнка."},
+ m2:{p:2,t:"<b>«Царь земли»</b> — ироническая метафора: человек венчает себя титулом, но царствование его — тяжесть."},
+ m3:{p:2,t:"<b>«Прирос к земли»</b> — метафора прикованности: у человека нет крыльев, он врастает в почву «в поте и в пыли»."},
+ d1:{t:"«Поляны» — обычное предметное слово, не эпитет и не метафора."},
+ d2:{t:"«Небу» — предметное слово: называет место, а не образное свойство."},
+ d3:{t:"«Небосклон» — предметное слово, край неба; образности в самом слове нет."}};
+$$(".tok[data-e]").forEach(function(t){t.addEventListener("click",function(){ensureStarted();var id=t.getAttribute("data-e"),d=E_NOTES[id];
+  if(t.classList.contains("found"))return;
+  if(id[0]==="d"){t.classList.add("miss");thud();setTimeout(function(){t.classList.remove("miss")},450);$("#eagleNote").innerHTML=d.t;return}
+  if(d.p!==E_PHASE){$("#eagleNote").innerHTML=E_PHASE===1?"Это образное выражение — найдёшь его в части Б. Сейчас ищем два эпитета к слову «крыла».":"Эпитеты уже собраны — теперь ищем три образных выражения.";tick();return}
+  t.classList.add("found");tick();$("#eagleNote").innerHTML=d.t;
+  if(d.p===1){eE++;$("#eagleCount").textContent="Эпитеты: "+eE+" из 2";
+    if(eE===2){E_PHASE=2;$("#eaglePhaseLabel").innerHTML="<b>Часть Б.</b> Теперь отметь <b>три образных выражения</b> (метафоры и олицетворение).";
+      $("#eagleCount").textContent="Образные выражения: 0 из 3";sndOk()}}
+  else{eM++;$("#eagleCount").textContent="Образные выражения: "+eM+" из 3";
+    if(eM===3){sndOk();$("#eagleQuiz").style.display="block";
+      mountQuiz($("#eagleQuiz"),[{q:"Что противопоставлено вольному полёту коршуна?",opts:["Лирический герой — человек, «царь земли», приросший к земле","Метель и зимний холод","Небо и небосклон","Другой коршун"],a:0,hint:"Вслушайся в последние две строки: «А я здесь в поте и в пыли…»",fact:"Коршун свободен, а человек, «царь земли», лишён крыльев — горькая дума Тютчева."}],"tyu-eagle","tyu-opp")}}})});
+/* ---------- WRITING ---------- */
+var wb=$("#writeBox");wb.value=S.writing||"";
+function writeCheck(){var t=wb.value;var sent=t.split(/[.!?…]+/).filter(function(x){return x.trim().length>0}).length;
+  var words=t.trim()?t.trim().split(/\s+/).filter(function(w){return /[а-яёa-z0-9]/i.test(w)}).length:0;
+  $("#wSent").textContent="Предложений: "+sent+" (нужно 5–7)";$("#wSent").className="w-badge "+(sent>=5&&sent<=7?"ok":sent>7?"no":"");
+  $("#wWords").textContent="Слов: "+words;$("#wWords").className="w-badge "+(words>=40?"ok":"");
+  var c1=/могуч|живых|живые|живыми/i.test(t),c2=/прирос/i.test(t),c3=/противопостав|цар[ьяю]\s+земли|человек/i.test(t);
+  $("#wc1").className=c1?"ok":"";$("#wc2").className=c2?"ok":"";$("#wc3").className=c3?"ok":"";
+  var ok=sent>=5&&sent<=7&&words>=40&&c1&&c2&&c3;
+  $("#wRange").textContent=ok?"Цель достигнута — ответ засчитан!":"Цель: 5–7 предложений и не меньше 40 слов";$("#wRange").className="w-badge "+(ok?"ok":"");
+  if(ok&&!S.done["tyu-write"]){setDone("tyu-write");sndOk();toast("Письменный ответ принят: 5–7 предложений, все три пункта на месте!","ok")}
+  S.writing=t;save()}
+var wto=null;wb.addEventListener("input",function(){ensureStarted();clearTimeout(wto);wto=setTimeout(writeCheck,200)});
+$$(".starter").forEach(function(b){b.addEventListener("click",function(){ensureStarted();var txt=b.getAttribute("data-text");
+  var s=wb.selectionStart||wb.value.length,e=wb.selectionEnd||wb.value.length;
+  wb.value=wb.value.slice(0,s)+txt+wb.value.slice(e);wb.focus();var pos=s+txt.length;wb.setSelectionRange(pos,pos);writeCheck();tick()})});
+$("#writeModel").addEventListener("toggle",function(){if(this.open&&!S.done["tyu-write"])useHints()});
+if(wb.value)writeCheck();
+/* ---------- FET HUNT ---------- */
+var F_NOTES={
+ a1:{ok:1,t:"<b>Олицетворение:</b> солнце «встало», как человек поутру."},
+ a2:{ok:1,t:"<b>Олицетворение:</b> лес «проснулся» — спит и пробуждается, как живое существо."},
+ a3:{ok:1,t:"<b>Олицетворение:</b> лес «встрепенулся» каждой птицей — как встрепенувшийся человек."},
+ a4:{ok:1,t:"<b>Олицетворение:</b> душа «служить готова» — душа ведёт себя как верный слуга."},
+ b1:{ok:1,t:"<b>Олицетворение:</b> метель «сердито рвёт» — у вьюги появился характер и гнев."},
+ b2:{ok:1,t:"<b>Олицетворение:</b> холод «за сердце хватает» — как злой человек."},
+ b3:{ok:1,t:"<b>Олицетворение:</b> дуб и берёза «стоят, молчат» — молчаливая стойкость живых существ."},
+ b4:{ok:1,t:"<b>Олицетворение:</b> у весны есть «гений», который «промчится» — весна как вестник-дух."},
+ da1:{t:"«Горячим светом» — <b>эпитет</b>, а не олицетворение: свет не действует как человек."},
+ da2:{t:"«С той же страстью» — чувство самого героя, не олицетворение."},
+ da3:{t:"«Как вчера» — <b>сравнение</b> с союзом «как»."},
+ db1:{t:"«Жестокая пора» — <b>эпитет</b> зимы (образный, но это определение, а не действие)."},
+ db2:{t:"«Напрасные» (слёзы) — <b>эпитет</b>; сами «слёзы» деревьев — метафора застывших капель."},
+ db3:{t:"«Холод лютый» — <b>эпитет</b> в песенной форме; олицетворение здесь — действие «хватает»."}};
+var hunt=0;
+$$(".tok[data-f]").forEach(function(t){t.addEventListener("click",function(){ensureStarted();var id=t.getAttribute("data-f"),d=F_NOTES[id];
+  var noteEl=id[0]==="a"||id.indexOf("da")===0?$("#fetNoteA"):$("#fetNoteB");
+  if(t.classList.contains("found"))return;
+  if(d.ok){t.classList.add("found");hunt++;tick();noteEl.innerHTML=d.t;$("#huntCount").textContent="Олицетворений найдено: "+hunt+" из 8";
+    if(hunt===8){sndOk();setDone("fet-person");toast("Все восемь олицетворений пойманы!","ok")}}
+  else{t.classList.add("miss");thud();setTimeout(function(){t.classList.remove("miss")},450);noteEl.innerHTML=d.t}})});
+/* ---------- MOOD SORT ---------- */
+var MOODS=[
+ {t:"Ликующая влюблённость",col:"A"},{t:"Восторг весеннего утра",col:"A"},{t:"Песня, которая «зреет» сама",col:"A"},
+ {t:"Суровое испытание зимой",col:"B"},{t:"Призыв к стойкости: «молчи и ты»",col:"B"},{t:"Вера в весну и обновление",col:"B"}];
+var selChip=null,moodFirst=true;
+shuffle(MOODS).forEach(function(m,i){var c=el("button","chip");c.type="button";c.textContent=m.t;c._col=m.col;c.draggable=true;c.id="mood-"+i;
+  c.addEventListener("dragstart",function(ev){ev.dataTransfer.setData("text/plain",c.id);selChip=c;markSel()});
+  c.onclick=function(ev){ensureStarted();ev.stopPropagation();
+    if(c.parentNode.classList.contains("zone")){c.classList.remove("good","bad");$("#moodBank").appendChild(c);tick();return}
+    selChip=(selChip===c)?null:c;markSel()};
+  $("#moodBank").appendChild(c)});
+function markSel(){$$("#moodBank .chip").forEach(function(c){c.classList.toggle("sel",c===selChip)});
+  $$(".zone").forEach(function(z){z.classList.toggle("hot",!!selChip)})}
+$$(".zone").forEach(function(z){
+  z.addEventListener("dragover",function(ev){ev.preventDefault();z.classList.add("hot")});
+  z.addEventListener("dragleave",function(){if(!selChip)z.classList.remove("hot")});
+  z.addEventListener("drop",function(ev){ev.preventDefault();var id=ev.dataTransfer.getData("text/plain");var c=document.getElementById(id);
+    if(c){c.classList.remove("good","bad","sel");z.appendChild(c);selChip=null;markSel();tick()}});
+  z.addEventListener("click",function(){ensureStarted();if(selChip){selChip.classList.remove("good","bad","sel");z.appendChild(selChip);selChip=null;markSel();tick()}})});
+$("#moodCheck").onclick=function(){ensureStarted();var bank=$$("#moodBank .chip"),placed=$$(".zone .chip");
+  if(bank.length>0||placed.length<6){$("#moodResult").textContent="Разложи все шесть карточек по колонкам.";$("#moodResult").className="resline no";thud();return}
+  var perfect=true;placed.forEach(function(c){c.classList.remove("good","bad");
+    if(c._col===c.parentNode.getAttribute("data-col"))c.classList.add("good");else{c.classList.add("bad");perfect=false}});
+  attempt("fet-mood",moodFirst&&perfect);moodFirst=false;
+  if(perfect){$("#moodResult").textContent="Настроения расслышаны точно!";$("#moodResult").className="resline ok";sndOk();setDone("fet-mood");$("#moodModel").open=true}
+  else{$("#moodResult").textContent="Красные карточки стоят не в своём стихотворении. Перечитай и переставь.";$("#moodResult").className="resline no";thud()}};
+$("#moodModel").addEventListener("toggle",function(){if(this.open&&!S.done["fet-mood"])useHints()});
+/* ---------- FINAL TABLE ---------- */
+var TABLE=[
+ {poet:"М. Ю. Лермонтов",poem:"«Утёс»",theme:{ok:"Мимолётная встреча и вечное одиночество",w:["Радость крестьянского труда","Весеннее признание в любви"]},mood:{ok:"Элегическая грусть",w:["Ликующий восторг","Гневная сатира"]}},
+ {poet:"А. В. Кольцов",poem:"«Косарь»",theme:{ok:"Удаль труда на просторе",w:["Зимнее испытание стойкости","Ночная молитва"]},mood:{ok:"Бодрость, удаль, раздолье",w:["Скорбная покорность","Светлая осенняя тишина"]}},
+ {poet:"Ф. И. Тютчев",poem:"«Есть в осени первоначальной…»",theme:{ok:"Ранняя осень — «дивная пора»",w:["Весеннее пробуждение любви","Зимняя вьюга и терпение"]},mood:{ok:"Умиротворение, светлая грусть",w:["Тревога и отчаяние","Плясовое веселье"]}},
+ {poet:"А. А. Фет",poem:"«Я пришёл к тебе с приветом…»",theme:{ok:"Весеннее утро и любовь",w:["Осенний покой природы","Тяжесть земного труда"]},mood:{ok:"Восторг, ликование",w:["Суровая сосредоточенность","Горькая ирония"]}}];
+var tableFirst=true;
+TABLE.forEach(function(r,ri){var row=el("div","frow");
+  row.appendChild(el("div","who","<b>"+r.poet+"</b><i>"+r.poem+"</i>"));
+  ["theme","mood"].forEach(function(kind){var cell=el("div");cell.appendChild(el("label",null,kind==="theme"?"Тема":"Настроение"));
+    var sel=document.createElement("select");sel.setAttribute("data-row",ri);sel.setAttribute("data-kind",kind);
+    var ph=document.createElement("option");ph.value="";ph.textContent="— выбери —";sel.appendChild(ph);
+    shuffle([r[kind].ok].concat(r[kind].w)).forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;sel.appendChild(op)});
+    sel.onchange=function(){ensureStarted();sel.classList.remove("ok","bad")};
+    cell.appendChild(sel);row.appendChild(cell)});
+  $("#finTable").appendChild(row)});
+$("#tableCheck").onclick=function(){ensureStarted();var sels=$$("#finTable select");var perfect=true,filled=true;
+  sels.forEach(function(sel){sel.classList.remove("ok","bad");var ri=+sel.getAttribute("data-row"),kind=sel.getAttribute("data-kind");
+    if(!sel.value){filled=false;sel.classList.add("bad");perfect=false;return}
+    if(sel.value===TABLE[ri][kind].ok)sel.classList.add("ok");else{sel.classList.add("bad");perfect=false}});
+  if(!filled){$("#tableResult").textContent="Заполни все восемь ячеек таблицы.";$("#tableResult").className="resline no";thud();return}
+  attempt("fin-table",tableFirst&&perfect);tableFirst=false;
+  if(perfect){$("#tableResult").textContent="Таблица знатока заполнена безупречно!";$("#tableResult").className="resline ok";sndOk();setDone("fin-table")}
+  else{$("#tableResult").textContent="Красные ячейки — мимо. Вспомни заметки огоньков и перечитай тексты.";$("#tableResult").className="resline no";thud()}};
+/* ---------- CHOICE ---------- */
+var CHOICES=["«Парус»","«Утёс»","«Тучи»","«Выхожу один я на дорогу…»","«Косарь»","«Соловей»","«Есть в осени первоначальной…»","«С поляны коршун поднялся…»","«Я пришёл к тебе с приветом…»","«Учись у них — у дуба, у берёзы…»"];
+CHOICES.forEach(function(t){var c=el("button","chip");c.type="button";c.textContent=t;
+  if(S.choice===t)c.classList.add("picked");
+  c.onclick=function(){ensureStarted();S.choice=(S.choice===t)?"":t;save();
+    $$("#choiceChips .chip").forEach(function(x){x.classList.toggle("picked",x.textContent===S.choice)});
+    tick();certFill()};
+  $("#choiceChips").appendChild(c)});
+/* ---------- STAR & CERT ---------- */
+$("#starBtn").onclick=function(){if(S.finished||!canStar())return;ensureStarted();setDone("fin-star");finish()};
+function finish(){if(S.finished)return;S.finished=true;stopTimer();save();
+  $("#starBulb").classList.add("lit");setTree();updateStats();sndStar();
+  $("#certWrap").classList.add("show");certFill();
+  if(!reduced){var n=0;var iv=setInterval(function(){spawnBurst(window.innerWidth*(0.15+Math.random()*0.7),window.innerHeight*(0.12+Math.random()*0.35),["#F5B942","#E14B4B","#8FD8EA","#E86FA4","#3FA97C","#9B7FD4"][n%6],70);n++;if(n>=6)clearInterval(iv)},480)}
+  toast("★ Ёлка зажглась! Грамота знатока поэзии — ниже. С наступающим Новым годом!","gold");
+  setTimeout(function(){$("#certWrap").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})},900)}
+var nameInp=$("#certName");nameInp.value=S.name||"";
+nameInp.addEventListener("input",function(){S.name=nameInp.value;save();certFill()});
+function certFill(){$("#certNameOut").textContent=S.name.trim()||"Знаток поэзии";
+  $("#certChoiceOut").textContent=S.choice?("Наизусть читает: "+S.choice):"";
+  $("#certStatsOut").textContent="5 из 5 огоньков • верных с первого раза: "+scoreCount()+" из 13 • время: "+fmt(S.elapsed);
+  $("#certBadge").style.display=(!S.hintsUsed&&S.finished)?"inline-block":"none";
+  $("#certDateOut").textContent=new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" г."}
+/* ---------- PNG ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function flake(c,x,y,r,col){c.save();c.strokeStyle=col;c.lineWidth=2.4;c.lineCap="round";
+  for(var i=0;i<6;i++){var a=i*Math.PI/3;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke();
+    var bx=x+Math.cos(a)*r*0.6,by=y+Math.sin(a)*r*0.6;
+    [a+0.5,a-0.5].forEach(function(b){c.beginPath();c.moveTo(bx,by);c.lineTo(bx+Math.cos(b)*r*0.28,by+Math.sin(b)*r*0.28);c.stroke()})}c.restore()}
+function star(c,x,y,r,col){c.save();c.fillStyle=col;c.beginPath();
+  for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=i%2===0?r:r*0.45;
+    if(i===0)c.moveTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad);else c.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}
+  c.closePath();c.fill();c.restore()}
+function wrapText(c,text,x,y,maxW,lh){var words=text.split(" "),line="";
+  words.forEach(function(w){var test=line?line+" "+w:w;
+    if(c.measureText(test).width>maxW&&line){c.fillText(line,x,y);y+=lh;line=w}else line=test});
+  if(line)c.fillText(line,x,y);return y+lh}
+$("#btnPng").onclick=function(){if(!S.finished)return;
+  var W=1500,H=1060,cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#FFFDF6");g.addColorStop(1,"#FFF1D6");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle="#E8912D";c.lineWidth=6;rr(c,26,26,W-52,H-52,20);c.stroke();
+  c.strokeStyle="#F5B942";c.lineWidth=2;rr(c,42,42,W-84,H-84,14);c.stroke();
+  flake(c,110,110,42,"#C9A05A");flake(c,W-110,110,42,"#C9A05A");flake(c,110,H-110,42,"#C9A05A");flake(c,W-110,H-110,42,"#C9A05A");
+  c.textAlign="center";c.fillStyle="#B23A48";c.font="600 26px Georgia,serif";
+  c.fillText("С Т Р А Н И Ц А  •  Н О В О Г О Д Н Я Я  Г Р А М О Т А",W/2,130);
+  star(c,W/2,196,34,"#F5B942");
+  c.fillStyle="#1F3340";c.font="700 74px Georgia,serif";c.fillText("Грамота знатока поэзии",W/2,306);
+  c.fillStyle="#B23A48";c.font="italic 700 58px Georgia,serif";
+  var nm=S.name.trim()||"Знаток поэзии";c.fillText(nm,W/2,404);
+  var nw=Math.min(c.measureText(nm).width+80,900);c.strokeStyle="#F5B942";c.lineWidth=3;
+  c.beginPath();c.moveTo(W/2-nw/2,428);c.lineTo(W/2+nw/2,428);c.stroke();
+  c.fillStyle="#4A5D68";c.font="30px Georgia,serif";
+  var y=wrapText(c,"за то, что под Новый год прошёл итоговое литературное расследование по творчеству М. Ю. Лермонтова, А. В. Кольцова, Ф. И. Тютчева и А. А. Фета и зажёг все пять огоньков литературной ёлки.",W/2,492,1080,44);
+  if(S.choice){c.font="italic 30px Georgia,serif";c.fillStyle="#175247";y=wrapText(c,"Наизусть читает: "+S.choice,W/2,y+8,1080,42)}
+  var cols=["#9B7FD4","#F5B942","#E8912D","#E86FA4","#8FD8EA"],letters=["Л","К","Т","Ф","И"];
+  cols.forEach(function(col,i){var x=W/2+(i-2)*110;c.fillStyle=col;c.beginPath();c.arc(x,y+56,30,0,7);c.fill();
+    c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3;c.stroke();
+    c.fillStyle="#14262E";c.font="700 28px Georgia,serif";c.fillText(letters[i],x,y+66)});
+  c.fillStyle="#175247";c.font="600 28px Arial,sans-serif";
+  c.fillText("5 из 5 огоньков  •  верных с первого раза: "+scoreCount()+" из 13  •  время: "+fmt(S.elapsed),W/2,y+134);
+  if(!S.hintsUsed){c.fillStyle="#F5B942";rr(c,W/2-190,y+158,380,48,24);c.fill();c.fillStyle="#241505";c.font="700 26px Arial,sans-serif";c.fillText("★ Справился без подсказок",W/2,y+190)}
+  c.fillStyle="#4A5D68";c.font="26px Georgia,serif";
+  c.fillText(new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+" г.",W/2,H-140);
+  c.font="italic 28px Georgia,serif";c.fillStyle="#175247";c.fillText("«Страница. Русский язык и литература» • некоммерческий учебный материал",W/2,H-96);
+  var a=document.createElement("a");a.download="gramota-znatoka-poezii.png";a.href=cv.toDataURL("image/png");document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast("Грамота сохранена как PNG — проверь папку «Загрузки».","ok")};
+/* ---------- PRINT ---------- */
+function buildSheet(){var ps=$("#printSheet");var rows="";
+  for(var st in ST_STEPS){rows+="<li>"+ST_NAME[st]+" — "+(S.lit[st]?"огонёк зажжён ✓":"ещё не выполнен")+"</li>"}
+  var html="<h1>Литературная ёлка — лист итогов</h1><p class='ps-meta'>Итоговый урок: М. Ю. Лермонтов, А. В. Кольцов, Ф. И. Тютчев, А. А. Фет • 9 класс<br>Ученик: "+esc(S.name.trim()||"____________________")+" • "+new Date().toLocaleDateString("ru-RU")+"</p>";
+  html+="<h2>Прогресс</h2><ul>"+rows+"</ul><p>Верных с первого раза: "+scoreCount()+" из 13 • время: "+fmt(S.elapsed)+" • подсказки: "+(S.hintsUsed?"включались":"не использовались")+"</p>";
+  if(S.choice)html+="<h2>Чтение наизусть (мой выбор)</h2><p>"+esc(S.choice)+"</p>";
+  if(S.writing.trim())html+="<h2>Письменный ответ о коршуне (5–7 предложений)</h2><p>"+esc(S.writing).replace(/\n/g,"<br>")+"</p>";
+  if(S.finished)html+="<h2>Грамота</h2><p><b>Грамота знатока поэзии</b> выдана "+esc(S.name.trim()||"знатоку поэзии")+" за то, что под Новый год пройдено итоговое расследование по творчеству четырёх поэтов и зажжены все пять огоньков литературной ёлки."+(!S.hintsUsed?" Особая отметка: справился без подсказок.":"")+"</p><p class='ps-meta'>«Страница. Русский язык и литература» • некоммерческий учебный материал</p>";
+  else html+="<p class='ps-meta'>Ёлка ещё не зажглась полностью — расследование продолжается.</p>";
+  ps.innerHTML=html}
+window.addEventListener("beforeprint",buildSheet);
+$("#btnPrint").onclick=function(){buildSheet();window.print()};
+$("#btnPrintCert").onclick=function(){buildSheet();window.print()};
+/* ---------- SETTINGS BUTTONS ---------- */
+function paintSettings(){
+  var bs=$("#btnSound");bs.classList.toggle("off",!S.settings.sound);bs.setAttribute("aria-pressed",String(S.settings.sound));
+  var bn=$("#btnSnow");bn.classList.toggle("off",!S.settings.snow);bn.setAttribute("aria-pressed",String(S.settings.snow));
+  var bh=$("#btnHints");bh.classList.toggle("off",!S.settings.hints);bh.setAttribute("aria-pressed",String(S.settings.hints));
+  if(master)master.gain.value=S.settings.sound?0.14:0}
+$("#btnSound").onclick=function(){S.settings.sound=!S.settings.sound;save();paintSettings();
+  if(S.settings.sound){audio();sndOk()}toast(S.settings.sound?"Звук включён: колокольчики будут отмечать победы.":"Звук выключен — тихий режим.",S.settings.sound?"ok":"warn")};
+$("#btnSnow").onclick=function(){S.settings.snow=!S.settings.snow;save();paintSettings();if(!S.settings.snow)clearSnow()};
+$("#btnHints").onclick=function(){S.settings.hints=!S.settings.hints;save();paintSettings();
+  if(S.settings.hints){useHints();toast("Подсказки включены: в тренажёрах появится первая буква слова. Отметка «без подсказок» на грамоте снята.","warn")}
+  else toast("Подсказки выключены.","ok");
+  var t1=$("#trainerTyu"),t2=$("#trainerFet");if(t1._refreshHints)t1._refreshHints();if(t2._refreshHints)t2._refreshHints()};
+/* ---------- RESET / UNDO ---------- */
+var modal=$("#modal");
+function openModal(){modal.classList.add("show");$("#modalCancel").focus()}
+function closeModal(){modal.classList.remove("show")}
+$("#btnReset").onclick=openModal;$("#btnAgain").onclick=openModal;
+$("#modalCancel").onclick=closeModal;
+modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+$("#modalOk").onclick=function(){try{sessionStorage.setItem(UNDO,JSON.stringify(S));localStorage.removeItem(KEY)}catch(e){}location.reload()};
+try{var undo=sessionStorage.getItem(UNDO);if(undo){sessionStorage.removeItem(UNDO);
+  toast("Прогресс сброшен. Передумала?","warn",{label:"Вернуть прогресс",fn:function(){try{localStorage.setItem(KEY,undo)}catch(e){}location.reload()}})}}catch(e){}
+/* ---------- RESTORE ---------- */
+Object.keys(S.done).forEach(markStep);
+Object.keys(S.lit).forEach(function(st){if(!S.lit[st])return;var sec=document.querySelector('.station[data-st="'+st+'"]');if(sec)sec.classList.add("lit");
+  var b=document.querySelector('.bulb[data-st="'+st+'"]');if(b)b.classList.add("lit")});
+if(S.finished){$("#starBulb").classList.add("lit");$("#certWrap").classList.add("show")}
+setTree();paintSettings();certFill();updateStats();
+if(S.started&&!S.finished)startTimer();
+/* ---------- SNOW & FX ---------- */
+var snowCv=$("#snow"),fxCv=$("#fx"),sctx=snowCv.getContext("2d"),fctx=fxCv.getContext("2d");
+var flakes=[],parts=[],W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,1.6);
+function resize(){W=window.innerWidth;H=window.innerHeight;
+  snowCv.width=W*DPR;snowCv.height=H*DPR;snowCv.style.width=W+"px";snowCv.style.height=H+"px";sctx.setTransform(DPR,0,0,DPR,0,0);
+  fxCv.width=W*DPR;fxCv.height=H*DPR;fxCv.style.width=W+"px";fxCv.style.height=H+"px";fctx.setTransform(DPR,0,0,DPR,0,0);
+  var target=Math.min(reduced?0:130,Math.floor(W*H/12000));
+  while(flakes.length<target)flakes.push(newFlake(true));flakes.length=Math.min(flakes.length,Math.max(target,0));
+  var hh=$("#topbar").offsetHeight;document.documentElement.style.setProperty("--hh",hh+"px")}
+function newFlake(any){var d=Math.random();return {x:Math.random()*W,y:any?Math.random()*H:-8,r:0.8+d*2.2,s:0.35+d*1.05,ph:Math.random()*6.28,a:0.35+d*0.55}}
+function clearSnow(){sctx.clearRect(0,0,W,H)}
+function spawnBurst(x,y,col,n){if(reduced)return;for(var i=0;i<n;i++){var a=Math.random()*6.28,sp=1.5+Math.random()*4.5;
+  parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,life:50+Math.random()*40,age:0,r:1.5+Math.random()*2.5,c:col})}
+  if(parts.length>420)parts.splice(0,parts.length-420)}
+var last=0;
+function loop(ts){requestAnimationFrame(loop);if(document.hidden)return;
+  var dt=Math.min(2,(ts-last)/16.7||1);last=ts;
+  if(S.settings.snow&&!reduced){sctx.clearRect(0,0,W,H);sctx.fillStyle="#F4FAFF";var t=ts/1000;
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s*dt;f.x+=(Math.sin(f.ph+t*0.8)*0.35+0.12)*dt;
+      if(f.y>H+10){flakes[i]=newFlake(false);continue}if(f.x>W+10)f.x=-10;
+      sctx.globalAlpha=f.a;sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill()}
+    sctx.globalAlpha=1}else if(!S.settings.snow&&flakes.length){/* idle */}
+  if(parts.length){fctx.clearRect(0,0,W,H);fctx.globalCompositeOperation="lighter";
+    for(var j=parts.length-1;j>=0;j--){var p=parts[j];p.age+=dt;if(p.age>=p.life){parts.splice(j,1);continue}
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=0.055*dt;p.vx*=0.985;
+      var al=1-p.age/p.life;fctx.globalAlpha=al;fctx.fillStyle=p.c;fctx.beginPath();fctx.arc(p.x,p.y,p.r*al+0.4,0,6.28);fctx.fill()}
+    fctx.globalAlpha=1;fctx.globalCompositeOperation="source-over";
+    if(!parts.length)fctx.clearRect(0,0,W,H)}}
+resize();window.addEventListener("resize",resize);requestAnimationFrame(loop);
+/* ---------- NAV / REVEAL ---------- */
+if("IntersectionObserver" in window){
+  var rev=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");rev.unobserve(e.target)}})},{threshold:0.06});
+  $$(".reveal").forEach(function(x){rev.observe(x)});
+  var nav=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.getAttribute("data-st");
+    $$("#navLinks a").forEach(function(a){a.classList.toggle("act",a.getAttribute("data-nav")===id)})}})},{rootMargin:"-35% 0px -55% 0px"});
+  $$("[data-st]").forEach(function(x){if(x.tagName==="SECTION")nav.observe(x)});
+}else{$$(".reveal").forEach(function(x){x.classList.add("vis")})}
+$$(".bulb[data-st]").forEach(function(b){b.onclick=function(){var sec=document.querySelector('.station[data-st="'+b.getAttribute("data-st")+'"]');
+  if(sec)sec.scrollIntoView({behavior:reduced?"auto":"smooth"})}});
+$("#starBulb").onclick=function(){$("#final").scrollIntoView({behavior:reduced?"auto":"smooth"})};
+document.addEventListener("pointerdown",function once(){audio();document.removeEventListener("pointerdown",once)});
+window.addEventListener("beforeunload",save);
+})();
+</script>
+</body>
+</html>
