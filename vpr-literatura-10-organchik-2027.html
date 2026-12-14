@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВПР. Литература. 10 класс. Глава «Органчик»</title>
+<style>
+:root{
+  --ink:#1F3340;
+  --teal:#2E6B75;
+  --gold:#B08040;
+  --wine:#7B1E26;
+  --paper:#fbf7ee;
+  --paper2:#f1e4cf;
+  --line:#cdbb99;
+  --soft:#eee4d4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Georgia,"Times New Roman",Times,serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(176,128,64,.12), transparent 28%),
+    radial-gradient(circle at 82% 78%, rgba(46,107,117,.10), transparent 30%),
+    repeating-linear-gradient(0deg, rgba(31,51,64,.025) 0 1px, transparent 1px 4px),
+    #e9e1d2;
+  line-height:1.55;
+}
+.sheet{
+  width:min(210mm, 96vw);
+  margin:18px auto 40px;
+  background:linear-gradient(180deg, var(--paper) 0%, #fffaf1 45%, var(--paper2) 100%);
+  border:2px solid var(--ink);
+  outline:1px solid rgba(176,128,64,.45);
+  outline-offset:-7px;
+  box-shadow:0 18px 45px rgba(31,51,64,.22), inset 0 0 70px rgba(176,128,64,.08);
+  padding:18mm 17mm 16mm;
+  position:relative;
+  overflow:hidden;
+}
+.sheet:before{
+  content:"";
+  position:absolute;
+  inset:9mm;
+  border:1px double rgba(31,51,64,.22);
+  pointer-events:none;
+}
+.masthead{
+  position:relative;
+  border-bottom:3px double var(--ink);
+  padding-bottom:12px;
+  margin-bottom:18px;
+}
+.kicker{
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin:0 0 6px;
+}
+h1{
+  margin:0;
+  font-size:1.55rem;
+  line-height:1.2;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.chapter{
+  color:var(--wine);
+}
+.subtitle{
+  margin:7px 0 0;
+  font-style:italic;
+  color:#45606b;
+}
+.stamp{
+  position:absolute;
+  right:0;
+  top:-2mm;
+  transform:rotate(-8deg);
+  border:3px double var(--wine);
+  color:var(--wine);
+  background:rgba(255,250,240,.55);
+  padding:7px 10px;
+  font-weight:bold;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  box-shadow:2px 2px 0 rgba(123,30,38,.12);
+  user-select:none;
+}
+.stamp small{
+  display:block;
+  font-weight:normal;
+  font-size:.64rem;
+  letter-spacing:.04em;
+}
+.organ-mark{
+  display:block;
+  margin:0 auto 8px;
+  width:126px;
+  height:56px;
+  color:var(--teal);
+  opacity:.82;
+}
+.progress{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 16px;
+  font-size:.82rem;
+  color:var(--teal);
+}
+.dots{display:flex;gap:6px}
+.dot{
+  width:10px;height:10px;border-radius:50%;
+  border:1px solid var(--gold);
+  background:transparent;
+}
+.dot.active{background:var(--gold)}
+.dot.done{background:var(--teal);border-color:var(--teal)}
+.transition-count{
+  margin-left:auto;
+  font-style:italic;
+  color:#6b5a42;
+}
+.step{
+  display:none;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .4s ease, transform .4s ease;
+}
+.step.active{display:block;opacity:1;transform:none}
+.section-title{
+  margin:0 0 10px;
+  font-size:1.12rem;
+  color:var(--wine);
+  letter-spacing:.03em;
+}
+.ornament{
+  text-align:center;
+  color:var(--gold);
+  font-size:1.1rem;
+  margin:10px 0 14px;
+  letter-spacing:.5em;
+}
+.lead{font-size:1.03rem}
+.hook{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.42);
+  padding:12px 14px;
+  margin:12px 0;
+  box-shadow:inset 0 0 0 1px rgba(176,128,64,.16);
+}
+.hook p{margin:0 0 8px}
+.hook p:last-child{margin-bottom:0}
+.summary-list{
+  margin:0;
+  padding-left:22px;
+}
+.summary-list li{margin-bottom:7px}
+.instruction{
+  margin-top:12px;
+  font-size:.95rem;
+  color:#3e5560;
+}
+blockquote.text-source{
+  margin:12px 0;
+  padding:12px 14px 12px 18px;
+  border-left:4px double var(--gold);
+  background:rgba(255,255,255,.38);
+  font-size:.98rem;
+}
+blockquote.text-source p{margin:0 0 10px}
+blockquote.text-source p:last-child{margin-bottom:0}
+.task{
+  border-top:1px dashed var(--line);
+  padding-top:12px;
+  margin-top:14px;
+}
+.task-label{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:.76rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  margin-bottom:7px;
+}
+.task p{margin:0 0 8px}
+.answer-line{
+  width:100%;
+  border:none;
+  border-bottom:1px dashed var(--ink);
+  background:transparent;
+  font:inherit;
+  color:var(--ink);
+  padding:5px 2px;
+  outline:none;
+}
+.answer-line:focus{border-bottom-color:var(--teal)}
+.locked-field{
+  background:rgba(205,187,153,.18);
+  border-bottom-style:solid;
+}
+.sequence-box{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-top:8px;
+}
+.sequence-box input{
+  width:120px;
+  text-transform:uppercase;
+  letter-spacing:.25em;
+  text-align:center;
+}
+.plan-grid{
+  display:grid;
+  gap:10px;
+  margin-top:10px;
+}
+.plan-item label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:4px;
+  color:var(--teal);
+}
+textarea{
+  width:100%;
+  min-height:68px;
+  resize:vertical;
+  border:1px solid var(--line);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(31,51,64,.10) 27px 28px),
+    rgba(255,255,255,.55);
+  font:inherit;
+  color:var(--ink);
+  padding:8px;
+  outline:none;
+}
+textarea:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 2px rgba(46,107,117,.10);
+}
+.btn{
+  display:inline-block;
+  border:1px solid var(--gold);
+  background:var(--ink);
+  color:var(--paper);
+  font:inherit;
+  font-size:.92rem;
+  letter-spacing:.06em;
+  padding:9px 14px;
+  margin-top:14px;
+  cursor:pointer;
+  box-shadow:2px 2px 0 rgba(176,128,64,.28);
+}
+.btn:hover{background:var(--teal);border-color:var(--teal)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(176,128,64,.28)}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+.footer{
+  margin-top:22px;
+  padding-top:10px;
+  border-top:3px double var(--ink);
+  font-size:.84rem;
+  color:#5b6d72;
+}
+.footer p{margin:4px 0}
+.footer a{
+  color:var(--teal);
+  text-decoration:none;
+  border-bottom:1px dotted var(--teal);
+}
+.footer a:hover{color:var(--wine);border-bottom-color:var(--wine)}
+.teacher-layer{
+  display:none;
+  margin-top:22px;
+  border:2px dashed var(--teal);
+  background:rgba(255,255,255,.58);
+  padding:14px;
+}
+body.teacher-mode .teacher-layer{display:block}
+.teacher-layer h2{
+  margin:0 0 10px;
+  color:var(--teal);
+  font-size:1.1rem;
+}
+.teacher-controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.teacher-controls button{
+  border:1px solid var(--teal);
+  background:rgba(46,107,117,.10);
+  color:var(--ink);
+  font:inherit;
+  font-size:.86rem;
+  padding:6px 10px;
+  cursor:pointer;
+}
+.teacher-controls button:hover{background:rgba(46,107,117,.18)}
+.key-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:10px 0;
+  font-size:.9rem;
+}
+.key-table th,.key-table td{
+  border:1px solid var(--line);
+  padding:7px 8px;
+  vertical-align:top;
+  text-align:left;
+}
+.key-table th{
+  background:rgba(46,107,117,.10);
+  color:var(--ink);
+}
+.final-note{
+  border:1px solid var(--wine);
+  background:rgba(123,30,38,.06);
+  padding:12px 14px;
+  color:#5a2228;
+  font-style:italic;
+}
+@media (max-width:700px){
+  .sheet{padding:14mm 10mm;width:96vw}
+  h1{font-size:1.25rem}
+  .stamp{position:static;display:inline-block;transform:none;margin-bottom:10px}
+  .progress{flex-wrap:wrap}
+  .transition-count{margin-left:0;width:100%}
+}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:#fff}
+  .sheet{
+    width:auto;
+    margin:0;
+    border:1px solid #333;
+    outline:none;
+    box-shadow:none;
+    padding:0;
+    background:#fff;
+  }
+  .sheet:before{display:none}
+  .progress,.btn,.organ-mark,.teacher-controls{display:none !important}
+  .step{
+    display:block !important;
+    opacity:1 !important;
+    transform:none !important;
+    page-break-after:always;
+  }
+  .step[data-step="6"]{display:none !important}
+  .step[data-step="5"]{page-break-after:auto}
+  .teacher-layer{display:none !important}
+  body.print-answers .teacher-layer{
+    display:block !important;
+    page-break-before:always;
+  }
+  blockquote.text-source,.task,.plan-item{page-break-inside:avoid}
+  .stamp{
+    position:static;
+    display:inline-block;
+    transform:none;
+    margin:0 0 10px;
+    background:transparent;
+  }
+  textarea{
+    min-height:52px;
+    background:#fff;
+  }
+  input.answer-line{background:transparent}
+  .footer{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="stamp">
+      ВПР · Литература<br>10 класс<br>
+      <small>Глуповская типография · 2027</small>
+    </div>
+
+    <svg class="organ-mark" viewBox="0 0 140 64" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="18" y="26" width="104" height="28" rx="3"></rect>
+        <path d="M30 26V10M44 26V5M58 26V12M72 26V4M86 26V14M100 26V8M114 26V12"></path>
+        <circle cx="70" cy="40" r="9"></circle>
+        <path d="M61 40h18M70 31v18"></path>
+        <path d="M24 54h96"></path>
+        <path d="M34 54v6M106 54v6"></path>
+      </g>
+    </svg>
+
+    <p class="kicker">Часть 1 · Проза · Лирика не затрагивается</p>
+    <h1>
+      М. Е. Салтыков-Щедрин<br>
+      «История одного города»<br>
+      <span class="chapter">Глава «Органчик»</span>
+    </h1>
+    <p class="subtitle">
+      Проверочная работа в формате ВПР. Задания 1–4. Переходов: 5. Бланк одноразовый.
+    </p>
+  </header>
+
+  <div class="progress" aria-label="Ход работы">
+    <div class="dots" id="dots">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <span id="stepLabel">Лист 1 из 6</span>
+    <span class="transition-count" id="transitionCount">Переходов: 0 из 5</span>
+  </div>
+
+  <main id="work">
+
+    <section class="step active" data-step="1">
+      <h2 class="section-title">Сначала — коротко, чтобы зацепило</h2>
+      <div class="ornament">❦ ❧ ❦</div>
+
+      <div class="hook lead">
+        <p>
+          Представьте: в Глупов приезжает начальник. Но говорит не живое слово, не разум и не совесть,
+          а маленький органчик в голове. У него всего две пьесы на весь уезд: „Разорю!“ и „Непотерплю!“.
+        </p>
+        <p>
+          Дорога, сырость, расшатанные колки — и власть начинает хрипеть, глотать буквы, говорить невнятно.
+          Мальчишка везёт эту голову как кладь, а она вдруг сама кричит. Он в ужасе швыряет ношу на дорогу
+          и прячется в кустах.
+        </p>
+        <p>
+          Щедрин смеётся холодно. Страшна не одна только угроза. Страшен механизм, который выдаёт угрозу
+          вместо человеческой мысли.
+        </p>
+      </div>
+
+      <ul class="summary-list">
+        <li>В главе показан градоначальник, в голове которого помещён органчик.</li>
+        <li>Органчик умеет исполнять только две пьесы: „Разорю!“ и „Непотерплю!“.</li>
+        <li>В дороге голова отсырела, колки расшатались, речь стала невнятной.</li>
+        <li>Голова сама произносит: «Разорю!» — и мальчишка выбрасывает говорящую кладь.</li>
+        <li>Сатира строится на подмене живого слова казённым механизмом угрозы.</li>
+      </ul>
+
+      <p class="instruction">
+        <strong>Инструкция.</strong> На выполнение части 1 отводится один урок (не более 45 минут).
+        Работа включает задания 1–4. Пользоваться учебником, рабочими тетрадями, справочниками, словарями,
+        текстами художественных произведений, литературоведческими материалами и критическими работами запрещено.
+        Подсказок в работе нет. После сдачи бланк закрывается для повторного прохождения.
+      </p>
+
+      <button class="btn next" data-target="2">Переход 1 — к фрагменту главы</button>
+    </section>
+
+    <section class="step" data-step="2">
+      <h2 class="section-title">Текст 1. Фрагменты главы «Органчик»</h2>
+      <div class="ornament">☙ ❦ ❧</div>
+
+      <blockquote class="text-source">
+        <p>
+          Виртуозность прямолинейности, словно ивовый кол, засела в его скорбной голове и пустила там
+          целую непроглядную сеть корней и разветвлений. Это был какой-то таинственный лес, преисполненный
+          волшебных сновидений.
+        </p>
+        <p>
+          ... предо мной ящик, я нашел, что он заключает в одном углу небольшой органчик, могущий исполнять
+          некоторые нетрудные музыкальные пьесы. Пьес этих было две: „Разорю!“ и „Непотерплю!“. Но так как
+          в дороге голова несколько отсырела, то на валике некоторые колки расшатались, а другие и совсем
+          повыпали. ... не могли говорить внятно или же говорили с пропуском букв и слогов.
+        </p>
+        <p>
+          Она разевала рот и поводила глазами; мало того: она громко и совершенно отчетливо произнесла:
+          «Разорю!» Мальчишка просто обезумел от ужаса. Первым его движением было выбросить говорящую кладь
+          на дорогу; вторым — незаметным образом спуститься из телеги и скрыться в кусты.
+        </p>
+      </blockquote>
+
+      <p class="instruction">
+        Многоточия обозначают пропуски в исходном тексте. Работа выполняется по прозе; лирические задания
+        части 2 в этом бланке не используются.
+      </p>
+
+      <button class="btn next" data-target="3">Переход 2 — к заданиям 1–2</button>
+    </section>
+
+    <section class="step" data-step="3">
+      <h2 class="section-title">Задания 1–2</h2>
+      <div class="ornament">— · — · —</div>
+
+      <div class="task">
+        <span class="task-label">Задание 1</span>
+        <p>
+          Какое выразительное средство, являющееся образным определением, содержится в словосочетании
+          <strong>«скорбной голове»</strong>?
+        </p>
+        <p>В ответ запишите одно слово.</p>
+        <input class="answer-line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ на задание 1">
+      </div>
+
+      <div class="task">
+        <span class="task-label">Задание 2</span>
+        <p>
+          Какое средство выразительности обозначено союзом <strong>«словно»</strong> в предложении:
+          <em>«Виртуозность прямолинейности, словно ивовый кол, засела в его скорбной голове…»</em>?
+        </p>
+        <p>В ответ запишите одно слово.</p>
+        <input class="answer-line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ на задание 2">
+      </div>
+
+      <button class="btn next" data-target="4">Переход 3 — к заданию 3</button>
+    </section>
+
+    <section class="step" data-step="4">
+      <h2 class="section-title">Задание 3</h2>
+      <div class="ornament">❧ · ☙</div>
+
+      <div class="task">
+        <span class="task-label">Задание 3</span>
+        <p>
+          Восстановите последовательность событий, представленных во фрагменте.
+          Запишите в ответ получившуюся последовательность букв.
+        </p>
+
+        <ol type="A" style="padding-left:22px;margin:10px 0;">
+          <li>Мальчишка выбросил говорящую кладь на дорогу и скрылся в кустах.</li>
+          <li>В ящике нашли органчик, исполнявший пьесы „Разорю!“ и „Непотерплю!“.</li>
+          <li>Голова отсырела, колки расшатались.</li>
+          <li>Речь градоначальника стала невнятной, с пропуском букв и слогов.</li>
+        </ol>
+
+        <div class="sequence-box">
+          <label for="q3"><strong>Ответ:</strong></label>
+          <input id="q3" class="answer-line" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Ответ на задание 3">
+        </div>
+      </div>
+
+      <button class="btn next" data-target="5">Переход 4 — к заданию 4</button>
+    </section>
+
+    <section class="step" data-step="5">
+      <h2 class="section-title">Задание 4. Тезисный план сочинения</h2>
+      <div class="ornament">— ❦ —</div>
+
+      <div class="task">
+        <span class="task-label">Задание 4</span>
+        <p>
+          Представьте, что вам предстоит написать сочинение на основе предложенного фрагмента на тему:
+          <strong>«Почему в главе „Органчик“ живое слово заменяется механизмом угрозы?»</strong>
+        </p>
+        <p>
+          Составьте тезисный план сочинения: кратко раскройте содержание каждой композиционной части.
+          Каждый пункт плана должен представлять собой связное развёрнутое высказывание.
+        </p>
+
+        <div class="plan-grid">
+          <div class="plan-item">
+            <label>1. Вступление</label>
+            <textarea autocomplete="off" spellcheck="false" aria-label="Вступление"></textarea>
+          </div>
+          <div class="plan-item">
+            <label>2.1. Главная идея сочинения (тезис)</label>
+            <textarea autocomplete="off" spellcheck="false" aria-label="Тезис"></textarea>
+          </div>
+          <div class="plan-item">
+            <label>2.2. Обоснование идеи (аргументация)</label>
+            <textarea autocomplete="off" spellcheck="false" aria-label="Аргументация"></textarea>
+          </div>
+          <div class="plan-item">
+            <label>2.3. Иллюстрация приведённых аргументов (с опорой на фрагмент текста)</label>
+            <textarea autocomplete="off" spellcheck="false" aria-label="Иллюстрация"></textarea>
+          </div>
+          <div class="plan-item">
+            <label>3. Заключение</label>
+            <textarea autocomplete="off" spellcheck="false" aria-label="Заключение"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn next" data-target="6">Переход 5 — сдать работу</button>
+    </section>
+
+    <section class="step" data-step="6">
+      <h2 class="section-title">Бланк закрыт</h2>
+      <div class="ornament">❦ · ❧ · ❦</div>
+      <div class="final-note">
+        Работа сдана. Повторное прохождение этого бланка недоступно.
+        Ответы и итоги проверки в детском варианте не отображаются.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Некоммерческое использование.</strong>
+      Материал предназначен для учебного процесса и не предназначен для продажи, донатов
+      и коммерческого распространения.
+    </p>
+    <p>
+      <strong>Сообщество:</strong>
+      <a href="https://vk.ru/club236063959" target="_blank" rel="noopener noreferrer">
+        «Страница. Русский язык и литература. Материалы»
+      </a>
+    </p>
+  </footer>
+
+  <section class="teacher-layer" id="teacherLayer" aria-hidden="true">
+    <h2>Учителю: скрытый слой</h2>
+
+    <div class="teacher-controls">
+      <button type="button" onclick="toggleTeacherMode()">Скрыть слой</button>
+      <button type="button" onclick="printWithAnswers()">Печать с ответами</button>
+      <button type="button" onclick="resetAttempt()">Сбросить одноразовую блокировку</button>
+    </div>
+
+    <table class="key-table">
+      <tr>
+        <th>Задание</th>
+        <th>Ответ / ориентир</th>
+        <th>Балл</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>эпитет</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>сравнение</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>
+          БВГА<br>
+          <small>
+            Сначала обнаружен органчик, затем голова отсырела и колки расшатались,
+            затем речь стала невнятной, затем мальчишка выбросил говорящую кладь.
+          </small>
+        </td>
+        <td>
+          2<br>
+          <small>1 балл — одна ошибка; 0 баллов — две и более ошибки.</small>
+        </td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>
+          <strong>Возможный вариант тезисного плана:</strong><br>
+          1. Вступление: в главе «Органчик» Щедрин показывает власть, лишённую живого слова:
+          вместо человеческой речи говорит механизм угрозы.<br>
+          2.1. Тезис: опасна не только жестокость, но и подмена личной ответственности казённой фразой,
+          готовым звуком, который повторяется без мысли.<br>
+          2.2. Аргументация: органчик знает только две пьесы; сырость расшатывает колки, и власть теряет
+          внятность; мальчишка ужасается, потому что за угрозой не стоит живой человек.<br>
+          2.3. Иллюстрация: „Разорю!“ и „Непотерплю!“; «говорящая кладь»; невнятная речь градоначальника.<br>
+          3. Заключение: сатирик предупреждает: когда слово превращается в механизм, разрушается живая
+          связь власти и человека.
+        </td>
+        <td>до 11</td>
+      </tr>
+    </table>
+
+    <p><small>Максимальный первичный балл за часть 1 в данной адаптации: 15.</small></p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const LOCK_KEY = 'vpr_organchik_2027_final_lock';
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const dots = Array.from(document.querySelectorAll('.dot'));
+  const stepLabel = document.getElementById('stepLabel');
+  const transitionCount = document.getElementById('transitionCount');
+  const teacherLayer = document.getElementById('teacherLayer');
+
+  let current = 0;
+  let transitions = 0;
+  let locked = hasLock();
+
+  function hasLock(){
+    try { if (localStorage.getItem(LOCK_KEY) === '1') return true; } catch(e){}
+    try { if (sessionStorage.getItem(LOCK_KEY) === '1') return true; } catch(e){}
+    return window.__vprOrganchikLocked === true;
+  }
+
+  function setLock(){
+    window.__vprOrganchikLocked = true;
+    try { localStorage.setItem(LOCK_KEY, '1'); } catch(e){}
+    try { sessionStorage.setItem(LOCK_KEY, '1'); } catch(e){}
+  }
+
+  function clearLock(){
+    window.__vprOrganchikLocked = false;
+    try { localStorage.removeItem(LOCK_KEY); } catch(e){}
+    try { sessionStorage.removeItem(LOCK_KEY); } catch(e){}
+  }
+
+  function lockFields(){
+    document.querySelectorAll('input.answer-line, textarea').forEach(function(el){
+      el.readOnly = true;
+      el.classList.add('locked-field');
+    });
+    document.querySelectorAll('button.next').forEach(function(el){
+      el.disabled = true;
+    });
+  }
+
+  function updateUI(){
+    steps.forEach(function(s, i){
+      s.classList.toggle('active', i === current);
+    });
+
+    dots.forEach(function(d, i){
+      d.classList.remove('active', 'done');
+      if (i < current) d.classList.add('done');
+      if (i === current) d.classList.add('active');
+    });
+
+    stepLabel.textContent = 'Лист ' + (current + 1) + ' из ' + steps.length;
+
+    if (locked) {
+      transitionCount.textContent = 'Бланк закрыт';
+    } else {
+      transitionCount.textContent = 'Переходов: ' + transitions + ' из 5';
+    }
+
+    if (locked) lockFields();
+
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch(e){
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function goTo(index){
+    if (index < 0 || index >= steps.length) return;
+    current = index;
+    updateUI();
+  }
+
+  document.querySelectorAll('.next').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (locked) return;
+
+      const targetStep = Number(btn.dataset.target);
+      const targetIndex = targetStep - 1;
+
+      if (targetIndex !== current + 1) return;
+
+      transitions = Math.min(transitions + 1, 5);
+
+      if (targetIndex === steps.length - 1) {
+        setLock();
+        locked = true;
+      }
+
+      goTo(targetIndex);
+    });
+  });
+
+  window.toggleTeacherMode = function(){
+    const willShow = !document.body.classList.contains('teacher-mode');
+    document.body.classList.toggle('teacher-mode', willShow);
+    teacherLayer.setAttribute('aria-hidden', willShow ? 'false' : 'true');
+  };
+
+  window.printWithAnswers = function(){
+    document.body.classList.add('print-answers');
+    window.print();
+  };
+
+  window.resetAttempt = function(){
+    clearLock();
+    document.body.classList.remove('teacher-mode', 'print-answers');
+    teacherLayer.setAttribute('aria-hidden', 'true');
+    location.reload();
+  };
+
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey && e.shiftKey && e.code === 'KeyK') {
+      e.preventDefault();
+      toggleTeacherMode();
+    }
+  });
+
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('print-answers');
+  });
+
+  window.addEventListener('storage', function(e){
+    if (e.key === LOCK_KEY && e.newValue === '1') {
+      locked = true;
+      transitions = 5;
+      goTo(steps.length - 1);
+      lockFields();
+      updateUI();
+    }
+  });
+
+  if (locked) {
+    transitions = 5;
+    goTo(steps.length - 1);
+    lockFields();
+  }
+
+  updateUI();
+})();
+</script>
+</body>
+</html>
