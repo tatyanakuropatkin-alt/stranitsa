@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Н. А. Некрасов. «Железная дорога» — интерактивный рабочий лист</title>
+<title>Н. А. Некрасов. «Железная дорога» — интерактивный рабочий лист · 7 класс</title>
 <style>
 /* ============================================================
    ЦВЕТОВАЯ СИСТЕМА ЛИСТА
@@ -115,7 +115,8 @@ body.warm .hud{background:rgba(255,253,248,.95)}
 .prog-text{font-size:.82rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .mini-btn{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:9px;border:1px solid var(--line-2);
   background:var(--surface);color:var(--ink-2);cursor:pointer;line-height:1}
-.mini-btn:hover{border-color:var(--turq);color:var(--info)}
+.mini-btn:hover:not(:disabled){border-color:var(--turq);color:var(--info)}
+.mini-btn:disabled{opacity:.45;cursor:not-allowed}
 .btn{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 18px;border:1px solid transparent;transition:.18s;line-height:1.25}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:linear-gradient(135deg,var(--ink) 0%,#20536F 60%,#1B7FA8 100%);color:#fff;box-shadow:0 8px 18px rgba(22,50,74,.22)}
@@ -154,7 +155,6 @@ body.warm .comfort{background:linear-gradient(135deg,#FBF6EC,#F4ECDD)}
 .comfort-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
 .comfort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 18px;align-items:center}
 .ctl{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink-2)}
-.ctl-row{display:flex;align-items:center;gap:8px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
   background:linear-gradient(90deg,var(--turq),var(--mint));outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
@@ -187,9 +187,8 @@ mark{background:linear-gradient(180deg,rgba(242,169,59,.45),rgba(242,169,59,.28)
 .q-source{font-size:.78rem;color:var(--ink-soft);margin:-6px 0 14px 20px}
 
 /* ---------- КАРТОЧКИ ЗАДАНИЙ ---------- */
-.tasks{position:relative;padding-left:0}
 .task{position:relative;background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--accent);
-  border-radius:var(--radius);box-shadow:var(--shadow-s);padding:20px 24px 18px;margin:0 0 20px;transition:box-shadow .2s,transform .2s}
+  border-radius:var(--radius);box-shadow:var(--shadow-s);padding:20px 24px 18px;margin:0 0 20px;transition:box-shadow .2s}
 .task:hover{box-shadow:var(--shadow)}
 .task-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
 .stop{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--mono);
@@ -203,6 +202,10 @@ mark{background:linear-gradient(180deg,rgba(242,169,59,.45),rgba(242,169,59,.28)
 .chip-score.mid{background:var(--warn-bg);border-color:#EBCB94;color:var(--warn)}
 .chip-score.no{background:var(--bad-bg);border-color:#EFB6AA;color:var(--bad)}
 .question{margin:0 0 14px}
+.obs{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#FFF6E8,#FDF1DC);
+  border:1px solid #EBD3A6;font-size:.9em;color:#6B4A16}
+body.warm .obs{background:linear-gradient(135deg,#FFF8EE,#F7EEDD)}
+.obs b{color:var(--copper)}
 .opts{display:grid;gap:9px}
 .opt{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:13px;
   background:var(--surface-2);cursor:pointer;transition:.15s}
@@ -218,11 +221,11 @@ mark{background:linear-gradient(180deg,rgba(242,169,59,.45),rgba(242,169,59,.28)
 .match-who{font-weight:700;display:flex;align-items:center;gap:9px}
 .match-who i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block;flex:none}
 .match-row select{width:100%}
-.q3-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:q3}
+.q3-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .q3-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:13px;
   background:var(--surface-2);cursor:grab}
 .q3-item.dragging{opacity:.45;border-style:dashed}
-.q3-item.drop-target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,106,92,.18)}
+.q3-item.drop-target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(192,112,60,.2)}
 .q3-num{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
   font-weight:700;font-size:.85rem;background:var(--ink);color:#fff}
 .q3-txt{flex:1}
@@ -237,12 +240,31 @@ body.warm .support{background:linear-gradient(135deg,#FBF6EC,#F5EEE1)}
 .bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .bank span{font-size:.8rem;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line-2);color:var(--ink-2)}
 textarea{width:100%;font:inherit;font-size:1em;line-height:1.6;padding:13px 15px;border-radius:14px;
-  border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);resize:vertical;min-height:130px}
-.counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:7px;font-size:.85em;color:var(--ink-soft)}
+  border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);resize:vertical;min-height:140px}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:7px;font-size:.85em;color:var(--ink-soft);flex-wrap:wrap}
 .counter b{font-family:var(--mono);color:var(--ink-2)}
 .counter b.enough{color:var(--ok)}
 .starter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:.9em}
 .starter .qtext{font-family:var(--serif);font-style:italic;color:var(--copper)}
+
+/* ---------- КОНСТРУКТОР ОТВЕТА ---------- */
+.builder{margin:12px 0 0;padding:13px 15px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(135deg,#F4FAFC,#EDF6FA)}
+body.warm .builder{background:linear-gradient(135deg,#FBF7EF,#F4EEE2)}
+.builder-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.builder-title{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.builder-count{font-family:var(--mono);font-size:.85rem;font-weight:700;color:var(--ink-2)}
+.builder-count.full{color:var(--ok)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.step{display:flex;gap:11px;align-items:flex-start;padding:8px 11px;border-radius:11px;background:#fff;
+  border:1px solid var(--line);transition:.2s}
+.step .sdot{flex:none;width:21px;height:21px;border-radius:7px;border:2px solid var(--line-2);background:#fff;
+  display:grid;place-items:center;font-size:.78rem;color:transparent;margin-top:2px;transition:.2s}
+.step.done{border-color:#9ED9C6;background:var(--ok-bg)}
+.step.done .sdot{border-color:var(--mint);background:var(--mint);color:#fff}
+.step b{display:block;font-size:.92em;font-weight:600}
+.step small{display:block;font-size:.82em;color:var(--ink-soft);line-height:1.45}
+.step.done small{color:#3B7A66}
 .feedback{margin-top:14px;padding:12px 15px;border-radius:13px;font-size:.9em;border:1px solid}
 .feedback.ok{background:var(--ok-bg);border-color:#9ED9C6;color:#1D6B55}
 .feedback.mid{background:var(--warn-bg);border-color:#EBCB94;color:#8A5C10}
@@ -356,6 +378,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
   .stop{background:#fff!important;color:#000;border:2px solid #333;width:32px;height:32px;border-radius:8px;font-size:10pt}
   .task-head h2{font-size:12pt}
   .chip-score{border:1px solid #666;background:#fff;color:#000}
+  .obs{background:#fff;border:1px solid #999;color:#000;font-size:10pt}
   .opt{border:1px solid #bbb;background:#fff;padding:5px 9px;border-radius:6px}
   .dot{border:1.5px solid #333;width:14px;height:14px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .opt input:checked ~ .dot::after{background:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -365,7 +388,10 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
   .print-answer{display:block;white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:8px 10px;min-height:40px;font-size:11pt}
   .q3-item{border:1px solid #bbb;background:#fff;padding:5px 9px;border-radius:6px;cursor:default}
   .q3-num{background:#fff;color:#000;border:1.5px solid #333;width:24px;height:24px}
-  .support{border:1px dashed #999;background:#fff;font-size:10pt}
+  .support,.builder{border:1px dashed #999;background:#fff;font-size:10pt}
+  .step{border:1px solid #bbb;background:#fff}
+  .step .sdot{border:1.5px solid #333;color:transparent;background:#fff}
+  .step.done{background:#fff;border-color:#bbb}
   blockquote.verse,.verse{background:none!important;font-size:11pt}
   mark{background:none;font-weight:700;text-decoration:underline}
   .feedback{border:1px solid #666;background:#fff;color:#000;font-size:10pt}
@@ -376,11 +402,13 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
   .report{display:none}
   .keys-only{display:none}
   body.print-blank #results,body.print-blank .feedback,body.print-blank .chip-score,
-  body.print-blank .counter,body.print-blank .starter button{display:none!important}
+  body.print-blank .counter{display:none!important}
   body.print-blank .print-answer{display:none!important}
   body.print-blank .print-lines{display:block;margin-top:6px}
   body.print-blank .print-lines i{display:block;border-bottom:1px solid #aaa;height:22px}
   body.print-blank .q3-num{color:transparent}
+  body.print-blank .step .sdot{color:transparent;background:#fff;border-color:#333}
+  body.print-blank .builder-count{display:none}
   body.print-blank .print-value{display:none!important}
   body.print-blank select{display:none!important}
   body.print-blank .match-row::after{content:"________________";color:#666}
@@ -453,7 +481,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 </div>
 
 <div class="print-head">
-  <div class="ph-title">Н. А. Некрасов. «Железная дорога» · рабочий лист · литература, 6 класс</div>
+  <div class="ph-title">Н. А. Некрасов. «Железная дорога» · рабочий лист · литература, 7 класс · 25 минут</div>
   <div class="ph-line">Ученик: <span id="phName">______________________________</span> &nbsp; Класс: <span id="phClass">________</span> &nbsp; Дата: <span id="phDate">____________</span></div>
   <div class="ph-line" id="phResult"></div>
 </div>
@@ -461,16 +489,16 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 <header class="hero">
   <div class="hero-in">
     <div>
-      <p class="eyebrow">Литература · 6 класс · интерактивный рабочий лист</p>
+      <p class="eyebrow">Литература · 7 класс · интерактивный рабочий лист</p>
       <h1>Железная дорога</h1>
       <p class="author">Николай Некрасов · <b>1864</b></p>
       <p class="lead">Один вопрос мальчика в вагоне — и два разных ответа на него. Шесть остановок помогут разобраться, кто в этом споре прав и какой ценой построена дорога.</p>
       <div class="chips">
         <span class="chip">6 заданий</span>
-        <span class="chip">20 минут</span>
+        <span class="chip">25 минут</span>
         <span class="chip">17 баллов</span>
         <span class="chip hot">одна попытка</span>
-        <span class="chip">текст под рукой</span>
+        <span class="chip">конструктор ответа</span>
       </div>
     </div>
     <div class="window">
@@ -499,7 +527,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
   <div class="hud-in">
     <div class="clock" id="clock" role="timer" aria-live="off">
       <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#16324A" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="#16324A" stroke-width="2" stroke-linecap="round"/></svg>
-      <span id="timeText">20:00</span>
+      <span id="timeText">25:00</span>
     </div>
     <div class="lamps" title="Переключения вкладки и окна">
       <span class="lamp" id="lamp1"></span><span class="lamp" id="lamp2"></span><span class="lamp" id="lamp3"></span>
@@ -526,8 +554,10 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
     <h2>Как идти по маршруту</h2>
     <ul class="rules">
       <li>Шесть остановок: от узнавания факта — к собственному мнению о споре героев. Идти лучше по порядку.</li>
-      <li>На всю работу <b>20 минут</b>. Таймер включится, когда нажмёте «Начать работу».</li>
+      <li>На всю работу <b>25 минут</b>. Таймер включится, когда нажмёте «Начать работу».</li>
       <li><b>Попытка одна:</b> после проверки ответы изменить нельзя.</li>
+      <li>В заданиях 5 и 6 работает <b>конструктор ответа</b>: закрывайте шаги по одному — так наберётся и мысль, и объём. В пустое поле можно вставить каркас.</li>
+      <li>Минимум слов — это нижняя граница. Верхнего предела нет: пишите столько, сколько нужно для мысли.</li>
       <li>Ответы сохраняются сами. Если страница закроется, работа продолжится с того же места и с тем же остатком времени.</li>
       <li>Три переключения на другую вкладку или окно — работа завершится досрочно. Счётчик виден сверху.</li>
       <li>Задания 5 и 6 проверяет программа: она считает объём, опорные слова и связность. Смысл ответа оценит учитель — он может уточнить балл.</li>
@@ -561,10 +591,10 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 
     <div class="start-row">
       <div class="field"><label for="studentName">Фамилия и имя (не оценивается)</label><input type="text" id="studentName" autocomplete="off" placeholder="например, Иванова Мария"></div>
-      <div class="field"><label for="studentClass">Класс</label><input type="text" id="studentClass" autocomplete="off" placeholder="6 «А»" style="min-width:110px"></div>
+      <div class="field"><label for="studentClass">Класс</label><input type="text" id="studentClass" autocomplete="off" placeholder="7 «А»" style="min-width:110px"></div>
       <button class="btn btn-amber" id="btnStart" type="button">Начать работу</button>
     </div>
-    <p class="note">Ориентировочный хронометраж: 1 + 2 + 3 + 2 + 5 + 7 = 20 минут.</p>
+    <p class="note">Ориентировочный хронометраж: 1 + 2 + 4 + 3 + 7 + 8 = 25 минут.</p>
   </section>
 
   <div class="locknote no-print" id="locknote">
@@ -847,13 +877,13 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
         <span class="stop">03</span>
         <div>
           <h2>Порядок остановок</h2>
-          <p class="task-meta"><span>Последовательность</span><span>≈3 мин</span><b>1 балл</b></p>
+          <p class="task-meta"><span>Последовательность</span><span>≈4 мин</span><b>1 балл</b></p>
         </div>
         <span class="chip-score" id="chip-q3">— / 1</span>
       </div>
-      <p class="question">Расставьте события так, как они происходят в произведении. Перетаскивайте строки мышью или пользуйтесь стрелками. Балл — только за полностью верный порядок.</p>
+      <p class="question">Расставьте семь событий так, как они происходят в произведении. Перетаскивайте строки мышью или пользуйтесь стрелками. Балл — только за полностью верный порядок.</p>
       <ol class="q3-list" id="q3list"></ol>
-      <div class="support"><b>Опора.</b> Часть событий происходит внутри вагона, часть — за окном и в видении Вани. Событий больше, чем частей, поэтому номера частей не помогут: ищите в тексте слова-сигналы времени.</div>
+      <div class="support"><b>Опора — как не запутаться в сне.</b> Картину с толпой мертвецов показывает <b>рассказчик</b>; <b>Ваня</b> уже потом называет увиденное сном. Это одно видение, а не два разных события: сначала оно появляется, потом исчезает, и только затем о нём говорят в вагоне. Событий больше, чем частей, поэтому считайте события, а не части, и ищите в тексте слова-сигналы времени.</div>
       <div class="feedback" id="fb-q3" hidden></div>
     </article>
 
@@ -862,16 +892,17 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
         <span class="stop">04</span>
         <div>
           <h2>Как сделан пейзаж</h2>
-          <p class="task-meta"><span>Анализ языка</span><span>≈2 мин</span><b>2 балла</b></p>
+          <p class="task-meta"><span>Анализ языка</span><span>≈3 мин</span><b>2 балла</b></p>
         </div>
         <span class="chip-score" id="chip-q4">— / 2</span>
       </div>
-      <p class="question">Определите средство выразительности в <mark>выделенных словах</mark>. Ответ для каждой строки один, без альтернатив. По 1 баллу.</p>
+      <p class="question">Сначала понаблюдайте за выделенными словами, потом назовите приём. Ответ для каждой строки один, без альтернатив. По 1 баллу.</p>
 
       <h3>А. Лёд на речке</h3>
       <blockquote class="verse">Лёд неокрепший на речке студёной
 <mark>Словно как тающий сахар</mark> лежит;</blockquote>
       <p class="q-source">Часть 1</p>
+      <p class="obs"><b>Наблюдение.</b> Рядом поставлены два предмета: лёд и тающий сахар. Что делает автор с этими двумя предметами — просто описывает один из них или ставит между ними знак равенства?</p>
       <div class="opts" role="radiogroup" aria-label="Средство выразительности в строке А">
         <label class="opt"><input type="radio" name="q4a" value="epitet"><span class="dot"></span><span class="txt">эпитет</span></label>
         <label class="opt"><input type="radio" name="q4a" value="sravnenie"><span class="dot"></span><span class="txt">сравнение</span></label>
@@ -883,6 +914,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
       <blockquote class="verse">Славная осень! <mark>Здоровый, ядрёный</mark>
 Воздух усталые силы бодрит;</blockquote>
       <p class="q-source">Часть 1</p>
+      <p class="obs"><b>Наблюдение.</b> Воздух назван двумя словами. Буквально «здоровым» бывает человек, а не воздух. Значит, эти слова не сообщают признак, а дают оценку и картину. Как называется такой приём?</p>
       <div class="opts" role="radiogroup" aria-label="Средство выразительности в строке Б">
         <label class="opt"><input type="radio" name="q4b" value="sravnenie"><span class="dot"></span><span class="txt">сравнение</span></label>
         <label class="opt"><input type="radio" name="q4b" value="litota"><span class="dot"></span><span class="txt">литота</span></label>
@@ -899,7 +931,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
         <span class="stop">05</span>
         <div>
           <h2>Главное наставление</h2>
-          <p class="task-meta"><span>Работа с фрагментом</span><span>≈5 мин</span><b>5 баллов</b></p>
+          <p class="task-meta"><span>Работа с фрагментом</span><span>≈7 мин</span><b>5 баллов</b></p>
         </div>
         <span class="chip-score" id="chip-q5">— / 5</span>
       </div>
@@ -908,8 +940,22 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 Благослови же работу народную
 И научись мужика уважать.</blockquote>
       <p class="q-source">Часть 2, финальное обращение</p>
-      <p class="question">Кому адресованы эти строки и чему должен научиться этот человек? Объясните, почему уважение к мужику связано здесь с привычкой к труду. Ответ <b>от 30 слов</b>, с опорой на текст.</p>
-      <textarea id="q5text" placeholder="Пишите связными предложениями: адресат — чего хочет рассказчик — почему труд и уважение связаны."></textarea>
+      <p class="question">Кому адресованы эти строки и чему должен научиться этот человек? Объясните, почему уважение к мужику связано здесь с привычкой к труду. Ответ <b>от 30 слов</b> — это минимум, верхнего предела нет. Достаточно трёх шагов по 10–15 слов.</p>
+
+      <div class="builder">
+        <div class="builder-head">
+          <span class="builder-title">Конструктор ответа · три шага</span>
+          <span class="builder-count" id="steps5count">Шаги: 0 / 3</span>
+        </div>
+        <ol class="steps" id="steps5">
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 1. Назовите адресата</b><small>Кто едет в вагоне и слушает рассказчика? Напишите, кому обращены строки.</small></div></li>
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 2. Скажите, чему нужно научиться</b><small>Найдите в цитате просьбы говорящего: что он предлагает перенять и чему научиться.</small></div></li>
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 3. Объясните связь труда и уважения</b><small>Простыми словами: чем заплатили строители за дорогу и почему об этом нельзя забывать. Помогут слова «потому что», «поэтому».</small></div></li>
+        </ol>
+      </div>
+
+      <div class="starter"><span>Каркас для тех, кому трудно начать:</span><button class="mini-btn no-print" id="btnFrame5" type="button">Вставить каркас в пустое поле</button></div>
+      <textarea id="q5text" placeholder="Шаг 1 — адресат. Шаг 2 — чему научиться. Шаг 3 — почему труд и уважение связаны."></textarea>
       <div class="print-answer" id="q5mirror"></div>
       <div class="print-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="counter"><span>Слов: <b id="q5count">0</b> / минимум 30</span><span>Слова через дефис считаются как одно</span></div>
@@ -925,17 +971,31 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
         <span class="stop">06</span>
         <div>
           <h2>Два ответа на один вопрос</h2>
-          <p class="task-meta"><span>Мини-сочинение</span><span>≈7 мин</span><b>7 баллов</b></p>
+          <p class="task-meta"><span>Мини-сочинение</span><span>≈8 мин</span><b>7 баллов</b></p>
         </div>
         <span class="chip-score" id="chip-q6">— / 7</span>
       </div>
-      <p class="question">Ваня получил два ответа: генерал назвал имя графа, а рассказчик показал труд и судьбу народа. Чей ответ вы считаете более полным и почему? Напишите мини-сочинение <b>от 60 слов</b>: тезис, два аргумента из текста, вывод. Речь идёт о произведении, а не о вашей личной жизни.</p>
-      <div class="starter"><span>Готовое начало:</span><span class="qtext">«Я считаю, что более полный ответ даёт…»</span><button class="mini-btn no-print" id="btnStarter" type="button">Вставить начало</button></div>
-      <textarea id="q6text" style="min-height:190px" placeholder="Тезис — аргумент из эпиграфа или второй части — аргумент из четвёртой части — вывод."></textarea>
+      <p class="question">Ваня получил два ответа: генерал назвал имя графа, а рассказчик показал труд и судьбу народа. Чей ответ вы считаете более полным и почему? Мини-сочинение <b>от 60 слов</b> — это минимум, верхнего предела нет. Четыре шага по 15–20 слов дают нужный объём. Речь идёт о произведении, а не о вашей личной жизни.</p>
+
+      <div class="builder">
+        <div class="builder-head">
+          <span class="builder-title">Конструктор ответа · четыре шага</span>
+          <span class="builder-count" id="steps6count">Шаги: 0 / 4</span>
+        </div>
+        <ol class="steps" id="steps6">
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 1. Тезис</b><small>«Я считаю, что более полный ответ даёт…» — и назовите, кто именно, о ком ваша мысль.</small></div></li>
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 2. Первый аргумент из текста</b><small>Возьмите эпиграф или вторую часть: что там подтверждает вашу мысль? Помогут «потому что», «во-первых».</small></div></li>
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 3. Второй аргумент из текста</b><small>Возьмите четвёртую часть: подрядчик, долг рабочих, бочка вина. Помогут «во-вторых», «кроме того».</small></div></li>
+          <li class="step"><span class="sdot">✓</span><div><b>Шаг 4. Вывод</b><small>«Таким образом…» — вернитесь к своей мысли и закончите её.</small></div></li>
+        </ol>
+      </div>
+
+      <div class="starter"><span>Готовое начало:</span><span class="qtext">«Я считаю, что более полный ответ даёт…»</span><button class="mini-btn no-print" id="btnFrame6" type="button">Вставить каркас в пустое поле</button></div>
+      <textarea id="q6text" style="min-height:200px" placeholder="Тезис — первый аргумент — второй аргумент — вывод."></textarea>
       <div class="print-answer" id="q6mirror"></div>
       <div class="print-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="counter"><span>Слов: <b id="q6count">0</b> / минимум 60</span><span>Пишите не менее четырёх предложений</span></div>
-      <div class="support"><b>Опора — план и связки.</b>
+      <div class="support"><b>Опора — связки и опорные слова.</b>
         <div class="bank"><span>тезис: «Я считаю…»</span><span>аргумент: «потому что…», «во-первых…»</span><span>второй аргумент: «во-вторых…», «например…»</span><span>вывод: «таким образом…»</span></div>
         <div class="bank"><span>эпиграф</span><span>сон Вани</span><span>толпа мертвецов</span><span>голод</span><span>подрядчик</span><span>«светлая сторона»</span><span>цена труда</span></div>
       </div>
@@ -1001,11 +1061,14 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
       </details>
 
       <details>
-        <summary>Задание 3. Верный порядок событий</summary>
-        <p>1) разговор в вагоне (эпиграф); 2) осенний пейзаж за окном (часть 1); 3) царь-Голод, согнавший массы народные (часть 2, начало); 4) толпа мертвецов и её песня (часть 2); 5) свисток, исчезновение видения, смех генерала (часть 3); 6) «светлая сторона»: подрядчик, бочка вина, «ура» (часть 4).</p>
+        <summary>Задание 3. Верный порядок и где путается сон</summary>
+        <p>1) разговор в вагоне (эпиграф); 2) осенняя картина (часть 1); 3) царь-Голод (часть 2); 4) толпа мертвецов и её песня (часть 2); 5) свисток — видение исчезает (начало части 3); 6) Ваня рассказывает о сне, генерал смеётся и спорит (часть 3); 7) «светлая сторона» подрядчика (часть 4).</p>
+        <p>Сон и видение — не два разных события. Картину показывает рассказчик, обращаясь к Ване, а Ваня тут же пересказывает её отцу как свой сон:</p>
         <blockquote class="verse">В эту минуту свисток оглушительный
-Взвизгнул — исчезла толпа мертвецов!</blockquote>
-        <p class="q-source">Часть 3 — граница между видением и спором</p>
+Взвизгнул — исчезла толпа мертвецов!
+«Видел, папаша, я сон удивительный, —
+Ваня сказал, — тысяч пять мужиков,</blockquote>
+        <p class="q-source">Часть 3, начало</p>
       </details>
 
       <details>
@@ -1046,13 +1109,13 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 
 <section class="keys-only" id="keys">
   <div class="card">
-    <h2>Ключи для учителя · Н. А. Некрасов. «Железная дорога»</h2>
+    <h2>Ключи для учителя · Н. А. Некрасов. «Железная дорога» · 7 класс</h2>
     <table class="score-table">
       <thead><tr><th>№</th><th>Тип</th><th>Верный ответ</th><th class="num">Балл</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>Узнавание</td><td>Граф Пётр Андреевич Клейнмихель (реплика папаши в эпиграфе)</td><td class="num">1</td></tr>
         <tr><td>2</td><td>Соотнесение</td><td>Ваня — «в кучерском армячке», спрашивает и рассказывает сон; Генерал — Ватикан и Колизей, смех; Подрядчик — «в синем кафтане», «красный, как медь», бочка вина; Белорус — «измождён лихорадкою», ржавая лопата. Балл только за все четыре пары.</td><td class="num">1</td></tr>
-        <tr><td>3</td><td>Последовательность</td><td>Разговор в вагоне → осенний пейзаж → царь-Голод → толпа мертвецов и песня → свисток и смех генерала → «светлая сторона» подрядчика. Балл только за полностью верный порядок.</td><td class="num">1</td></tr>
+        <tr><td>3</td><td>Последовательность (7 событий)</td><td>Разговор в вагоне → осенняя картина → царь-Голод → толпа мертвецов и песня → свисток, видение исчезает → сон Вани и смех генерала → «светлая сторона» подрядчика. Балл только за полностью верный порядок.</td><td class="num">1</td></tr>
         <tr><td>4</td><td>Анализ языка</td><td>А — сравнение («словно как тающий сахар»); Б — эпитет («здоровый, ядрёный» воздух). По 1 баллу.</td><td class="num">2</td></tr>
         <tr><td>5</td><td>Фрагмент, от 30 слов</td><td>К1 понимание 2 + К2 опора на текст 2 + К3 связность 1</td><td class="num">5</td></tr>
         <tr><td>6</td><td>Мини-сочинение, от 60 слов</td><td>К1 понимание 2 + К2 опора 2 + К3 рассуждение 2 + К4 связность 1</td><td class="num">7</td></tr>
@@ -1083,6 +1146,9 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
     </table>
     <p class="small">Правило: если К1 = 0, то К2, К3, К4 = 0. Объём меньше 60 слов — 0 баллов за задание.</p>
 
+    <h3>Конструктор ответа: как он устроен</h3>
+    <p class="small">Чек-лист шагов — обучающая опора, он не начисляет баллы напрямую. Шаг закрывается, когда в ответе есть и нужная связка, и содержание из текста: пустой каркас шагов не закрывает. Баллы считаются по критериям выше.</p>
+
     <h3>Шкала перевода</h3>
     <table class="score-table">
       <thead><tr><th>Баллы</th><th>0–8</th><th>9–11</th><th>12–14</th><th>15–17</th></tr></thead>
@@ -1090,7 +1156,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
     </table>
 
     <h3>Хронометраж</h3>
-    <p class="small">1 + 2 + 3 + 2 + 5 + 7 = 20 минут (совпадает с таймером).</p>
+    <p class="small">1 + 2 + 4 + 3 + 7 + 8 = 25 минут (совпадает с таймером).</p>
 
     <h3>Модельные ответы</h3>
     <p><b>Задание 5.</b> Строки обращены к Ване, сыну генерала. Рассказчик хочет, чтобы мальчик перенял у народа привычку к труду и научился уважать мужика. Людей согнал на стройку голод, они жили в землянках, болели и погибали, поэтому уважение к мужику — это признание цены его труда и память о погибших.</p>
@@ -1108,35 +1174,33 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 
     <h3>1. Что проверено</h3>
     <ol>
-      <li>Все цитаты сверены дословно с предоставленным файлом «zheleznaja-doroga-nekrasov_27765 (2).pdf» (Н. А. Некрасов. «Железная дорога», электронная публикация портала «Азбука веры»): эпиграф, фрагменты в заданиях 4 и 5, цитаты в разборе, приметы героев в задании 2, полный текст в приложении.</li>
+      <li>Все цитаты сверены дословно с предоставленным файлом «zheleznaja-doroga-nekrasov_27765 (2).pdf» (Н. А. Некрасов. «Железная дорога», электронная публикация портала «Азбука веры»): эпиграф, фрагменты в заданиях 4 и 5, цитата в разборе задания 3, приметы героев в задании 2, полный текст в приложении.</li>
       <li>Автор, название, год под текстом (1864), состав действующих лиц, число частей — по тексту, без внешних домыслов.</li>
       <li>Все шесть заданий решены составителем. Ответы заданий 1–4 единственно возможны; опора не содержит готового ответа.</li>
       <li>Баллы пересчитаны: 1 + 1 + 1 + 2 + 5 + 7 = 17. Критерии задания 5: 2 + 2 + 1 = 5; задания 6: 2 + 2 + 2 + 1 = 7. Шкала 0–8 / 9–11 / 12–14 / 15–17 — диапазоны не пересекаются и покрывают весь диапазон.</li>
-      <li>Хронометраж пересчитан: 1 + 2 + 3 + 2 + 5 + 7 = 20 минут, совпадает с таймером.</li>
+      <li>Хронометраж пересчитан под новое время: 1 + 2 + 4 + 3 + 7 + 8 = 25 минут, совпадает с таймером 25:00.</li>
       <li>Все стихи набраны в столбик, сплошной строки нет.</li>
       <li>Травмоопасных и исповедальных требований нет: задание 6 — мнение о споре героев, а не о личной жизни ребёнка.</li>
-      <li>Логика скрипта разобрана по коду: одна попытка и блокировка полей, таймер с автоотправкой и пульсацией в последнюю минуту, счётчик нарушений с защитой от двойного срабатывания blur и visibilitychange, автосохранение и восстановление остатка времени, три режима печати с восстановлением состояния, скрытые служебные слои не показываются при загрузке.</li>
+      <li>Проверена защита от «пустого каркаса»: вставленный каркас не содержит опорных слов понимания, поэтому К1 остаётся нулевым, а по правилу обнуления остальные критерии не начисляются; шаги чек-листа тоже требуют содержания из текста.</li>
+      <li>Логика скрипта разобрана по коду: одна попытка и блокировка полей, таймер с автоотправкой и пульсацией в последнюю минуту, счётчик нарушений с защитой от двойного срабатывания blur и visibilitychange, автосохранение и восстановление остатка времени, три режима печати с восстановлением состояния, служебные слои скрыты при загрузке.</li>
       <li>Право: Н. А. Некрасов (1821–1878) — общественное достояние, дословное цитирование допустимо.</li>
     </ol>
 
-    <h3>2. Что исправлено при проверке</h3>
+    <h3>2. Что исправлено в этой версии</h3>
     <ol>
-      <li>Главный дефект первой версии, подтверждённый скриншотом пользователя: блокирующий оверлей и пустая модалка показывались сразу при загрузке и перекрывали лист (атрибут hidden перебивался правилом display:grid). Добавлено правило [hidden]{display:none!important}; служебные слои теперь появляются только по событию.</li>
-      <li>В ключах и разборе устранены посторонние вкрапления («其余», «masses»): формулировка К3 задания 6 и пункт 3 разбора приведены к чистому русскому тексту.</li>
-      <li>В извлечённом PDF утрачено деление на строфы и напечатано «е» вместо «ё»: строфы восстановлены по рифмовке, «ё» — по современной норме (Лёд, ядрёный, студёной, Мёрзлую, измождён, племён, ребёнку, придётся, кладёт, стёкла, ковёр, каменотёсцев, пошлёт, Пётр, поблёкнуть, жёлты).</li>
-      <li>В части 3 в PDF стоят дефисы вместо тире в прямой речи («Ваня сказал,-»): приведено к норме тире.</li>
-      <li>В задании 4 выделены конкретные слова, чтобы ответ был один: сравнение — «словно как тающий сахар»; эпитет — «здоровый, ядрёный».</li>
-      <li>Из карточек задания 3 убраны номера частей: они выдавали порядок событий.</li>
-      <li>«Адский рецензент» нашёл уязвимость в автопроверке: короткий союз «но» находился внутри слова «много». Короткие связки теперь ищутся по границам слова, опорные корни — по вхождению.</li>
-      <li>Подтверждение отправки сделано внутренней модалкой, а не системным confirm: системное окно вызывало событие blur и могло засчитаться как нарушение.</li>
-      <li>При печати карточки заданий больше не затемняются из-за disabled-fieldset; после учительского сброса верхняя кнопка «Завершить» снова закрыта до старта, а «Начать работу» разблокирована.</li>
-      <li>Снято ограничение overflow-x у body, чтобы липкая панель таймера корректно работала во всех браузерах; горизонтальных переполнений в вёрстке нет.</li>
+      <li><b>По отзывам детей устранена главная ошибка — смешение планов в задании 3.</b> В прошлой версии опора говорила о «видении Вани», хотя картину показывает рассказчик, а сном её называет Ваня; карточка «за окном появляется толпа мертвецов» добавляла деталь, которой в тексте нет. Теперь формулировки строго по тексту, событий семь (свисток и рассказ о сне разведены), а в опоре прямо сказано: видение одно, показывает его рассказчик, сном называет Ваня.</li>
+      <li><b>Письменные задания получили конструктор.</b> Вместо голого требования объёма — живые чек-листы: три шага в задании 5 и четыре в задании 6, с подсказками простыми словами и кнопкой вставки каркаса в пустое поле. Отмечено, что минимум слов — нижняя граница, а не предел.</li>
+      <li><b>Время увеличено до 25 минут, лист адресован 7 классу.</b> Хронометраж пересчитан, все надписи, шапка, печать и ключи обновлены.</li>
+      <li><b>Анализ начинается с наблюдения.</b> Перед выбором термина добавлены вопросы-наблюдения к строкам А и Б: термин вводится через наблюдение над текстом, а не угадыванием.</li>
+      <li>Ранее устранённое сохранено: правило [hidden] для служебных слоёв, читаемость карточек при печати, корректный учительский сброс, поиск коротких связок по границам слова, внутренняя модалка вместо системного confirm.</li>
+      <li>Ключ хранилища изменён на новую версию, поэтому старые сохранённые работы не подмешиваются к новому листу.</li>
+      <li>В извлечённом PDF утрачено деление на строфы и напечатано «е» вместо «ё»: строфы восстановлены по рифмовке, «ё» — по современной норме; дефисы вместо тире в прямой речи части 3 приведены к норме.</li>
     </ol>
 
     <h3>3. Что не проверено</h3>
     <ol>
-      <li>Запуск файла в браузерах и реальная печать в этой среде не выполнялись (нет браузера и принтера); проверка выполнена разбором кода, дефект загрузки подтверждён скриншотом пользователя и устранён. Перед уроком проверьте на своём устройстве таймер, счётчик вкладок и три кнопки печати.</li>
-      <li>Соответствие ФОП и ФГОС и место произведения в конкретной программе: официальные документы не приложены, сверка не выполнялась. Пометка «6 класс» — методическая рекомендация, а не ссылка на программу.</li>
+      <li>Запуск файла в браузерах и реальная печать в этой среде не выполнялись (нет браузера и принтера); проверка выполнена разбором кода. Перед уроком проверьте на своём устройстве таймер, счётчик вкладок, чек-листы и три кнопки печати.</li>
+      <li>Соответствие ФОП и ФГОС и место произведения в конкретной программе: официальные документы не приложены, сверка не выполнялась. Пометка «7 класс» задана составителем, а не ссылкой на программу.</li>
       <li>Исторические сведения о строительстве дороги и о графе Клейнмихеле: внешние академические источники не сверялись, поэтому в лист не включены; имя графа дано только как факт эпиграфа.</li>
       <li>Автопроверка развёрнутых ответов не оценивает смысл и не проверяет фактическую точность ученика.</li>
     </ol>
@@ -1145,7 +1209,7 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
     <ol>
       <li>Жанровое определение: авторского обозначения жанра в тексте нет; в школьной практике произведение называют стихотворением, встречается и определение «поэма». В листе жанр не утверждается и не спрашивается.</li>
       <li>Толкование строки «Стали в копейку прогульные дни!» дано в словарике как толкование по контексту, а не как установленный факт.</li>
-      <li>Пороги автопроверки (3 опорных слова, 2 связки, 3 и 4 предложения) подобраны методически; учитель правит балл вручную в блоке результатов.</li>
+      <li>Пороги автопроверки и шагов подобраны методически; учитель правит балл вручную в блоке результатов. Нужно посмотреть на новых работах, хватает ли 7 и 8 минут на письменные задания при 25-минутном лимите.</li>
     </ol>
 
     <p class="final-phrase">В пределах перечисленных проверок выявленные ошибки исправлены. Непроверенные и нерешённые вопросы указаны отдельно.</p>
@@ -1185,8 +1249,8 @@ footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-siz
 (function(){
 'use strict';
 
-var STORE='nekrasov_zheleznaya_doroga_sheet_v2';
-var TOTAL_TIME=20*60, MAX=17, MIN5=30, MIN6=60;
+var STORE='nekrasov_zheleznaya_doroga_sheet_v3';
+var TOTAL_TIME=25*60, MIN5=30, MIN6=60;
 
 var Q1_CORRECT='c';
 var Q2_KEYS=['vanya','general','contractor','belarus'];
@@ -1198,16 +1262,20 @@ var Q2_TEXT={
   c:'«высокорослый больной», «измождён лихорадкою», ржавая лопата',
   d:'Ватикан и Колизей, смех над рассказом о строителях'
 };
-var Q3_CORRECT=['e1','e2','e3','e4','e5','e6'];
+var Q3_CORRECT=['e1','e2','e3','e4','e5','e6','e7'];
 var Q3_TEXT={
-  e1:'В вагоне Ваня спрашивает, кто строил дорогу, и папаша называет графа.',
-  e2:'Рассказчик любуется осенью за окном: воздух, речка, листья, лунный свет.',
+  e1:'Ваня спрашивает, кто строил дорогу; папаша называет графа Клейнмихеля.',
+  e2:'Рассказчик описывает осень: воздух, речка, листья, лунный свет.',
   e3:'Рассказчик говорит о царе-Голоде, который согнал сюда массы народные.',
-  e4:'За окном появляется толпа мертвецов и поёт о своём труде.',
-  e5:'Свисток паровоза рассеивает видение; генерал смеётся над сном Вани.',
-  e6:'Рассказчик показывает «светлую сторону»: подрядчик, бочка вина, крик «ура».'
+  e4:'Появляется толпа мертвецов и поёт о своём труде.',
+  e5:'Свисток паровоза — и толпа мертвецов исчезает.',
+  e6:'Ваня рассказывает о сне; генерал смеётся и спорит с рассказчиком.',
+  e7:'Рассказчик показывает «светлую сторону»: подрядчик, бочка вина, крик «ура».'
 };
 var Q4_CORRECT={a:'sravnenie',b:'epitet'};
+
+var FRAME5='Эти строки обращены к … .\nГоворящий хочет, чтобы адресат … .\nЭто связано с тем, что … .';
+var FRAME6='Я считаю, что более полный ответ даёт … .\nВо-первых, … .\nВо-вторых, … .\nТаким образом, … .';
 
 var UND5=['труд','работ','уваж','мужик','народ','ван','привыч','переня','благослов','погиб','цен','памят','пример','воспит'];
 var SUP5=['некрасов','ван','генерал','папаш','рассказчик','автор','герой','цитат','строк','част','текст','мужик','народ','белорус','эпиграф'];
@@ -1217,6 +1285,9 @@ var CONN=['потому что','так как','поэтому','однако',
 var THESIS=['я считаю','я думаю','по-моему','на мой взгляд','мне кажется','я полагаю','я согласен','я согласна','убежден','убеждена','считаю'];
 var ARG=['потому что','так как','во-первых','во-вторых','например','ведь','подтверждает','об этом говорит','в тексте','автор показывает','кроме того'];
 var CONCL=['таким образом','итак','значит','следовательно','в итоге','вывод','поэтому'];
+var CAUSE=['потому что','так как','поэтому','ведь','поскольку','значит','это значит','оттого что','так что'];
+var PRICE=['цен','погиб','умир','голод','землянк','болел','болезн','памят','страдан','тяжел','трудн'];
+var SECOND=['во-вторых','кроме того','к тому же','также','еще','притом'];
 
 var state, tickHandle=null, printing=false, lastViol=0, saveT=null, storageOK=true, blankSnapshot=null, dragId=null;
 
@@ -1229,7 +1300,7 @@ function freshState(){
   var order=shuffle(Q3_CORRECT);
   while(order.join('|')===Q3_CORRECT.join('|')) order=shuffle(Q3_CORRECT);
   return {
-    v:2, started:false, finished:false, reason:null, remaining:TOTAL_TIME, violations:0,
+    v:3, started:false, finished:false, reason:null, remaining:TOTAL_TIME, violations:0,
     name:'', klass:'',
     a:{q1:'', q2:{vanya:'',general:'',contractor:'',belarus:''}, q3:order.slice(), q3touched:false,
        q4:{a:'',b:''}, q5:'', q6:''},
@@ -1241,7 +1312,7 @@ function load(){
   try{
     var raw=localStorage.getItem(STORE); if(!raw) return null;
     var s=JSON.parse(raw);
-    if(!s||!s.a||!s.a.q3||s.a.q3.length!==6||!s.initialOrder) return null;
+    if(!s||!s.a||!s.a.q3||s.a.q3.length!==7||!s.initialOrder||s.initialOrder.length!==7) return null;
     var d=freshState();
     s.settings=Object.assign(d.settings, s.settings||{});
     s.a.q2=Object.assign({vanya:'',general:'',contractor:'',belarus:''}, s.a.q2||{});
@@ -1303,6 +1374,23 @@ function analyze6(text){
   return {w:w,k1:k1,k2:k2,k3:k3,k4:k4,score:k1+k2+k3+k4,und:und,sup:sup,sent:sent,conn:conn,th:th,ar:ar,co:co,short:short};
 }
 
+/* чек-листы: шаг закрыт, когда есть и связка, и содержание из текста */
+function steps5(text){
+  var n=norm(text);
+  var s1=hitsStems(n,['ван','мальчик','сын','ребенк','подрост']).length>0;
+  var s2=hitsStems(n,['труд','работ','уваж','привыч','переня','благослов','мужик']).length>=2;
+  var s3=hitsPhrases(n,CAUSE).length>0 || hitsStems(n,PRICE).length>=2;
+  return [s1,s2,s3];
+}
+function steps6(text){
+  var n=norm(text), und=hitsStems(n,UND6).length;
+  var th=hitsPhrases(n,THESIS).length>0;
+  var a1=hitsPhrases(n,ARG).length>0;
+  var a2=hitsPhrases(n,SECOND).length>0 || hitsStems(n,['подрядчик','бочк','недоимк','четверт']).length>0;
+  var co=hitsPhrases(n,CONCL).length>0;
+  return [th&&und>=1, a1&&und>=1, a2&&und>=2, co&&und>=2];
+}
+
 function markOf(t){ return t<=8?2:(t<=11?3:(t<=14?4:5)); }
 function grade(s){
   var a=s.a, t={};
@@ -1339,8 +1427,7 @@ function progressCount(s){
 function renderClock(s){
   s=s||state;
   $('timeText').textContent=fmt(s.remaining);
-  var urgent=s.started&&!s.finished&&s.remaining<=60;
-  $('clock').classList.toggle('urgent',urgent);
+  $('clock').classList.toggle('urgent', s.started&&!s.finished&&s.remaining<=60);
 }
 function renderViol(s){
   s=s||state;
@@ -1355,6 +1442,17 @@ function renderProgress(s){
   $('progText').textContent='Прогресс: '+n+' / 6';
   $('rail').setAttribute('aria-valuenow',String(n));
 }
+function renderSteps(s){
+  s=s||state;
+  var f5=steps5(s.a.q5), f6=steps6(s.a.q6);
+  var l5=$('steps5').children, l6=$('steps6').children, i, c5=0, c6=0;
+  for(i=0;i<l5.length;i++){ l5[i].classList.toggle('done',f5[i]); if(f5[i]) c5++; }
+  for(i=0;i<l6.length;i++){ l6[i].classList.toggle('done',f6[i]); if(f6[i]) c6++; }
+  $('steps5count').textContent='Шаги: '+c5+' / 3';
+  $('steps5count').classList.toggle('full',c5===3);
+  $('steps6count').textContent='Шаги: '+c6+' / 4';
+  $('steps6count').classList.toggle('full',c6===4);
+}
 function renderCounters(s){
   s=s||state;
   var w5=countWords(s.a.q5), w6=countWords(s.a.q6);
@@ -1362,6 +1460,9 @@ function renderCounters(s){
   $('q6count').textContent=w6; $('q6count').classList.toggle('enough',w6>=MIN6);
   $('q5mirror').textContent=s.a.q5;
   $('q6mirror').textContent=s.a.q6;
+  $('btnFrame5').disabled = s.finished || !s.started || s.a.q5.trim().length>0;
+  $('btnFrame6').disabled = s.finished || !s.started || s.a.q6.trim().length>0;
+  renderSteps(s);
 }
 function renderQ3(order){
   var list=$('q3list'); list.innerHTML='';
@@ -1453,6 +1554,7 @@ function tick(){
   state.remaining=Math.max(0,state.remaining-1);
   renderClock();
   if(state.remaining%5===0) save();
+  if(state.remaining===300) toast('Осталось пять минут. Пора закрывать последние шаги сочинения.','warn');
   if(state.remaining===60) toast('Осталась одна минута. Проверьте задания 5 и 6.','warn');
   if(state.remaining<=0){ save(); finish('time'); }
 }
@@ -1477,9 +1579,9 @@ function startWork(){
   $('btnStart').disabled=true; $('btnStart').textContent='Работа начата';
   $('btnFinishTop').disabled=false;
   $('fields').disabled=false;
-  renderQ3(state.a.q3);
+  renderQ3(state.a.q3); renderCounters();
   save(); startTimer(); renderClock();
-  toast('Таймер пошёл: 20 минут. Спокойно идите по остановкам.','ok');
+  toast('Таймер пошёл: 25 минут. Спокойно идите по остановкам.','ok');
   $('task1').scrollIntoView({block:'start',behavior:'smooth'});
 }
 function lockUI(){
@@ -1488,7 +1590,7 @@ function lockUI(){
   $('btnFinish').disabled=true; $('btnFinish').textContent='Работа проверена';
   $('btnFinishTop').disabled=true; $('btnFinishTop').textContent='Проверено';
   $('studentName').disabled=true; $('studentClass').disabled=true;
-  $('btnStarter').disabled=true;
+  $('btnFrame5').disabled=true; $('btnFrame6').disabled=true;
   stopTimer();
 }
 function finish(reason){
@@ -1505,7 +1607,7 @@ function finish(reason){
 function showOverlay(reason){
   $('overlayTitle').textContent = reason==='time' ? 'Время вышло' : 'Работа завершена досрочно';
   $('overlayText').textContent = reason==='time'
-    ? 'Двадцать минут истекли. Работа отправлена на проверку автоматически, ответы заблокированы. Результат и разбор — ниже.'
+    ? 'Двадцать пять минут истекли. Работа отправлена на проверку автоматически, ответы заблокированы. Результат и разбор — ниже.'
     : 'Зафиксировано три переключения вкладки или окна. Работа отправлена на проверку автоматически, ответы заблокированы. Результат и разбор — ниже.';
   $('overlay').hidden=false;
   $('overlayBtn').focus();
@@ -1566,8 +1668,8 @@ function renderResults(){
     fb('q2','no','Есть ошибки в соотнесении','Правильно так: '+list+'. Балл даётся только за все четыре пары.');
   }
 
-  if(t.q3.score) fb('q3','ok','Порядок верен','События выстроены от разговора в вагоне до «светлой стороны» подрядчика.');
-  else fb('q3','no','Порядок нарушен','Верно: 1) разговор в вагоне; 2) осенний пейзаж; 3) царь-Голод; 4) толпа мертвецов и песня; 5) свисток и смех генерала; 6) подрядчик и бочка вина.');
+  if(t.q3.score) fb('q3','ok','Порядок верен','Семь событий выстроены от разговора в вагоне до «светлой стороны» подрядчика.');
+  else fb('q3','no','Порядок нарушен','Верно: 1) разговор в вагоне; 2) осенняя картина; 3) царь-Голод; 4) толпа мертвецов и песня; 5) свисток — видение исчезает; 6) сон Вани и смех генерала; 7) «светлая сторона». Видение показывает рассказчик, сном его называет Ваня — это одно событие, а не два.');
 
   var pa=t.q4.parts.a, pb=t.q4.parts.b;
   fb('q4',(pa+pb===2)?'ok':((pa+pb)?'mid':'no'),'А — сравнение, Б — эпитет',
@@ -1575,12 +1677,13 @@ function renderResults(){
     +'Б: «здоровый, ядрёный» — образные определения воздуха, это эпитет ('+(pb?'верно':'ошибка')+').');
 
   var a5=t.q5.an, a6=t.q6.an;
+  var st5=steps5(state.a.q5).filter(Boolean).length, st6=steps6(state.a.q6).filter(Boolean).length;
   fb('q5', eff.s5===5?'ok':(eff.s5>0?'mid':'no'), 'Балл за задание 5: '+eff.s5+' из 5',
-     a5.short?('Объём '+a5.w+' слов при минимуме 30 — по правилу 0 баллов. Допишите ответ на бумаге и покажите учителю.')
-             :'Слов: '+a5.w+'. Предложений: '+a5.sent+'. Связок: '+a5.conn+'. Подробная раскладка — в блоке критериев ниже.');
+     a5.short?('Объём '+a5.w+' слов при минимуме 30 — по правилу 0 баллов. Закрыто шагов: '+st5+' из 3. Допишите недостающие шаги.')
+             :'Слов: '+a5.w+'. Шагов закрыто: '+st5+' из 3. Предложений: '+a5.sent+'. Связок: '+a5.conn+'. Подробная раскладка — в блоке критериев ниже.');
   fb('q6', eff.s6===7?'ok':(eff.s6>0?'mid':'no'), 'Балл за задание 6: '+eff.s6+' из 7',
-     a6.short?('Объём '+a6.w+' слов при минимуме 60 — по правилу 0 баллов. Разверните тезис и два аргумента.')
-             :'Слов: '+a6.w+'. Предложений: '+a6.sent+'. Связок: '+a6.conn+'. Тезис: '+(a6.th?'есть':'не найден')+', аргумент: '+(a6.ar?'есть':'не найден')+', вывод: '+(a6.co?'есть':'не найден')+'.');
+     a6.short?('Объём '+a6.w+' слов при минимуме 60 — по правилу 0 баллов. Закрыто шагов: '+st6+' из 4. Разверните недостающие шаги.')
+             :'Слов: '+a6.w+'. Шагов закрыто: '+st6+' из 4. Предложений: '+a6.sent+'. Связок: '+a6.conn+'. Тезис: '+(a6.th?'есть':'не найден')+', аргумент: '+(a6.ar?'есть':'не найден')+', вывод: '+(a6.co?'есть':'не найден')+'.');
 
   $('totalScore').textContent=eff.total;
   var mb=$('markBadge'); mb.className='mark-badge mark-'+eff.mark; mb.textContent='Отметка «'+eff.mark+'»';
@@ -1589,7 +1692,7 @@ function renderResults(){
   var rows=[
     ['1. Узнавание','Кто назван в эпиграфе',t.q1.score,1],
     ['2. Соотнесение','Четыре приметы героев',t.q2.score,1],
-    ['3. Последовательность','Порядок событий',t.q3.score,1],
+    ['3. Последовательность','Порядок семи событий',t.q3.score,1],
     ['4. Анализ языка','Сравнение и эпитет',t.q4.score,2],
     ['5. Фрагмент','Смысл наставления',eff.s5,5],
     ['6. Мини-сочинение','Собственное мнение о споре',eff.s6,7]
@@ -1606,7 +1709,7 @@ function renderResults(){
   tb.appendChild(tr);
 
   $('stubName').textContent=(state.name||'—')+(state.klass?', '+state.klass:'');
-  $('stubTime').textContent=fmt(state.spent||0)+' из 20:00';
+  $('stubTime').textContent=fmt(state.spent||0)+' из 25:00';
   $('stubViol').textContent=state.violations+' из 3';
   $('stubReason').textContent=state.reason==='time'?'по истечении времени':(state.reason==='violations'?'досрочно: 3 переключения':'учеником вручную');
   $('stubDate').textContent=state.finishedAt?new Date(state.finishedAt).toLocaleString('ru-RU'):'—';
@@ -1617,7 +1720,8 @@ function renderResults(){
     ['К1. Понимание (2)','Опорных слов понимания: '+a5.und.length+'; 3 и более — 2 балла, 1–2 — 1 балл',a5.k1+' / 2'],
     ['К2. Опора на текст (2)','Маркеров опоры: '+a5.sup.length+'; 2 и более — 2, 1 — 1',a5.k2+' / 2'],
     ['К3. Связность (1)','Предложений: '+a5.sent+' (нужно 3), связок: '+a5.conn+' (нужно 2)',a5.k3+' / 1'],
-    ['Объём','Слов: '+a5.w+' при минимуме 30',a5.short?'0 за задание':'зачёт']
+    ['Объём','Слов: '+a5.w+' при минимуме 30',a5.short?'0 за задание':'зачёт'],
+    ['Конструктор','Шагов закрыто: '+st5+' из 3 (обучающая опора, баллов не начисляет)','—']
   ]));
   box.appendChild(foundBlock('Найденные слова понимания',a5.und));
   box.appendChild(foundBlock('Найденные маркеры опоры на текст',a5.sup));
@@ -1628,7 +1732,8 @@ function renderResults(){
     ['К2. Опора на текст (2)','Маркеров опоры: '+a6.sup.length,a6.k2+' / 2'],
     ['К3. Рассуждение (2)','Тезис: '+(a6.th?'да':'нет')+'; аргумент: '+(a6.ar?'да':'нет')+'; вывод: '+(a6.co?'да':'нет'),a6.k3+' / 2'],
     ['К4. Связность (1)','Предложений: '+a6.sent+' (нужно 4), связок: '+a6.conn+' (нужно 2)',a6.k4+' / 1'],
-    ['Объём','Слов: '+a6.w+' при минимуме 60',a6.short?'0 за задание':'зачёт']
+    ['Объём','Слов: '+a6.w+' при минимуме 60',a6.short?'0 за задание':'зачёт'],
+    ['Конструктор','Шагов закрыто: '+st6+' из 4 (обучающая опора, баллов не начисляет)','—']
   ]));
   box.appendChild(foundBlock('Найденные слова понимания',a6.und));
   box.appendChild(foundBlock('Найденные маркеры опоры на текст',a6.sup));
@@ -1720,11 +1825,18 @@ function bind(){
   });
   $('q5text').addEventListener('input',function(){ state.a.q5=this.value; renderCounters(); renderProgress(); saveSoon(); });
   $('q6text').addEventListener('input',function(){ state.a.q6=this.value; renderCounters(); renderProgress(); saveSoon(); });
-  $('btnStarter').addEventListener('click',function(){
-    var t=$('q6text'), start='Я считаю, что более полный ответ даёт ';
-    if(t.value.indexOf('Я считаю')!==0) t.value=start+t.value.replace(/^\s+/,'');
-    state.a.q6=t.value; renderCounters(); renderProgress(); save(); t.focus();
-    t.setSelectionRange(t.value.length,t.value.length);
+
+  $('btnFrame5').addEventListener('click',function(){
+    var t=$('q5text'); if(t.value.trim()) return;
+    t.value=FRAME5; state.a.q5=t.value; renderCounters(); renderProgress(); save();
+    t.focus(); t.setSelectionRange(t.value.indexOf('…'),t.value.indexOf('…')+1);
+    toast('Каркас вставлен. Замените многоточия своими словами — пустой каркас баллов не даёт.','ok');
+  });
+  $('btnFrame6').addEventListener('click',function(){
+    var t=$('q6text'); if(t.value.trim()) return;
+    t.value=FRAME6; state.a.q6=t.value; renderCounters(); renderProgress(); save();
+    t.focus(); t.setSelectionRange(t.value.indexOf('…'),t.value.indexOf('…')+1);
+    toast('Каркас вставлен. Заполните все четыре строки: тезис, два аргумента, вывод.','ok');
   });
 
   function requestFinish(){
@@ -1790,7 +1902,8 @@ function bind(){
       $('btnFinish').disabled=false; $('btnFinish').textContent='Завершить и проверить';
       $('btnFinishTop').disabled=true; $('btnFinishTop').textContent='Завершить и проверить';
       $('btnStart').disabled=false; $('btnStart').textContent='Начать работу';
-      $('studentName').disabled=false; $('studentClass').disabled=false; $('btnStarter').disabled=false;
+      $('studentName').disabled=false; $('studentClass').disabled=false;
+      $('btnShowKeys').textContent='Показать ключи на экране';
       for(var i=1;i<=6;i++){
         var f=$('fb-q'+i); if(f){ f.hidden=true; }
         var c=$('chip-q'+i); if(c){ c.className='chip-score'; c.textContent='— / '+(i===4?2:(i===5?5:(i===6?7:1))); }
@@ -1819,7 +1932,7 @@ function init(){
     document.body.classList.add('started');
     $('btnStart').disabled=true; $('btnStart').textContent='Работа начата';
     $('btnFinishTop').disabled=false; $('fields').disabled=false;
-    renderQ3(state.a.q3); startTimer(); renderClock();
+    renderQ3(state.a.q3); renderCounters(); startTimer(); renderClock();
     toast('Работа продолжена. Осталось '+fmt(state.remaining)+'.','ok');
   }else{
     renderClock();
