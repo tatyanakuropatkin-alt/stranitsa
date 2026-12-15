@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Н. А. Некрасов. «Железная дорога» — интерактивный рабочий лист</title>
+<style>
+/* ============================================================
+   ЦВЕТОВАЯ СИСТЕМА ЛИСТА
+   чернила #16324A · бирюза #1FA8D6 · янтарь #F2A93B
+   коралл #E86A5C · мята #3FBF9F · медь #C0703C («красный, как медь»)
+   ============================================================ */
+[hidden]{display:none!important}
+:root{
+  --ink:#16324A; --ink-2:#254B67; --ink-3:#3C6180; --ink-soft:#5E7789;
+  --turq:#1FA8D6; --amber:#F2A93B; --coral:#E86A5C; --mint:#3FBF9F; --copper:#C0703C;
+  --bg:#F0F5F7; --surface:#FFFFFF; --surface-2:#F7FAFC; --line:#D8E4EA; --line-2:#C3D6DF;
+  --ok:#2E9E7E; --ok-bg:#E8F7F1; --warn:#B87A15; --warn-bg:#FDF3E2; --bad:#CE4B39; --bad-bg:#FCEDEA;
+  --info:#1B7FA8; --info-bg:#E7F4FA;
+  --fs:17px; --lh:1.7; --wrap:1020px;
+  --radius:18px; --shadow:0 12px 34px rgba(22,50,74,.10); --shadow-s:0 4px 14px rgba(22,50,74,.08);
+  --sans:"Segoe UI",Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:"Consolas","SF Mono",ui-monospace,"Courier New",monospace;
+}
+body.warm{ --bg:#F6F1E7; --surface:#FFFDF8; --surface-2:#FBF6EC; --line:#E7DCC9; --line-2:#D9CBB2; }
+body.contrast{ --ink:#0B1D2B; --ink-soft:#33505F; --line:#9FB6C2; --line-2:#7C99A8; --surface:#FFFFFF; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:var(--fs); line-height:var(--lh);
+  -webkit-font-smoothing:antialiased;
+}
+*{scrollbar-width:thin; scrollbar-color:var(--turq) #E4EEF3}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#E4EEF3;border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--turq),var(--ink-2));border:3px solid #E4EEF3;border-radius:9px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#3FC0EA,var(--ink))}
+
+/* ---------- ФОН: осенняя ночь, насыпь, рельсы, столбики ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+body.nobg .bg{display:none}
+.bg-svg{width:100%;height:100%;display:block}
+.leaf{transform-origin:center;animation:drift 26s linear infinite}
+.leaf:nth-child(2){animation-duration:34s;animation-delay:-6s}
+.leaf:nth-child(3){animation-duration:30s;animation-delay:-14s}
+.leaf:nth-child(4){animation-duration:38s;animation-delay:-20s}
+.leaf:nth-child(5){animation-duration:28s;animation-delay:-10s}
+@keyframes drift{
+  0%{transform:translate(0,-40px) rotate(0deg);opacity:0}
+  10%{opacity:.85}
+  90%{opacity:.6}
+  100%{transform:translate(-120px,760px) rotate(220deg);opacity:0}
+}
+.moonglow{animation:breathe 12s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.85}50%{opacity:1}}
+
+/* ---------- ШАПКА-ОКНО ВАГОНА ---------- */
+.hero{position:relative;z-index:1;background:
+   radial-gradient(1100px 420px at 82% -10%, rgba(31,168,214,.30), transparent 60%),
+   radial-gradient(700px 380px at 8% 110%, rgba(242,169,59,.20), transparent 65%),
+   linear-gradient(160deg,#12293D 0%,#16324A 45%,#1D4260 100%);
+  color:#EAF3F8;padding:34px 20px 40px;border-bottom:1px solid #0E2233;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--turq),var(--mint),var(--amber),var(--copper),var(--coral))}
+.hero-in{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#8FC4DC;margin:0 0 10px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.3rem,5.4vw,3.5rem);line-height:1.08;margin:0 0 8px;color:#FFF;letter-spacing:.01em}
+.hero .author{font-size:1.02rem;color:#B9D6E5;margin:0 0 16px}
+.hero .author b{color:var(--amber);font-weight:600}
+.hero p.lead{margin:0 0 18px;color:#D6E7F1;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.78rem;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(143,196,220,.35);color:#CFE6F1;white-space:nowrap}
+.chip.hot{background:rgba(242,169,59,.16);border-color:rgba(242,169,59,.55);color:#FFD79A}
+.window{position:relative;border-radius:26px;padding:20px 22px 22px;
+  background:linear-gradient(180deg,rgba(233,244,250,.10),rgba(233,244,250,.03));
+  border:2px solid rgba(160,205,228,.42);box-shadow:inset 0 0 40px rgba(10,26,40,.5),0 18px 40px rgba(6,18,28,.35);overflow:hidden}
+.window::after{content:"";position:absolute;inset:-40% -10%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.13) 47%,transparent 60%);
+  transform:translateX(-40%);animation:sweep 11s linear infinite}
+@keyframes sweep{0%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
+.window .who{font-size:.76rem;color:#93C3DB;margin:0 0 2px;font-style:italic}
+.window .rep{font-family:var(--serif);font-size:1.06rem;color:#FFF;margin:0 0 12px}
+.window .rep.gold{color:var(--amber)}
+.window .src{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7FB4CE;margin:2px 0 14px}
+.window .verse{font-size:.95rem;color:#C9E2EF;border-left:3px solid rgba(31,168,214,.6);padding-left:12px;margin:0}
+.hero-rail{max-width:var(--wrap);margin:26px auto 0;height:22px;position:relative;opacity:.75}
+.hero-rail svg{width:100%;height:100%}
+
+/* ---------- ЛИПКАЯ ПАНЕЛЬ ---------- */
+.hud{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(22,50,74,.07)}
+body.warm .hud{background:rgba(255,253,248,.95)}
+.hud-in{max-width:var(--wrap);margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clock{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:1.22rem;font-weight:700;
+  padding:5px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);letter-spacing:.04em}
+.clock svg{width:18px;height:18px;flex:none}
+.clock.urgent{color:#fff;background:linear-gradient(180deg,#F0705E,#D2452F);border-color:#B93A26;animation:pulse 1s ease-in-out infinite}
+.clock.urgent svg path,.clock.urgent svg circle{stroke:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,90,72,.55)}50%{box-shadow:0 0 0 9px rgba(226,90,72,0)}}
+.lamps{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--ink-soft);white-space:nowrap}
+.lamp{width:13px;height:13px;border-radius:50%;background:#E2EBEF;border:1px solid var(--line-2);display:inline-block}
+.lamp.on{background:radial-gradient(circle at 35% 30%,#FF9C8B,var(--coral));border-color:#C4503E;box-shadow:0 0 8px rgba(232,106,92,.6)}
+.rail-wrap{flex:1 1 220px;min-width:170px;display:flex;align-items:center;gap:10px}
+.rail{position:relative;flex:1;height:16px;border-radius:8px;background:
+  repeating-linear-gradient(90deg,#DCE7EC 0 6px,#EAF1F4 6px 12px);border:1px solid var(--line);overflow:visible}
+.rail-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;
+  background:linear-gradient(90deg,var(--turq),var(--mint));transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.rail-loco{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);transition:left .45s cubic-bezier(.2,.8,.3,1);
+  width:26px;height:26px;display:grid;place-items:center;background:var(--surface);border:2px solid var(--ink);border-radius:50%;box-shadow:var(--shadow-s)}
+.rail-loco svg{width:15px;height:15px}
+.prog-text{font-size:.82rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.mini-btn{font:inherit;font-size:.8rem;padding:5px 9px;border-radius:9px;border:1px solid var(--line-2);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;line-height:1}
+.mini-btn:hover{border-color:var(--turq);color:var(--info)}
+.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 18px;border:1px solid transparent;transition:.18s;line-height:1.25}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--ink) 0%,#20536F 60%,#1B7FA8 100%);color:#fff;box-shadow:0 8px 18px rgba(22,50,74,.22)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 24px rgba(22,50,74,.28)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),var(--copper));color:#3A2408;box-shadow:0 8px 18px rgba(192,112,60,.25)}
+.btn-amber:hover:not(:disabled){transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink-2)}
+.btn-ghost:hover:not(:disabled){border-color:var(--turq);color:var(--info);background:var(--info-bg)}
+.btn-danger{background:var(--surface);border-color:#E7B4AA;color:var(--bad)}
+.btn-danger:hover:not(:disabled){background:var(--bad-bg)}
+
+/* ---------- КАРКАС ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:26px 20px 60px;position:relative;z-index:1}
+body.w-narrow{--wrap:840px} body.w-wide{--wrap:1200px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-s);padding:22px 24px;margin:0 0 20px}
+.card h2{font-family:var(--serif);font-size:1.32rem;margin:0 0 10px}
+.card h3{font-size:1rem;margin:18px 0 8px}
+.muted{color:var(--ink-soft)}
+.small{font-size:.85rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset[disabled] .task{opacity:.72}
+.locknote{display:flex;gap:10px;align-items:center;background:var(--info-bg);border:1px dashed var(--turq);
+  color:var(--info);border-radius:14px;padding:10px 14px;margin:0 0 18px;font-size:.9rem}
+body.started .locknote{display:none}
+
+.rules{margin:0;padding-left:20px}
+.rules li{margin:6px 0}
+.start-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.8rem;color:var(--ink-soft)}
+input[type=text]{font:inherit;padding:9px 12px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);min-width:210px}
+input[type=text]:focus,select:focus,textarea:focus{outline:3px solid rgba(31,168,214,.35);outline-offset:1px;border-color:var(--turq)}
+.comfort{margin-top:18px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--surface-2),#EAF3F7);border:1px solid var(--line)}
+body.warm .comfort{background:linear-gradient(135deg,#FBF6EC,#F4ECDD)}
+.comfort-title{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.comfort-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 18px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink-2)}
+.ctl-row{display:flex;align-items:center;gap:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+  background:linear-gradient(90deg,var(--turq),var(--mint));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--ink);cursor:pointer;box-shadow:var(--shadow-s)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);cursor:pointer}
+select{font:inherit;font-size:.88rem;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
+.switch{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.85rem}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.track{width:42px;height:23px;border-radius:999px;background:#D5E2E8;border:1px solid var(--line-2);position:relative;transition:.2s;flex:none}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked + .track{background:linear-gradient(90deg,var(--turq),var(--mint));border-color:var(--info)}
+.switch input:checked + .track::after{transform:translateX(19px)}
+.switch input:focus-visible + .track{outline:3px solid rgba(31,168,214,.4)}
+
+.disclose{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font:inherit;font-weight:600;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:left}
+.disclose .arrow{transition:.2s;color:var(--turq);font-size:1.1rem}
+.card.open .disclose .arrow{transform:rotate(180deg)}
+.fold{display:none;margin-top:14px}
+.card.open .fold{display:block}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;margin:0}
+.gloss div{border-left:3px solid var(--amber);padding-left:11px}
+.gloss dt{font-weight:700}
+.gloss dd{margin:2px 0 0;font-size:.9em;color:var(--ink-2)}
+.verse{font-family:var(--serif);white-space:pre-line;line-height:1.55;margin:0 0 14px;font-size:1.05em}
+.poem-part{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--copper);margin:20px 0 10px;
+  border-bottom:1px solid var(--line);padding-bottom:5px}
+blockquote.verse{border-left:4px solid var(--turq);padding:6px 0 6px 16px;background:linear-gradient(90deg,var(--info-bg),transparent);border-radius:0 10px 10px 0}
+mark{background:linear-gradient(180deg,rgba(242,169,59,.45),rgba(242,169,59,.28));color:inherit;padding:0 3px;border-radius:4px;font-weight:600}
+.q-source{font-size:.78rem;color:var(--ink-soft);margin:-6px 0 14px 20px}
+
+/* ---------- КАРТОЧКИ ЗАДАНИЙ ---------- */
+.tasks{position:relative;padding-left:0}
+.task{position:relative;background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--accent);
+  border-radius:var(--radius);box-shadow:var(--shadow-s);padding:20px 24px 18px;margin:0 0 20px;transition:box-shadow .2s,transform .2s}
+.task:hover{box-shadow:var(--shadow)}
+.task-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.stop{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--mono);
+  font-weight:700;font-size:1.05rem;color:#fff;background:linear-gradient(140deg,var(--accent),var(--ink));box-shadow:var(--shadow-s)}
+.task-head h2{font-family:var(--serif);font-size:1.24rem;margin:0 0 3px;line-height:1.25}
+.task-meta{font-size:.78rem;color:var(--ink-soft);margin:0;display:flex;gap:9px;flex-wrap:wrap}
+.task-meta b{color:var(--accent);font-weight:700}
+.chip-score{margin-left:auto;flex:none;font-family:var(--mono);font-size:.85rem;font-weight:700;padding:5px 11px;
+  border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+.chip-score.ok{background:var(--ok-bg);border-color:#9ED9C6;color:var(--ok)}
+.chip-score.mid{background:var(--warn-bg);border-color:#EBCB94;color:var(--warn)}
+.chip-score.no{background:var(--bad-bg);border-color:#EFB6AA;color:var(--bad)}
+.question{margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface-2);cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.dot{flex:none;width:19px;height:19px;border-radius:50%;border:2px solid var(--line-2);background:#fff;margin-top:3px;position:relative}
+.opt input:checked ~ .dot{border-color:var(--accent)}
+.opt input:checked ~ .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.opt input:checked ~ .txt{font-weight:600}
+.opt input:focus-visible ~ .dot{outline:3px solid rgba(31,168,214,.4)}
+.match-row{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.match-row:last-child{border-bottom:0}
+.match-who{font-weight:700;display:flex;align-items:center;gap:9px}
+.match-who i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block;flex:none}
+.match-row select{width:100%}
+.q3-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:q3}
+.q3-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:13px;
+  background:var(--surface-2);cursor:grab}
+.q3-item.dragging{opacity:.45;border-style:dashed}
+.q3-item.drop-target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,106,92,.18)}
+.q3-num{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);
+  font-weight:700;font-size:.85rem;background:var(--ink);color:#fff}
+.q3-txt{flex:1}
+.q3-ctrl{display:flex;gap:5px;flex:none}
+.q3-ctrl button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;font-size:.9rem;line-height:1}
+.q3-ctrl button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.q3-ctrl button:disabled{opacity:.35;cursor:not-allowed}
+.support{margin-top:14px;padding:11px 14px;border-radius:13px;background:linear-gradient(135deg,var(--surface-2),#EFF6F9);
+  border:1px dashed var(--line-2);font-size:.9em;color:var(--ink-2)}
+body.warm .support{background:linear-gradient(135deg,#FBF6EC,#F5EEE1)}
+.support b{color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bank span{font-size:.8rem;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line-2);color:var(--ink-2)}
+textarea{width:100%;font:inherit;font-size:1em;line-height:1.6;padding:13px 15px;border-radius:14px;
+  border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);resize:vertical;min-height:130px}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:7px;font-size:.85em;color:var(--ink-soft)}
+.counter b{font-family:var(--mono);color:var(--ink-2)}
+.counter b.enough{color:var(--ok)}
+.starter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:.9em}
+.starter .qtext{font-family:var(--serif);font-style:italic;color:var(--copper)}
+.feedback{margin-top:14px;padding:12px 15px;border-radius:13px;font-size:.9em;border:1px solid}
+.feedback.ok{background:var(--ok-bg);border-color:#9ED9C6;color:#1D6B55}
+.feedback.mid{background:var(--warn-bg);border-color:#EBCB94;color:#8A5C10}
+.feedback.no{background:var(--bad-bg);border-color:#EFB6AA;color:#A23A2B}
+.feedback b{display:block;margin-bottom:4px}
+.submit-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;padding:20px;
+  border-radius:var(--radius);background:linear-gradient(135deg,#16324A,#1D4260);color:#D6E7F1;box-shadow:var(--shadow)}
+.submit-row p{margin:0;font-size:.88rem;max-width:44ch}
+
+/* ---------- РЕЗУЛЬТАТ ---------- */
+.ticket{display:grid;grid-template-columns:1fr 250px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+.ticket-main{padding:24px 26px;background:
+  radial-gradient(500px 200px at 100% 0%,rgba(31,168,214,.12),transparent 70%),var(--surface)}
+.ticket-main .lbl{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+.total{font-family:var(--mono);font-size:3.2rem;font-weight:700;line-height:1;color:var(--ink)}
+.total span{font-size:1.4rem;color:var(--ink-soft)}
+.mark-badge{display:inline-block;margin-top:12px;font-family:var(--serif);font-size:1.25rem;font-weight:700;
+  padding:7px 20px;border-radius:999px;border:2px solid}
+.mark-5{color:var(--ok);border-color:var(--mint);background:var(--ok-bg)}
+.mark-4{color:var(--info);border-color:var(--turq);background:var(--info-bg)}
+.mark-3{color:var(--warn);border-color:var(--amber);background:var(--warn-bg)}
+.mark-2{color:var(--bad);border-color:var(--coral);background:var(--bad-bg)}
+.ticket-stub{padding:22px 20px;border-left:2px dashed var(--line-2);background:var(--surface-2);font-size:.85rem}
+.ticket-stub dl{margin:0;display:grid;gap:8px}
+.ticket-stub dt{color:var(--ink-soft);font-size:.76rem}
+.ticket-stub dd{margin:0;font-weight:600}
+.score-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.score-table th,.score-table td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+.score-table th{background:var(--surface-2);font-size:.8rem;color:var(--ink-soft);font-weight:600}
+.score-table td.num{font-family:var(--mono);white-space:nowrap;text-align:center}
+.found{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.found span{font-size:.76rem;padding:2px 8px;border-radius:999px;background:var(--info-bg);border:1px solid #BEE0EF;color:var(--info)}
+.razbor details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:var(--surface-2)}
+.razbor summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+.razbor details[open]{background:#fff}
+.razbor p{margin:10px 0 0}
+.print-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.teacher-edit{border:1px dashed var(--copper);border-radius:14px;padding:14px 16px;background:#FFF9F0;margin-top:14px}
+.teacher-edit .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.teacher-edit input[type=number]{font:inherit;width:88px;padding:7px 10px;border-radius:10px;border:1px solid var(--line-2)}
+.note{font-size:.84rem;color:var(--ink-soft);margin-top:10px}
+
+.keys-only{display:none;max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;position:relative;z-index:1}
+body.show-keys .keys-only{display:block}
+.report{max-width:var(--wrap);margin:0 auto;padding:0 20px 50px;position:relative;z-index:1}
+.report .card{border-left:7px solid var(--ink)}
+.report ol{padding-left:20px;margin:8px 0}
+.report li{margin:6px 0}
+.final-phrase{margin-top:14px;padding:12px 15px;border-radius:12px;background:var(--info-bg);border:1px solid #BEE0EF;font-style:italic}
+footer.src-note{max-width:var(--wrap);margin:0 auto;padding:0 20px 40px;font-size:.82rem;color:var(--ink-soft);position:relative;z-index:1}
+
+/* ---------- СЛУЖЕБНЫЕ СЛОИ (скрыты до вызова) ---------- */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(11,29,43,.82);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:20px}
+.overlay-box{max-width:520px;background:var(--surface);border-radius:22px;padding:30px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4);border-top:6px solid var(--coral)}
+.overlay-box h3{font-family:var(--serif);font-size:1.5rem;margin:0 0 10px}
+.modal{position:fixed;inset:0;z-index:95;background:rgba(11,29,43,.6);display:grid;place-items:center;padding:20px}
+.modal-box{max-width:460px;background:var(--surface);border-radius:20px;padding:26px;box-shadow:0 26px 60px rgba(0,0,0,.35);border-top:5px solid var(--turq)}
+.modal-box h3{font-family:var(--serif);margin:0 0 8px;font-size:1.25rem}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);z-index:80;opacity:0;pointer-events:none;
+  padding:12px 20px;border-radius:14px;background:var(--ink);color:#fff;font-size:.9rem;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:.3s;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{background:linear-gradient(135deg,#C9821F,var(--copper))}
+.toast.bad{background:linear-gradient(135deg,#D2503F,#A83324)}
+.toast.ok{background:linear-gradient(135deg,#2E9E7E,#1F7A61)}
+
+.print-head,.print-value,.print-answer,.print-lines{display:none}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:24px}
+  .ticket{grid-template-columns:1fr}
+  .ticket-stub{border-left:0;border-top:2px dashed var(--line-2)}
+}
+@media (max-width:640px){
+  :root{--fs:16px}
+  .wrap,.hero,.hud-in{padding-left:14px;padding-right:14px}
+  .card,.task{padding:16px 15px}
+  .hud-in{gap:9px}
+  .clock{font-size:1.05rem;padding:4px 10px}
+  .rail-wrap{order:5;flex-basis:100%}
+  .match-row{grid-template-columns:1fr;gap:6px}
+  .task-head{flex-wrap:wrap}
+  .chip-score{margin-left:0}
+  .stop{width:40px;height:40px}
+  .total{font-size:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- ПЕЧАТЬ ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5pt;line-height:1.45;color:#000}
+  .bg,.hud,.no-print,.intro,.overlay,.modal,.toast,.submit-row,.locknote,.comfort,.print-row,.teacher-edit,.disclose .arrow{display:none!important}
+  .hero{background:none!important;color:#000;padding:0;border:0;margin-bottom:8px}
+  .hero::before{display:none}
+  .hero-in{display:block;max-width:none}
+  .hero h1{color:#000;font-size:20pt;margin:0}
+  .hero .author,.hero p.lead,.eyebrow,.chips,.window,.hero-rail{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .print-head{display:block;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:12px}
+  .ph-title{font-weight:700;font-size:12pt}
+  .ph-line{font-size:10pt;margin-top:5px}
+  .card,.task{box-shadow:none;border:1px solid #999;border-left:4px solid #555;border-radius:6px;
+    padding:10px 12px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;background:#fff;opacity:1!important}
+  .task-head{margin-bottom:7px}
+  .stop{background:#fff!important;color:#000;border:2px solid #333;width:32px;height:32px;border-radius:8px;font-size:10pt}
+  .task-head h2{font-size:12pt}
+  .chip-score{border:1px solid #666;background:#fff;color:#000}
+  .opt{border:1px solid #bbb;background:#fff;padding:5px 9px;border-radius:6px}
+  .dot{border:1.5px solid #333;width:14px;height:14px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .opt input:checked ~ .dot::after{background:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  select{display:none!important}
+  .print-value{display:inline;font-weight:600}
+  textarea{display:none!important}
+  .print-answer{display:block;white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:8px 10px;min-height:40px;font-size:11pt}
+  .q3-item{border:1px solid #bbb;background:#fff;padding:5px 9px;border-radius:6px;cursor:default}
+  .q3-num{background:#fff;color:#000;border:1.5px solid #333;width:24px;height:24px}
+  .support{border:1px dashed #999;background:#fff;font-size:10pt}
+  blockquote.verse,.verse{background:none!important;font-size:11pt}
+  mark{background:none;font-weight:700;text-decoration:underline}
+  .feedback{border:1px solid #666;background:#fff;color:#000;font-size:10pt}
+  .ticket{box-shadow:none;border:1px solid #666}
+  .ticket-main{background:#fff}
+  .score-table th{background:#eee}
+  a{color:#000;text-decoration:none}
+  .report{display:none}
+  .keys-only{display:none}
+  body.print-blank #results,body.print-blank .feedback,body.print-blank .chip-score,
+  body.print-blank .counter,body.print-blank .starter button{display:none!important}
+  body.print-blank .print-answer{display:none!important}
+  body.print-blank .print-lines{display:block;margin-top:6px}
+  body.print-blank .print-lines i{display:block;border-bottom:1px solid #aaa;height:22px}
+  body.print-blank .q3-num{color:transparent}
+  body.print-blank .print-value{display:none!important}
+  body.print-blank select{display:none!important}
+  body.print-blank .match-row::after{content:"________________";color:#666}
+  body.print-blank .fold{display:none}
+  body.print-blank.with-text .source .fold{display:block!important}
+  body.print-blank.with-text .source{break-before:page}
+  body.print-answers .source,body.print-answers .glossary{display:none!important}
+  body.print-answers .keys-only{display:none!important}
+  body.print-keys main,body.print-keys .hero,body.print-keys footer.src-note{display:none!important}
+  body.print-keys .keys-only{display:block!important;padding:0;max-width:none}
+  body.print-keys .report{display:block!important;padding:0;max-width:none;break-before:page}
+  body.print-keys .report .card{border-left:4px solid #555}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+<svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBFDFE"/><stop offset=".55" stop-color="#E9F2F6"/><stop offset="1" stop-color="#DBE8EE"/>
+    </linearGradient>
+    <radialGradient id="moonGlow"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="emb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F0F4"/><stop offset="1" stop-color="#CEDFE7"/></linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <g class="moonglow"><circle cx="1155" cy="155" r="160" fill="url(#moonGlow)"/><circle cx="1155" cy="155" r="46" fill="#FFFFFF" opacity=".92"/></g>
+  <g fill="#FFFFFF" opacity=".85">
+    <circle cx="220" cy="110" r="2.4"/><circle cx="410" cy="70" r="1.8"/><circle cx="640" cy="140" r="2.2"/>
+    <circle cx="860" cy="80" r="1.6"/><circle cx="980" cy="200" r="2"/><circle cx="300" cy="230" r="1.7"/>
+    <circle cx="1320" cy="90" r="2.1"/><circle cx="120" cy="300" r="1.6"/><circle cx="760" cy="250" r="1.5"/>
+  </g>
+  <path fill="#D6E4E8" d="M0,505 L0,455 L30,472 L55,418 L82,470 L112,440 L142,480 L176,430 L206,470 L236,448 L266,484 L300,436 L332,474 L362,452 L396,488 L430,442 L462,476 L496,458 L522,490 L560,452 L602,482 L642,462 L682,492 L722,466 L762,488 L802,458 L842,482 L882,450 L922,480 L962,444 L1002,476 L1042,456 L1082,486 L1122,446 L1162,478 L1202,458 L1242,488 L1282,448 L1322,474 L1362,456 L1402,484 L1440,458 L1440,505 Z"/>
+  <rect x="0" y="503" width="1440" height="34" fill="#EAF3F7"/>
+  <g stroke="#D2E2E9" stroke-width="3" fill="none">
+    <path d="M120,503 L120,537 M180,503 L180,537 M240,503 L240,537 M300,503 L300,537 M360,503 L360,537"/>
+    <path d="M100,506 H380 M100,534 H380 M120,506 L180,534 M180,506 L240,534 M240,506 L300,534 M300,506 L360,534"/>
+  </g>
+  <path d="M0,900 L470,505 L970,505 L1440,900 Z" fill="url(#emb)"/>
+  <g stroke="#C9DBE3" stroke-linecap="round">
+    <path d="M470,884 H972" stroke-width="10"/><path d="M503,806 H938" stroke-width="8.5"/>
+    <path d="M533,738 H908" stroke-width="7"/><path d="M559,678 H882" stroke-width="6"/>
+    <path d="M581,626 H860" stroke-width="5"/><path d="M599,584 H842" stroke-width="4"/>
+    <path d="M613,551 H828" stroke-width="3.2"/><path d="M624,528 H817" stroke-width="2.6"/>
+    <path d="M632,512 H809" stroke-width="2"/>
+  </g>
+  <path d="M512,900 L686,506 L698,506 L556,900 Z" fill="#C2D6DF"/>
+  <path d="M906,900 L744,506 L756,506 L950,900 Z" fill="#C2D6DF"/>
+  <g stroke="#C7D9E1" fill="none" stroke-linecap="round">
+    <path d="M1000,560 L1000,505 M986,516 H1014 M990,524 H1010" stroke-width="3"/>
+    <path d="M1084,626 L1084,545 M1064,560 H1104 M1070,571 H1098" stroke-width="4"/>
+    <path d="M1196,712 L1196,592 M1168,610 H1224 M1176,624 H1216" stroke-width="5"/>
+    <path d="M1338,830 L1338,650 M1300,674 H1376 M1310,692 H1366" stroke-width="6.5"/>
+  </g>
+  <g stroke="#D6E4E8" fill="none" stroke-linecap="round">
+    <path d="M92,900 L96,392" stroke-width="9"/>
+    <path d="M96,430 L58,384 M96,470 L136,420 M96,520 L52,478 M96,566 L142,520" stroke-width="4"/>
+    <path d="M1372,900 L1366,430" stroke-width="8"/>
+    <path d="M1366,466 L1408,420 M1366,510 L1326,462 M1366,560 L1412,516" stroke-width="4"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".75">
+    <ellipse class="leaf" cx="330" cy="60" rx="9" ry="4.5" transform="rotate(20 330 60)"/>
+    <ellipse class="leaf" cx="700" cy="30" rx="7" ry="3.5" transform="rotate(-15 700 30)"/>
+    <ellipse class="leaf" cx="1040" cy="80" rx="10" ry="5" transform="rotate(35 1040 80)"/>
+    <ellipse class="leaf" cx="520" cy="20" rx="6" ry="3" transform="rotate(-30 520 20)"/>
+    <ellipse class="leaf" cx="1250" cy="50" rx="8" ry="4" transform="rotate(10 1250 50)"/>
+  </g>
+</svg>
+</div>
+
+<div class="print-head">
+  <div class="ph-title">Н. А. Некрасов. «Железная дорога» · рабочий лист · литература, 6 класс</div>
+  <div class="ph-line">Ученик: <span id="phName">______________________________</span> &nbsp; Класс: <span id="phClass">________</span> &nbsp; Дата: <span id="phDate">____________</span></div>
+  <div class="ph-line" id="phResult"></div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">Литература · 6 класс · интерактивный рабочий лист</p>
+      <h1>Железная дорога</h1>
+      <p class="author">Николай Некрасов · <b>1864</b></p>
+      <p class="lead">Один вопрос мальчика в вагоне — и два разных ответа на него. Шесть остановок помогут разобраться, кто в этом споре прав и какой ценой построена дорога.</p>
+      <div class="chips">
+        <span class="chip">6 заданий</span>
+        <span class="chip">20 минут</span>
+        <span class="chip">17 баллов</span>
+        <span class="chip hot">одна попытка</span>
+        <span class="chip">текст под рукой</span>
+      </div>
+    </div>
+    <div class="window">
+      <p class="who">Ваня (в кучерском армячке).</p>
+      <p class="rep">Папаша! кто строил эту дорогу?</p>
+      <p class="who">Папаша (в пальто на красной подкладке).</p>
+      <p class="rep gold">Граф Пётр Андреевич Клейнмихель, душенька!</p>
+      <p class="src">Разговор в вагоне · эпиграф</p>
+      <div class="verse">Славная осень! Здоровый, ядрёный
+Воздух усталые силы бодрит;</div>
+    </div>
+  </div>
+  <div class="hero-rail" aria-hidden="true">
+    <svg viewBox="0 0 1000 22" preserveAspectRatio="none">
+      <g stroke="#6FA6C2" stroke-width="2" opacity=".55">
+        <path d="M0,16 H1000"/><path d="M0,20 H1000"/>
+      </g>
+      <g stroke="#8FC4DC" stroke-width="2" opacity=".45">
+        <path d="M20,12 V22 M60,12 V22 M100,12 V22 M140,12 V22 M180,12 V22 M220,12 V22 M260,12 V22 M300,12 V22 M340,12 V22 M380,12 V22 M420,12 V22 M460,12 V22 M500,12 V22 M540,12 V22 M580,12 V22 M620,12 V22 M660,12 V22 M700,12 V22 M740,12 V22 M780,12 V22 M820,12 V22 M860,12 V22 M900,12 V22 M940,12 V22 M980,12 V22"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="hud no-print" id="hud">
+  <div class="hud-in">
+    <div class="clock" id="clock" role="timer" aria-live="off">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#16324A" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="#16324A" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="timeText">20:00</span>
+    </div>
+    <div class="lamps" title="Переключения вкладки и окна">
+      <span class="lamp" id="lamp1"></span><span class="lamp" id="lamp2"></span><span class="lamp" id="lamp3"></span>
+      <span id="violText">вкладки 0/3</span>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="Прогресс работы">
+        <div class="rail-fill" id="railFill"></div>
+        <div class="rail-loco" id="railLoco">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 16V8h9l4 4v4M4 16h14M7 19a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM15 19a1.6 1.6 0 100-3.2 1.6 1.6 0 000 3.2zM9 8V5h4" stroke="#16324A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <span class="prog-text" id="progText" aria-live="polite">Прогресс: 0 / 6</span>
+    </div>
+    <button class="mini-btn" id="fontMinus" type="button" title="Уменьшить текст">А−</button>
+    <button class="mini-btn" id="fontPlus" type="button" title="Увеличить текст">А+</button>
+    <button class="btn btn-primary" id="btnFinishTop" type="button" disabled>Завершить и проверить</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card intro" id="intro">
+    <h2>Как идти по маршруту</h2>
+    <ul class="rules">
+      <li>Шесть остановок: от узнавания факта — к собственному мнению о споре героев. Идти лучше по порядку.</li>
+      <li>На всю работу <b>20 минут</b>. Таймер включится, когда нажмёте «Начать работу».</li>
+      <li><b>Попытка одна:</b> после проверки ответы изменить нельзя.</li>
+      <li>Ответы сохраняются сами. Если страница закроется, работа продолжится с того же места и с тем же остатком времени.</li>
+      <li>Три переключения на другую вкладку или окно — работа завершится досрочно. Счётчик виден сверху.</li>
+      <li>Задания 5 и 6 проверяет программа: она считает объём, опорные слова и связность. Смысл ответа оценит учитель — он может уточнить балл.</li>
+    </ul>
+
+    <div class="comfort no-print">
+      <p class="comfort-title">Комфорт чтения — настройки применяются сразу</p>
+      <div class="comfort-grid">
+        <div class="ctl">
+          <label for="setSize">Размер текста: <b id="sizeVal">17</b> px</label>
+          <input type="range" id="setSize" min="15" max="22" step="1" value="17">
+        </div>
+        <div class="ctl">
+          <label for="setLh">Межстрочный интервал: <b id="lhVal">1.7</b></label>
+          <input type="range" id="setLh" min="1.4" max="2" step="0.05" value="1.7">
+        </div>
+        <div class="ctl">
+          <label for="setWidth">Ширина колонки</label>
+          <select id="setWidth"><option value="narrow">Узкая</option><option value="normal" selected>Обычная</option><option value="wide">Широкая</option></select>
+        </div>
+        <div class="ctl">
+          <label for="setSerif">Шрифт текста</label>
+          <select id="setSerif"><option value="sans" selected>Без засечек</option><option value="serif">С засечками</option></select>
+        </div>
+        <label class="switch"><input type="checkbox" id="setBg" checked><span class="track"></span><span>Фон-иллюстрация</span></label>
+        <label class="switch"><input type="checkbox" id="setWarm"><span class="track"></span><span>Тёплая бумага</span></label>
+        <label class="switch"><input type="checkbox" id="setContrast"><span class="track"></span><span>Высокий контраст</span></label>
+        <div class="ctl"><button class="btn btn-ghost" id="btnResetSettings" type="button">Сбросить настройки</button></div>
+      </div>
+    </div>
+
+    <div class="start-row">
+      <div class="field"><label for="studentName">Фамилия и имя (не оценивается)</label><input type="text" id="studentName" autocomplete="off" placeholder="например, Иванова Мария"></div>
+      <div class="field"><label for="studentClass">Класс</label><input type="text" id="studentClass" autocomplete="off" placeholder="6 «А»" style="min-width:110px"></div>
+      <button class="btn btn-amber" id="btnStart" type="button">Начать работу</button>
+    </div>
+    <p class="note">Ориентировочный хронометраж: 1 + 2 + 3 + 2 + 5 + 7 = 20 минут.</p>
+  </section>
+
+  <div class="locknote no-print" id="locknote">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#1B7FA8" stroke-width="2"/><path d="M8 10V7a4 4 0 118 0v3" stroke="#1B7FA8" stroke-width="2"/></svg>
+    <span>Пока работа не начата, поля закрыты. Прочитайте правила, словарь и текст — затем нажмите «Начать работу».</span>
+  </div>
+
+  <section class="card glossary" id="glossary">
+    <button class="disclose" type="button" data-fold="glossary"><span>Словарик к тексту: слова, которые мешают читать</span><span class="arrow">▾</span></button>
+    <div class="fold">
+      <dl class="gloss">
+        <div><dt>Армячок</dt><dd>Старинная верхняя одежда из грубого домотканого сукна; её носили крестьяне, кучера, мелкие торговцы.</dd></div>
+        <div><dt>Лабазник</dt><dd>Торговец, владелец лабаза — склада для хлеба и других товаров.</dd></div>
+        <div><dt>Десятник</dt><dd>Низший надсмотрщик над артелью рабочих; в тексте — «грамотеи-десятники», которые вели записи.</dd></div>
+        <div><dt>Недоимка</dt><dd>Долг, не уплаченный в срок.</dd></div>
+        <div><dt>Цинга</dt><dd>Тяжёлая болезнь от долгого недостатка свежей пищи: слабеют и болят тело, дёсны, руки.</dd></div>
+        <div><dt>Колтун</dt><dd>Сбившиеся, склеившиеся волосы.</dd></div>
+        <div><dt>Заступ</dt><dd>Лопата.</dd></div>
+        <div><dt>Термы</dt><dd>Общественные бани в Древнем Риме.</dd></div>
+        <div><dt>Аполлон Бельведерский</dt><dd>Античная статуя Аполлона; названа по двору Бельведер в Ватикане, где она стоит.</dd></div>
+        <div><dt>«Стали в копейку прогульные дни»</dt><dd>Толкование по контексту: даже дни без работы обернулись для рабочих долгом — их записывали в книжку.</dd></div>
+      </dl>
+      <p class="note">Пояснения даны в общепринятых значениях; этимология не приводится.</p>
+    </div>
+  </section>
+
+  <section class="card source" id="source">
+    <button class="disclose" type="button" data-fold="source"><span>Текст произведения — открыт всю работу</span><span class="arrow">▾</span></button>
+    <div class="fold">
+      <p class="small muted">Н. А. Некрасов. «Железная дорога». Текст приводится по предоставленному файлу (электронная публикация портала «Азбука веры»): восстановлена «ё», деление на строфы — по рифмовке, тире в прямой речи — по современной норме.</p>
+
+      <div class="verse"><i>Ваня (в кучерском армячке).</i>
+Папаша! кто строил эту дорогу?
+<i>Папаша (в пальто на красной подкладке).</i>
+Граф Пётр Андреевич Клейнмихель, душенька!
+<i>Разговор в вагоне</i></div>
+
+      <div class="poem-part">1</div>
+      <div class="verse">Славная осень! Здоровый, ядрёный
+Воздух усталые силы бодрит;
+Лёд неокрепший на речке студёной
+Словно как тающий сахар лежит;
+Около леса, как в мягкой постели,
+Выспаться можно — покой и простор!
+Листья поблёкнуть ещё не успели,
+Жёлты и свежи лежат, как ковёр.</div>
+      <div class="verse">Славная осень! Морозные ночи,
+Ясные, тихие дни...
+Нет безобразья в природе! И кочи,
+И моховые болота, и пни —
+Всё хорошо под сиянием лунным,
+Всюду родимую Русь узнаю...
+Быстро лечу я по рельсам чугунным,
+Думаю думу свою...</div>
+
+      <div class="poem-part">2</div>
+      <div class="verse">Добрый папаша! К чему в обаянии
+Умного Ваню держать?
+Вы мне позвольте при лунном сиянии
+Правду ему показать.</div>
+      <div class="verse">Труд этот, Ваня, был страшно громаден
+Не по плечу одному!
+В мире есть царь: этот царь беспощаден,
+Голод названье ему.</div>
+      <div class="verse">Водит он армии; в море судами
+Правит; в артели сгоняет людей,
+Ходит за плугом, стоит за плечами
+Каменотёсцев, ткачей.</div>
+      <div class="verse">Он-то согнал сюда массы народные.
+Многие — в страшной борьбе,
+К жизни воззвав эти дебри бесплодные,
+Гроб обрели здесь себе.</div>
+      <div class="verse">Прямо дороженька: насыпи узкие,
+Столбики, рельсы, мосты.
+А по бокам-то всё косточки русские...
+Сколько их! Ванечка, знаешь ли ты?</div>
+      <div class="verse">Чу! восклицанья послышались грозные!
+Топот и скрежет зубов;
+Тень набежала на стёкла морозные...
+Что там? Толпа мертвецов!</div>
+      <div class="verse">То обгоняют дорогу чугунную,
+То сторонами бегут.
+Слышишь ты пение?.. «В ночь эту лунную
+Любо нам видеть свой труд!</div>
+      <div class="verse">Мы надрывались под зноем, под холодом,
+С вечно согнутой спиной,
+Жили в землянках, боролися с голодом,
+Мёрзли и мокли, болели цингой.</div>
+      <div class="verse">Грабили нас грамотеи-десятники,
+Секло начальство, давила нужда...
+Всё претерпели мы, Божии ратники,
+Мирные дети труда!</div>
+      <div class="verse">Братья! Вы наши плоды пожинаете!
+Нам же в земле истлевать суждено...
+Всё ли нас, бедных, добром поминаете
+Или забыли давно?..»</div>
+      <div class="verse">Не ужасайся их пения дикого!
+С Волхова, с матушки Волги, с Оки,
+С разных концов государства великого —
+Это всё братья твои — мужики!</div>
+      <div class="verse">Стыдно робеть, закрываться перчаткою,
+Ты уж не маленький!.. Волосом рус,
+Видишь, стоит, измождён лихорадкою,
+Высокорослый больной белорус:</div>
+      <div class="verse">Губы бескровные, веки упавшие,
+Язвы на тощих руках,
+Вечно в воде по колено стоявшие
+Ноги опухли; колтун в волосах;</div>
+      <div class="verse">Ямою грудь, что на заступ старательно
+Изо дня в день налегала весь век...
+Ты приглядись к нему, Ваня, внимательно:
+Трудно свой хлеб добывал человек!</div>
+      <div class="verse">Не разогнул свою спину горбатую
+Он и теперь ещё: тупо молчит
+И механически ржавой лопатою
+Мёрзлую землю долбит!</div>
+      <div class="verse">Эту привычку к труду благородную
+Нам бы не худо с тобой перенять...
+Благослови же работу народную
+И научись мужика уважать.</div>
+      <div class="verse">Да не робей за отчизну любезную...
+Вынес достаточно русский народ,
+Вынес и эту дорогу железную —
+Вынесет всё, что Господь ни пошлёт!</div>
+      <div class="verse">Вынесет всё — и широкую, ясную
+Грудью дорогу проложит себе.
+Жаль только — жить в эту пору прекрасную
+Уж не придётся — ни мне, ни тебе.</div>
+
+      <div class="poem-part">3</div>
+      <div class="verse">В эту минуту свисток оглушительный
+Взвизгнул — исчезла толпа мертвецов!
+«Видел, папаша, я сон удивительный, —
+Ваня сказал, — тысяч пять мужиков,
+
+Русских племён и пород представители
+Вдруг появились — и он мне сказал:
+„Вот они — нашей дороги строители!..“»
+Захохотал генерал!</div>
+      <div class="verse">«Был я недавно в стенах Ватикана,
+По Колизею две ночи бродил,
+Видел я в Вене святого Стефана,
+Что же... всё это народ сотворил?</div>
+      <div class="verse">Вы извините мне смех этот дерзкий,
+Логика ваша немножко дика.
+Или для вас Аполлон Бельведерский
+Хуже печного горшка?</div>
+      <div class="verse">Вот ваш народ — эти термы и бани,
+Чудо искусства — он всё растаскал!» —
+«Я говорю не для вас, а для Вани...»
+Но генерал возражать не давал:</div>
+      <div class="verse">«Ваш славянин, англо-сакс и германец
+Не создавать — разрушать мастера,
+Варвары! дикое скопище пьяниц!..
+Впрочем, Ванюшей заняться пора;</div>
+      <div class="verse">Знаете, зрелищем смерти, печали
+Детское сердце грешно возмущать.
+Вы бы ребёнку теперь показали
+Светлую сторону...»</div>
+
+      <div class="poem-part">4</div>
+      <div class="verse">Рад показать!
+Слушай, мой милый: труды роковые
+Кончены — немец уж рельсы кладёт.
+Мёртвые в землю зарыты; больные
+Скрыты в землянках; рабочий народ</div>
+      <div class="verse">Тесной гурьбой у конторы собрался...
+Крепко затылки чесали они:
+Каждый подрядчику должен остался,
+Стали в копейку прогульные дни!</div>
+      <div class="verse">Всё заносили десятники в книжку —
+Брал ли на баню, лежал ли больной:
+«Может, и есть тут теперича лишку,
+Да вот, поди ты!..» Махнули рукой...</div>
+      <div class="verse">В синем кафтане — почтенный лабазник,
+Толстый, присадистый, красный, как медь,
+Едет подрядчик по линии в праздник,
+Едет работы свои посмотреть.</div>
+      <div class="verse">Праздный народ расступается чинно...
+Пот отирает купчина с лица
+И говорит, подбоченясь картинно:
+«Ладно... нешто... молодца!.. молодца!..</div>
+      <div class="verse">С Богом, теперь по домам, — проздравляю!
+(Шапки долой — коли я говорю!)
+Бочку рабочим вина выставляю
+И — недоимку дарю!..»</div>
+      <div class="verse">Кто-то «ура» закричал. Подхватили
+Громче, дружнее, протяжнее... Глядь:
+С песней десятники бочку катили...
+Тут и ленивый не мог устоять!</div>
+      <div class="verse">Выпряг народ лошадей — и купчину
+С криком «ура!» по дороге помчал...
+Кажется, трудно отрадней картину
+Нарисовать, генерал?..</div>
+      <div class="verse"><i>1864 г.</i></div>
+    </div>
+  </section>
+
+  <fieldset id="fields" disabled>
+  <div class="tasks">
+
+    <article class="task" id="task1" style="--accent:#1FA8D6">
+      <div class="task-head">
+        <span class="stop">01</span>
+        <div>
+          <h2>Кто назвал имя?</h2>
+          <p class="task-meta"><span>Узнавание</span><span>≈1 мин</span><b>1 балл</b></p>
+        </div>
+        <span class="chip-score" id="chip-q1">— / 1</span>
+      </div>
+      <p class="question" id="q1label">Прочитайте эпиграф — «Разговор в вагоне». Кого называет папаша, отвечая на вопрос Вани «кто строил эту дорогу»?</p>
+      <div class="opts" role="radiogroup" aria-labelledby="q1label">
+        <label class="opt"><input type="radio" name="q1" value="a"><span class="dot"></span><span class="txt">Подрядчика-лабазника в синем кафтане</span></label>
+        <label class="opt"><input type="radio" name="q1" value="b"><span class="dot"></span><span class="txt">Больного белоруса с ржавой лопатой</span></label>
+        <label class="opt"><input type="radio" name="q1" value="c"><span class="dot"></span><span class="txt">Графа Петра Андреевича Клейнмихеля</span></label>
+        <label class="opt"><input type="radio" name="q1" value="d"><span class="dot"></span><span class="txt">Тысячи мужиков — строителей дороги</span></label>
+      </div>
+      <div class="support"><b>Опора.</b> Эпиграф — короткий диалог перед текстом: две реплики и ремарки к ним («в кучерском армячке», «в пальто на красной подкладке»). Ответ ищите в реплике папаши, а не в словах рассказчика.</div>
+      <div class="feedback" id="fb-q1" hidden></div>
+    </article>
+
+    <article class="task" id="task2" style="--accent:#F2A93B">
+      <div class="task-head">
+        <span class="stop">02</span>
+        <div>
+          <h2>Кто есть кто</h2>
+          <p class="task-meta"><span>Соотнесение</span><span>≈2 мин</span><b>1 балл</b></p>
+        </div>
+        <span class="chip-score" id="chip-q2">— / 1</span>
+      </div>
+      <p class="question">Соотнесите участника разговора и его примету в тексте. Каждое описание используется один раз. Балл начисляется, только если верны все четыре пары.</p>
+      <div class="match">
+        <div class="match-row">
+          <span class="match-who"><i></i>Ваня</span>
+          <span><select id="q2vanya" aria-label="Примета Вани">
+            <option value="">— выберите описание —</option>
+            <option value="a">«В синем кафтане», «толстый, присадистый, красный, как медь»; выставляет рабочим бочку вина.</option>
+            <option value="b">Мальчик «в кучерском армячке»; спрашивает, кто строил дорогу, и рассказывает свой сон.</option>
+            <option value="c">«Высокорослый больной», «измождён лихорадкою»; ржавой лопатой долбит мёрзлую землю.</option>
+            <option value="d">Был «в стенах Ватикана», по Колизею «две ночи бродил»; смеётся над рассказом о строителях.</option>
+          </select><span class="print-value" id="pv-vanya"></span></span>
+        </div>
+        <div class="match-row">
+          <span class="match-who"><i></i>Генерал («папаша»)</span>
+          <span><select id="q2general" aria-label="Примета генерала">
+            <option value="">— выберите описание —</option>
+            <option value="a">«В синем кафтане», «толстый, присадистый, красный, как медь»; выставляет рабочим бочку вина.</option>
+            <option value="b">Мальчик «в кучерском армячке»; спрашивает, кто строил дорогу, и рассказывает свой сон.</option>
+            <option value="c">«Высокорослый больной», «измождён лихорадкою»; ржавой лопатой долбит мёрзлую землю.</option>
+            <option value="d">Был «в стенах Ватикана», по Колизею «две ночи бродил»; смеётся над рассказом о строителях.</option>
+          </select><span class="print-value" id="pv-general"></span></span>
+        </div>
+        <div class="match-row">
+          <span class="match-who"><i></i>Подрядчик</span>
+          <span><select id="q2contractor" aria-label="Примета подрядчика">
+            <option value="">— выберите описание —</option>
+            <option value="a">«В синем кафтане», «толстый, присадистый, красный, как медь»; выставляет рабочим бочку вина.</option>
+            <option value="b">Мальчик «в кучерском армячке»; спрашивает, кто строил дорогу, и рассказывает свой сон.</option>
+            <option value="c">«Высокорослый больной», «измождён лихорадкою»; ржавой лопатой долбит мёрзлую землю.</option>
+            <option value="d">Был «в стенах Ватикана», по Колизею «две ночи бродил»; смеётся над рассказом о строителях.</option>
+          </select><span class="print-value" id="pv-contractor"></span></span>
+        </div>
+        <div class="match-row">
+          <span class="match-who"><i></i>Белорус</span>
+          <span><select id="q2belarus" aria-label="Примета белоруса">
+            <option value="">— выберите описание —</option>
+            <option value="a">«В синем кафтане», «толстый, присадистый, красный, как медь»; выставляет рабочим бочку вина.</option>
+            <option value="b">Мальчик «в кучерском армячке»; спрашивает, кто строил дорогу, и рассказывает свой сон.</option>
+            <option value="c">«Высокорослый больной», «измождён лихорадкою»; ржавой лопатой долбит мёрзлую землю.</option>
+            <option value="d">Был «в стенах Ватикана», по Колизею «две ночи бродил»; смеётся над рассказом о строителях.</option>
+          </select><span class="print-value" id="pv-belarus"></span></span>
+        </div>
+      </div>
+      <div class="support"><b>Опора.</b> Примета бывает внешняя (одежда, лицо, тело) и речевая (что человек говорит). Найдите в описании дословную примету и проверьте по тексту, кто её носит.</div>
+      <div class="feedback" id="fb-q2" hidden></div>
+    </article>
+
+    <article class="task" id="task3" style="--accent:#C0703C">
+      <div class="task-head">
+        <span class="stop">03</span>
+        <div>
+          <h2>Порядок остановок</h2>
+          <p class="task-meta"><span>Последовательность</span><span>≈3 мин</span><b>1 балл</b></p>
+        </div>
+        <span class="chip-score" id="chip-q3">— / 1</span>
+      </div>
+      <p class="question">Расставьте события так, как они происходят в произведении. Перетаскивайте строки мышью или пользуйтесь стрелками. Балл — только за полностью верный порядок.</p>
+      <ol class="q3-list" id="q3list"></ol>
+      <div class="support"><b>Опора.</b> Часть событий происходит внутри вагона, часть — за окном и в видении Вани. Событий больше, чем частей, поэтому номера частей не помогут: ищите в тексте слова-сигналы времени.</div>
+      <div class="feedback" id="fb-q3" hidden></div>
+    </article>
+
+    <article class="task" id="task4" style="--accent:#3FBF9F">
+      <div class="task-head">
+        <span class="stop">04</span>
+        <div>
+          <h2>Как сделан пейзаж</h2>
+          <p class="task-meta"><span>Анализ языка</span><span>≈2 мин</span><b>2 балла</b></p>
+        </div>
+        <span class="chip-score" id="chip-q4">— / 2</span>
+      </div>
+      <p class="question">Определите средство выразительности в <mark>выделенных словах</mark>. Ответ для каждой строки один, без альтернатив. По 1 баллу.</p>
+
+      <h3>А. Лёд на речке</h3>
+      <blockquote class="verse">Лёд неокрепший на речке студёной
+<mark>Словно как тающий сахар</mark> лежит;</blockquote>
+      <p class="q-source">Часть 1</p>
+      <div class="opts" role="radiogroup" aria-label="Средство выразительности в строке А">
+        <label class="opt"><input type="radio" name="q4a" value="epitet"><span class="dot"></span><span class="txt">эпитет</span></label>
+        <label class="opt"><input type="radio" name="q4a" value="sravnenie"><span class="dot"></span><span class="txt">сравнение</span></label>
+        <label class="opt"><input type="radio" name="q4a" value="giperbola"><span class="dot"></span><span class="txt">гипербола</span></label>
+        <label class="opt"><input type="radio" name="q4a" value="olico"><span class="dot"></span><span class="txt">олицетворение</span></label>
+      </div>
+
+      <h3>Б. Осенний воздух</h3>
+      <blockquote class="verse">Славная осень! <mark>Здоровый, ядрёный</mark>
+Воздух усталые силы бодрит;</blockquote>
+      <p class="q-source">Часть 1</p>
+      <div class="opts" role="radiogroup" aria-label="Средство выразительности в строке Б">
+        <label class="opt"><input type="radio" name="q4b" value="sravnenie"><span class="dot"></span><span class="txt">сравнение</span></label>
+        <label class="opt"><input type="radio" name="q4b" value="litota"><span class="dot"></span><span class="txt">литота</span></label>
+        <label class="opt"><input type="radio" name="q4b" value="epitet"><span class="dot"></span><span class="txt">эпитет</span></label>
+        <label class="opt"><input type="radio" name="q4b" value="anafora"><span class="dot"></span><span class="txt">анафора</span></label>
+      </div>
+
+      <div class="support"><b>Памятка.</b> Сравнение — уподобление одного другому. Эпитет — образное определение предмета. Гипербола — преувеличение. Литота — преуменьшение. Олицетворение — неживое действует как живое. Анафора — одинаковое начало строк. Термин выбирается только для выделенных слов.</div>
+      <div class="feedback" id="fb-q4" hidden></div>
+    </article>
+
+    <article class="task" id="task5" style="--accent:#16324A">
+      <div class="task-head">
+        <span class="stop">05</span>
+        <div>
+          <h2>Главное наставление</h2>
+          <p class="task-meta"><span>Работа с фрагментом</span><span>≈5 мин</span><b>5 баллов</b></p>
+        </div>
+        <span class="chip-score" id="chip-q5">— / 5</span>
+      </div>
+      <blockquote class="verse">Эту привычку к труду благородную
+Нам бы не худо с тобой перенять...
+Благослови же работу народную
+И научись мужика уважать.</blockquote>
+      <p class="q-source">Часть 2, финальное обращение</p>
+      <p class="question">Кому адресованы эти строки и чему должен научиться этот человек? Объясните, почему уважение к мужику связано здесь с привычкой к труду. Ответ <b>от 30 слов</b>, с опорой на текст.</p>
+      <textarea id="q5text" placeholder="Пишите связными предложениями: адресат — чего хочет рассказчик — почему труд и уважение связаны."></textarea>
+      <div class="print-answer" id="q5mirror"></div>
+      <div class="print-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="counter"><span>Слов: <b id="q5count">0</b> / минимум 30</span><span>Слова через дефис считаются как одно</span></div>
+      <div class="support"><b>Опора — банк слов и начала фраз.</b>
+        <div class="bank"><span>рассказчик</span><span>Ваня</span><span>генерал</span><span>народ</span><span>труд</span><span>привычка</span><span>уважение</span><span>память</span><span>погибшие</span><span>вторая часть</span></div>
+        <div class="bank"><span>«Эти строки обращены к…»</span><span>«Рассказчик хочет, чтобы…»</span><span>«Уважение к мужику — это…»</span></div>
+      </div>
+      <div class="feedback" id="fb-q5" hidden></div>
+    </article>
+
+    <article class="task" id="task6" style="--accent:#E86A5C">
+      <div class="task-head">
+        <span class="stop">06</span>
+        <div>
+          <h2>Два ответа на один вопрос</h2>
+          <p class="task-meta"><span>Мини-сочинение</span><span>≈7 мин</span><b>7 баллов</b></p>
+        </div>
+        <span class="chip-score" id="chip-q6">— / 7</span>
+      </div>
+      <p class="question">Ваня получил два ответа: генерал назвал имя графа, а рассказчик показал труд и судьбу народа. Чей ответ вы считаете более полным и почему? Напишите мини-сочинение <b>от 60 слов</b>: тезис, два аргумента из текста, вывод. Речь идёт о произведении, а не о вашей личной жизни.</p>
+      <div class="starter"><span>Готовое начало:</span><span class="qtext">«Я считаю, что более полный ответ даёт…»</span><button class="mini-btn no-print" id="btnStarter" type="button">Вставить начало</button></div>
+      <textarea id="q6text" style="min-height:190px" placeholder="Тезис — аргумент из эпиграфа или второй части — аргумент из четвёртой части — вывод."></textarea>
+      <div class="print-answer" id="q6mirror"></div>
+      <div class="print-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="counter"><span>Слов: <b id="q6count">0</b> / минимум 60</span><span>Пишите не менее четырёх предложений</span></div>
+      <div class="support"><b>Опора — план и связки.</b>
+        <div class="bank"><span>тезис: «Я считаю…»</span><span>аргумент: «потому что…», «во-первых…»</span><span>второй аргумент: «во-вторых…», «например…»</span><span>вывод: «таким образом…»</span></div>
+        <div class="bank"><span>эпиграф</span><span>сон Вани</span><span>толпа мертвецов</span><span>голод</span><span>подрядчик</span><span>«светлая сторона»</span><span>цена труда</span></div>
+      </div>
+      <div class="feedback" id="fb-q6" hidden></div>
+    </article>
+
+  </div>
+
+  <div class="submit-row no-print">
+    <p>Проверьте, что все шесть остановок пройдены. После отправки работа блокируется: попытка одна.</p>
+    <button class="btn btn-amber" id="btnFinish" type="button">Завершить и проверить</button>
+  </div>
+  </fieldset>
+
+  <section id="results" hidden>
+    <div class="ticket">
+      <div class="ticket-main">
+        <p class="lbl">Билет с результатом</p>
+        <div class="total"><span id="totalScore">0</span><span> / 17</span></div>
+        <div class="mark-badge mark-2" id="markBadge">Отметка «2»</div>
+        <table class="score-table" id="scoreTable">
+          <thead><tr><th>Задание</th><th>Что проверялось</th><th class="num">Балл</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="ticket-stub">
+        <dl>
+          <dt>Ученик</dt><dd id="stubName">—</dd>
+          <dt>Время работы</dt><dd id="stubTime">—</dd>
+          <dt>Переключения вкладки/окна</dt><dd id="stubViol">—</dd>
+          <dt>Завершение</dt><dd id="stubReason">—</dd>
+          <dt>Дата</dt><dd id="stubDate">—</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Как выставлены баллы за письменные ответы</h2>
+      <div id="critBox"></div>
+      <p class="note">Автопроверка считает объём, опорные слова и признаки связности. Она не понимает смысл: учитель может уточнить балл и пересчитать итог.</p>
+      <div class="teacher-edit no-print">
+        <p class="comfort-title">Учительская правка</p>
+        <div class="row">
+          <div class="field"><label for="te5">Задание 5 (0–5)</label><input type="number" id="te5" min="0" max="5" step="1"></div>
+          <div class="field"><label for="te6">Задание 6 (0–7)</label><input type="number" id="te6" min="0" max="7" step="1"></div>
+          <button class="btn btn-ghost" id="btnRecalc" type="button">Пересчитать итог</button>
+          <button class="btn btn-ghost" id="btnAutoBack" type="button">Вернуть автобаллы</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card razbor">
+      <h2>Разбор: верные ответы и объяснения</h2>
+
+      <details open>
+        <summary>Задание 1. Ответ эпиграфа</summary>
+        <p>Верно: <b>граф Пётр Андреевич Клейнмихель</b>. В эпиграфе «Разговор в вагоне» папаша отвечает Ване именно так. Это ответ «сверху»: одно имя начальника вместо тысяч работников. Всё дальнейшее произведение — спор с этим ответом.</p>
+      </details>
+
+      <details>
+        <summary>Задание 2. Кто есть кто</summary>
+        <p>Ваня — мальчик «в кучерском армячке», он спрашивает и потом рассказывает сон. Генерал — «папаша», был «в стенах Ватикана», «по Колизею две ночи бродил», «захохотал генерал». Подрядчик — «почтенный лабазник» «в синем кафтане», «красный, как медь», выставляет бочку вина. Белорус — «высокорослый больной», «измождён лихорадкою», долбит мёрзлую землю ржавой лопатой.</p>
+      </details>
+
+      <details>
+        <summary>Задание 3. Верный порядок событий</summary>
+        <p>1) разговор в вагоне (эпиграф); 2) осенний пейзаж за окном (часть 1); 3) царь-Голод, согнавший массы народные (часть 2, начало); 4) толпа мертвецов и её песня (часть 2); 5) свисток, исчезновение видения, смех генерала (часть 3); 6) «светлая сторона»: подрядчик, бочка вина, «ура» (часть 4).</p>
+        <blockquote class="verse">В эту минуту свисток оглушительный
+Взвизгнул — исчезла толпа мертвецов!</blockquote>
+        <p class="q-source">Часть 3 — граница между видением и спором</p>
+      </details>
+
+      <details>
+        <summary>Задание 4. Средства выразительности</summary>
+        <p><b>А — сравнение:</b> лёд уподоблен тающему сахару, есть союз «словно как».</p>
+        <p><b>Б — эпитет:</b> «здоровый, ядрёный» — образные определения воздуха. Вопрос задан только о выделенных словах, поэтому другие термины к ним не подходят.</p>
+      </details>
+
+      <details>
+        <summary>Задание 5. Примерный ответ</summary>
+        <p>Строки обращены к Ване, сыну генерала, который едет с отцом в вагоне. Рассказчик хочет, чтобы мальчик перенял у народа привычку к труду и научился уважать мужика. Дорога построена не только распоряжением начальства: людей согнал на стройку голод, они жили в землянках, болели и погибали. Поэтому уважение к мужику — это признание цены его труда и память о погибших, а не жалость сверху. Автор обращается к будущему поколению, чтобы оно не повторяло равнодушия генерала.</p>
+        <blockquote class="verse">Мы надрывались под зноем, под холодом,
+С вечно согнутой спиной,
+Жили в землянках, боролися с голодом,
+Мёрзли и мокли, болели цингой.</blockquote>
+        <p class="q-source">Часть 2, песня мертвецов — опора для ответа</p>
+      </details>
+
+      <details>
+        <summary>Задание 6. Примерный ответ</summary>
+        <p>Я считаю, что более полный ответ даёт рассказчик, потому что он показывает, какой ценой построена дорога. Генерал в эпиграфе называет имя графа Клейнмихеля, и на этом его рассказ заканчивается. Рассказчик же напоминает, что людей согнал на стройку голод, что они жили в землянках, болели и умирали, а по бокам насыпи остались их косточки. Во-вторых, в четвёртой части рабочие остаются должны подрядчику, а бочку вина им выставляют как награду. Таким образом, дорога — это труд народа, и память о нём важнее парадного отчёта.</p>
+        <blockquote class="verse">Кажется, трудно отрадней картину
+Нарисовать, генерал?..</blockquote>
+        <p class="q-source">Часть 4 — вопрос рассказчика к генералу</p>
+      </details>
+    </div>
+
+    <div class="print-row no-print">
+      <button class="btn btn-primary" id="btnPrintBlank" type="button">Печать: пустой лист</button>
+      <button class="btn btn-ghost" id="btnPrintAnswers" type="button">Печать: лист с ответами</button>
+      <button class="btn btn-ghost" id="btnPrintKeys" type="button">Печать: ключи для учителя</button>
+      <label class="switch"><input type="checkbox" id="chkPrintText" checked><span class="track"></span><span>Текст произведения приложением к пустому листу</span></label>
+      <button class="btn btn-ghost" id="btnShowKeys" type="button">Показать ключи на экране</button>
+    </div>
+  </section>
+
+</main>
+
+<section class="keys-only" id="keys">
+  <div class="card">
+    <h2>Ключи для учителя · Н. А. Некрасов. «Железная дорога»</h2>
+    <table class="score-table">
+      <thead><tr><th>№</th><th>Тип</th><th>Верный ответ</th><th class="num">Балл</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Узнавание</td><td>Граф Пётр Андреевич Клейнмихель (реплика папаши в эпиграфе)</td><td class="num">1</td></tr>
+        <tr><td>2</td><td>Соотнесение</td><td>Ваня — «в кучерском армячке», спрашивает и рассказывает сон; Генерал — Ватикан и Колизей, смех; Подрядчик — «в синем кафтане», «красный, как медь», бочка вина; Белорус — «измождён лихорадкою», ржавая лопата. Балл только за все четыре пары.</td><td class="num">1</td></tr>
+        <tr><td>3</td><td>Последовательность</td><td>Разговор в вагоне → осенний пейзаж → царь-Голод → толпа мертвецов и песня → свисток и смех генерала → «светлая сторона» подрядчика. Балл только за полностью верный порядок.</td><td class="num">1</td></tr>
+        <tr><td>4</td><td>Анализ языка</td><td>А — сравнение («словно как тающий сахар»); Б — эпитет («здоровый, ядрёный» воздух). По 1 баллу.</td><td class="num">2</td></tr>
+        <tr><td>5</td><td>Фрагмент, от 30 слов</td><td>К1 понимание 2 + К2 опора на текст 2 + К3 связность 1</td><td class="num">5</td></tr>
+        <tr><td>6</td><td>Мини-сочинение, от 60 слов</td><td>К1 понимание 2 + К2 опора 2 + К3 рассуждение 2 + К4 связность 1</td><td class="num">7</td></tr>
+        <tr><td colspan="3"><b>Итого</b></td><td class="num"><b>17</b></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Критерии задания 5 (максимум 5)</h3>
+    <table class="score-table">
+      <thead><tr><th>Критерий</th><th>Как считается</th><th class="num">Балл</th></tr></thead>
+      <tbody>
+        <tr><td>К1. Понимание текста</td><td>Совпадения с опорными словами понимания: 3 и более — 2 балла; 1–2 — 1 балл; 0 — 0</td><td class="num">2</td></tr>
+        <tr><td>К2. Опора на текст</td><td>Маркеры опоры (имена, «автор», «рассказчик», «цитата», «строки», «часть»): 2 и более — 2; 1 — 1</td><td class="num">2</td></tr>
+        <tr><td>К3. Связность</td><td>Не менее 3 предложений и не менее 2 союзов/вводных слов</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Правило: если К1 = 0, то К2 и К3 = 0. Объём меньше 30 слов — 0 баллов за задание.</p>
+
+    <h3>Критерии задания 6 (максимум 7)</h3>
+    <table class="score-table">
+      <thead><tr><th>Критерий</th><th>Как считается</th><th class="num">Балл</th></tr></thead>
+      <tbody>
+        <tr><td>К1. Понимание текста</td><td>3 и более опорных слов — 2; 1–2 — 1; 0 — 0</td><td class="num">2</td></tr>
+        <tr><td>К2. Опора на текст</td><td>Маркеры опоры: 2 и более — 2; 1 — 1</td><td class="num">2</td></tr>
+        <tr><td>К3. Рассуждение</td><td>Есть тезис, аргумент и вывод — 2; есть тезис и хотя бы один из остальных элементов — 1; иначе 0</td><td class="num">2</td></tr>
+        <tr><td>К4. Связность</td><td>Не менее 4 предложений и не менее 2 союзов/вводных слов</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Правило: если К1 = 0, то К2, К3, К4 = 0. Объём меньше 60 слов — 0 баллов за задание.</p>
+
+    <h3>Шкала перевода</h3>
+    <table class="score-table">
+      <thead><tr><th>Баллы</th><th>0–8</th><th>9–11</th><th>12–14</th><th>15–17</th></tr></thead>
+      <tbody><tr><td>Отметка</td><td>«2»</td><td>«3»</td><td>«4»</td><td>«5»</td></tr></tbody>
+    </table>
+
+    <h3>Хронометраж</h3>
+    <p class="small">1 + 2 + 3 + 2 + 5 + 7 = 20 минут (совпадает с таймером).</p>
+
+    <h3>Модельные ответы</h3>
+    <p><b>Задание 5.</b> Строки обращены к Ване, сыну генерала. Рассказчик хочет, чтобы мальчик перенял у народа привычку к труду и научился уважать мужика. Людей согнал на стройку голод, они жили в землянках, болели и погибали, поэтому уважение к мужику — это признание цены его труда и память о погибших.</p>
+    <p><b>Задание 6.</b> Я считаю, что более полный ответ даёт рассказчик, потому что он показывает цену дороги. Генерал называет имя графа, и на этом его рассказ заканчивается. Рассказчик напоминает о голоде, землянках, болезнях и погибших. Во-вторых, в четвёртой части рабочие остаются должны подрядчику, а бочку вина им выставляют как награду. Таким образом, дорога — труд народа, и память о нём важнее парадного отчёта.</p>
+
+    <h3>Учительский сброс</h3>
+    <p class="small">Кнопка ниже удаляет сохранённую работу на этом устройстве: ответы, результат, таймер. Используйте перед следующим классом.</p>
+    <button class="btn btn-danger no-print" id="btnReset" type="button">Сбросить сохранённую работу</button>
+  </div>
+</section>
+
+<section class="report" id="report">
+  <div class="card">
+    <h2>Отчёт о проверке (протокол верификации 4.0)</h2>
+
+    <h3>1. Что проверено</h3>
+    <ol>
+      <li>Все цитаты сверены дословно с предоставленным файлом «zheleznaja-doroga-nekrasov_27765 (2).pdf» (Н. А. Некрасов. «Железная дорога», электронная публикация портала «Азбука веры»): эпиграф, фрагменты в заданиях 4 и 5, цитаты в разборе, приметы героев в задании 2, полный текст в приложении.</li>
+      <li>Автор, название, год под текстом (1864), состав действующих лиц, число частей — по тексту, без внешних домыслов.</li>
+      <li>Все шесть заданий решены составителем. Ответы заданий 1–4 единственно возможны; опора не содержит готового ответа.</li>
+      <li>Баллы пересчитаны: 1 + 1 + 1 + 2 + 5 + 7 = 17. Критерии задания 5: 2 + 2 + 1 = 5; задания 6: 2 + 2 + 2 + 1 = 7. Шкала 0–8 / 9–11 / 12–14 / 15–17 — диапазоны не пересекаются и покрывают весь диапазон.</li>
+      <li>Хронометраж пересчитан: 1 + 2 + 3 + 2 + 5 + 7 = 20 минут, совпадает с таймером.</li>
+      <li>Все стихи набраны в столбик, сплошной строки нет.</li>
+      <li>Травмоопасных и исповедальных требований нет: задание 6 — мнение о споре героев, а не о личной жизни ребёнка.</li>
+      <li>Логика скрипта разобрана по коду: одна попытка и блокировка полей, таймер с автоотправкой и пульсацией в последнюю минуту, счётчик нарушений с защитой от двойного срабатывания blur и visibilitychange, автосохранение и восстановление остатка времени, три режима печати с восстановлением состояния, скрытые служебные слои не показываются при загрузке.</li>
+      <li>Право: Н. А. Некрасов (1821–1878) — общественное достояние, дословное цитирование допустимо.</li>
+    </ol>
+
+    <h3>2. Что исправлено при проверке</h3>
+    <ol>
+      <li>Главный дефект первой версии, подтверждённый скриншотом пользователя: блокирующий оверлей и пустая модалка показывались сразу при загрузке и перекрывали лист (атрибут hidden перебивался правилом display:grid). Добавлено правило [hidden]{display:none!important}; служебные слои теперь появляются только по событию.</li>
+      <li>В ключах и разборе устранены посторонние вкрапления («其余», «masses»): формулировка К3 задания 6 и пункт 3 разбора приведены к чистому русскому тексту.</li>
+      <li>В извлечённом PDF утрачено деление на строфы и напечатано «е» вместо «ё»: строфы восстановлены по рифмовке, «ё» — по современной норме (Лёд, ядрёный, студёной, Мёрзлую, измождён, племён, ребёнку, придётся, кладёт, стёкла, ковёр, каменотёсцев, пошлёт, Пётр, поблёкнуть, жёлты).</li>
+      <li>В части 3 в PDF стоят дефисы вместо тире в прямой речи («Ваня сказал,-»): приведено к норме тире.</li>
+      <li>В задании 4 выделены конкретные слова, чтобы ответ был один: сравнение — «словно как тающий сахар»; эпитет — «здоровый, ядрёный».</li>
+      <li>Из карточек задания 3 убраны номера частей: они выдавали порядок событий.</li>
+      <li>«Адский рецензент» нашёл уязвимость в автопроверке: короткий союз «но» находился внутри слова «много». Короткие связки теперь ищутся по границам слова, опорные корни — по вхождению.</li>
+      <li>Подтверждение отправки сделано внутренней модалкой, а не системным confirm: системное окно вызывало событие blur и могло засчитаться как нарушение.</li>
+      <li>При печати карточки заданий больше не затемняются из-за disabled-fieldset; после учительского сброса верхняя кнопка «Завершить» снова закрыта до старта, а «Начать работу» разблокирована.</li>
+      <li>Снято ограничение overflow-x у body, чтобы липкая панель таймера корректно работала во всех браузерах; горизонтальных переполнений в вёрстке нет.</li>
+    </ol>
+
+    <h3>3. Что не проверено</h3>
+    <ol>
+      <li>Запуск файла в браузерах и реальная печать в этой среде не выполнялись (нет браузера и принтера); проверка выполнена разбором кода, дефект загрузки подтверждён скриншотом пользователя и устранён. Перед уроком проверьте на своём устройстве таймер, счётчик вкладок и три кнопки печати.</li>
+      <li>Соответствие ФОП и ФГОС и место произведения в конкретной программе: официальные документы не приложены, сверка не выполнялась. Пометка «6 класс» — методическая рекомендация, а не ссылка на программу.</li>
+      <li>Исторические сведения о строительстве дороги и о графе Клейнмихеле: внешние академические источники не сверялись, поэтому в лист не включены; имя графа дано только как факт эпиграфа.</li>
+      <li>Автопроверка развёрнутых ответов не оценивает смысл и не проверяет фактическую точность ученика.</li>
+    </ol>
+
+    <h3>4. Нерешённые вопросы</h3>
+    <ol>
+      <li>Жанровое определение: авторского обозначения жанра в тексте нет; в школьной практике произведение называют стихотворением, встречается и определение «поэма». В листе жанр не утверждается и не спрашивается.</li>
+      <li>Толкование строки «Стали в копейку прогульные дни!» дано в словарике как толкование по контексту, а не как установленный факт.</li>
+      <li>Пороги автопроверки (3 опорных слова, 2 связки, 3 и 4 предложения) подобраны методически; учитель правит балл вручную в блоке результатов.</li>
+    </ol>
+
+    <p class="final-phrase">В пределах перечисленных проверок выявленные ошибки исправлены. Непроверенные и нерешённые вопросы указаны отдельно.</p>
+  </div>
+</section>
+
+<footer class="src-note">
+  Текст произведения приводится по предоставленному файлу: Н. А. Некрасов. «Железная дорога» (электронная публикация портала «Азбука веры»). Материал предназначен для некоммерческого учебного использования.
+</footer>
+
+<div class="overlay no-print" id="overlay" hidden>
+  <div class="overlay-box">
+    <h3 id="overlayTitle">Работа завершена досрочно</h3>
+    <p id="overlayText"></p>
+    <button class="btn btn-primary" id="overlayBtn" type="button">Перейти к результату</button>
+  </div>
+</div>
+
+<div class="modal no-print" id="modal" hidden>
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">Отмена</button>
+      <button class="btn btn-primary" id="modalOk" type="button">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><div class="card"><h2>Нужен JavaScript</h2><p>Интерактивная проверка, таймер и автосохранение работают только при включённом JavaScript. Текст произведения и задания доступны для чтения и без него.</p></div></div>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+
+var STORE='nekrasov_zheleznaya_doroga_sheet_v2';
+var TOTAL_TIME=20*60, MAX=17, MIN5=30, MIN6=60;
+
+var Q1_CORRECT='c';
+var Q2_KEYS=['vanya','general','contractor','belarus'];
+var Q2_CORRECT={vanya:'b',general:'d',contractor:'a',belarus:'c'};
+var Q2_NAMES={vanya:'Ваня',general:'Генерал',contractor:'Подрядчик',belarus:'Белорус'};
+var Q2_TEXT={
+  a:'подрядчик «в синем кафтане», «красный, как медь», бочка вина',
+  b:'мальчик «в кучерском армячке», вопрос и сон',
+  c:'«высокорослый больной», «измождён лихорадкою», ржавая лопата',
+  d:'Ватикан и Колизей, смех над рассказом о строителях'
+};
+var Q3_CORRECT=['e1','e2','e3','e4','e5','e6'];
+var Q3_TEXT={
+  e1:'В вагоне Ваня спрашивает, кто строил дорогу, и папаша называет графа.',
+  e2:'Рассказчик любуется осенью за окном: воздух, речка, листья, лунный свет.',
+  e3:'Рассказчик говорит о царе-Голоде, который согнал сюда массы народные.',
+  e4:'За окном появляется толпа мертвецов и поёт о своём труде.',
+  e5:'Свисток паровоза рассеивает видение; генерал смеётся над сном Вани.',
+  e6:'Рассказчик показывает «светлую сторону»: подрядчик, бочка вина, крик «ура».'
+};
+var Q4_CORRECT={a:'sravnenie',b:'epitet'};
+
+var UND5=['труд','работ','уваж','мужик','народ','ван','привыч','переня','благослов','погиб','цен','памят','пример','воспит'];
+var SUP5=['некрасов','ван','генерал','папаш','рассказчик','автор','герой','цитат','строк','част','текст','мужик','народ','белорус','эпиграф'];
+var UND6=['народ','мужик','труд','дорог','генерал','клейнмихель','ван','рассказчик','цен','погиб','мертв','голод','подрядчик','уваж','правд','строит','постро'];
+var SUP6=['некрасов','ван','генерал','папаш','рассказчик','автор','цитат','строк','част','текст','клейнмихель','подрядчик','сон','мертв','землянк','эпиграф','народ'];
+var CONN=['потому что','так как','поэтому','однако','во-первых','во-вторых','например','значит','таким образом','итак','кроме того','следовательно','ведь','хотя','если','чтобы','то есть','с одной стороны','с другой стороны','конечно','по-моему','на мой взгляд','мне кажется','я считаю','я думаю','но','а также','зато','именно'];
+var THESIS=['я считаю','я думаю','по-моему','на мой взгляд','мне кажется','я полагаю','я согласен','я согласна','убежден','убеждена','считаю'];
+var ARG=['потому что','так как','во-первых','во-вторых','например','ведь','подтверждает','об этом говорит','в тексте','автор показывает','кроме того'];
+var CONCL=['таким образом','итак','значит','следовательно','в итоге','вывод','поэтому'];
+
+var state, tickHandle=null, printing=false, lastViol=0, saveT=null, storageOK=true, blankSnapshot=null, dragId=null;
+
+function shuffle(arr){
+  var a=arr.slice(), i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function freshState(){
+  var order=shuffle(Q3_CORRECT);
+  while(order.join('|')===Q3_CORRECT.join('|')) order=shuffle(Q3_CORRECT);
+  return {
+    v:2, started:false, finished:false, reason:null, remaining:TOTAL_TIME, violations:0,
+    name:'', klass:'',
+    a:{q1:'', q2:{vanya:'',general:'',contractor:'',belarus:''}, q3:order.slice(), q3touched:false,
+       q4:{a:'',b:''}, q5:'', q6:''},
+    initialOrder:order.slice(), result:null, override:null, finishedAt:null, spent:null,
+    settings:{fs:17, lh:1.7, width:'normal', serif:'sans', bg:true, warm:false, contrast:false}
+  };
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(STORE); if(!raw) return null;
+    var s=JSON.parse(raw);
+    if(!s||!s.a||!s.a.q3||s.a.q3.length!==6||!s.initialOrder) return null;
+    var d=freshState();
+    s.settings=Object.assign(d.settings, s.settings||{});
+    s.a.q2=Object.assign({vanya:'',general:'',contractor:'',belarus:''}, s.a.q2||{});
+    s.a.q4=Object.assign({a:'',b:''}, s.a.q4||{});
+    return s;
+  }catch(e){ return null; }
+}
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch(e){ if(storageOK){ storageOK=false; toast('Автосохранение недоступно в этом браузере: не закрывайте страницу.','warn'); } }
+}
+function saveSoon(){ clearTimeout(saveT); saveT=setTimeout(save,350); }
+
+function norm(t){ return (t||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim(); }
+function countWords(t){
+  var m=(t||'').match(/[A-Za-zА-Яа-яЁё0-9]+(?:[-–'][A-Za-zА-Яа-яЁё0-9]+)*/g);
+  return m?m.length:0;
+}
+function countSentences(t){
+  return (t||'').split(/[.!?…]+/).filter(function(s){ return countWords(s)>=2; }).length;
+}
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hasPhrase(n,ph){
+  var re=new RegExp('(^|[^а-яa-z0-9])'+esc(ph)+'($|[^а-яa-z0-9])');
+  return re.test(n);
+}
+function hitsStems(n,arr){ return arr.filter(function(k){ return n.indexOf(k)>=0; }); }
+function hitsPhrases(n,arr){ return arr.filter(function(p){ return hasPhrase(n,p); }); }
+function fmt(sec){
+  var m=Math.floor(sec/60), s=sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function $(id){ return document.getElementById(id); }
+
+function analyze5(text){
+  var n=norm(text), w=countWords(text);
+  var und=hitsStems(n,UND5), sup=hitsStems(n,SUP5);
+  var sent=countSentences(text), conn=hitsPhrases(n,CONN).length;
+  var k1=und.length>=3?2:(und.length>=1?1:0), k2=0, k3=0, short=(w<MIN5);
+  if(!short && k1>0){
+    k2=sup.length>=2?2:(sup.length>=1?1:0);
+    k3=(sent>=3&&conn>=2)?1:0;
+  }
+  if(short){ k1=0; }
+  return {w:w,k1:k1,k2:k2,k3:k3,score:k1+k2+k3,und:und,sup:sup,sent:sent,conn:conn,short:short};
+}
+function analyze6(text){
+  var n=norm(text), w=countWords(text);
+  var und=hitsStems(n,UND6), sup=hitsStems(n,SUP6);
+  var sent=countSentences(text), conn=hitsPhrases(n,CONN).length;
+  var th=hitsPhrases(n,THESIS).length>0, ar=hitsPhrases(n,ARG).length>0, co=hitsPhrases(n,CONCL).length>0;
+  var k1=und.length>=3?2:(und.length>=1?1:0), k2=0, k3=0, k4=0, short=(w<MIN6);
+  if(!short && k1>0){
+    k2=sup.length>=2?2:(sup.length>=1?1:0);
+    k3=(th&&ar&&co)?2:((th&&(ar||co))?1:0);
+    k4=(sent>=4&&conn>=2)?1:0;
+  }
+  if(short){ k1=0; }
+  return {w:w,k1:k1,k2:k2,k3:k3,k4:k4,score:k1+k2+k3+k4,und:und,sup:sup,sent:sent,conn:conn,th:th,ar:ar,co:co,short:short};
+}
+
+function markOf(t){ return t<=8?2:(t<=11?3:(t<=14?4:5)); }
+function grade(s){
+  var a=s.a, t={};
+  t.q1={max:1,score:a.q1===Q1_CORRECT?1:0};
+  var wrong=Q2_KEYS.filter(function(k){ return a.q2[k]!==Q2_CORRECT[k]; });
+  t.q2={max:1,score:wrong.length===0?1:0,wrong:wrong};
+  t.q3={max:1,score:a.q3.join('|')===Q3_CORRECT.join('|')?1:0};
+  var pa=a.q4.a===Q4_CORRECT.a?1:0, pb=a.q4.b===Q4_CORRECT.b?1:0;
+  t.q4={max:2,score:pa+pb,parts:{a:pa,b:pb}};
+  t.q5={max:5,an:analyze5(a.q5)}; t.q5.score=t.q5.an.score;
+  t.q6={max:7,an:analyze6(a.q6)}; t.q6.score=t.q6.an.score;
+  var total=t.q1.score+t.q2.score+t.q3.score+t.q4.score+t.q5.score+t.q6.score;
+  return {t:t,total:total,mark:markOf(total)};
+}
+function effective(){
+  var r=state.result, t=r.t;
+  var s5=(state.override&&state.override.q5!=null)?state.override.q5:t.q5.score;
+  var s6=(state.override&&state.override.q6!=null)?state.override.q6:t.q6.score;
+  var total=t.q1.score+t.q2.score+t.q3.score+t.q4.score+s5+s6;
+  return {s5:s5,s6:s6,total:total,mark:markOf(total)};
+}
+
+function progressCount(s){
+  var a=s.a, n=0;
+  if(a.q1) n++;
+  if(Q2_KEYS.every(function(k){return a.q2[k];})) n++;
+  if(a.q3touched) n++;
+  if(a.q4.a&&a.q4.b) n++;
+  if(countWords(a.q5)>=MIN5) n++;
+  if(countWords(a.q6)>=MIN6) n++;
+  return n;
+}
+
+function renderClock(s){
+  s=s||state;
+  $('timeText').textContent=fmt(s.remaining);
+  var urgent=s.started&&!s.finished&&s.remaining<=60;
+  $('clock').classList.toggle('urgent',urgent);
+}
+function renderViol(s){
+  s=s||state;
+  for(var i=1;i<=3;i++) $('lamp'+i).classList.toggle('on', s.violations>=i);
+  $('violText').textContent='вкладки '+s.violations+'/3';
+}
+function renderProgress(s){
+  s=s||state;
+  var n=progressCount(s), pct=Math.round(n/6*100);
+  $('railFill').style.width=pct+'%';
+  $('railLoco').style.left=pct+'%';
+  $('progText').textContent='Прогресс: '+n+' / 6';
+  $('rail').setAttribute('aria-valuenow',String(n));
+}
+function renderCounters(s){
+  s=s||state;
+  var w5=countWords(s.a.q5), w6=countWords(s.a.q6);
+  $('q5count').textContent=w5; $('q5count').classList.toggle('enough',w5>=MIN5);
+  $('q6count').textContent=w6; $('q6count').classList.toggle('enough',w6>=MIN6);
+  $('q5mirror').textContent=s.a.q5;
+  $('q6mirror').textContent=s.a.q6;
+}
+function renderQ3(order){
+  var list=$('q3list'); list.innerHTML='';
+  var active=state.started&&!state.finished;
+  order.forEach(function(id,i){
+    var li=document.createElement('li');
+    li.className='q3-item'; li.dataset.id=id; li.draggable=active;
+    var num=document.createElement('span'); num.className='q3-num'; num.textContent=String(i+1);
+    var txt=document.createElement('span'); txt.className='q3-txt'; txt.textContent=Q3_TEXT[id];
+    var ctr=document.createElement('span'); ctr.className='q3-ctrl no-print';
+    var up=document.createElement('button'); up.type='button'; up.textContent='↑';
+    up.setAttribute('aria-label','Переместить выше: '+Q3_TEXT[id]); up.disabled=(i===0||!active);
+    up.addEventListener('click',function(){ moveItem(i,i-1); });
+    var dn=document.createElement('button'); dn.type='button'; dn.textContent='↓';
+    dn.setAttribute('aria-label','Переместить ниже: '+Q3_TEXT[id]); dn.disabled=(i===order.length-1||!active);
+    dn.addEventListener('click',function(){ moveItem(i,i+1); });
+    ctr.appendChild(up); ctr.appendChild(dn);
+    li.appendChild(num); li.appendChild(txt); li.appendChild(ctr);
+    li.addEventListener('dragstart',function(e){
+      if(!active){ e.preventDefault(); return; }
+      dragId=id; li.classList.add('dragging');
+      try{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',id); }catch(err){}
+    });
+    li.addEventListener('dragover',function(e){ if(!dragId) return; e.preventDefault(); li.classList.add('drop-target'); });
+    li.addEventListener('dragleave',function(){ li.classList.remove('drop-target'); });
+    li.addEventListener('drop',function(e){
+      e.preventDefault(); li.classList.remove('drop-target');
+      if(!dragId) return;
+      var from=state.a.q3.indexOf(dragId), to=state.a.q3.indexOf(id);
+      if(from>=0&&to>=0&&from!==to) moveItem(from,to);
+      dragId=null;
+    });
+    li.addEventListener('dragend',function(){
+      dragId=null;
+      Array.prototype.forEach.call(list.children,function(el){ el.classList.remove('dragging','drop-target'); });
+    });
+    list.appendChild(li);
+  });
+}
+function moveItem(from,to){
+  if(!state.started||state.finished) return;
+  if(to<0||to>=state.a.q3.length) return;
+  var arr=state.a.q3, it=arr.splice(from,1)[0];
+  arr.splice(to,0,it);
+  state.a.q3touched=true;
+  save(); renderQ3(arr); renderProgress();
+}
+function paint(s){
+  $('studentName').value=s.name||'';
+  $('studentClass').value=s.klass||'';
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=q1]'),function(r){ r.checked=(r.value===s.a.q1); });
+  Q2_KEYS.forEach(function(k){
+    var sel=$('q2'+k); sel.value=s.a.q2[k]||'';
+    $('pv-'+k).textContent=s.a.q2[k]?Q2_TEXT[s.a.q2[k]]:'—';
+  });
+  ['a','b'].forEach(function(p){
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=q4'+p+']'),function(r){ r.checked=(r.value===s.a.q4[p]); });
+  });
+  $('q5text').value=s.a.q5||'';
+  $('q6text').value=s.a.q6||'';
+  renderQ3(s.a.q3);
+  renderCounters(s); renderProgress(s); renderViol(s); renderClock(s);
+  $('fields').disabled=(!s.started||s.finished);
+}
+
+function applySettings(){
+  var st=state.settings;
+  document.documentElement.style.setProperty('--fs',st.fs+'px');
+  document.documentElement.style.setProperty('--lh',String(st.lh));
+  document.body.classList.toggle('nobg',!st.bg);
+  document.body.classList.toggle('warm',!!st.warm);
+  document.body.classList.toggle('contrast',!!st.contrast);
+  document.body.classList.toggle('w-narrow',st.width==='narrow');
+  document.body.classList.toggle('w-wide',st.width==='wide');
+  var serif=st.serif==='serif';
+  Array.prototype.forEach.call(document.querySelectorAll('.task .question,.task .verse,.fold,.opt .txt,.q3-txt,textarea'),function(el){
+    el.style.fontFamily=serif?'Georgia,"Times New Roman",serif':'';
+  });
+  $('setSize').value=st.fs; $('sizeVal').textContent=st.fs;
+  $('setLh').value=st.lh; $('lhVal').textContent=Number(st.lh).toFixed(2);
+  $('setWidth').value=st.width; $('setSerif').value=st.serif;
+  $('setBg').checked=!!st.bg; $('setWarm').checked=!!st.warm; $('setContrast').checked=!!st.contrast;
+}
+
+function startTimer(){ if(tickHandle) return; tickHandle=setInterval(tick,1000); }
+function stopTimer(){ if(tickHandle){ clearInterval(tickHandle); tickHandle=null; } }
+function tick(){
+  if(!state.started||state.finished||printing) return;
+  state.remaining=Math.max(0,state.remaining-1);
+  renderClock();
+  if(state.remaining%5===0) save();
+  if(state.remaining===60) toast('Осталась одна минута. Проверьте задания 5 и 6.','warn');
+  if(state.remaining<=0){ save(); finish('time'); }
+}
+
+function registerViolation(){
+  if(!state.started||state.finished||printing) return;
+  var now=Date.now();
+  if(now-lastViol<1200) return;
+  lastViol=now;
+  state.violations++;
+  save(); renderViol();
+  if(state.violations>=3){ finish('violations'); }
+  else toast('Зафиксирован уход со страницы: '+state.violations+' из 3. При трёх работа завершится досрочно.','bad');
+}
+
+function startWork(){
+  if(state.started) return;
+  state.name=$('studentName').value.trim();
+  state.klass=$('studentClass').value.trim();
+  state.started=true;
+  document.body.classList.add('started');
+  $('btnStart').disabled=true; $('btnStart').textContent='Работа начата';
+  $('btnFinishTop').disabled=false;
+  $('fields').disabled=false;
+  renderQ3(state.a.q3);
+  save(); startTimer(); renderClock();
+  toast('Таймер пошёл: 20 минут. Спокойно идите по остановкам.','ok');
+  $('task1').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function lockUI(){
+  $('fields').disabled=true;
+  $('btnStart').disabled=true; $('btnStart').textContent=state.started?'Работа завершена':'Начать работу';
+  $('btnFinish').disabled=true; $('btnFinish').textContent='Работа проверена';
+  $('btnFinishTop').disabled=true; $('btnFinishTop').textContent='Проверено';
+  $('studentName').disabled=true; $('studentClass').disabled=true;
+  $('btnStarter').disabled=true;
+  stopTimer();
+}
+function finish(reason){
+  if(state.finished) return;
+  state.finished=true; state.reason=reason;
+  state.finishedAt=new Date().toISOString();
+  state.spent=TOTAL_TIME-state.remaining;
+  state.result=grade(state);
+  save(); lockUI(); paint(state); renderResults();
+  $('results').hidden=false;
+  if(reason==='manual'){ toast('Работа проверена. Итог ниже.','ok'); $('results').scrollIntoView({block:'start',behavior:'smooth'}); }
+  else showOverlay(reason);
+}
+function showOverlay(reason){
+  $('overlayTitle').textContent = reason==='time' ? 'Время вышло' : 'Работа завершена досрочно';
+  $('overlayText').textContent = reason==='time'
+    ? 'Двадцать минут истекли. Работа отправлена на проверку автоматически, ответы заблокированы. Результат и разбор — ниже.'
+    : 'Зафиксировано три переключения вкладки или окна. Работа отправлена на проверку автоматически, ответы заблокированы. Результат и разбор — ниже.';
+  $('overlay').hidden=false;
+  $('overlayBtn').focus();
+}
+
+function chip(id,score,max){
+  var el=$('chip-'+id);
+  el.textContent=score+' / '+max;
+  el.classList.remove('ok','mid','no');
+  el.classList.add(score===max?'ok':(score>0?'mid':'no'));
+}
+function fb(id,cls,title,text){
+  var el=$('fb-'+id);
+  el.className='feedback '+cls; el.hidden=false;
+  el.innerHTML='';
+  var b=document.createElement('b'); b.textContent=title; el.appendChild(b);
+  var p=document.createElement('span'); p.textContent=text; el.appendChild(p);
+}
+function foundBlock(label,arr){
+  var wrap=document.createElement('div');
+  var t=document.createElement('div'); t.className='small muted'; t.style.marginTop='8px';
+  t.textContent=label+' ('+arr.length+')'; wrap.appendChild(t);
+  if(arr.length){
+    var f=document.createElement('div'); f.className='found';
+    arr.slice(0,10).forEach(function(w){ var s=document.createElement('span'); s.textContent=w; f.appendChild(s); });
+    if(arr.length>10){ var m=document.createElement('span'); m.textContent='и ещё '+(arr.length-10); f.appendChild(m); }
+    wrap.appendChild(f);
+  }
+  return wrap;
+}
+function critTable(rows){
+  var tb=document.createElement('table'); tb.className='score-table';
+  tb.innerHTML='<thead><tr><th>Критерий</th><th>Что найдено</th><th class="num">Балл</th></tr></thead>';
+  var body=document.createElement('tbody');
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    var a=document.createElement('td'); a.textContent=r[0];
+    var b=document.createElement('td'); b.textContent=r[1];
+    var c=document.createElement('td'); c.className='num'; c.textContent=r[2];
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); body.appendChild(tr);
+  });
+  tb.appendChild(body); return tb;
+}
+function renderResults(){
+  var r=state.result; if(!r) return;
+  var t=r.t, eff=effective();
+
+  chip('q1',t.q1.score,1); chip('q2',t.q2.score,1); chip('q3',t.q3.score,1);
+  chip('q4',t.q4.score,2); chip('q5',eff.s5,5); chip('q6',eff.s6,7);
+
+  fb('q1',t.q1.score?'ok':'no',t.q1.score?'Верно':'Неверно',
+     t.q1.score?'В эпиграфе папаша называет графа Петра Андреевича Клейнмихеля.'
+               :'Верный ответ: граф Пётр Андреевич Клейнмихель — реплика папаши в эпиграфе «Разговор в вагоне».');
+
+  if(t.q2.score) fb('q2','ok','Все пары верны','Вы различили приметы Вани, генерала, подрядчика и белоруса.');
+  else{
+    var list=t.q2.wrong.map(function(k){ return Q2_NAMES[k]+' — '+Q2_TEXT[Q2_CORRECT[k]]; }).join('; ');
+    fb('q2','no','Есть ошибки в соотнесении','Правильно так: '+list+'. Балл даётся только за все четыре пары.');
+  }
+
+  if(t.q3.score) fb('q3','ok','Порядок верен','События выстроены от разговора в вагоне до «светлой стороны» подрядчика.');
+  else fb('q3','no','Порядок нарушен','Верно: 1) разговор в вагоне; 2) осенний пейзаж; 3) царь-Голод; 4) толпа мертвецов и песня; 5) свисток и смех генерала; 6) подрядчик и бочка вина.');
+
+  var pa=t.q4.parts.a, pb=t.q4.parts.b;
+  fb('q4',(pa+pb===2)?'ok':((pa+pb)?'mid':'no'),'А — сравнение, Б — эпитет',
+     'А: «словно как тающий сахар» — уподобление со союзом, это сравнение ('+(pa?'верно':'ошибка')+'). '
+    +'Б: «здоровый, ядрёный» — образные определения воздуха, это эпитет ('+(pb?'верно':'ошибка')+').');
+
+  var a5=t.q5.an, a6=t.q6.an;
+  fb('q5', eff.s5===5?'ok':(eff.s5>0?'mid':'no'), 'Балл за задание 5: '+eff.s5+' из 5',
+     a5.short?('Объём '+a5.w+' слов при минимуме 30 — по правилу 0 баллов. Допишите ответ на бумаге и покажите учителю.')
+             :'Слов: '+a5.w+'. Предложений: '+a5.sent+'. Связок: '+a5.conn+'. Подробная раскладка — в блоке критериев ниже.');
+  fb('q6', eff.s6===7?'ok':(eff.s6>0?'mid':'no'), 'Балл за задание 6: '+eff.s6+' из 7',
+     a6.short?('Объём '+a6.w+' слов при минимуме 60 — по правилу 0 баллов. Разверните тезис и два аргумента.')
+             :'Слов: '+a6.w+'. Предложений: '+a6.sent+'. Связок: '+a6.conn+'. Тезис: '+(a6.th?'есть':'не найден')+', аргумент: '+(a6.ar?'есть':'не найден')+', вывод: '+(a6.co?'есть':'не найден')+'.');
+
+  $('totalScore').textContent=eff.total;
+  var mb=$('markBadge'); mb.className='mark-badge mark-'+eff.mark; mb.textContent='Отметка «'+eff.mark+'»';
+
+  var tb=$('scoreTable').querySelector('tbody'); tb.innerHTML='';
+  var rows=[
+    ['1. Узнавание','Кто назван в эпиграфе',t.q1.score,1],
+    ['2. Соотнесение','Четыре приметы героев',t.q2.score,1],
+    ['3. Последовательность','Порядок событий',t.q3.score,1],
+    ['4. Анализ языка','Сравнение и эпитет',t.q4.score,2],
+    ['5. Фрагмент','Смысл наставления',eff.s5,5],
+    ['6. Мини-сочинение','Собственное мнение о споре',eff.s6,7]
+  ];
+  rows.forEach(function(rw){
+    var tr=document.createElement('tr');
+    var a=document.createElement('td'); a.textContent=rw[0];
+    var b=document.createElement('td'); b.textContent=rw[1];
+    var c=document.createElement('td'); c.className='num'; c.textContent=rw[2]+' / '+rw[3];
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tb.appendChild(tr);
+  });
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td colspan="2"><b>Итого</b></td><td class="num"><b>'+eff.total+' / 17</b></td>';
+  tb.appendChild(tr);
+
+  $('stubName').textContent=(state.name||'—')+(state.klass?', '+state.klass:'');
+  $('stubTime').textContent=fmt(state.spent||0)+' из 20:00';
+  $('stubViol').textContent=state.violations+' из 3';
+  $('stubReason').textContent=state.reason==='time'?'по истечении времени':(state.reason==='violations'?'досрочно: 3 переключения':'учеником вручную');
+  $('stubDate').textContent=state.finishedAt?new Date(state.finishedAt).toLocaleString('ru-RU'):'—';
+
+  var box=$('critBox'); box.innerHTML='';
+  var h5=document.createElement('h3'); h5.textContent='Задание 5 · '+eff.s5+' из 5'+(state.override&&state.override.q5!=null?' (правка учителя)':''); box.appendChild(h5);
+  box.appendChild(critTable([
+    ['К1. Понимание (2)','Опорных слов понимания: '+a5.und.length+'; 3 и более — 2 балла, 1–2 — 1 балл',a5.k1+' / 2'],
+    ['К2. Опора на текст (2)','Маркеров опоры: '+a5.sup.length+'; 2 и более — 2, 1 — 1',a5.k2+' / 2'],
+    ['К3. Связность (1)','Предложений: '+a5.sent+' (нужно 3), связок: '+a5.conn+' (нужно 2)',a5.k3+' / 1'],
+    ['Объём','Слов: '+a5.w+' при минимуме 30',a5.short?'0 за задание':'зачёт']
+  ]));
+  box.appendChild(foundBlock('Найденные слова понимания',a5.und));
+  box.appendChild(foundBlock('Найденные маркеры опоры на текст',a5.sup));
+
+  var h6=document.createElement('h3'); h6.textContent='Задание 6 · '+eff.s6+' из 7'+(state.override&&state.override.q6!=null?' (правка учителя)':''); box.appendChild(h6);
+  box.appendChild(critTable([
+    ['К1. Понимание (2)','Опорных слов понимания: '+a6.und.length,a6.k1+' / 2'],
+    ['К2. Опора на текст (2)','Маркеров опоры: '+a6.sup.length,a6.k2+' / 2'],
+    ['К3. Рассуждение (2)','Тезис: '+(a6.th?'да':'нет')+'; аргумент: '+(a6.ar?'да':'нет')+'; вывод: '+(a6.co?'да':'нет'),a6.k3+' / 2'],
+    ['К4. Связность (1)','Предложений: '+a6.sent+' (нужно 4), связок: '+a6.conn+' (нужно 2)',a6.k4+' / 1'],
+    ['Объём','Слов: '+a6.w+' при минимуме 60',a6.short?'0 за задание':'зачёт']
+  ]));
+  box.appendChild(foundBlock('Найденные слова понимания',a6.und));
+  box.appendChild(foundBlock('Найденные маркеры опоры на текст',a6.sup));
+
+  $('te5').value=eff.s5; $('te6').value=eff.s6;
+  $('phName').textContent=state.name||'______________________________';
+  $('phClass').textContent=state.klass||'________';
+  $('phResult').textContent='Результат: '+eff.total+' / 17 · отметка «'+eff.mark+'» · время '+fmt(state.spent||0)+' · переключений '+state.violations+'/3';
+}
+
+function blankState(){
+  var b=freshState();
+  b.settings=state.settings;
+  b.a.q3=state.initialOrder.slice();
+  b.name=''; b.klass='';
+  return b;
+}
+function doPrint(mode){
+  printing=true;
+  document.body.classList.remove('print-blank','print-answers','print-keys');
+  if(mode==='blank'){
+    blankSnapshot=JSON.parse(JSON.stringify(state));
+    paint(blankState());
+    $('phName').textContent='______________________________';
+    $('phClass').textContent='________';
+    $('phResult').textContent='';
+    document.body.classList.toggle('with-text',$('chkPrintText').checked);
+  }else{
+    document.body.classList.remove('with-text');
+    $('phDate').textContent=new Date().toLocaleDateString('ru-RU');
+  }
+  document.body.classList.add('print-'+mode);
+  setTimeout(function(){
+    try{ window.print(); }catch(e){ toast('Браузер не открыл окно печати. Нажмите Ctrl+P.','warn'); }
+    setTimeout(endPrint,1500);
+  },60);
+}
+function endPrint(){
+  if(!printing) return;
+  if(blankSnapshot){ var s=blankSnapshot; blankSnapshot=null; paint(s); renderResults(); }
+  document.body.classList.remove('print-blank','print-answers','print-keys','with-text');
+  setTimeout(function(){ printing=false; lastViol=Date.now(); },400);
+}
+window.addEventListener('afterprint',endPrint);
+
+function ask(title,text,okLabel){
+  return new Promise(function(res){
+    $('modalTitle').textContent=title; $('modalText').textContent=text;
+    $('modalOk').textContent=okLabel||'Подтвердить';
+    $('modal').hidden=false; $('modalOk').focus();
+    function done(v){
+      $('modal').hidden=true;
+      $('modalOk').onclick=null; $('modalCancel').onclick=null;
+      document.removeEventListener('keydown',onKey);
+      res(v);
+    }
+    function onKey(e){ if(e.key==='Escape') done(false); }
+    $('modalOk').onclick=function(){ done(true); };
+    $('modalCancel').onclick=function(){ done(false); };
+    document.addEventListener('keydown',onKey);
+  });
+}
+var toastT=null;
+function toast(msg,kind){
+  var el=$('toast');
+  el.textContent=msg; el.className='toast show'+(kind?' '+kind:'');
+  clearTimeout(toastT);
+  toastT=setTimeout(function(){ el.className='toast'+(kind?' '+kind:''); },4200);
+}
+
+function bind(){
+  $('btnStart').addEventListener('click',startWork);
+  $('studentName').addEventListener('input',function(){ state.name=this.value; saveSoon(); });
+  $('studentClass').addEventListener('input',function(){ state.klass=this.value; saveSoon(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=q1]'),function(r){
+    r.addEventListener('change',function(){ state.a.q1=this.value; save(); renderProgress(); });
+  });
+  Q2_KEYS.forEach(function(k){
+    $('q2'+k).addEventListener('change',function(){
+      state.a.q2[k]=this.value; $('pv-'+k).textContent=this.value?Q2_TEXT[this.value]:'—';
+      save(); renderProgress();
+    });
+  });
+  ['a','b'].forEach(function(p){
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=q4'+p+']'),function(r){
+      r.addEventListener('change',function(){ state.a.q4[p]=this.value; save(); renderProgress(); });
+    });
+  });
+  $('q5text').addEventListener('input',function(){ state.a.q5=this.value; renderCounters(); renderProgress(); saveSoon(); });
+  $('q6text').addEventListener('input',function(){ state.a.q6=this.value; renderCounters(); renderProgress(); saveSoon(); });
+  $('btnStarter').addEventListener('click',function(){
+    var t=$('q6text'), start='Я считаю, что более полный ответ даёт ';
+    if(t.value.indexOf('Я считаю')!==0) t.value=start+t.value.replace(/^\s+/,'');
+    state.a.q6=t.value; renderCounters(); renderProgress(); save(); t.focus();
+    t.setSelectionRange(t.value.length,t.value.length);
+  });
+
+  function requestFinish(){
+    if(state.finished||!state.started) return;
+    var miss=6-progressCount(state);
+    ask('Отправить работу на проверку?',
+        miss>0?('Не отмечено как выполненное заданий: '+miss+'. После отправки ответы изменить нельзя — попытка одна.')
+              :'Все шесть остановок пройдены. После отправки ответы изменить нельзя — попытка одна.',
+        'Отправить и проверить').then(function(ok){ if(ok) finish('manual'); });
+  }
+  $('btnFinish').addEventListener('click',requestFinish);
+  $('btnFinishTop').addEventListener('click',requestFinish);
+
+  $('overlayBtn').addEventListener('click',function(){
+    $('overlay').hidden=true;
+    $('results').scrollIntoView({block:'start',behavior:'smooth'});
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.disclose'),function(b){
+    b.addEventListener('click',function(){ $(b.dataset.fold).classList.toggle('open'); });
+  });
+
+  function setAndSave(fn){ fn(); applySettings(); save(); }
+  $('setSize').addEventListener('input',function(){ var v=+this.value; setAndSave(function(){ state.settings.fs=v; }); });
+  $('setLh').addEventListener('input',function(){ var v=+this.value; setAndSave(function(){ state.settings.lh=v; }); });
+  $('setWidth').addEventListener('change',function(){ var v=this.value; setAndSave(function(){ state.settings.width=v; }); });
+  $('setSerif').addEventListener('change',function(){ var v=this.value; setAndSave(function(){ state.settings.serif=v; }); });
+  $('setBg').addEventListener('change',function(){ var v=this.checked; setAndSave(function(){ state.settings.bg=v; }); });
+  $('setWarm').addEventListener('change',function(){ var v=this.checked; setAndSave(function(){ state.settings.warm=v; }); });
+  $('setContrast').addEventListener('change',function(){ var v=this.checked; setAndSave(function(){ state.settings.contrast=v; }); });
+  $('btnResetSettings').addEventListener('click',function(){
+    state.settings={fs:17,lh:1.7,width:'normal',serif:'sans',bg:true,warm:false,contrast:false};
+    applySettings(); save(); toast('Настройки чтения возвращены к обычным.','ok');
+  });
+  $('fontMinus').addEventListener('click',function(){ state.settings.fs=Math.max(15,state.settings.fs-1); applySettings(); save(); });
+  $('fontPlus').addEventListener('click',function(){ state.settings.fs=Math.min(22,state.settings.fs+1); applySettings(); save(); });
+
+  $('btnPrintBlank').addEventListener('click',function(){ doPrint('blank'); });
+  $('btnPrintAnswers').addEventListener('click',function(){ doPrint('answers'); });
+  $('btnPrintKeys').addEventListener('click',function(){ doPrint('keys'); });
+  $('btnShowKeys').addEventListener('click',function(){
+    var on=document.body.classList.toggle('show-keys');
+    this.textContent=on?'Скрыть ключи на экране':'Показать ключи на экране';
+    if(on) $('keys').scrollIntoView({block:'start',behavior:'smooth'});
+  });
+
+  $('btnRecalc').addEventListener('click',function(){
+    var v5=parseInt($('te5').value,10), v6=parseInt($('te6').value,10);
+    if(isNaN(v5)||isNaN(v6)||v5<0||v5>5||v6<0||v6>7){ toast('Баллы: задание 5 — от 0 до 5, задание 6 — от 0 до 7.','warn'); return; }
+    state.override={q5:v5,q6:v6}; save(); renderResults(); toast('Итог пересчитан с правкой учителя.','ok');
+  });
+  $('btnAutoBack').addEventListener('click',function(){
+    state.override=null; save(); renderResults(); toast('Возвращены автоматические баллы.','ok');
+  });
+  $('btnReset').addEventListener('click',function(){
+    ask('Учительский сброс','Будут удалены ответы, результат, таймер и счётчик нарушений на этом устройстве. Действие нельзя отменить.','Сбросить').then(function(ok){
+      if(!ok) return;
+      try{ localStorage.removeItem(STORE); }catch(e){}
+      stopTimer();
+      state=freshState();
+      document.body.classList.remove('started','show-keys');
+      $('results').hidden=true;
+      $('btnFinish').disabled=false; $('btnFinish').textContent='Завершить и проверить';
+      $('btnFinishTop').disabled=true; $('btnFinishTop').textContent='Завершить и проверить';
+      $('btnStart').disabled=false; $('btnStart').textContent='Начать работу';
+      $('studentName').disabled=false; $('studentClass').disabled=false; $('btnStarter').disabled=false;
+      for(var i=1;i<=6;i++){
+        var f=$('fb-q'+i); if(f){ f.hidden=true; }
+        var c=$('chip-q'+i); if(c){ c.className='chip-score'; c.textContent='— / '+(i===4?2:(i===5?5:(i===6?7:1))); }
+      }
+      applySettings(); paint(state); save();
+      window.scrollTo({top:0,behavior:'smooth'});
+      toast('Работа сброшена. Лист готов для следующего ученика.','ok');
+    });
+  });
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ save(); registerViolation(); }
+  });
+  window.addEventListener('blur',function(){ registerViolation(); });
+  window.addEventListener('beforeunload',save);
+}
+
+function init(){
+  state=load()||freshState();
+  applySettings(); bind(); paint(state);
+  if(state.finished){
+    document.body.classList.add('started');
+    lockUI(); renderResults(); $('results').hidden=false;
+    toast('Работа уже проверена. Показан сохранённый результат.','ok');
+  }else if(state.started){
+    document.body.classList.add('started');
+    $('btnStart').disabled=true; $('btnStart').textContent='Работа начата';
+    $('btnFinishTop').disabled=false; $('fields').disabled=false;
+    renderQ3(state.a.q3); startTimer(); renderClock();
+    toast('Работа продолжена. Осталось '+fmt(state.remaining)+'.','ok');
+  }else{
+    renderClock();
+  }
+  $('source').classList.add('open');
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+</body>
+</html>
