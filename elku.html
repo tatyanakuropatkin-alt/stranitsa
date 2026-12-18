@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зажги гирлянду! · Новогодний марафон · 86 слов ФИПИ-2026 · задание 9 ЕГЭ</title>
+<meta name="description" content="Новогодний марафон по словарному минимуму навигатора ФИПИ-2026: пять гирлянд по два ряда, 86 игрушек-букв, фейерверк за безошибочную гирлянду и грамота от Деда Мороза.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.6 9.2L29 12l-7.4 6 2.6 9.6L16 22l-8.2 5.6L10.4 18 3 12l9.4-.8z' fill='%23FFC24D'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg0:#04090F;--bg1:#081826;--bg2:#0D2A3A;--bg3:#154254;
+  --ink:#EAF4F7;--mut:#9FB8C4;--dim:#6E8896;
+  --gold:#FFC24D;--gold2:#E8A23B;--goldDk:#C9973F;
+  --red:#FF4D5E;--blue:#4DA6FF;--mag:#FF5FA8;--grn:#4DE08A;--vio:#9D6BFF;--cyn:#3FD8D4;--org:#FF8A3D;
+  --ok:#4DE08A;--warn:#FFC24D;--danger:#FF5A6E;--info:#4DA6FF;
+  --surf:rgba(12,31,43,.9);--surf2:rgba(8,21,31,.93);
+  --line:rgba(255,194,77,.26);--line2:rgba(234,244,247,.1);
+  --hh:78px;--ts:40px;
+  --garland:linear-gradient(90deg,#FF4D5E,#4DA6FF,#4DE08A,#FFC24D,#FF5FA8);
+  --disp:Georgia,"Times New Roman",serif;
+  --ui:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --paper:#FBF4E3;--teal:#2E6B75;--bronze:#B08040;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{min-height:100vh;min-height:100dvh;font-family:var(--ui);color:var(--ink);
+  background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 30%,var(--bg2) 60%,#123c4e 84%,var(--bg3) 100%);
+  overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:11px;height:9px}
+::-webkit-scrollbar-track{background:#0A2130;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--goldDk));border-radius:8px;border:2px solid #0A2130}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#FFE7AE,var(--gold))}
+*{scrollbar-color:var(--goldDk) #0A2130;scrollbar-width:thin}
+button{font-family:var(--ui);cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.au{position:absolute;border-radius:50%;filter:blur(72px);mix-blend-mode:screen;opacity:.85}
+.au1{width:58vw;height:40vh;left:50%;top:1%;background:radial-gradient(closest-side,rgba(40,155,165,.3),transparent 70%);animation:drift1 26s ease-in-out infinite alternate}
+.au2{width:46vw;height:36vh;left:2%;top:20%;background:radial-gradient(closest-side,rgba(172,62,132,.22),transparent 70%);animation:drift2 34s ease-in-out infinite alternate}
+.au3{width:42vw;height:32vh;left:28%;top:-8%;background:radial-gradient(closest-side,rgba(122,88,225,.2),transparent 70%);animation:drift1 42s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,4vh) scale(1.16)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(7vw,-3vh) scale(1.1)}}
+.moon{position:absolute;left:5%;top:8%;width:88px;height:88px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#FBF6E6,#E8DFC4 58%,#CFC4A4);
+  box-shadow:0 0 44px 14px rgba(247,240,220,.3),0 0 130px 44px rgba(247,240,220,.13)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 66% 60%,rgba(150,140,110,.35) 6%,transparent 12%),
+             radial-gradient(circle at 40% 70%,rgba(150,140,110,.3) 4%,transparent 9%),
+             radial-gradient(circle at 62% 30%,rgba(150,140,110,.28) 5%,transparent 10%)}
+.star-dot{position:absolute;border-radius:50%;background:#DFEFF9;animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:.22}50%{opacity:1}}
+.shoot{position:absolute;width:130px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,#EAF6FF);transform:rotate(-24deg);
+  animation:shoot 16s linear var(--dl,4s) infinite}
+@keyframes shoot{0%,88%{opacity:0;transform:rotate(-24deg) translateX(0)}90%{opacity:.9}96%{opacity:0;transform:rotate(-24deg) translateX(-46vw)}100%{opacity:0}}
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:46;pointer-events:none}
+#flash{position:fixed;inset:0;z-index:44;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 42%,rgba(255,220,150,.5),rgba(255,180,90,.16) 45%,transparent 72%)}
+#flash.go{animation:flashPop .85s ease-out}
+@keyframes flashPop{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:linear-gradient(180deg,rgba(6,15,23,.94),rgba(8,21,32,.84));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:drop .6s both}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--garland);opacity:.95}
+@keyframes drop{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand h1{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:.4px;line-height:1.1;
+  background:linear-gradient(90deg,#FFE7AE,var(--gold) 55%,#FFD98A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-family:var(--ui);font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:1.1px;text-transform:uppercase;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(19,45,61,.78);border:1px solid var(--line2);color:var(--ink);white-space:nowrap}
+.pill b{color:var(--gold);font-variant-numeric:tabular-nums}
+.pill.bump{animation:bump .45s}
+@keyframes bump{35%{transform:scale(1.13);border-color:var(--gold)}}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{appearance:none;-webkit-appearance:none;background:rgba(19,45,61,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23FFC24D' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+  border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:8px 30px 8px 12px;border-radius:10px}
+select:hover{border-color:var(--gold)}
+.hbtn{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700;
+  border:1px solid var(--line);background:rgba(19,45,61,.88);color:var(--ink);transition:.2s}
+.hbtn:hover{border-color:var(--gold);background:rgba(31,63,83,.92);transform:translateY(-1px)}
+.hbtn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241A06;border-color:#FFD98A;box-shadow:0 3px 14px rgba(255,194,77,.32)}
+.hbtn.gold:hover{box-shadow:0 5px 20px rgba(255,194,77,.55)}
+.hbtn.arm{background:linear-gradient(180deg,#FF6B7A,#E04455);color:#fff;border-color:#FF9DA6}
+.hbtn .off-slash{display:none}
+.hbtn.muted .waves{display:none}
+.hbtn.muted .off-slash{display:block}
+.hbtn.muted{color:var(--mut)}
+
+main{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(392px,.94fr);
+  gap:18px;height:100vh;height:100dvh;padding:calc(var(--hh) + 12px) 18px 14px;max-width:1560px;margin:0 auto}
+.stage{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.stage svg{width:auto;height:100%;max-height:100%;max-width:100%;animation:rise .9s .15s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 20px 44px rgba(0,0,0,.5))}
+@keyframes rise{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+#treeWrap{transform-box:fill-box;transform-origin:50% 100%;animation:sway 12s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.35deg)}to{transform:rotate(.35deg)}}
+.wire{transition:stroke .5s,stroke-width .3s,opacity .5s}
+.wire.live{stroke:#E0B463;stroke-width:3.4;opacity:1}
+.wire.perfect{stroke:#FFD98A;stroke-width:3.6;opacity:1;animation:wireGlow 1.6s ease-in-out infinite}
+@keyframes wireGlow{0%,100%{stroke:#FFD98A}50%{stroke:#FFF3D0}}
+
+.orn{cursor:pointer}
+.orn .scaler{transform-box:fill-box;transform-origin:center;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.orn:hover .scaler,.orn:focus-visible .scaler{transform:scale(1.16)}
+.orn .litg,.orn .halo,.orn .spark{transition:opacity .55s}
+.orn.lit .halo{animation:haloPulse 2.8s ease-in-out var(--dl,0s) infinite}
+@keyframes haloPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.orn.lit .spark{animation:sparkle 2s ease-in-out var(--dl,0s) infinite}
+@keyframes sparkle{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.orn .spark{transform-box:fill-box;transform-origin:center}
+.orn.perfect .spark{animation-duration:1.1s}
+.orn .ring{transform-box:fill-box;transform-origin:center;transition:opacity .3s}
+.orn.sel .ring{opacity:1!important;animation:spin 6s linear infinite}
+.orn.live:not(.lit) .bodyU{animation:breath 2.4s ease-in-out infinite}
+@keyframes breath{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orn text{pointer-events:none;user-select:none}
+
+.medal{cursor:pointer}
+.medal .scaler{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.medal:hover .scaler{transform:scale(1.12)}
+.medal .mring{transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity .3s}
+.medal.active .mring{opacity:1;animation:spin 9s linear infinite}
+.medal.done .mainc{filter:url(#fGlow)}
+.medal .crown{opacity:0;transition:opacity .6s}
+.medal.perfect .crown{opacity:1;animation:starPulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.insc text{font-family:var(--disp);font-weight:700;transition:fill .6s}
+.insc.blaze text.lit{animation:inscPulse 1.6s ease-in-out infinite}
+@keyframes inscPulse{0%,100%{opacity:1}50%{opacity:.62}}
+#starG .starPath{transform-box:fill-box;transform-origin:center;transition:fill .8s}
+#starG #rays{transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity 1s}
+#starG.lit #rays{opacity:.9;animation:spin 20s linear infinite}
+#starG.lit .starPath{animation:starPulse 2.4s ease-in-out infinite}
+@keyframes starPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#gifts{opacity:.42;transition:opacity .9s;transform-box:fill-box;transform-origin:50% 100%}
+#gifts.lit{opacity:1;animation:giftPop 1s cubic-bezier(.34,1.56,.64,1)}
+@keyframes giftPop{0%{transform:scale(.88)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+.panel{min-height:0;overflow-y:auto;background:linear-gradient(165deg,var(--surf),var(--surf2));
+  border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;position:relative;
+  box-shadow:0 22px 64px rgba(0,0,0,.55),inset 0 1px 0 rgba(234,244,247,.06);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:slideIn .7s .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+.panel::before{content:"";position:absolute;top:0;left:18px;right:18px;height:3px;border-radius:0 0 4px 4px;background:var(--garland);opacity:.9}
+.roundbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.roundbar b{color:var(--gold);font-size:15px}
+.modechip{padding:3px 10px;border-radius:999px;background:rgba(77,166,255,.14);border:1px solid rgba(77,166,255,.35);color:#A8D4FF;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.streak{margin-left:auto;font-weight:700;color:var(--gold);font-size:13px;min-height:18px}
+.gprog{display:flex;gap:4px;margin-bottom:12px}
+.gprog .seg{height:9px;border-radius:5px;background:rgba(234,244,247,.09);overflow:hidden;position:relative}
+.gprog .seg i{position:absolute;inset:0;width:0%;background:var(--c);box-shadow:0 0 9px var(--c);transition:width .6s;border-radius:5px}
+.rules{font-size:12.5px;color:var(--mut);line-height:1.55;margin-bottom:12px;padding:9px 12px;border-radius:10px;
+  background:rgba(63,216,212,.06);border:1px dashed rgba(63,216,212,.32)}
+.rules b{color:var(--cyn)}
+.rules em{color:var(--gold);font-style:normal;font-weight:700}
+.finish-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;margin-bottom:12px;
+  background:linear-gradient(120deg,rgba(255,194,77,.17),rgba(255,95,168,.11));border:1px solid var(--gold);animation:bump .6s}
+.finish-banner p{font-family:var(--disp);font-size:16px;color:#FFE7AE;flex:1;min-width:160px}
+.tabs{display:flex;gap:7px;margin-bottom:13px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:1;min-width:66px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:12px;
+  border:1px solid var(--line2);background:rgba(19,45,61,.62);color:var(--mut);transition:.2s;position:relative}
+.tab .tl{font-family:var(--disp);font-weight:700;font-size:19px;color:var(--c)}
+.tab .tc{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tab:hover{border-color:var(--c);transform:translateY(-2px)}
+.tab.active{border-color:var(--gold);background:rgba(31,63,83,.88);box-shadow:0 0 12px rgba(255,194,77,.22)}
+.tab.done .tl{text-shadow:0 0 12px var(--c)}
+.tab.done::after{content:"✓";position:absolute;top:-6px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--grn);color:#0c2417;font-size:10px;line-height:16px;text-align:center;font-weight:800}
+.tab.perfect::before{content:"★";position:absolute;top:-7px;left:-5px;width:17px;height:17px;border-radius:50%;
+  background:linear-gradient(180deg,#FFE7AE,var(--gold));color:#3a2a06;font-size:11px;line-height:17px;text-align:center;font-weight:800;box-shadow:0 0 10px rgba(255,194,77,.8)}
+.wordcard{background:rgba(6,17,26,.58);border:1px solid var(--line2);border-radius:16px;padding:15px 14px;margin-bottom:14px}
+.wc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.ballbadge{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px}
+.ballbadge i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff8,var(--c,#FFC24D) 55%,#0006);box-shadow:0 0 8px var(--c,#FFC24D)}
+.cat{font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--cyn);
+  padding:3px 9px;border-radius:999px;border:1px solid rgba(63,216,212,.35);background:rgba(63,216,212,.08)}
+.wc-miss{margin-left:auto;font-size:12px;font-weight:700;color:var(--danger)}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin-bottom:11px}
+.tile{width:var(--ts);height:calc(var(--ts)*1.16);display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:700;font-size:calc(var(--ts)*.54);border-radius:9px;
+  background:rgba(234,244,247,.06);border:1px solid rgba(234,244,247,.13);color:var(--ink);transition:.25s}
+.tile.gap{border:2px dashed rgba(255,194,77,.5);background:rgba(255,194,77,.05);color:rgba(255,194,77,.45)}
+.tile.gap.active{border-style:solid;border-color:var(--gold);color:var(--gold);animation:gapPulse 1.4s ease-in-out infinite}
+@keyframes gapPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,194,77,0)}50%{box-shadow:0 0 15px 2px rgba(255,194,77,.5)}}
+.tile.gap.filled{border-style:solid;border-color:rgba(255,194,77,.75);background:linear-gradient(180deg,rgba(255,194,77,.22),rgba(232,162,59,.1));color:var(--gold);animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+.tile.gap.err{animation:errFlash .45s}
+@keyframes errFlash{0%,100%{border-color:var(--gold)}30%{border-color:var(--danger);background:rgba(255,90,110,.26);transform:translateX(-3px)}60%{transform:translateX(3px)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.wordcard.done .tile.gap.filled{border-color:rgba(77,224,138,.6);color:#B0F4CC;background:linear-gradient(180deg,rgba(77,224,138,.17),rgba(77,224,138,.06))}
+.ctx-tag{font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(14px,calc(var(--ts)*.5),21px);color:#0A2626;
+  padding:6px 14px;border-radius:999px;background:linear-gradient(180deg,#A6F0EE,#3FD8D4);
+  border:1px solid #A6F0EE;white-space:nowrap;box-shadow:0 0 12px rgba(63,216,212,.45)}
+.ctx-tag.hot{animation:ctxHot 1.5s ease-in-out infinite}
+@keyframes ctxHot{0%,100%{box-shadow:0 0 10px rgba(63,216,212,.35);transform:scale(1)}50%{box-shadow:0 0 22px rgba(63,216,212,.85);transform:scale(1.05)}}
+.meaning{display:flex;gap:9px;align-items:flex-start;margin-bottom:13px;padding:10px 13px;border-radius:11px;
+  background:rgba(63,216,212,.07);border:1px solid rgba(63,216,212,.28);font-size:13.5px;line-height:1.55;color:#CFEFEE}
+.meaning svg{flex:none;margin-top:2px}
+.meaning b{color:var(--cyn)}
+.gapstatus{text-align:center;font-size:13px;color:var(--mut);margin-bottom:4px}
+.gapstatus b{color:var(--gold)}
+.modestatus{text-align:center;font-size:11.5px;color:var(--dim);margin-bottom:11px}
+.modestatus b{color:#A8D4FF}
+.opts{display:flex;gap:16px;justify-content:center;margin-bottom:8px;min-height:88px}
+.opt{position:relative;width:72px;height:72px;border-radius:50%;border:none;color:var(--oi,#fff);
+  font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;
+  background:radial-gradient(circle at 34% 28%,var(--ohi,#fff8),var(--c,#FFC24D) 52%,var(--odk,#0008));
+  box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14) inset;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+.opt::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:8px;border-radius:3px;
+  background:linear-gradient(180deg,#FFE7AE,var(--goldDk))}
+.opt::after{content:attr(data-key);position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);
+  font-family:var(--ui);font-size:10.5px;font-weight:700;color:var(--dim)}
+.opt:hover{transform:translateY(-4px) scale(1.07);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 24px var(--c,#FFC24D)}
+.opt:active{transform:scale(.94)}
+.opt.bad{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.keyshint{text-align:center;font-size:11.5px;color:var(--dim);margin:22px 0 10px}
+.hintbtn{display:block;margin:0 auto;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;
+  background:rgba(77,166,255,.1);border:1px solid rgba(77,166,255,.4);color:#A8D4FF;transition:.2s}
+.hintbtn:hover{background:rgba(77,166,255,.2);box-shadow:0 0 14px rgba(77,166,255,.3)}
+.hintbox{margin-top:11px;padding:10px 13px;border-radius:11px;font-size:13.5px;line-height:1.55;color:#CFE6FF;
+  background:rgba(77,166,255,.08);border-left:3px solid var(--info)}
+.explain{padding:12px 14px;border-radius:12px;background:rgba(255,194,77,.07);border-left:3px solid var(--gold);margin-bottom:13px;animation:rise .5s both}
+.ex-title{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:16px;color:var(--gold);margin-bottom:6px}
+.pts{margin-left:auto;font-family:var(--ui);font-size:12.5px;font-weight:800;color:#0f2c1c;background:linear-gradient(180deg,#7FE9AE,var(--grn));padding:3px 10px;border-radius:999px}
+.explain p{font-size:14px;line-height:1.6;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:rgba(19,45,61,.88);color:var(--ink);transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn.primary{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241A06;border-color:#FFD98A;box-shadow:0 4px 18px rgba(255,194,77,.36)}
+.btn.primary:hover{box-shadow:0 7px 26px rgba(255,194,77,.58)}
+.btn.wide{width:100%}
+.allwords{margin-bottom:12px}
+.aw-title{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(35px,1fr));gap:7px}
+.chip{position:relative;aspect-ratio:1;border-radius:11px;border:1px solid rgba(234,244,247,.14);font-weight:800;font-size:12.5px;color:var(--mut);
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.07),var(--base,#1C2E44) 62%);transition:.2s}
+.chip:hover{transform:scale(1.1);border-color:var(--c)}
+.chip.on{color:var(--ci,#fff);border-color:var(--c);background:radial-gradient(circle at 34% 26%,var(--chi,#fff6),var(--c) 56%,var(--cdk,#0008));box-shadow:0 0 11px var(--c)}
+.chip.on::after{content:"✓";position:absolute;top:-5px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--grn);color:#0c2417;font-size:10px;line-height:15px;text-align:center}
+.chip.sel{outline:2px solid var(--gold);outline-offset:2px}
+.pfoot{border-top:1px solid var(--line2);padding-top:11px;font-size:12px;color:var(--dim);line-height:1.6}
+.pfoot .rec{color:var(--mut);font-weight:600;margin-bottom:4px}
+.pfoot .rec b{color:var(--gold)}
+.pfoot .method{color:var(--mut);margin-bottom:4px}
+
+.float-pts{position:fixed;z-index:65;font-family:var(--disp);font-weight:800;font-size:25px;color:var(--gold);
+  text-shadow:0 0 13px rgba(255,194,77,.85),0 2px 4px #000;pointer-events:none;animation:floatUp 1.1s ease-out forwards}
+@keyframes floatUp{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-74px);opacity:0}}
+#toasts{position:fixed;left:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;gap:8px;max-width:min(430px,86vw)}
+.toast{padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;background:rgba(9,25,37,.96);
+  border:1px solid var(--line);border-left:3px solid var(--gold);box-shadow:0 8px 26px rgba(0,0,0,.55);animation:toastIn .35s cubic-bezier(.2,.8,.3,1)}
+.toast.big{border-left-color:var(--mag);font-family:var(--disp);font-size:15px;color:#FFE7AE}
+@keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast.out{transition:.4s;opacity:0;transform:translateY(8px)}
+
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(3,9,15,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mcard{position:relative;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;
+  background:linear-gradient(170deg,#123043,#08192A);border:1px solid var(--gold);border-radius:22px;
+  padding:28px 26px 24px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.72),0 0 60px rgba(255,194,77,.16);
+  animation:mpop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mpop{from{transform:scale(.82) translateY(24px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.mcard::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 4px 4px;background:var(--garland)}
+.mclose{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:rgba(19,45,61,.75);color:var(--mut);font-size:17px;line-height:1;z-index:2}
+.mclose:hover{color:var(--ink);border-color:var(--gold)}
+.mstar{width:78px;height:78px;margin:2px auto 10px;animation:starPulse 2.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,194,77,.85))}
+.mcard h2{font-family:var(--disp);font-size:25px;background:linear-gradient(90deg,#FFE7AE,var(--gold),#FFD98A);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:7px}
+.mflavor{font-size:14px;color:var(--mut);line-height:1.55;margin-bottom:15px}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.mstat{padding:11px 8px;border-radius:13px;background:rgba(234,244,247,.05);border:1px solid var(--line2)}
+.mstat b{display:block;font-size:21px;font-family:var(--disp);color:var(--gold)}
+.mstat span{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.perfectline{font-size:13px;font-weight:700;color:#FFE7AE;margin-bottom:14px;padding:8px 12px;border-radius:10px;
+  background:linear-gradient(90deg,rgba(255,194,77,.16),rgba(255,95,168,.12));border:1px solid var(--line)}
+.newrec{display:inline-block;margin-bottom:14px;padding:6px 15px;border-radius:999px;font-size:13px;font-weight:800;
+  background:linear-gradient(90deg,rgba(255,194,77,.22),rgba(255,95,168,.22));border:1px solid var(--gold);color:#FFE7AE;animation:bump .6s}
+.namelab{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+.namein{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,17,26,.72);
+  color:var(--ink);font-family:var(--disp);font-size:18px;text-align:center;margin-bottom:14px}
+.namein:focus{outline:none;border-color:var(--gold);box-shadow:0 0 14px rgba(255,194,77,.32)}
+.mbtns{display:flex;gap:10px;flex-wrap:wrap}
+.mbtns .btn{flex:1;min-width:150px}
+
+#certOverlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+#certOverlay[hidden]{display:none}
+.cert-wrap{position:relative;display:flex;flex-direction:column;gap:12px;width:min(680px,100%);max-height:calc(100dvh - 32px);animation:mpop .5s cubic-bezier(.34,1.56,.64,1)}
+.cert-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cert-bar .btn{padding:9px 15px;font-size:13.5px}
+.cert-paper{overflow-y:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.78);background:var(--paper);min-height:0}
+.cert-paper svg{display:block;width:100%;height:auto}
+@media print{
+  body{overflow:visible;background:#fff}
+  body>*:not(#certOverlay){display:none!important}
+  #certOverlay{position:static;display:block!important;padding:0}
+  #certOverlay[hidden]{display:none!important}
+  #certOverlay .scrim,#certOverlay .cert-bar{display:none!important}
+  .cert-wrap{width:100%;max-height:none;animation:none}
+  .cert-paper{overflow:visible;box-shadow:none;border-radius:0}
+  @page{size:A4 portrait;margin:6mm}
+}
+@media (max-width:1023px){
+  body{overflow:auto}
+  main{display:flex;flex-direction:column;height:auto;min-height:100dvh;padding:calc(var(--hh) + 10px) 12px 20px}
+  .stage{height:min(62vh,520px);min-height:340px;flex:none}
+  .panel{overflow:visible;max-height:none}
+  .brand h1{font-size:17px}
+  .brand small{font-size:9px}
+  .pill{padding:6px 10px;font-size:12px}
+  .hbtn span.lbl{display:none}
+  .hbtn{padding:8px 10px}
+}
+@media (max-width:480px){
+  header{gap:8px;padding:8px 12px}
+  .pills{order:3;width:100%;justify-content:flex-start}
+  .opts{gap:12px}
+  .opt{width:64px;height:64px;font-size:26px}
+  .mcard{padding:22px 16px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.15s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true">
+  <div class="au au1"></div><div class="au au2"></div><div class="au au3"></div>
+  <div class="moon"></div>
+  <div class="shoot" style="left:64%;top:12%;--dl:5s"></div>
+  <div class="shoot" style="left:30%;top:6%;--dl:12.5s"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
+      <g stroke="#FFC24D" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M18 3v30M5.6 10.5l24.8 15M5.6 25.5l24.8-15"/>
+        <path d="M18 3l-3.4 3.4M18 3l3.4 3.4M18 33l-3.4-3.4M18 33l3.4-3.4M5.6 10.5l4.7.6M5.6 10.5l.6 4.7M30.4 25.5l-4.7-.6M30.4 25.5l-.6-4.7M5.6 25.5l.6-4.7M5.6 25.5l4.7-.6M30.4 10.5l-.6 4.7M30.4 10.5l-4.7.6"/>
+      </g><circle cx="18" cy="18" r="3.4" fill="#FF4D5E"/>
+    </svg>
+    <div><h1>Зажги гирлянду!</h1><small>Марафон ФИПИ-2026 · 86 слов · 5 гирлянд по 2 ряда · задание 9 ЕГЭ</small></div>
+  </div>
+  <div class="pills">
+    <div class="pill" id="pillWords" title="Покорённые слова">
+      <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 .8l1.8 3.9 4.3.5-3.2 2.9.9 4.2L7 10.2l-3.8 2.1.9-4.2L.9 5.2l4.3-.5z" fill="#4DE08A"/></svg>
+      Слова <b id="hudWords">0/86</b>
+    </div>
+    <div class="pill" id="pillGars" title="Зажжённые гирлянды">
+      <svg width="15" height="14" viewBox="0 0 16 14"><path d="M1 3q7 8 14 0" fill="none" stroke="#FFC24D" stroke-width="1.4"/><circle cx="4" cy="6.6" r="2" fill="#FF4D5E"/><circle cx="8" cy="8" r="2" fill="#4DA6FF"/><circle cx="12" cy="6.6" r="2" fill="#4DE08A"/></svg>
+      Гирлянды <b id="hudGars">0/5</b>
+    </div>
+    <div class="pill" id="pillScore" title="Очки">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="#FFC24D" stroke-width="1.5"/><path d="M7 3.6v3.6l2.4 1.4" stroke="#FFC24D" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      Очки <b id="hudScore">0</b>
+    </div>
+    <div class="pill" title="Время марафона">
+      <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="#4DA6FF" stroke-width="1.6"/><path d="M7 3.6V7l2.4 1.6" stroke="#4DA6FF" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <b id="hudTime">0:00</b>
+    </div>
+  </div>
+  <div class="ctrl">
+    <select id="diffSel" aria-label="Сложность">
+      <option value="easy">Тренировка · 2 пропуска · 2 буквы</option>
+      <option value="exam">Экзамен · 3 пропуска · 3 буквы</option>
+    </select>
+    <button class="hbtn" id="soundBtn" aria-pressed="true" title="Звук: включён">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.5 6.5v5h3l4 3.5v-12l-4 3.5z" fill="currentColor" stroke="none"/>
+        <g class="waves"><path d="M12 6.2a4 4 0 010 5.6"/><path d="M14.2 4a7 7 0 010 10"/></g>
+        <path class="off-slash" d="M11.5 6.5l5 5M16.5 6.5l-5 5" stroke="#FF5A6E"/>
+      </svg><span class="lbl">Звук</span>
+    </button>
+    <button class="hbtn gold" id="resetBtn" title="Начать марафон заново">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M13.5 8a5.5 5.5 0 11-1.6-3.9M13.5 1.5v3h-3"/></svg>
+      <span class="lbl" id="resetLbl">Заново</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-label="Новогодняя ёлка с пятью гирляндами по два ряда">
+    <svg id="scene" viewBox="0 0 720 980" role="group" aria-label="Ёлка: гирлянды А, Е, И, О, Ю-Я, игрушки-буквы, звезда и надпись">
+      <defs id="defs">
+        <linearGradient id="tierG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2C7A5B"/><stop offset=".5" stop-color="#1C5540"/><stop offset="1" stop-color="#0D3226"/>
+        </linearGradient>
+        <linearGradient id="trunkG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7A5538"/><stop offset="1" stop-color="#432C1D"/>
+        </linearGradient>
+        <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F4FAFD"/><stop offset="1" stop-color="#BBD6E3"/>
+        </linearGradient>
+        <radialGradient id="starGrad" cx=".5" cy=".42" r=".7">
+          <stop offset="0" stop-color="#FFF6DC"/><stop offset=".5" stop-color="#FFC24D"/><stop offset="1" stop-color="#E8912B"/>
+        </radialGradient>
+        <linearGradient id="inscG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#FFC24D"/><stop offset="1" stop-color="#E8912B"/>
+        </linearGradient>
+        <filter id="fGlow" x="-90%" y="-90%" width="280%" height="280%">
+          <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="fGlowBig" x="-130%" y="-130%" width="360%" height="360%">
+          <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <path d="M0 862 Q170 828 360 856 Q540 882 720 842 L720 980 L0 980 Z" fill="#CFE3EE" opacity=".5"/>
+      <path d="M0 892 Q220 860 440 888 Q590 906 720 880 L720 980 L0 980 Z" fill="url(#snowG)"/>
+      <ellipse cx="360" cy="900" rx="252" ry="42" fill="#F4FAFD"/>
+      <ellipse cx="360" cy="901" rx="180" ry="17" fill="#9FB9C9" opacity=".42"/>
+
+      <g id="treeWrap">
+        <rect x="338" y="828" width="44" height="76" rx="7" fill="url(#trunkG)"/>
+        <g id="tiers"></g>
+        <g id="dots"></g>
+        <g id="wires" fill="none"></g>
+        <g id="orns"></g>
+        <g id="medals"></g>
+        <g id="starG" transform="translate(360,72)">
+          <g id="rays" stroke="#FFC24D" stroke-width="2.8" stroke-linecap="round">
+            <path d="M0 -36 L0 -52"/><path d="M25.5 -25.5 L36 -36"/><path d="M36 0 L52 0"/><path d="M25.5 25.5 L36 36"/>
+            <path d="M0 36 L0 52"/><path d="M-25.5 25.5 L-36 36"/><path d="M-36 0 L-52 0"/><path d="M-25.5 -25.5 L-36 -36"/>
+          </g>
+          <path class="starPath" d="M0,-30 L7.35,-10.11 L28.53,-9.27 L11.89,3.86 L17.63,24.27 L0,12.5 L-17.63,24.27 L-11.89,3.86 L-28.53,-9.27 L-7.35,-10.11 Z"
+            fill="rgba(255,194,77,.16)" stroke="#C9973F" stroke-width="2"/>
+        </g>
+      </g>
+
+      <g id="gifts">
+        <g transform="translate(112,872)">
+          <rect x="0" y="0" width="60" height="46" rx="5" fill="#D14A5C"/>
+          <rect x="26" y="0" width="8" height="46" fill="#FFC24D"/><rect x="0" y="18" width="60" height="8" fill="#FFC24D" opacity=".9"/>
+          <path d="M30 0 C23 -11 12 -8 17 -2 C20 2 27 1 30 0 C37 -11 48 -8 43 -2 C40 2 33 1 30 0 Z" fill="#FFC24D"/>
+        </g>
+        <g transform="translate(184,884)">
+          <rect x="0" y="0" width="46" height="34" rx="4" fill="#3F86D6"/>
+          <rect x="19" y="0" width="7" height="34" fill="#EAF4F7"/><rect x="0" y="13" width="46" height="7" fill="#EAF4F7" opacity=".9"/>
+        </g>
+        <g transform="translate(66,892)">
+          <rect x="0" y="0" width="40" height="28" rx="4" fill="#8B5FD6"/>
+          <rect x="16" y="0" width="7" height="28" fill="#FFC24D"/>
+        </g>
+      </g>
+      <g transform="translate(612,872) rotate(5)">
+        <rect x="-4" y="0" width="8" height="54" rx="2" fill="#5C4030"/>
+        <rect x="-48" y="-30" width="96" height="44" rx="7" fill="#6B4A2F" stroke="#432C1D" stroke-width="2"/>
+        <text x="0" y="3" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#FFC24D">2027</text>
+        <path d="M-48 -30 Q0 -39 48 -30" fill="none" stroke="#F4FAFD" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g id="inscription" class="insc" aria-label="Надпись «С Новым годом!»"></g>
+    </svg>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Игровая панель">
+    <div class="roundbar">Марафон <b>ФИПИ-2026</b><span class="modechip" id="modeName">Тренировка</span><span class="streak" id="streakEl"></span></div>
+    <div class="gprog" id="gprog" aria-hidden="true"></div>
+    <div class="rules">Пять букв — пять гирлянд, <b>по два ряда</b> на каждую. Игрушки разные: звёзды, снежинки, колокольчики, ангелы, шишки… Читай <b>значение слова</b> и вставляй буквы — игрушка загорается. <em>Соберёшь гирлянду без ошибок — фейерверк!</em> Тренировка: 2 пропуска и 2 варианта буквы. Экзамен: 3 пропуска и 3 варианта.</div>
+    <div class="finish-banner" id="finishBanner" hidden>
+      <p>Марафон пройден! Гирлянда «С Новым годом!» горит.</p>
+      <button class="btn primary" id="bannerCert">Открыть грамоту 🎓</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Гирлянды"></div>
+
+    <section class="wordcard" id="wordcard">
+      <div class="wc-head">
+        <span class="ballbadge" id="wBadge"><i></i><span>Слово</span></span>
+        <span class="cat" id="wcCat"></span>
+        <span class="wc-miss" id="wcMiss"></span>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="meaning" id="wcMean">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.2c2.2-.9 4.2-.9 6 .4 1.8-1.3 3.8-1.3 6-.4v9.4c-2.2-.9-4.2-.9-6 .4-1.8-1.3-3.8-1.3-6-.4z" fill="none" stroke="#3FD8D4" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 3.6v9.4" stroke="#3FD8D4" stroke-width="1.3"/></svg>
+        <span id="wcMeanText"></span>
+      </div>
+      <div id="playArea">
+        <div class="gapstatus" id="gapStatus"></div>
+        <div class=" modestatus" id="modeStatus"></div>
+        <div class="opts" id="opts"></div>
+        <div class="keyshint">Клавиши 1–3 — буква · ← → — слово · Enter — дальше</div>
+        <button class="hintbtn" id="hintBtn">💡 Как запомнить написание (−3 очка)</button>
+        <div class="hintbox" id="hintBox" hidden></div>
+      </div>
+      <div id="doneArea" hidden>
+        <div class="explain">
+          <div class="ex-title">✦ Запомни<span class="pts" id="ptsChip"></span></div>
+          <p id="exText"></p>
+        </div>
+        <button class="btn primary wide" id="nextBtn">Следующее слово →</button>
+      </div>
+    </section>
+
+    <section class="allwords">
+      <div class="aw-title" id="chipsTitle">Слова гирлянды</div>
+      <div class="chips" id="chips"></div>
+    </section>
+    <footer class="pfoot">
+      <div class="rec" id="recordLine"></div>
+      <div class="method">Методика: написание даётся на запоминание, лексическое значение показывается всегда; разбор по составу слова не приводится. Слова со значением в скобках никогда не появляются без него.</div>
+      <div>«Страница» · русский язык и литература · словарный минимум из навигатора ФИПИ-2026 (таблица 6). Прогресс марафона сохраняется в этом браузере. Некоммерческий материал.</div>
+    </footer>
+  </aside>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="modal" id="vModal" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="scrim" id="vScrim"></div>
+  <div class="mcard">
+    <button class="mclose" id="vClose" aria-label="Закрыть">✕</button>
+    <svg class="mstar" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="mstarG" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#FFC24D"/><stop offset="1" stop-color="#E8912B"/></radialGradient></defs><path d="M30 3l6.6 17.1L55 21.6 40.8 33.4 46.2 51 30 40.8 13.8 51l5.4-17.6L5 21.6l18.4-1.5z" fill="url(#mstarG)"/></svg>
+    <h2 id="vTitle">Гирлянда «С Новым годом!» горит!</h2>
+    <p class="mflavor" id="vFlavor"></p>
+    <div class="newrec" id="newRec" hidden>🏆 Новый рекорд марафона!</div>
+    <div class="mstats">
+      <div class="mstat"><b id="vsTime">0:00</b><span>время</span></div>
+      <div class="mstat"><b id="vsScore">0</b><span>очки</span></div>
+      <div class="mstat"><b id="vsAcc">100%</b><span>точность</span></div>
+      <div class="mstat"><b id="vsMiss">0</b><span>ошибки</span></div>
+    </div>
+    <div class="perfectline" id="vPerfect"></div>
+    <label class="namelab" for="mName">Кому вручить грамоту?</label>
+    <input class="namein" id="mName" type="text" maxlength="60" placeholder="Имя и фамилия" autocomplete="off">
+    <div class="mbtns">
+      <button class="btn primary" id="vCert">Вручить грамоту 🎓</button>
+      <button class="btn" id="vAdmire">Любоваться ёлкой</button>
+    </div>
+  </div>
+</div>
+
+<div id="certOverlay" hidden role="dialog" aria-modal="true" aria-label="Новогодняя грамота">
+  <div class="scrim"></div>
+  <div class="cert-wrap">
+    <div class="cert-bar">
+      <button class="btn" id="certBack">← Имя</button>
+      <button class="btn primary" id="certPng">⬇ Скачать PNG</button>
+      <button class="btn" id="certPrint">🖨 Печать</button>
+      <button class="btn" id="certNew">↻ Новый марафон</button>
+      <button class="btn" id="certClose">✕ Закрыть</button>
+    </div>
+    <div class="cert-paper" id="certPaper"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-hidden="true"></div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+"use strict";
+/* ===================================================================
+   СЛОВАРНЫЙ МИНИМУМ · НАВИГАТОР ФИПИ-2026 · ТАБЛИЦА 6 · 86 СЛОВ
+   tip  — как запомнить написание (разбор по составу НЕ приводится)
+   mean — лексическое значение, показывается ВСЕГДА
+   ctx  — значение в скобках; ключевая буква пропускается обязательно
+   pool — [индекс буквы, дистрактор 1, дистрактор 2]
+=================================================================== */
+const GROUPS=[
+ {key:"A",letter:"А",rows:[2,3],c:"#FF4D5E",hi:"#FF9DA6",dk:"#7E1F2A",base:"#3A1F27",ink:"#fff",words:[
+  {w:"аккомпанемент",cat:"Словарное слово",tip:"Двойная кк — как в слове «аккорд». Гласные по порядку: а–о–а–е–е.",mean:"Музыкальное сопровождение пения или игры на инструменте.",pool:[[0,"о","е"],[3,"а","е"],[6,"о","е"],[8,"и","я"],[10,"и","я"]]},
+  {w:"аннотация",cat:"Словарное слово",tip:"Двойная нн. После ц пишется и: аннотация.",mean:"Краткое изложение содержания книги или статьи, обычно с оценкой.",pool:[[3,"а","е"],[5,"о","я"],[7,"е","ы"]]},
+  {w:"аппаратура",cat:"Словарное слово",tip:"Двойная пп — как в слове «аппарат». Запомни: аппаратУра — с у.",mean:"Совокупность приборов и устройств для какой-либо работы: звукозаписи, медицинской, научной.",pool:[[3,"о","е"],[5,"о","е"],[7,"ю","о"],[9,"о","я"]]},
+  {w:"аромат",cat:"Словарное слово",tip:"Проверочного слова нет: в слове «ароматный» ударение на другом слоге. Запомни: арОмат.",mean:"Приятный запах; благоухание.",pool:[[0,"о","е"],[2,"а","е"],[4,"о","я"]]},
+  {w:"аттракцион",cat:"Словарное слово",tip:"Двойная тт. После ц — и, затем о: аттракцион.",mean:"Парковое развлечение (карусель, колесо обозрения) или эффектный цирковой номер.",pool:[[4,"о","е"],[7,"е","ы"],[8,"а","е"]]},
+  {w:"багаж",cat:"Ударение помогает",tip:"Вторая а под ударением (бага́ж), первую запомни: бАгаж.",mean:"Вещи, которые пассажир берёт с собой в дорогу.",pool:[[1,"о","е"],[3,"о","я"]]},
+  {w:"багровый",cat:"Ударение помогает",tip:"О под ударением: багро́вый. Первую а запомни: бАгровый.",mean:"Тёмно-красный, густо-красный цвет.",pool:[[1,"о","е"],[4,"а","е"],[6,"и","а"]]},
+  {w:"бадминтон",cat:"Словарное слово",tip:"Гласные по порядку: а–и–о.",mean:"Спортивная игра: волан перебрасывают ракетками через сетку.",pool:[[1,"о","е"],[4,"е","ы"],[7,"а","е"]]},
+  {w:"вакцина",cat:"Словарное слово",tip:"В первом слоге а; после ц — и.",mean:"Препарат, который вводят, чтобы выработалась защита от болезни — иммунитет.",pool:[[1,"о","е"],[4,"е","ы"],[6,"о","я"]]},
+  {w:"возражать",cat:"Словарное слово",tip:"Запомни: возрАжать, возрАжение — в обоих словах а.",mean:"Выражать несогласие; приводить доводы против чего-либо.",pool:[[1,"а","е"],[4,"о","я"],[6,"о","я"]]},
+  {w:"выражение",cat:"Словарное слово",tip:"Запомни по порядку: вырАжЕнИе — а, е, и.",mean:"Оборот речи, словосочетание; также проявление чувств на лице.",pool:[[3,"о","я"],[5,"и","я"],[7,"е","ы"]]},
+  {w:"кампания",ctx:"избирательная",key:1,cat:"Различай по значению",tip:"КАмпания (избирательная, посевная) — с а. КОмпания (друзья, фирма) — с о. Букву выбирает значение!",mean:"Кампания — мероприятия для достижения общей цели. Избирательная кампания — работа перед выборами: агитация, встречи с избирателями.",pool:[[1,"о","е"],[4,"о","я"],[6,"е","ы"]]},
+  {w:"касатка",ctx:"птица",key:1,cat:"Различай по значению",tip:"КАсатка (птица) — с а. КОсатка (дельфин) — с о. Букву выбирает значение!",mean:"Касатка — народное название деревенской ласточки. Не путать с косаткой — морским хищником.",pool:[[1,"о","е"],[3,"о","е"],[6,"о","я"]]},
+  {w:"палисадник",cat:"Словарное слово",tip:"Гласные по порядку: а–и–а–и.",mean:"Небольшой цветник перед домом, огороженный решёткой или частоколом.",pool:[[1,"о","е"],[3,"е","ы"],[5,"о","я"],[8,"е","ы"]]},
+  {w:"подражать",cat:"Словарное слово",tip:"Запомни: подрАжать — с а, как «возражать».",mean:"Стараться быть похожим на кого-то; перенимать манеры, голос.",pool:[[1,"а","е"],[4,"о","я"],[6,"о","я"]]},
+  {w:"трамвай",cat:"Словарное слово",tip:"Обе гласные — а: трАмвАй.",mean:"Городской транспорт по рельсам от электрического провода; также вагон этого транспорта.",pool:[[2,"о","е"],[5,"о","я"]]}
+ ]},
+ {key:"E",letter:"Е",rows:[4,5],c:"#4DA6FF",hi:"#A8D4FF",dk:"#1F4E86",base:"#1C2E44",ink:"#fff",words:[
+  {w:"берёза",cat:"Проверяемая гласная",tip:"Проверь: бе́рез (нет берёз) — е под ударением. Под ударением пишется ё: берёза.",mean:"Дерево с белой корой и тонкими свисающими ветвями.",pool:[[1,"и","я"],[3,"о","е"]]},
+  {w:"бюллетень",cat:"Словарное слово",tip:"Двойная лл; ю в первом слоге, две е. Это слово стоит в списках и на Е, и на Ю.",mean:"Листок для тайного голосования; также краткое официальное сообщение: бюллетень погоды.",pool:[[1,"у","и"],[4,"и","я"],[6,"и","я"]]},
+  {w:"велосипед",cat:"Словарное слово",tip:"Гласные по порядку: е–о–и–е.",mean:"Двухколёсная машина, которую приводят в движение педалями.",pool:[[1,"и","я"],[3,"а","е"],[5,"е","ы"]]},
+  {w:"вестибюль",cat:"Словарное слово",tip:"Гласные по порядку: е–и–ю.",mean:"Просторное помещение при входе в здание: холл, передняя.",pool:[[1,"и","я"],[4,"е","ы"],[6,"у","и"]]},
+  {w:"ветеран",cat:"Словарное слово",tip:"Две е: ветЕран.",mean:"Старый, опытный воин; человек с большим стажем в каком-либо деле.",pool:[[1,"и","я"],[3,"и","я"]]},
+  {w:"герой",cat:"Словарное слово",tip:"Первая е; о под ударением: геро́й.",mean:"Человек, совершивший подвиг; главный персонаж произведения.",pool:[[1,"и","я"],[3,"а","е"]]},
+  {w:"дебаты",cat:"Словарное слово",tip:"Первая е; а под ударением: деба́ты.",mean:"Обсуждение, обмен мнениями по спорному вопросу, обычно публично.",pool:[[1,"и","я"],[3,"о","я"]]},
+  {w:"иней",cat:"Словарное слово",tip:"Под ударением и (и́ней); на конце -ей.",mean:"Тонкий слой мелких ледяных кристаллов на предметах и ветках в мороз.",pool:[[0,"е","я"],[2,"и","я"]]},
+  {w:"инженер",cat:"Словарное слово",tip:"Запомни: и–е–е: инженЕр.",mean:"Специалист с техническим образованием, который разрабатывает и обслуживает технику.",pool:[[0,"е","я"],[3,"и","я"],[5,"и","я"]]},
+  {w:"интеллигент",cat:"Словарное слово",tip:"Двойная лл; гласные е–и–е.",mean:"Человек умственного труда, образованный и культурный.",pool:[[3,"и","я"],[6,"е","ы"],[8,"и","я"]]},
+  {w:"компетентный",cat:"Словарное слово",tip:"о в первом слоге; две е: компетЕнтный.",mean:"Хорошо знающий своё дело; обладающий нужными знаниями и полномочиями.",pool:[[1,"а","е"],[4,"и","я"],[6,"и","я"]]},
+  {w:"легенда",cat:"Словарное слово",tip:"Две е: легЕнда.",mean:"Народное предание о чудесном; также рассказ о выдающемся человеке.",pool:[[1,"и","я"],[3,"и","я"]]},
+  {w:"метафора",cat:"Словарное слово",tip:"Запомни: первая е, затем о: метафОра. А под ударением.",mean:"Перенос названия по сходству: «золотые руки», «море огней».",pool:[[1,"и","я"],[5,"а","е"]]},
+  {w:"пейзаж",cat:"Словарное слово",tip:"е в первом слоге; а под ударением: пейза́ж.",mean:"Вид природы; картина или описание природы.",pool:[[1,"и","я"],[4,"о","я"]]},
+  {w:"прецедент",cat:"Словарное слово",tip:"Три е; лишней н после ц нет: пре-це-дент.",mean:"Случай, который служит примером или основанием для последующих решений.",pool:[[2,"и","я"],[4,"и","я"],[6,"и","я"]]},
+  {w:"режиссёр",cat:"Словарное слово",tip:"Двойная сс; е–и–ё, ё под ударением.",mean:"Тот, кто ставит спектакль или фильм: руководит постановкой и актёрами.",pool:[[1,"и","я"],[3,"е","ы"],[6,"о","е"]]},
+  {w:"ремесло",cat:"Словарное слово",tip:"Две е: ре-мес-ло; о под ударением.",mean:"Работа вручную, требующая навыка: гончарное, кузнечное дело.",pool:[[1,"и","я"],[3,"и","я"]]},
+  {w:"тревога",cat:"Словарное слово",tip:"е запоминаем; о под ударением: трево́га.",mean:"Беспокойство, ожидание опасности; также сигнал об опасности.",pool:[[2,"и","я"],[4,"а","е"]]},
+  {w:"шеренга",cat:"Словарное слово",tip:"Первая е — запомни; вторая под ударением: шере́нга.",mean:"Ряд людей или предметов, стоящих в одну линию плечом к плечу.",pool:[[1,"и","я"],[3,"и","я"]]}
+ ]},
+ {key:"I",letter:"И",rows:[6,7],c:"#4DE08A",hi:"#B0F4CC",dk:"#1F7A4A",base:"#1C3A2C",ink:"#0C2417",words:[
+  {w:"абитуриент",cat:"Словарное слово",tip:"Гласные по порядку: а–и–у–и–е.",mean:"Тот, кто поступает в вуз или колледж, сдаёт вступительные экзамены.",pool:[[2,"е","ы"],[6,"е","ы"],[7,"и","я"]]},
+  {w:"бирюзовый",cat:"Словарное слово",tip:"и–ю; о под ударением: бирюзо́вый.",mean:"Светло-голубой с зеленоватым оттенком, цвета бирюзы.",pool:[[1,"е","ы"],[3,"у","и"],[5,"а","е"]]},
+  {w:"винегрет",cat:"Словарное слово",tip:"Первая и! Дальше е–е: винЕгрет.",mean:"Салат из отварных овощей с маслом; переносно — мешанина.",pool:[[1,"е","ы"],[3,"и","я"],[6,"и","я"]]},
+  {w:"виртуоз",cat:"Словарное слово",tip:"и–у–о, о под ударением.",mean:"Тот, кто владеет своим делом в совершенстве: о музыканте, мастере.",pool:[[1,"е","ы"],[4,"ю","о"],[5,"а","е"]]},
+  {w:"гипотеза",cat:"Словарное слово",tip:"и–о–е, е под ударением: гипотЕза.",mean:"Предположение, которое требует проверки и доказательства.",pool:[[1,"е","ы"],[3,"а","е"],[5,"и","я"]]},
+  {w:"диапазон",cat:"Словарное слово",tip:"и–а–а–о.",mean:"Объём, пределы чего-либо: диапазон голоса, диапазон цен.",pool:[[1,"е","ы"],[2,"о","я"],[4,"о","я"]]},
+  {w:"дирижёр",cat:"Словарное слово",tip:"Две и; ё под ударением.",mean:"Тот, кто управляет оркестром или хором.",pool:[[1,"е","ы"],[3,"е","ы"],[5,"о","е"]]},
+  {w:"дисциплина",cat:"Словарное слово",tip:"Три и; сочетание сц.",mean:"Обязательный порядок поведения; также учебный предмет.",pool:[[1,"е","ы"],[4,"е","ы"],[7,"е","ы"]]},
+  {w:"жираф",cat:"Жи-ши",tip:"Жи-ши пиши с и: жираф. а под ударением.",mean:"Африканское животное с очень длинной шеей и пятнистой шкурой.",pool:[[1,"ы","е"],[3,"о","я"]]},
+  {w:"иждивенец",cat:"Словарное слово",tip:"Начинается с и; гласные: и–и–е–е.",mean:"Тот, кто живёт на чужие средства, находится на содержании.",pool:[[0,"е","я"],[3,"е","ы"],[5,"и","я"]]},
+  {w:"иллюзия",cat:"Словарное слово",tip:"Двойная лл; ю; и перед я.",mean:"Обманчивое представление, ложное впечатление; обман зрения.",pool:[[0,"е","я"],[3,"у","и"],[5,"е","ы"]]},
+  {w:"инициатива",cat:"Словарное слово",tip:"и–и–и–а–и–а; после ц — и.",mean:"Самостоятельное начинание, первый шаг; способность действовать по своему почину.",pool:[[0,"е","я"],[2,"е","ы"],[4,"е","ы"],[7,"е","ы"]]},
+  {w:"кинематограф",cat:"Словарное слово",tip:"Гласные: и–е–а–о–а.",mean:"Искусство создания фильмов; кино в целом.",pool:[[1,"е","ы"],[3,"и","я"],[5,"о","я"]]},
+  {w:"привилегия",cat:"Словарное слово",tip:"Запомни: при-ви-ле-гия: и–и–е–и.",mean:"Преимущество, особое право, которым пользуются не все.",pool:[[2,"е","ы"],[4,"е","ы"],[6,"и","я"]]},
+  {w:"приоритет",cat:"Словарное слово",tip:"и–о–и–е.",mean:"Первенство по времени или по значению: то, что важнее всего.",pool:[[2,"е","ы"],[3,"а","е"],[5,"е","ы"]]},
+  {w:"симпатия",cat:"Словарное слово",tip:"Первая и; а под ударением; и перед я.",mean:"Расположение, приязнь к кому-либо или чему-либо.",pool:[[1,"е","ы"],[4,"о","я"],[6,"е","ы"]]},
+  {w:"стипендия",cat:"Словарное слово",tip:"и–е–и: стипЕндия.",mean:"Денежная выплата учащемуся за успехи в учёбе.",pool:[[2,"е","ы"],[4,"и","я"],[7,"е","ы"]]},
+  {w:"уникальный",cat:"Словарное слово",tip:"и; а под ударением: уника́льный.",mean:"Единственный в своём роде, неповторимый, исключительный.",pool:[[2,"е","ы"],[4,"о","я"]]},
+  {w:"фиолетовый",cat:"Словарное слово",tip:"Запомни начало: фи-о-ле-то-вый.",mean:"Синий с красноватым оттенком, цвета фиалки.",pool:[[1,"е","ы"],[2,"а","е"],[4,"и","я"]]},
+  {w:"чемпион",cat:"Словарное слово",tip:"е–и–о.",mean:"Победитель соревнования, обладатель первого места.",pool:[[1,"и","я"],[4,"е","ы"]]},
+  {w:"эксперимент",cat:"Словарное слово",tip:"е–и–е: экс-пе-ри-мент.",mean:"Опыт, проверка предположения в специально созданных условиях.",pool:[[4,"и","я"],[6,"е","ы"],[8,"и","я"]]}
+ ]},
+ {key:"O",letter:"О",rows:[8,9],c:"#FFC24D",hi:"#FFE7AE",dk:"#8A6420",base:"#3A3220",ink:"#231A08",words:[
+  {w:"абонемент",cat:"Словарное слово",tip:"Одна н! Гласные: о–е–е.",mean:"Право пользоваться чем-либо в течение срока; документ на это право: абонемент в бассейн.",pool:[[2,"а","е"],[4,"и","я"],[6,"и","я"]]},
+  {w:"аккомодировать",cat:"Словарное слово",tip:"Двойная кк, как в аккомпанементе; о–о–о.",mean:"Приспосабливать; о глазе — настраиваться, чтобы видеть на разном расстоянии.",pool:[[3,"а","е"],[5,"а","е"],[9,"а","е"]]},
+  {w:"богатырь",cat:"Словарное слово",tip:"о–а; ударение на ы: богаты́рь.",mean:"Могучий, сильный человек; герой русских былин.",pool:[[1,"а","е"],[3,"о","я"]]},
+  {w:"брошюра",cat:"Словарное слово",tip:"о; после ш — ю (заимствованное слово).",mean:"Небольшая книжка в мягкой обложке.",pool:[[2,"а","е"],[4,"у","и"]]},
+  {w:"вокзал",cat:"Словарное слово",tip:"о в первом слоге; а под ударением.",mean:"Здание для обслуживания пассажиров железной дороги или автобусов.",pool:[[1,"а","е"],[4,"о","я"]]},
+  {w:"волейбол",cat:"Словарное слово",tip:"о–е–о.",mean:"Спортивная игра: мяч перебрасывают руками через сетку.",pool:[[1,"а","е"],[3,"и","я"],[6,"а","е"]]},
+  {w:"горизонт",cat:"Словарное слово",tip:"о–и–о.",mean:"Линия, где небо словно сходится с землёй; также пределы, кругозор.",pool:[[1,"а","е"],[3,"е","ы"],[5,"а","е"]]},
+  {w:"громадный",cat:"Словарное слово",tip:"о запоминаем; а под ударением: грома́дный.",mean:"Очень большой, огромный.",pool:[[2,"а","е"],[4,"о","я"]]},
+  {w:"коварный",cat:"Словарное слово",tip:"о запоминаем; а под ударением: кова́рный.",mean:"Скрытно злой, готовый на предательство; хитрый и опасный.",pool:[[1,"а","е"],[3,"о","я"]]},
+  {w:"колоссальный",cat:"Словарное слово",tip:"Две о; двойная сс.",mean:"Поражающий своим размером, необычайно большой.",pool:[[1,"а","е"],[3,"а","е"],[6,"о","я"]]},
+  {w:"компания",ctx:"группа людей",key:1,cat:"Различай по значению",tip:"КОмпания (группа людей) — фирма или друзья, ср. «компаньон». КАмпания (избирательная) — мероприятия. Букву выбирает значение!",mean:"Группа людей, объединённых общением; также торговое предприятие.",pool:[[1,"а","е"],[4,"о","я"],[6,"е","ы"]]},
+  {w:"компьютер",cat:"Словарное слово",tip:"о в первом слоге; ю под ударением; на конце е.",mean:"Электронная машина для обработки и хранения информации.",pool:[[1,"а","е"],[5,"у","и"],[7,"и","я"]]},
+  {w:"конфорка",cat:"Словарное слово",tip:"Две о: кон-фор-ка. Не «камфорка»!",mean:"Часть плиты, на которую ставят посуду для нагрева.",pool:[[1,"а","е"],[4,"а","е"]]},
+  {w:"корифей",cat:"Словарное слово",tip:"о–и–е.",mean:"Выдающийся деятель науки или искусства; первый, ведущий в своём деле.",pool:[[1,"а","е"],[3,"е","ы"],[5,"и","я"]]},
+  {w:"косатка",ctx:"дельфин",key:1,cat:"Различай по значению",tip:"КОсатка (дельфин) — с о: плавник, как кОса. КАсатка (птица) — ласточка, с а. Букву выбирает значение!",mean:"Крупный морской хищник семейства дельфиновых: чёрно-белый, с высоким плавником.",pool:[[1,"а","е"],[3,"о","я"],[6,"о","я"]]},
+  {w:"мотив",cat:"Словарное слово",tip:"о; и под ударением: моти́в.",mean:"Побуждение, причина поступка; также напев, мелодия.",pool:[[1,"а","е"],[3,"е","ы"]]},
+  {w:"оборона",cat:"Словарное слово",tip:"Три о: о-бо-ро-на.",mean:"Защита от нападения; действия для отражения противника.",pool:[[0,"а","е"],[2,"а","е"],[4,"а","е"]]},
+  {w:"опекун",cat:"Проверяемая гласная",tip:"Первая о — запоминаем; е проверяй словом опе́ка.",mean:"Тот, кто по закону заботится о несовершеннолетнем или недееспособном.",pool:[[0,"а","е"],[2,"и","я"]]},
+  {w:"сонет",cat:"Словарное слово",tip:"о; е под ударением: соне́т.",mean:"Стихотворение из 14 строк с особым порядком рифм.",pool:[[1,"а","е"],[3,"и","я"]]},
+  {w:"троллейбус",cat:"Словарное слово",tip:"Двойная лл; о–е–у.",mean:"Городской транспорт без рельсов, питающийся от двух проводов.",pool:[[2,"а","е"],[5,"и","я"],[8,"ю","о"]]},
+  {w:"тротуар",cat:"Словарное слово",tip:"о–у–а.",mean:"Дорожка для пешеходов вдоль улицы.",pool:[[2,"а","е"],[4,"ю","о"],[5,"о","я"]]},
+  {w:"человек",cat:"Словарное слово",tip:"Запомни: че-ло-век: е–о–е.",mean:"Живое существо, обладающее разумом, речью и способностью трудиться.",pool:[[1,"и","я"],[3,"а","е"],[5,"и","я"]]},
+  {w:"шоколад",cat:"Словарное слово",tip:"Две о: шо-ко-лад; а под ударением.",mean:"Сладкая плитка или напиток из какао с сахаром.",pool:[[1,"а","е"],[3,"а","е"],[5,"о","я"]]},
+  {w:"шоссе",cat:"Словарное слово",tip:"о; двойная сс; е под ударением.",mean:"Широкая дорога с твёрдым покрытием для движения транспорта.",pool:[[1,"а","е"],[4,"и","я"]]},
+  {w:"шофёр",cat:"Словарное слово",tip:"о в первом слоге; ё под ударением.",mean:"Тот, кто водит автомобиль.",pool:[[1,"а","е"],[3,"о","е"]]}
+ ]},
+ {key:"U",letter:"Ю·Я",rows:[0,1],c:"#FF5FA8",hi:"#FFB0D4",dk:"#8A2F5C",base:"#3A2030",ink:"#fff",words:[
+  {w:"жюри",badge:"Ю",cat:"Заимствование с Ю",tip:"В заимствованных словах после ж и ш пишется ю: жюри, брошюра, парашют. На конце и.",mean:"Группа людей, оценивающая выступления и присуждающая награды.",pool:[[1,"у","и"],[3,"ы","е"]]},
+  {w:"капюшон",badge:"Ю",cat:"Заимствование с Ю",tip:"После ш — ю; о под ударением.",mean:"Прикреплённый к одежде головной убор, который надевают вместо шапки.",pool:[[1,"о","я"],[3,"у","и"],[5,"а","е"]]},
+  {w:"парашют",badge:"Ю",cat:"Заимствование с Ю",tip:"Две а; после ш — ю.",mean:"Устройство из ткани, замедляющее падение с высоты.",pool:[[1,"о","я"],[3,"о","я"],[5,"у","и"]]},
+  {w:"мятеж",badge:"Я",cat:"Словарное слово",tip:"я запоминаем; е под ударением: мяте́ж.",mean:"Открытое вооружённое выступление против власти; бунт.",pool:[[1,"а","е"],[3,"и","я"]]},
+  {w:"смятение",badge:"Я",cat:"Словарное слово",tip:"Запомни по порядку: смЯтЕнИе — я, е, и.",mean:"Растерянность, сильное волнение, беспорядок в чувствах.",pool:[[2,"а","е"],[4,"и","я"],[6,"е","ы"]]}
+ ]}
+];
+/* индексы слов присваиваются СРАЗУ — до построения сцены */
+GROUPS.forEach(function(g,gi){
+ g.gi=gi;
+ g.words.forEach(function(def,i){def.id=g.key+"_"+i;def.g=g;def.idx=i;});
+});
+const TOTAL=GROUPS.reduce(function(s,g){return s+g.words.length;},0);
+const TIERS=[{b:250,h:95},{b:315,h:120},{b:380,h:145},{b:445,h:170},{b:510,h:195},
+             {b:575,h:220},{b:640,h:245},{b:705,h:270},{b:770,h:295},{b:835,h:320}];
+const CX=360;
+const SHAPES=[
+ {body:"M0,-50 L12.3,-16.9 L47.6,-15.5 L19.9,6.5 L29.4,40.5 L0,21 L-29.4,40.5 L-19.9,6.5 L-47.6,-15.5 L-12.3,-16.9 Z",ly:.02,lk:.7},
+ {circles:[[0,0,25]],deco:"M0,-50 L0,50 M-43,-25 L43,25 M-43,25 L43,-25 M0,-38 l-9,9 M0,-38 l9,9 M0,38 l-9,-9 M0,38 l9,-9 M-33,-19 l-1,12 M-33,-19 l11,3 M33,19 l1,-12 M33,19 l-11,-3 M-33,19 l11,-3 M-33,19 l-1,-12 M33,-19 l-11,3 M33,-19 l1,12",ly:.03,lk:.6},
+ {body:"M-38,26 C-38,-8 -26,-40 0,-46 C26,-40 38,-8 38,26 Z",deco:"M-44,30 L44,30 M-7,-52 L7,-52",dots:[[0,40,7]],ly:-.02,lk:.68},
+ {body:"M0,44 C-52,4 -38,-44 0,-18 C38,-44 52,4 0,44 Z",ly:.1,lk:.62},
+ {body:"M-30,-26 L30,-26 Q34,-26 34,-22 L34,22 Q34,26 30,26 L-30,26 Q-34,26 -34,22 L-34,-22 Q-34,-26 -30,-26 Z",deco:"M-34,-16 L-50,-28 L-50,28 L-34,16 M34,-16 L50,-28 L50,28 L34,16",ly:0,lk:.66},
+ {body:"M-24,-36 L24,-36 Q30,-36 30,-30 L30,30 Q30,36 24,36 L-24,36 Q-30,36 -30,30 L-30,-30 Q-30,-36 -24,-36 Z",deco:"M-30,-22 L30,-22 M-30,22 L30,22 M-9,-46 L9,-46",ly:0,lk:.62},
+ {body:"M-34,-6 L0,-46 L34,-6 L34,42 L-34,42 Z",deco:"M-42,-6 L0,-52 L42,-6",ly:.3,lk:.56},
+ {body:"M-24,-40 Q-24,-48 -10,-48 L12,-48 Q26,-48 26,-34 L26,14 Q26,42 -2,42 Q-24,42 -24,16 Z",deco:"M-24,-4 C-44,-4 -46,16 -30,22 M-26,26 L26,26",ly:-.04,lk:.56},
+ {circles:[[0,18,30],[0,-26,21]],deco:"M-20,-44 L20,-44 M-12,-44 L-12,-58 L12,-58 L12,-44 M-30,10 L-48,-4 M30,10 L48,-4",ly:.36,lk:.52},
+ {body:"M0,-14 L34,44 L-34,44 Z",circles:[[0,-30,14]],deco:"M-14,-6 C-44,-24 -50,4 -20,10 M14,-6 C44,-24 50,4 20,10 M-10,-48 A10,10 0 1,1 10,-48",ly:.42,lk:.46},
+ {body:"M0,-46 C26,-34 32,-4 26,20 C20,42 -20,42 -26,20 C-32,-4 -26,-34 0,-46 Z",deco:"M-22,-16 Q0,-4 22,-16 M-24,4 Q0,16 24,4 M-20,24 Q0,34 20,24",ly:-.04,lk:.56},
+ {body:"M0,-48 C16,-20 34,0 34,14 A34,34 0 1,1 -34,14 C-34,0 -16,-20 0,-48 Z",ly:.24,lk:.62},
+ {body:"M-30,6 C-30,-18 -8,-30 8,-26 C24,-22 34,-8 34,4 C34,20 18,32 0,32 C-18,32 -30,22 -30,6 Z",deco:"M-6,0 C6,-8 18,-2 14,10 M34,-6 L48,-2 L34,4 M-30,0 L-48,-10 L-44,6",dots:[[22,-12,3]],ly:.16,lk:.46},
+ {body:"M-18,-14 Q0,-20 18,-14 L22,14 Q0,22 -22,14 Z",circles:[[0,-30,16]],deco:"M-18,-8 L-40,4 M18,-8 L40,4 M-10,16 L-14,44 M10,16 L14,44",ly:.02,lk:.5}
+];
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=function(id){return document.getElementById(id);};
+const NS="http://www.w3.org/2000/svg";
+function svgEl(n,attrs,parent){const e=document.createElementNS(NS,n);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+function fullWord(w){return w.def.w+(w.def.ctx?" ("+w.def.ctx+")":"");}
+
+const S={diff:"easy",sound:true,words:[],byId:{},sel:0,activeG:"A",solved:0,score:0,mist:0,correct:0,
+ streak:0,elapsed:0,started:false,finished:false,name:"",modalOpen:false,certOpen:false};
+const GS={};GROUPS.forEach(function(g){GS[g.key]={mist:0,solved:0,perfect:false};});
+let roundToken=0,timers=[];
+function later(fn,ms){const t=roundToken;const id=setTimeout(function(){if(t===roundToken)fn();},ms);timers.push(id);return id;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];roundToken++;}
+const KEY="girlanda2027v3",BKEY="girlanda2027best3";
+let BEST={};try{BEST=JSON.parse(localStorage.getItem(BKEY)||"{}");}catch(e){BEST={};}
+function save(){try{const gm={};GROUPS.forEach(function(g){gm[g.key]=GS[g.key].mist;});
+ localStorage.setItem(KEY,JSON.stringify({v:3,solved:S.words.filter(function(w){return w.solved;}).map(function(w){return w.id;}),
+ score:S.score,mist:S.mist,correct:S.correct,elapsed:Math.floor(S.elapsed),name:S.name,finished:S.finished,diff:S.diff,gm:gm}));}catch(e){}}
+function saveBest(){try{localStorage.setItem(BKEY,JSON.stringify(BEST));}catch(e){}}
+
+/* ================= ЗВУК ================= */
+let AC=null,master=null,noiseBuf=null;
+function audio(){if(!S.sound)return null;
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ }catch(e){S.sound=false;updSoundBtn();return null;}}
+ if(AC.state==="suspended")AC.resume();return AC;}
+function tone(f,o){o=o||{};const ctx=audio();if(!ctx)return;
+ const t=o.t||0,d=o.d||.3,type=o.type||"sine",v=o.v||.2,slide=o.slide||0;
+ const osc=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime+t;
+ osc.type=type;osc.frequency.setValueAtTime(f,now);
+ if(slide)osc.frequency.exponentialRampToValueAtTime(slide,now+d);
+ g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(v,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+d);
+ osc.connect(g);g.connect(master);osc.start(now);osc.stop(now+d+.05);}
+function bell(f,t,v){tone(f,{t:t,d:.5,v:v});tone(f*2.76,{t:t,d:.18,v:v*.25});tone(f*4.1,{t:t,d:.1,v:v*.1});}
+function shimmer(t,v){const ctx=audio();if(!ctx)return;
+ const src=ctx.createBufferSource(),g=ctx.createGain(),bp=ctx.createBiquadFilter(),now=ctx.currentTime+t;
+ src.buffer=noiseBuf;bp.type="bandpass";bp.frequency.value=6200;bp.Q.value=1.2;
+ g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(v,now+.03);g.gain.exponentialRampToValueAtTime(.0001,now+.6);
+ src.connect(bp);bp.connect(g);g.connect(master);src.start(now);src.stop(now+.7);}
+function popSound(v){const ctx=audio();if(!ctx)return;
+ const src=ctx.createBufferSource(),g=ctx.createGain(),lp=ctx.createBiquadFilter(),now=ctx.currentTime;
+ src.buffer=noiseBuf;lp.type="lowpass";lp.frequency.value=1100;
+ g.gain.setValueAtTime(v||.14,now);g.gain.exponentialRampToValueAtTime(.0001,now+.34);
+ src.connect(lp);lp.connect(g);g.connect(master);src.start(now);src.stop(now+.4);}
+const sfx={
+ correct:function(i){bell([523.25,659.25,783.99,1046.5][Math.min(i,3)],0,.15);},
+ wrong:function(){tone(170,{d:.2,type:"triangle",v:.13,slide:118});tone(110,{t:.02,d:.18,v:.09});},
+ ignite:function(){[783.99,987.77,1318.5].forEach(function(f,k){bell(f,k*.07,.13);});shimmer(.22,.05);},
+ strand:function(){[659.25,783.99,987.77,1318.5].forEach(function(f,k){bell(f,k*.09,.14);});shimmer(.3,.06);},
+ perfect:function(){[523.25,659.25,783.99,1046.5,1318.5,1567.98,2093].forEach(function(f,k){bell(f,k*.1,.15);});
+   [1046.5,1318.5,1567.98].forEach(function(f){bell(f,.85,.1);});shimmer(.8,.07);},
+ victory:function(){[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5].forEach(function(f,k){bell(f,k*.16,.15);});
+   [1046.5,1318.5,1567.98].forEach(function(f){bell(f,1.2,.11);});shimmer(1.1,.06);},
+ fanfare:function(){[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach(function(f,k){bell(f,k*.13,.14);});
+   [1046.5,1318.5,1567.98,2093].forEach(function(f){bell(f,.95,.09);});shimmer(.9,.06);},
+ tick:function(){tone(880,{d:.06,v:.05});}
+};
+window.addEventListener("pointerdown",function once(){audio();window.removeEventListener("pointerdown",once);});
+function updSoundBtn(){const b=$("soundBtn");b.classList.toggle("muted",!S.sound);
+ b.setAttribute("aria-pressed",String(S.sound));b.title="Звук: "+(S.sound?"включён":"выключен");}
+$("soundBtn").addEventListener("click",function(){S.sound=!S.sound;
+ if(master&&AC)master.gain.linearRampToValueAtTime(S.sound?.5:0,AC.currentTime+.08);
+ if(S.sound)audio();updSoundBtn();if(S.sound)sfx.tick();});
+
+/* ================= СЦЕНА ================= */
+const defs=$("defs");
+GROUPS.forEach(function(g){
+ const rg=svgEl("radialGradient",{id:"og"+g.gi,cx:".36",cy:".28",r:".85"},defs);
+ svgEl("stop",{offset:"0","stop-color":g.hi},rg);
+ svgEl("stop",{offset:".48","stop-color":g.c},rg);
+ svgEl("stop",{offset:"1","stop-color":g.dk},rg);
+ const hg=svgEl("radialGradient",{id:"hg"+g.gi,cx:".5",cy:".5",r:".5"},defs);
+ svgEl("stop",{offset:"0","stop-color":g.c,"stop-opacity":".75"},hg);
+ svgEl("stop",{offset:".45","stop-color":g.c,"stop-opacity":".32"},hg);
+ svgEl("stop",{offset:"1","stop-color":g.c,"stop-opacity":"0"},hg);
+});
+function tierPath(apexY,bottomY,halfW,sc){
+ const xl=CX-halfW,xr=CX+halfW,mid=apexY+(bottomY-apexY)*.42;
+ let d="M"+CX+" "+apexY+" C"+(CX+halfW*.3).toFixed(1)+" "+mid.toFixed(1)+" "+(CX+halfW*.68).toFixed(1)+" "+(bottomY-40)+" "+xr+" "+bottomY;
+ const step=(xr-xl)/sc;
+ for(let i=0;i<sc;i++){const x2=xr-step*(i+1),mx=xr-step*(i+.5);
+  d+=" Q"+mx.toFixed(1)+" "+(bottomY-20)+" "+x2.toFixed(1)+" "+bottomY;}
+ d+=" C"+(CX-halfW*.68).toFixed(1)+" "+(bottomY-40)+" "+(CX-halfW*.3).toFixed(1)+" "+mid.toFixed(1)+" "+CX+" "+apexY+" Z";
+ return d;
+}
+function rimPath(bottomY,halfW,sc){
+ const xl=CX-halfW,xr=CX+halfW,step=(xr-xl)/sc;
+ let d="M"+xr+" "+bottomY;
+ for(let i=0;i<sc;i++){const x2=xr-step*(i+1),mx=xr-step*(i+.5);
+  d+=" Q"+mx.toFixed(1)+" "+(bottomY-20)+" "+x2.toFixed(1)+" "+bottomY;}
+ return d;
+}
+(function buildTiers(){
+ const host=$("tiers");
+ for(let k=TIERS.length-1;k>=0;k--){
+  const t=TIERS[k],apex=t.b-150,sc=Math.max(4,Math.round(t.h/30));
+  const d=tierPath(apex,t.b,t.h,sc);
+  svgEl("path",{d:d,fill:"#04140E",opacity:".34",transform:"translate(0,11)"},host);
+  svgEl("path",{d:d,fill:"url(#tierG)",stroke:"#37936C","stroke-width":"1.5"},host);
+  svgEl("path",{d:rimPath(t.b,t.h,sc),fill:"none",stroke:"#DFEFF7","stroke-width":"3.6","stroke-linecap":"round",opacity:".5"},host);
+ }
+ [[330,190],[392,214],[300,268],[420,286],[268,352],[452,368],[350,330],[240,462],[478,476],
+  [352,452],[214,566],[506,578],[300,556],[420,566],[180,672],[540,684],[352,650],[250,760],[470,772],[352,742]]
+ .forEach(function(p){svgEl("circle",{cx:p[0],cy:p[1],r:(1.5+Math.random()*1.3).toFixed(1),fill:"#E8F4FA",opacity:(.3+Math.random()*.32).toFixed(2)},$("dots"));});
+})();
+
+const ornById={},medalByG={},wiresByG={};
+let shapeCounter=0;
+function buildOrnament(def,g,size,pos){
+ const shape=SHAPES[shapeCounter++%SHAPES.length];
+ const k=(size/50).toFixed(4);
+ const root=svgEl("g",{class:"orn",transform:"translate("+pos.x.toFixed(1)+","+pos.y.toFixed(1)+")",tabindex:"0",role:"button",
+  "aria-label":"Гирлянда "+g.letter+", слово "+(def.idx+1)+": не зажжено"},$("orns"));
+ root.dataset.id=def.id;root.dataset.g=g.key;
+ root.style.setProperty("--dl",(Math.random()*2.4).toFixed(2)+"s");
+ svgEl("circle",{class:"hit",r:size+9,fill:"transparent"},root);
+ svgEl("line",{x1:0,y1:-(size+11),x2:0,y2:-size*.86,stroke:"#8A7238","stroke-width":1.5},root);
+ svgEl("circle",{cx:0,cy:-(size+12),r:2.6,fill:"none",stroke:"#C9973F","stroke-width":1.4},root);
+ const sc=svgEl("g",{class:"scaler"},root);
+ svgEl("circle",{class:"halo",r:size*1.75,fill:"url(#hg"+g.gi+")",opacity:0},sc);
+ const u=svgEl("g",{class:"bodyU",transform:"scale("+k+")",fill:g.base,stroke:g.c,"stroke-opacity":".6","stroke-width":"1.7"},sc);
+ const l=svgEl("g",{class:"litg",transform:"scale("+k+")",fill:"url(#og"+g.gi+")",stroke:g.hi,"stroke-width":"1.4",opacity:0},sc);
+ [u,l].forEach(function(layer){
+  if(shape.body)svgEl("path",{d:shape.body,"vector-effect":"non-scaling-stroke"},layer);
+  (shape.circles||[]).forEach(function(c){svgEl("circle",{cx:c[0],cy:c[1],r:c[2],"vector-effect":"non-scaling-stroke"},layer);});
+  if(shape.deco)svgEl("path",{d:shape.deco,fill:"none","stroke-width":"1.6","vector-effect":"non-scaling-stroke","stroke-linecap":"round",opacity:".9"},layer);
+  (shape.dots||[]).forEach(function(c){svgEl("circle",{cx:c[0],cy:c[1],r:c[2],stroke:"none"},layer);});
+ });
+ const txt=svgEl("text",{class:"let",y:(size*shape.ly+size*.2).toFixed(1),"text-anchor":"middle","font-family":"Georgia,serif",
+  "font-weight":"700","font-size":(size*shape.lk*1.5).toFixed(1),fill:"#A6C0CC"},sc);
+ txt.textContent=def.badge||g.letter;
+ svgEl("path",{class:"spark",d:"M "+(size*.72)+" "+(-size*.72)+" l 2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2 Z",fill:"#FFF6DC",opacity:0},sc);
+ svgEl("circle",{class:"ring",r:size+8,fill:"none",stroke:"#FFC24D","stroke-width":1.8,"stroke-dasharray":"4 5",opacity:0},sc);
+ ornById[def.id]=root;
+}
+(function buildGarlands(){
+ GROUPS.forEach(function(g){
+  const n=g.words.length,n1=Math.ceil(n/2);
+  wiresByG[g.key]=[];
+  g.rows.forEach(function(ti,rowIdx){
+   const t=TIERS[ti],xl=CX-(t.h-14),xr=CX+(t.h-14),wy=t.b-40;
+   const wire=svgEl("path",{class:"wire",d:"M"+xl+" "+wy+" Q"+CX+" "+(t.b-14)+" "+xr+" "+wy,
+     stroke:"#6B5A2E","stroke-width":2.6,opacity:".85"},$("wires"));
+   wiresByG[g.key].push(wire);
+   const list=rowIdx===0?g.words.slice(0,n1):g.words.slice(n1);
+   const len=wire.getTotalLength();
+   const size=Math.max(13,Math.min(19,(len/list.length)*.44));
+   list.forEach(function(def,i){
+    const pt=wire.getPointAtLength(len*(i+.5)/list.length);
+    buildOrnament(def,g,size,{x:pt.x,y:pt.y+size+9});
+   });
+   const mr=rowIdx===0?20:13;
+   const m=svgEl("g",{class:"medal",transform:"translate("+(xl-24)+","+(wy+8)+")",tabindex:"0",role:"button",
+    "aria-label":"Гирлянда "+g.letter},$("medals"));
+   m.dataset.g=g.key;
+   svgEl("line",{x1:24,y1:-8,x2:mr*.5,y2:-mr*.7,stroke:"#8A7238","stroke-width":1.5},m);
+   const msc=svgEl("g",{class:"scaler"},m);
+   svgEl("circle",{class:"mring",r:mr+6,fill:"none",stroke:"#FFC24D","stroke-width":1.7,"stroke-dasharray":"3 5"},msc);
+   svgEl("circle",{class:"mainc",r:mr,fill:"#132B38",stroke:g.c,"stroke-width":2},msc);
+   const mt=svgEl("text",{y:rowIdx===0?6:4,"text-anchor":"middle","font-family":"Georgia,serif","font-weight":"700",
+    "font-size":rowIdx===0?20:11,fill:g.c},msc);
+   mt.textContent=g.letter;
+   svgEl("path",{class:"crown",transform:"translate(0,"+(-mr-9)+") scale(.34)",
+    d:"M0,-30 L7.35,-10.11 L28.53,-9.27 L11.89,3.86 L17.63,24.27 L0,12.5 L-17.63,24.27 L-11.89,3.86 L-28.53,-9.27 L-7.35,-10.11 Z",fill:"#FFC24D"},msc);
+   if(rowIdx===0)medalByG[g.key]=m;
+  });
+ });
+})();
+const INSC=[["С",23],[" ",13],["Н",25],["о",19],["в",18],["ы",23],["м",27],[" ",13],["г",16],["о",19],["д",20],["о",19],["м",27],["!",11]];
+const inscEls=[];
+(function(){let x=CX-INSC.reduce(function(s,c){return s+c[1];},0)/2;
+ INSC.forEach(function(c,i){
+  if(c[0]!==" "){const y=952-11*Math.sin(Math.PI*i/(INSC.length-1));
+   const t=svgEl("text",{x:(x+c[1]/2).toFixed(1),y:y.toFixed(1),"text-anchor":"middle","font-size":32,
+    fill:"rgba(234,244,247,.1)",stroke:"rgba(255,194,77,.28)","stroke-width":".7"},$("inscription"));
+   t.textContent=c[0];inscEls.push(t);}
+  x+=c[1];});
+})();
+function lightInscription(){const k=Math.floor(12*S.solved/TOTAL);
+ inscEls.forEach(function(t,i){if(i<k&&!t.classList.contains("lit")){t.classList.add("lit");
+  t.setAttribute("fill","url(#inscG)");t.setAttribute("stroke","none");t.setAttribute("filter","url(#fGlow)");}});}
+const sky=$("sky");
+for(let i=0;i<(RM?24:74);i++){const s=document.createElement("div");s.className="star-dot";
+ const sz=(1+Math.random()*1.8).toFixed(1);
+ s.style.cssText="left:"+(Math.random()*100).toFixed(1)+"%;top:"+(Math.random()*70).toFixed(1)+"%;width:"+sz+"px;height:"+sz+"px";
+ s.style.setProperty("--d",(Math.random()*3+2).toFixed(1)+"s");
+ s.style.setProperty("--dl",(Math.random()*4).toFixed(1)+"s");
+ sky.appendChild(s);}
+
+/* ================= СНЕГ, ЧАСТИЦЫ, ФЕЙЕРВЕРК ================= */
+const snowC=$("snow"),fxC=$("fx"),sctx=snowC.getContext("2d"),fctx=fxC.getContext("2d");
+let W=0,H=0,DPR=1,flakes=[],parts=[];
+function newFlake(any){return{x:Math.random()*W,y:any?Math.random()*H:-8,r:.8+Math.random()*2,
+ vy:14+Math.random()*28,sw:.4+Math.random()*.9,ph:Math.random()*6.28,amp:6+Math.random()*16,a:.35+Math.random()*.5};}
+function sizeCanvases(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+ [snowC,fxC].forEach(function(c){c.width=W*DPR;c.height=H*DPR;c.style.width=W+"px";c.style.height=H+"px";});
+ sctx.setTransform(DPR,0,0,DPR,0,0);fctx.setTransform(DPR,0,0,DPR,0,0);
+ const target=RM?0:Math.max(40,Math.min(150,Math.round(W*H/14000)));
+ while(flakes.length<target)flakes.push(newFlake(true));flakes.length=target;}
+function burst(x,y,n,pow,colors){if(RM)n=Math.min(n,8);
+ for(let i=0;i<n;i++){const an=Math.random()*6.28,sp=(.25+Math.random()*.75)*pow;
+  parts.push({x:x,y:y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-40,g:235,life:.85+Math.random()*.7,age:0,
+   r:1.4+Math.random()*2.6,color:colors[Math.floor(Math.random()*colors.length)],
+   rect:Math.random()<.35,rot:Math.random()*6.28,vr:(Math.random()-.5)*11});}}
+function firework(x,y,colors){burst(x,y,RM?10:56,300,colors);popSound(.16);
+ later(function(){burst(x,y,RM?6:26,170,colors);},170);}
+function centerOf(el){if(!el)return[W/2,H/2];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2];}
+let lastT=performance.now(),lastSec=-1;
+function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(S.started&&!S.finished)S.elapsed+=dt;
+ const sec=Math.floor(S.elapsed);
+ if(sec!==lastSec){lastSec=sec;$("hudTime").textContent=fmt(sec);}
+ sctx.clearRect(0,0,W,H);const wind=Math.sin(now/9000)*9;sctx.fillStyle="#EAF6FF";
+ for(let i=0;i<flakes.length;i++){const f=flakes[i];
+  f.y+=f.vy*dt;f.x+=(Math.sin(now/1000*f.sw+f.ph)*f.amp+wind)*dt;
+  if(f.y>H+8){f.y=-8;f.x=Math.random()*W;}if(f.x>W+8)f.x=-8;if(f.x<-8)f.x=W+8;
+  sctx.globalAlpha=f.a;sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fill();}
+ sctx.globalAlpha=1;
+ fctx.clearRect(0,0,W,H);
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.age+=dt;
+  if(p.age>=p.life){parts.splice(i,1);continue;}
+  p.vy+=p.g*dt;p.vx*=(1-1.35*dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+  fctx.globalAlpha=Math.max(0,1-p.age/p.life);fctx.fillStyle=p.color;
+  if(p.rect){fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);fctx.restore();}
+  else{fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,6.28);fctx.fill();}}
+ fctx.globalAlpha=1;
+ requestAnimationFrame(loop);}
+
+/* ================= ИГРА ================= */
+function gapCount(){return S.diff==="exam"?3:2;}
+function makeGaps(def){
+ const want=Math.min(gapCount(),def.pool.length);
+ let chosen;
+ if(def.ctx){
+  const keyGap=def.pool.filter(function(p){return p[0]===def.key;})[0];
+  const rest=shuffle(def.pool.filter(function(p){return p[0]!==def.key;}));
+  chosen=[keyGap].concat(rest.slice(0,Math.max(0,want-1))).sort(function(a,b){return a[0]-b[0];});
+ }else{
+  chosen=shuffle(def.pool).slice(0,want).sort(function(a,b){return a[0]-b[0];});
+ }
+ return chosen.map(function(p){
+  const correct=def.w[p[0]];
+  const ds=(S.diff==="exam"?[p[1],p[2]]:[p[1]]).filter(function(d){return d&&d!==correct;});
+  const uniq=[];ds.forEach(function(d){if(uniq.indexOf(d)<0)uniq.push(d);});
+  return{i:p[0],correct:correct,opts:shuffle([correct].concat(uniq)),filled:false};});}
+function buildWords(){S.words=[];S.byId={};
+ GROUPS.forEach(function(g){g.words.forEach(function(def){
+  const w={def:def,g:g,id:def.id,gaps:makeGaps(def),ag:0,mist:0,hint:false,solved:false,pts:0};
+  S.words.push(w);S.byId[w.id]=w;});});}
+function lightOrn(w){const o=ornById[w.id];if(!o)return;
+ o.classList.add("lit");
+ const lg=o.querySelector(".litg");if(lg)lg.setAttribute("opacity",1);
+ const lt=o.querySelector(".let");if(lt)lt.setAttribute("fill",w.g.ink);
+ o.setAttribute("aria-label","Гирлянда "+w.g.letter+", слово "+(w.def.idx+1)+": зажжено — "+fullWord(w));}
+function dimOrn(w){const o=ornById[w.id];if(!o)return;
+ o.classList.remove("lit","sel","perfect");
+ const lg=o.querySelector(".litg");if(lg)lg.setAttribute("opacity",0);
+ const lt=o.querySelector(".let");if(lt)lt.setAttribute("fill","#A6C0CC");
+ o.setAttribute("aria-label","Гирлянда "+w.g.letter+", слово "+(w.def.idx+1)+": не зажжено");}
+function setLive(){GROUPS.forEach(function(g){const live=g.key===S.activeG&&!S.finished;
+ (wiresByG[g.key]||[]).forEach(function(w){w.classList.toggle("live",live);});
+ g.words.forEach(function(d){const o=ornById[d.id];if(o)o.classList.toggle("live",live);});
+ if(medalByG[g.key])medalByG[g.key].classList.toggle("active",g.key===S.activeG);});}
+function buildTabs(){const t=$("tabs");t.innerHTML="";
+ GROUPS.forEach(function(g){const b=document.createElement("button");b.className="tab";b.dataset.g=g.key;
+  b.style.setProperty("--c",g.c);b.setAttribute("role","tab");
+  b.innerHTML='<span class="tl">'+g.letter+'</span><span class="tc">0/'+g.words.length+'</span>';
+  b.title="Гирлянда "+g.letter+" · два ряда";t.appendChild(b);});}
+function buildGprog(){const p=$("gprog");p.innerHTML="";
+ GROUPS.forEach(function(g){const s=document.createElement("div");s.className="seg";s.dataset.g=g.key;
+  s.style.flexGrow=g.words.length;s.style.setProperty("--c",g.c);s.innerHTML="<i></i>";p.appendChild(s);});}
+function perfectCount(){return GROUPS.filter(function(g){return GS[g.key].perfect;}).length;}
+function doneCount(){return GROUPS.filter(function(g){return GS[g.key].solved===g.words.length;}).length;}
+function updateHUD(){
+ $("hudWords").textContent=S.solved+"/"+TOTAL;
+ $("hudScore").textContent=S.score;
+ $("hudGars").textContent=doneCount()+"/5";
+ $("streakEl").textContent=S.streak>=2?("✨ серия ×"+S.streak):"";
+ GROUPS.forEach(function(g){const st=GS[g.key],done=st.solved===g.words.length;
+  const tab=$("tabs").querySelector('[data-g="'+g.key+'"]');
+  if(tab){tab.querySelector(".tc").textContent=st.solved+"/"+g.words.length;
+   tab.classList.toggle("done",done);tab.classList.toggle("perfect",st.perfect);
+   tab.classList.toggle("active",g.key===S.activeG);
+   tab.setAttribute("aria-selected",String(g.key===S.activeG));}
+  const seg=$("gprog").querySelector('[data-g="'+g.key+'"] i');
+  if(seg)seg.style.width=(100*st.solved/g.words.length)+"%";
+  const m=medalByG[g.key];
+  if(m){m.classList.toggle("done",done);m.classList.toggle("perfect",st.perfect);
+   m.querySelector(".mainc").setAttribute("fill",done?g.c:"#132B38");
+   m.querySelector("text").setAttribute("fill",done?g.ink:g.c);
+   m.setAttribute("aria-label","Гирлянда "+g.letter+": "+st.solved+" из "+g.words.length+(done?(st.perfect?" — зажжена без ошибок":" — зажжена"):""));}
+  (wiresByG[g.key]||[]).forEach(function(w){w.classList.toggle("perfect",st.perfect);});
+  if(st.perfect)g.words.forEach(function(d){const o=ornById[d.id];if(o)o.classList.add("perfect");});
+ });
+ setLive();
+ const cur=S.words[S.sel];
+ S.words.forEach(function(w){const o=ornById[w.id];if(o)o.classList.toggle("sel",w===cur);});
+}
+function bump(id){const p=$(id);if(!p)return;p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");}
+function updateRecordLine(){
+ $("recordLine").innerHTML=BEST.bestScore!=null
+  ?("Рекорд: <b>"+BEST.bestScore+" очков</b> · быстрее всего: <b>"+fmt(BEST.fastest||0)+"</b> · марафонов: <b>"+(BEST.marathons||0)+"</b> · гирлянд без ошибок: <b>"+(BEST.bestPerfect||0)+"/5</b>")
+  :"Первый марафон — удачи! Рекорд появится после победы.";}
+function fitTiles(){const t=$("tiles"),w=S.words[S.sel];if(!w)return;
+ const len=w.def.w.length+(w.def.ctx?4:0),tw=t.clientWidth||360;
+ let ts=Math.floor((tw-(len-1)*5)/len);ts=Math.max(24,Math.min(44,ts));
+ t.style.setProperty("--ts",ts+"px");}
+function renderChips(){const g=GROUPS.filter(function(x){return x.key===S.activeG;})[0];if(!g)return;
+ $("chipsTitle").textContent="Слова гирлянды "+g.letter+" · "+GS[g.key].solved+"/"+g.words.length+(GS[g.key].mist===0?" · без ошибок":"");
+ const ch=$("chips");ch.innerHTML="";
+ g.words.forEach(function(def,i){const w=S.byId[def.id];if(!w)return;
+  const b=document.createElement("button");
+  b.className="chip"+(w.solved?" on":"")+(S.words[S.sel]===w?" sel":"");b.dataset.id=w.id;b.textContent=i+1;
+  b.style.setProperty("--c",g.c);b.style.setProperty("--base",g.base);
+  b.style.setProperty("--chi",g.hi);b.style.setProperty("--cdk",g.dk);b.style.setProperty("--ci",g.ink);
+  b.title=w.solved?(fullWord(w)+" ✓"):("Слово "+(i+1)+" гирлянды "+g.letter+" — не зажжено");
+  b.setAttribute("aria-label",b.title);ch.appendChild(b);});}
+function renderPanel(){
+ const w=S.words[S.sel];if(!w)return;const g=w.g;
+ const badge=$("wBadge");badge.querySelector("span").textContent="Гирлянда "+g.letter+" · слово "+(w.def.idx+1);
+ badge.querySelector("i").style.setProperty("--c",g.c);
+ $("wcCat").textContent=w.def.cat;
+ $("wcMiss").textContent=w.mist?("ошибки: "+w.mist):"";
+ $("wordcard").classList.toggle("done",w.solved);
+ const t=$("tiles");t.innerHTML="";
+ const gapMap={};w.gaps.forEach(function(gp,k){gapMap[gp.i]=k;});
+ for(let p=0;p<w.def.w.length;p++){const s=document.createElement("span");
+  if(Object.prototype.hasOwnProperty.call(gapMap,p)){const gi=gapMap[p],gp=w.gaps[gi];
+   s.className="tile gap"+(gp.filled?" filled":(gi===w.ag&&!w.solved?" active":""));
+   s.textContent=gp.filled?gp.correct:"?";
+  }else{s.className="tile";s.textContent=w.def.w[p];}
+  t.appendChild(s);}
+ if(w.def.ctx){const c=document.createElement("span");c.className="ctx-tag"+(w.solved?"":" hot");
+  c.textContent="("+w.def.ctx+")";t.appendChild(c);}
+ fitTiles();
+ $("wcMeanText").innerHTML="<b>Значение:</b> "+esc(w.def.mean);
+ if(w.solved){
+  $("playArea").hidden=true;$("doneArea").hidden=false;
+  $("exText").textContent=w.def.tip;
+  $("ptsChip").textContent="+"+w.pts+" очк.";
+  $("nextBtn").textContent=S.finished?"Открыть грамоту 🎓":(nextUnsolved()?"Следующее слово →":"Открыть грамоту 🎓");
+ }else{
+  $("doneArea").hidden=true;$("playArea").hidden=false;
+  $("gapStatus").innerHTML="Пропуск <b>"+(w.ag+1)+"</b> из <b>"+w.gaps.length+"</b> · выбери верную букву";
+  const nOpts=w.gaps[w.ag].opts.length;
+  $("modeStatus").innerHTML=(S.diff==="exam"?"Экзамен":"Тренировка")+" · <b>"+nOpts+" варианта буквы</b> · пропусков в слове: "+w.gaps.length;
+  const o=$("opts");o.innerHTML="";
+  w.gaps[w.ag].opts.forEach(function(L,k){const b=document.createElement("button");
+   b.className="opt";b.dataset.k=k;b.dataset.key=k+1;b.textContent=L;
+   b.style.setProperty("--c",g.c);b.style.setProperty("--ohi",g.hi);
+   b.style.setProperty("--odk",g.dk);b.style.setProperty("--oi",g.ink);
+   b.setAttribute("aria-label","Буква "+L);o.appendChild(b);});
+  $("hintBtn").hidden=w.hint||S.diff==="exam";
+  $("hintBox").hidden=!w.hint;
+  if(w.hint)$("hintBox").textContent="Как запомнить: "+w.def.tip;
+ }
+ renderChips();updateHUD();
+}
+function focusOpt(){const b=$("opts").querySelector("button");if(b)b.focus({preventScroll:true});}
+function selectWord(id,silent){const w=S.byId[id];if(!w)return;
+ S.sel=S.words.indexOf(w);S.activeG=w.g.key;renderPanel();if(!silent)sfx.tick();}
+function switchGroup(key){const g=GROUPS.filter(function(x){return x.key===key;})[0];if(!g)return;
+ let first=null;g.words.forEach(function(d){if(!first&&!S.byId[d.id].solved)first=S.byId[d.id];});
+ selectWord((first||S.byId[g.words[0].id]).id,true);}
+function nextUnsolved(){
+ const cur=S.words[S.sel];if(!cur)return null;
+ const g=cur.g,n=g.words.length,ci=cur.def.idx;
+ for(let k=1;k<=n;k++){const w=S.byId[g.words[(ci+k)%n].id];if(w&&!w.solved)return w;}
+ const gi=GROUPS.indexOf(g);
+ for(let k=1;k<=GROUPS.length;k++){const gg=GROUPS[(gi+k)%GROUPS.length];
+  for(let i=0;i<gg.words.length;i++){const w=S.byId[gg.words[i].id];if(w&&!w.solved)return w;}}
+ return null;}
+function pick(k,btn){
+ const w=S.words[S.sel];if(!w||w.solved||S.finished||S.modalOpen||S.certOpen)return;
+ const gp=w.gaps[w.ag];if(!gp||k>=gp.opts.length)return;
+ if(!S.started)S.started=true;
+ if(gp.opts[k]===gp.correct){
+  gp.filled=true;S.correct++;S.streak++;sfx.correct(w.ag);
+  if(w.ag>=w.gaps.length-1){solveWord();}
+  else{w.ag++;renderPanel();focusOpt();announce("Верно! Осталось пропусков: "+(w.gaps.length-w.ag));}
+ }else{
+  S.mist++;w.mist++;GS[w.g.key].mist++;S.streak=0;sfx.wrong();
+  if(btn){btn.classList.remove("bad");void btn.offsetWidth;btn.classList.add("bad");}
+  const tile=$("tiles").children[gp.i];
+  if(tile){tile.classList.remove("err");void tile.offsetWidth;tile.classList.add("err");}
+  $("wcMiss").textContent="ошибки: "+w.mist;$("streakEl").textContent="";
+  renderChips();
+  announce("Неверно. Прочитай значение слова и попробуй другую букву.");
+ }
+}
+function solveWord(){
+ const w=S.words[S.sel];if(!w||w.solved)return;
+ const g=w.g,st=GS[g.key];
+ w.solved=true;w.pts=Math.max(3,10-2*w.mist-(w.hint?3:0));
+ S.score+=w.pts;S.solved++;st.solved++;
+ lightOrn(w);lightInscription();
+ renderPanel();
+ const c=centerOf(ornById[w.id]);
+ burst(c[0],c[1],22,175,[g.c,g.hi,"#FFC24D","#EAF6FF"]);
+ floatPts(c[0],c[1],"+"+w.pts);
+ sfx.ignite();bump("pillScore");bump("pillWords");
+ if(st.solved===g.words.length){
+  bump("pillGars");
+  if(st.mist===0){st.perfect=true;updateHUD();perfectCelebration(g);}
+  else{sfx.strand();const m=centerOf(medalByG[g.key]);burst(m[0],m[1],34,220,[g.c,g.hi,"#FFC24D"]);
+   toast("Гирлянда «"+g.letter+"» зажглась полностью! ✨");}
+ }
+ save();
+ announce("Слово написано верно: "+fullWord(w));
+ if(S.solved===TOTAL)finish();
+ else{const nb=$("nextBtn");if(nb)nb.focus({preventScroll:true});}
+}
+function perfectCelebration(g){
+ sfx.perfect();
+ const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");
+ const m=centerOf(medalByG[g.key]);
+ burst(m[0],m[1],44,250,[g.c,g.hi,"#FFF6DC","#FFC24D"]);
+ const colors=[g.c,g.hi,"#FFC24D","#FFF6DC","#EAF6FF"];
+ const waves=RM?2:9;
+ for(let k=0;k<waves;k++)later(function(){
+  firework(W*(.1+Math.random()*.8),H*(.1+Math.random()*.42),colors);},220+k*430);
+ toast("Гирлянда «"+g.letter+"» собрана БЕЗ ОШИБОК! Фейерверк в твою честь! 🎆",true);
+ announce("Гирлянда "+g.letter+" собрана без ошибок. Фейерверк!");
+}
+function floatPts(x,y,txt){const d=document.createElement("div");d.className="float-pts";
+ d.textContent=txt;d.style.left=x+"px";d.style.top=(y-26)+"px";
+ document.body.appendChild(d);d.addEventListener("animationend",function(){d.remove();});
+ setTimeout(function(){if(d.parentNode)d.remove();},1700);}
+function accuracy(){return Math.round(100*S.correct/Math.max(1,S.correct+S.mist));}
+function finish(){
+ S.finished=true;S.started=false;
+ const secs=Math.floor(S.elapsed);
+ $("hudTime").textContent=fmt(secs);
+ $("starG").classList.add("lit");
+ const sp=$("starG").querySelector(".starPath");
+ sp.setAttribute("fill","url(#starGrad)");sp.setAttribute("filter","url(#fGlowBig)");
+ $("gifts").classList.add("lit");$("scene").classList.add("celebrate");
+ $("inscription").classList.add("blaze");
+ $("finishBanner").hidden=false;
+ sfx.victory();
+ const waves=RM?2:7;
+ for(let k=0;k<waves;k++)later(function(){
+  firework(W*(.12+Math.random()*.76),H*(.12+Math.random()*.36),
+   shuffle(GROUPS.map(function(g){return g.c;})).slice(0,3).concat(["#FFC24D","#FFF6DC"]));},400+k*560);
+ const acc=accuracy(),pc=perfectCount();
+ const newBest=BEST.bestScore==null||S.score>BEST.bestScore;
+ BEST.marathons=(BEST.marathons||0)+1;
+ if(newBest){BEST.bestScore=S.score;BEST.bestTime=secs;}
+ BEST.fastest=BEST.fastest==null?secs:Math.min(BEST.fastest,secs);
+ BEST.bestPerfect=Math.max(BEST.bestPerfect||0,pc);
+ BEST.bestAcc=Math.max(BEST.bestAcc||0,acc);
+ saveBest();save();updateRecordLine();
+ $("newRec").hidden=!newBest;
+ $("vsTime").textContent=fmt(secs);$("vsScore").textContent=S.score;
+ $("vsAcc").textContent=acc+"%";$("vsMiss").textContent=S.mist;
+ $("vPerfect").textContent=pc>0?("★ Без ошибок собрано гирлянд: "+pc+" из 5 — столько фейерверков ты заслужил!")
+  :"Гирлянды горят! В следующий раз попробуй собрать хотя бы одну без ошибок — будет фейерверк.";
+ $("vFlavor").textContent=
+  acc===100?"Ни одной ошибки на все 86 слов — Дед Мороз плачет от счастья и проверяет собственную грамотность.":
+  acc>=90?"Блестяще! Словарный минимум почти покорён — осталось отполировать пару слов.":
+  acc>=75?"Отличный марафон! Сложные слова сдались, а подсказки стали знаниями.":
+  acc>=50?"Ёлка горит! Перечитай «Запомни» у трудных слов — следующий марафон будет чище.":
+  "Главное — гирлянды горят! Упорство важнее скорости: слова перемешаются, попробуй ещё раз.";
+ $("mName").value=S.name||"";
+ later(openVictory,1700);
+ renderPanel();
+ announce("Победа! Все 86 слов написаны. Гирлянда горит!");
+}
+function openVictory(){S.modalOpen=true;$("vModal").hidden=false;$("mName").focus();}
+function closeVictory(){S.modalOpen=false;$("vModal").hidden=true;}
+function announce(t){$("live").textContent=t;}
+function toast(t,big){const d=document.createElement("div");d.className="toast"+(big?" big":"");d.textContent=t;
+ $("toasts").appendChild(d);
+ setTimeout(function(){d.classList.add("out");setTimeout(function(){d.remove();},450);},big?4200:2700);}
+
+/* ================= ГРАМОТА ================= */
+function rankTitle(acc,pc){
+ if(acc===100&&pc===5)return "Гранд-мастер орфографии и повелитель пяти гирлянд";
+ return acc===100?"Гранд-мастер орфографии и повелитель гирлянд":
+  acc>=90?"Заслуженный зажигатель ёлки":
+  acc>=75?"Магистр словарных слов, кавалер ордена «Трудная Буква»":
+  acc>=50?"Старший укротитель аккомпанементов":
+  "Неукротимый зажигатель (упорство — тоже талант)";}
+function certSVG(){
+ const name=(S.name||"Загадочный грамотей").trim();
+ const acc=accuracy(),pc=perfectCount(),rank=rankTitle(acc,pc);
+ const nameSize=Math.min(40,Math.floor(660/Math.max(1,name.length*.62)));
+ const rankLines=rank.length>40?(function(){const ws=rank.split(" ");let a="",b="";
+   ws.forEach(function(w){if((a+" "+w).trim().length<=Math.ceil(rank.length/2)+4)a=(a+" "+w).trim();else b=(b+" "+w).trim();});
+   return[a,b];})():[rank];
+ const sq=["M-60 0 C-45 -16 -30 12 -15 -4 C0 -18 10 10 25 -2 C38 -12 50 6 60 -4",
+  "M-60 2 C-40 -14 -25 14 -8 0 C8 -14 20 12 36 -2 C46 -10 54 4 60 -2",
+  "M-60 -2 C-48 12 -32 -14 -16 2 C-2 14 12 -12 28 0 C42 10 52 -8 60 2"];
+ const body=[
+  "за добровольную вставку пропущенных букв в 86 словарных слов",
+  "навигатора ФИПИ — в декабре, когда весь мир ел мандарины;",
+  "за стойкость при встрече с аккомпанементом, прецедентом и иждивенцем;",
+  "за верное различение: кампания (избирательная) — компания (группа людей),",
+  "касатка (птица) — косатка (дельфин);",
+  "за десять рядов огней, звезду и надпись «С Новым годом!»;",
+  "за доказательство: в шоколаде — два О, а в счастье — два С."];
+ const snow="M0 -14 L0 14 M-12 -7 L12 7 M-12 7 L12 -7 M0 -14 l-3 4 M0 -14 l3 4 M0 14 l-3 -4 M0 14 l3 -4";
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123" font-family="Georgia, Times New Roman, serif">'+
+ '<rect width="794" height="1123" fill="#FBF4E3"/>'+
+ '<rect x="24" y="24" width="746" height="1075" fill="none" stroke="#B08040" stroke-width="3"/>'+
+ '<rect x="36" y="36" width="722" height="1051" fill="none" stroke="#2E6B75" stroke-width="1.5"/>'+
+ [[60,60],[734,60],[60,1063],[734,1063]].map(function(p){return '<g transform="translate('+p[0]+','+p[1]+')" stroke="#2E6B75" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round"><path d="'+snow+'"/></g>';}).join("")+
+ '<path transform="translate(397,78) scale(.85)" d="M0,-30 L7.35,-10.11 L28.53,-9.27 L11.89,3.86 L17.63,24.27 L0,12.5 L-17.63,24.27 L-11.89,3.86 L-28.53,-9.27 L-7.35,-10.11 Z" fill="#B08040"/>'+
+ '<text x="397" y="140" text-anchor="middle" font-size="40" font-weight="700" letter-spacing="3" fill="#1F3340">НОВОГОДНЯЯ ГРАМОТА</text>'+
+ '<text x="397" y="170" text-anchor="middle" font-size="20" font-style="italic" fill="#2E6B75">к Новому 2027 году</text>'+
+ '<path d="M247 188 L387 188 M407 188 L547 188" stroke="#B08040" stroke-width="1.2"/>'+
+ '<path d="M397 182 l6 6 -6 6 -6 -6 Z" fill="#B08040"/>'+
+ '<text x="397" y="232" text-anchor="middle" font-size="20" font-style="italic" fill="#6B5B3E">награждается</text>'+
+ '<text x="397" y="282" text-anchor="middle" font-size="'+nameSize+'" font-weight="700" fill="#B08040">'+esc(name)+'</text>'+
+ '<path d="M150 300 Q397 312 644 300" stroke="#B08040" stroke-width="1.5" fill="none"/>'+
+ '<rect x="97" y="318" width="600" height="'+(rankLines.length>1?60:46)+'" rx="14" fill="#2E6B75"/>'+
+ '<path d="M97 330 l-16 12 16 12 Z M697 330 l16 12 -16 12 Z" fill="#B08040"/>'+
+ (rankLines.length>1
+  ?'<text x="397" y="343" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF4E3">'+esc(rankLines[0])+'</text><text x="397" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF4E3">'+esc(rankLines[1])+'</text>'
+  :'<text x="397" y="348" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF4E3">'+esc(rankLines[0])+'</text>')+
+ body.map(function(l,i){return '<text x="397" y="'+(416+i*27)+'" text-anchor="middle" font-size="17" fill="#1F3340">'+esc(l)+'</text>';}).join("")+
+ [["86","слов покорено",140],[String(S.correct),"букв вставлено",320],[String(S.mist),"ошибок (прощены)",500],[fmt(S.elapsed),"время подвига",660]].map(function(v){
+  return '<text x="'+v[2]+'" y="660" text-anchor="middle" font-size="26" font-weight="700" fill="#2E6B75">'+esc(v[0])+'</text><text x="'+v[2]+'" y="684" text-anchor="middle" font-size="10.5" letter-spacing="1" fill="#8A7A5C">'+esc(v[1].toUpperCase())+'</text>';}).join("")+
+ '<text x="397" y="722" text-anchor="middle" font-size="17" font-weight="700" fill="#B08040">Гирлянд собрано без ошибок: '+pc+' из 5 · фейерверков заслужено: '+pc+'</text>'+
+ '<text x="397" y="754" text-anchor="middle" font-size="15" font-style="italic" fill="#6B5B3E">Мандаринов съедено во время марафона: ______ (заполняется честно)</text>'+
+ '<text x="397" y="780" text-anchor="middle" font-size="15" font-style="italic" fill="#6B5B3E">Касаток с косатками не перепутано: 4 из 4. Грамота действует до следующего Нового года включительно.</text>'+
+ '<g transform="translate(612,868) rotate(-12)" opacity=".88">'+
+ '<circle r="58" fill="none" stroke="#B03A2E" stroke-width="3"/><circle r="46" fill="none" stroke="#B03A2E" stroke-width="1.4"/>'+
+ '<path id="sealArc" d="M0,-52 A52,52 0 1,1 -0.01,-52" fill="none"/>'+
+ '<text font-size="10.5" letter-spacing="1.6" fill="#B03A2E"><textPath href="#sealArc">ГРАМОТНОСТЬ ПОДТВЕРЖДЕНА • ЁЛКА • 2027 •</textPath></text>'+
+ '<path transform="translate(0,-8) scale(.55)" d="M0,-30 L7.35,-10.11 L28.53,-9.27 L11.89,3.86 L17.63,24.27 L0,12.5 L-17.63,24.27 L-11.89,3.86 L-28.53,-9.27 L-7.35,-10.11 Z" fill="#B03A2E"/>'+
+ '<text y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#B03A2E">2027</text></g>'+
+ [["Дед Мороз",150],["Снегурочка",397],["Учитель русского языка",640]].map(function(v,i){
+  return '<g transform="translate('+v[1]+',958)"><path d="'+sq[i]+'" stroke="#1F3340" stroke-width="1.6" fill="none"/><line x1="-72" y1="30" x2="72" y2="30" stroke="#B08040" stroke-width="1"/><text y="50" text-anchor="middle" font-size="13" fill="#1F3340">'+esc(v[0])+'</text></g>';}).join("")+
+ '<text x="397" y="1044" text-anchor="middle" font-size="14" font-style="italic" fill="#6B5B3E">Декабрь 2026 года · выдано у новогодней ёлки · печать мандариновая</text>'+
+ '<text x="397" y="1072" text-anchor="middle" font-size="10.5" fill="#8A7A5C">«Страница» · русский язык и литература · некоммерческий образовательный материал</text></svg>';}
+function openCert(){
+ S.name=($("mName").value||S.name||"").trim()||"Загадочный грамотей";
+ save();
+ $("certPaper").innerHTML=certSVG();
+ closeVictory();S.certOpen=true;$("certOverlay").hidden=false;
+ $("certPng").focus();sfx.fanfare();
+ announce("Грамота вручена: "+S.name);
+}
+function closeCert(){S.certOpen=false;$("certOverlay").hidden=true;}
+$("certPng").addEventListener("click",function(){
+ const blob=new Blob([certSVG()],{type:"image/svg+xml;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const img=new Image();
+ img.onload=function(){try{
+   const c=document.createElement("canvas");c.width=1588;c.height=2246;
+   const ctx=c.getContext("2d");ctx.fillStyle="#FBF4E3";ctx.fillRect(0,0,c.width,c.height);
+   ctx.drawImage(img,0,0,c.width,c.height);
+   const a=document.createElement("a");a.download="novogodnyaya-gramota-2027.png";
+   a.href=c.toDataURL("image/png");a.click();toast("Грамота сохранена как PNG 🎓");
+  }catch(e){toast("PNG не получился — используй кнопку «Печать».");}
+  URL.revokeObjectURL(url);};
+ img.onerror=function(){URL.revokeObjectURL(url);toast("PNG не получился — используй кнопку «Печать».");};
+ img.src=url;});
+$("certPrint").addEventListener("click",function(){window.print();});
+$("certBack").addEventListener("click",function(){closeCert();openVictory();});
+$("certClose").addEventListener("click",function(){closeCert();$("bannerCert").focus({preventScroll:true});});
+$("certNew").addEventListener("click",function(){closeCert();resetMarathon();});
+
+/* ================= СБРОС И ВОССТАНОВЛЕНИЕ ================= */
+let resetArmed=false,resetTimer=null;
+function disarmReset(){resetArmed=false;$("resetBtn").classList.remove("arm");$("resetLbl").textContent="Заново";}
+$("resetBtn").addEventListener("click",function(){
+ if(!resetArmed){resetArmed=true;$("resetBtn").classList.add("arm");$("resetLbl").textContent="Точно заново?";
+  clearTimeout(resetTimer);resetTimer=setTimeout(disarmReset,3000);return;}
+ clearTimeout(resetTimer);disarmReset();resetMarathon();});
+function resetMarathon(){
+ clearTimers();parts.length=0;
+ try{localStorage.removeItem(KEY);}catch(e){}
+ GROUPS.forEach(function(g){GS[g.key]={mist:0,solved:0,perfect:false};});
+ S.words.forEach(function(w){w.gaps=makeGaps(w.def);w.ag=0;w.mist=0;w.hint=false;w.solved=false;w.pts=0;dimOrn(w);});
+ S.solved=0;S.score=0;S.mist=0;S.correct=0;S.streak=0;S.elapsed=0;S.started=false;S.finished=false;
+ lastSec=-1;$("hudTime").textContent="0:00";
+ $("starG").classList.remove("lit");
+ const sp=$("starG").querySelector(".starPath");
+ sp.setAttribute("fill","rgba(255,194,77,.16)");sp.removeAttribute("filter");
+ $("gifts").classList.remove("lit");$("scene").classList.remove("celebrate");
+ $("inscription").classList.remove("blaze");
+ inscEls.forEach(function(t){t.classList.remove("lit");t.setAttribute("fill","rgba(234,244,247,.1)");
+  t.setAttribute("stroke","rgba(255,194,77,.28)");t.removeAttribute("filter");});
+ $("finishBanner").hidden=true;$("vModal").hidden=true;S.modalOpen=false;closeCert();
+ selectWord(S.words[0].id,true);
+ toast("Новый марафон! Пропуски перемешаны — вперёд к грамоте.");
+}
+function restore(){
+ let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+ if(!sv||sv.v!==3)return;
+ if(sv.diff==="exam"||sv.diff==="easy"){S.diff=sv.diff;$("diffSel").value=sv.diff;
+  $("modeName").textContent=S.diff==="exam"?"Экзамен":"Тренировка";
+  S.words.forEach(function(w){w.gaps=makeGaps(w.def);});}
+ S.name=sv.name||"";
+ GROUPS.forEach(function(g){GS[g.key].mist=(sv.gm&&sv.gm[g.key])|0;});
+ (sv.solved||[]).forEach(function(id){const w=S.byId[id];
+  if(w&&!w.solved){w.solved=true;w.gaps.forEach(function(gp){gp.filled=true;});lightOrn(w);GS[w.g.key].solved++;}});
+ S.solved=S.words.filter(function(w){return w.solved;}).length;
+ S.score=sv.score|0;S.mist=sv.mist|0;S.correct=sv.correct|0;S.elapsed=sv.elapsed|0;
+ GROUPS.forEach(function(g){const st=GS[g.key];
+  if(st.solved===g.words.length&&st.mist===0)st.perfect=true;});
+ S.finished=!!sv.finished&&S.solved===TOTAL;
+ lightInscription();
+ if(S.finished){
+  $("starG").classList.add("lit");
+  const sp=$("starG").querySelector(".starPath");
+  sp.setAttribute("fill","url(#starGrad)");sp.setAttribute("filter","url(#fGlowBig)");
+  $("gifts").classList.add("lit");$("inscription").classList.add("blaze");
+  $("finishBanner").hidden=false;
+ }
+ if(S.solved>0&&!S.finished)toast("Продолжаем марафон: "+S.solved+"/"+TOTAL+" слов уже горят.");
+ if(S.finished)toast("Марафон пройден — грамота ждёт! 🎓");
+}
+
+/* ================= СОБЫТИЯ ================= */
+$("scene").addEventListener("click",function(e){
+ const o=e.target.closest&&e.target.closest(".orn");if(o&&o.dataset.id){selectWord(o.dataset.id);return;}
+ const m=e.target.closest&&e.target.closest(".medal");if(m&&m.dataset.g)switchGroup(m.dataset.g);});
+$("scene").addEventListener("keydown",function(e){
+ if(e.key!=="Enter"&&e.key!==" ")return;
+ const o=e.target.closest&&e.target.closest(".orn");
+ if(o&&o.dataset.id){e.preventDefault();selectWord(o.dataset.id);return;}
+ const m=e.target.closest&&e.target.closest(".medal");
+ if(m&&m.dataset.g){e.preventDefault();switchGroup(m.dataset.g);}});
+$("tabs").addEventListener("click",function(e){const t=e.target.closest(".tab");if(t)switchGroup(t.dataset.g);});
+$("chips").addEventListener("click",function(e){const b=e.target.closest(".chip");if(b)selectWord(b.dataset.id);});
+$("opts").addEventListener("click",function(e){const b=e.target.closest(".opt");if(b)pick(+b.dataset.k,b);});
+$("hintBtn").addEventListener("click",function(){const w=S.words[S.sel];if(!w||w.solved||w.hint)return;
+ w.hint=true;sfx.tick();renderPanel();announce("Подсказка открыта");});
+$("nextBtn").addEventListener("click",function(){
+ if(S.finished){openVictory();return;}
+ const n=nextUnsolved();if(n)selectWord(n.id);else openVictory();});
+$("bannerCert").addEventListener("click",openVictory);
+$("vCert").addEventListener("click",openCert);
+$("vAdmire").addEventListener("click",closeVictory);
+$("vClose").addEventListener("click",closeVictory);
+$("vScrim").addEventListener("click",closeVictory);
+$("mName").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();openCert();}});
+$("diffSel").addEventListener("change",function(e){
+ S.diff=e.target.value;$("modeName").textContent=S.diff==="exam"?"Экзамен":"Тренировка";
+ S.words.forEach(function(w){if(!w.solved){w.gaps=makeGaps(w.def);w.ag=0;}});
+ save();renderPanel();
+ toast(S.diff==="exam"?"Экзамен: 3 пропуска и 3 варианта буквы, без подсказок. Прогресс сохранён.":"Тренировка: 2 пропуска и 2 варианта буквы, подсказки доступны.");});
+function trapTab(sel,e){const f=Array.prototype.slice.call(document.querySelectorAll(sel)).filter(function(x){return !x.hidden&&x.offsetParent!==null;});
+ if(!f.length)return;const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+document.addEventListener("keydown",function(e){
+ if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
+ if(S.certOpen){if(e.key==="Escape")closeCert();else if(e.key==="Tab")trapTab(".cert-bar button",e);return;}
+ if(S.modalOpen){
+  if(e.key==="Escape"){closeVictory();return;}
+  if(e.key==="Tab")trapTab(".mcard button, .mcard input",e);
+  return;}
+ if(e.key>="1"&&e.key<="3"){const k=+e.key-1,w=S.words[S.sel];
+  if(w&&!w.solved&&w.gaps[w.ag]&&k<w.gaps[w.ag].opts.length){pick(k,$("opts").children[k]);e.preventDefault();}return;}
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+  const cur=S.words[S.sel];if(!cur)return;
+  const g=cur.g,n=g.words.length,d=e.key==="ArrowRight"?1:n-1;
+  selectWord(g.words[(cur.def.idx+d)%n].id);e.preventDefault();return;}
+ if(e.key==="Enter"){const w=S.words[S.sel];
+  if(S.finished){openVictory();e.preventDefault();}
+  else if(w&&w.solved){const nx=nextUnsolved();if(nx)selectWord(nx.id);e.preventDefault();}}
+});
+let rsT=null;
+window.addEventListener("resize",function(){clearTimeout(rsT);rsT=setTimeout(function(){
+ sizeCanvases();fitTiles();measureHeader();},120);});
+window.addEventListener("beforeunload",save);
+function measureHeader(){const h=$("hdr");if(h)document.documentElement.style.setProperty("--hh",h.offsetHeight+"px");}
+
+/* ================= СТАРТ ================= */
+buildWords();buildTabs();buildGprog();
+sizeCanvases();measureHeader();updSoundBtn();
+restore();
+let firstWord=null;S.words.forEach(function(w){if(!firstWord&&!w.solved)firstWord=w;});
+selectWord((firstWord||S.words[0]).id,true);
+updateRecordLine();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
