@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивный тренажёр читательской грамотности по энциклопедической статье о Ф. М. Достоевском: 12 заданий, словарь эпохи, мгновенная проверка, разбор ошибок, протокол для учителя.">
+<meta name="theme-color" content="#1F3340">
+<title>Достоевский: биография как сюжет · Читательская грамотность</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231F3340'/%3E%3Cpath d='M24 8c-6 0-11 4-13 11l-2 5 5-2c7-2 11-8 10-14z' fill='none' stroke='%23C9A05A' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 22L20 12' stroke='%23C9A05A' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* ============ ПАЛИТРА: чернила, бумага, Нева, бронза, киноварь ============ */
+:root{
+  --serif:Georgia,'Times New Roman','PT Serif',serif;
+  --sans:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  --headH:76px;
+  --paper:#F5EFE2; --paper2:#EBE1CB; --card:#FBF7EC; --card2:#F2EAD8;
+  --ink:#1F3340; --ink-soft:#54646D; --line:#D9CCB1; --line-soft:#E6DCC6;
+  --teal:#2E6B75; --teal-br:#3E8791; --bronze:#B08040; --bronze-br:#C99A55;
+  --blue:#3D6B9E; --red:#B3372B; --green:#2F7D4F; --amber:#C07A18;
+  --ok:#2F7D4F; --ok-bg:rgba(47,125,79,.10); --ok-line:rgba(47,125,79,.45);
+  --warn:#B07212; --warn-bg:rgba(192,122,24,.12); --warn-line:rgba(192,122,24,.5);
+  --bad:#B3372B; --bad-bg:rgba(179,55,43,.09); --bad-line:rgba(179,55,43,.45);
+  --teal-bg:rgba(46,107,117,.10); --bronze-bg:rgba(176,128,64,.13);
+  --blue-bg:rgba(61,107,158,.10); --red-bg:rgba(179,55,43,.08);
+  --hl:#F3D98B; --hl-cur:#EDBE45; --mark-bg:rgba(201,160,90,.16);
+  --shadow:0 10px 30px rgba(31,51,64,.10),0 2px 6px rgba(31,51,64,.07);
+  --shadow-sm:0 3px 10px rgba(31,51,64,.09);
+  --grad-primary:linear-gradient(135deg,#2E6B75 0%,#3D6B9E 100%);
+  --grad-hero:linear-gradient(160deg,#F7F2E6 0%,#EFE9D6 34%,#E7E9DD 62%,#F2EAD6 100%);
+  --glow-a:rgba(46,107,117,.16); --glow-b:rgba(176,128,64,.18);
+  --scrim:rgba(24,34,42,.5);
+}
+[data-theme="sepia"]{
+  --paper:#EFE0C0; --paper2:#E4D2A9; --card:#F6ECD4; --card2:#EDDFBE;
+  --ink:#33291B; --ink-soft:#6B5C42; --line:#D2BC8E; --line-soft:#DECDA4;
+  --teal:#2C6068; --blue:#3A608C; --red:#A83226; --green:#2C7047; --amber:#A96F14;
+  --hl:#EFCF7E; --hl-cur:#E5B63C; --mark-bg:rgba(176,128,64,.2);
+  --grad-hero:linear-gradient(160deg,#F3E6C8 0%,#EBD9B2 40%,#E9DDBE 70%,#F1E3C2 100%);
+  --shadow:0 10px 30px rgba(70,52,22,.13),0 2px 6px rgba(70,52,22,.08);
+  --shadow-sm:0 3px 10px rgba(70,52,22,.1);
+}
+[data-theme="night"]{
+  --paper:#0E161D; --paper2:#121D26; --card:#17242E; --card2:#1C2B36;
+  --ink:#EAE1CC; --ink-soft:#A3B1B5; --line:#2C3E4A; --line-soft:#243541;
+  --teal:#5FB0BA; --teal-br:#79C4CD; --bronze:#D3A45C; --bronze-br:#E2BB79;
+  --blue:#7FA8D9; --red:#E06A55; --green:#6FBF8A; --amber:#E0A34E;
+  --ok:#6FBF8A; --ok-bg:rgba(111,191,138,.13); --ok-line:rgba(111,191,138,.5);
+  --warn:#E0A34E; --warn-bg:rgba(224,163,78,.13); --warn-line:rgba(224,163,78,.5);
+  --bad:#E06A55; --bad-bg:rgba(224,106,85,.12); --bad-line:rgba(224,106,85,.5);
+  --teal-bg:rgba(95,176,186,.12); --bronze-bg:rgba(211,164,92,.13);
+  --blue-bg:rgba(127,168,217,.12); --red-bg:rgba(224,106,85,.1);
+  --hl:rgba(224,163,78,.4); --hl-cur:rgba(224,163,78,.65); --mark-bg:rgba(211,164,92,.14);
+  --shadow:0 12px 34px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.4);
+  --shadow-sm:0 3px 12px rgba(0,0,0,.4);
+  --grad-primary:linear-gradient(135deg,#2E6B75 0%,#3D6B9E 100%);
+  --grad-hero:linear-gradient(165deg,#0F1B24 0%,#12222C 38%,#101D2B 68%,#14212A 100%);
+  --glow-a:rgba(62,135,145,.28); --glow-b:rgba(211,164,92,.2);
+  --scrim:rgba(2,6,10,.66);
+}
+/* ============ БАЗА ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--bronze) var(--paper2);scrollbar-width:thin}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;transition:background .35s,color .35s}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--bronze),var(--teal));border-radius:8px;border:2px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--bronze-br),var(--teal-br))}
+::selection{background:var(--hl);color:#1F3340}
+button{font-family:var(--sans);cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+input,select{font-family:var(--sans);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px;border-radius:6px}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E")}
+[data-theme="night"] .grain{opacity:.07}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;background:linear-gradient(90deg,var(--bronze),var(--teal),var(--blue));transition:width .1s linear}
+.wrap{width:min(1340px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:calc(var(--headH) + 14px)}
+.ic{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px}
+/* ============ ШАПКА ============ */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+@supports not (background:color-mix(in srgb,red,blue)){#topbar{background:var(--card)}}
+.tb-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand-seal{width:40px;height:40px;border-radius:50%;background:var(--grad-primary);display:grid;place-items:center;color:#F5EFE2;box-shadow:var(--shadow-sm)}
+.brand-seal .ic{width:22px;height:22px}
+.brand b{font-family:var(--serif);font-size:17px;letter-spacing:.2px;display:block;line-height:1.15}
+.brand small{font-size:11px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.nav a{padding:7px 13px;border-radius:9px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:600;transition:.2s}
+.nav a:hover{color:var(--ink);background:var(--card)}
+.nav a.active{background:var(--grad-primary);color:#F7F2E4;box-shadow:var(--shadow-sm)}
+.hdr-prog{display:flex;align-items:center;gap:9px}
+.ring{width:42px;height:42px}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:4}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:4;stroke-linecap:round;stroke-dasharray:100.53;stroke-dashoffset:100.53;transition:stroke-dashoffset .6s cubic-bezier(.3,.9,.3,1)}
+.hdr-nums{font-size:12.5px;line-height:1.3;color:var(--ink-soft)}
+.hdr-nums b{color:var(--ink);font-size:14px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);display:grid;place-items:center;transition:.2s;position:relative}
+.icon-btn:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
+.icon-btn.on{border-color:var(--teal);color:var(--teal);background:var(--teal-bg)}
+.icon-btn .bdg{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--bronze);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 3px}
+/* ============ ГЕРОЙ ============ */
+.hero{position:relative;overflow:hidden;background:var(--grad-hero);border-bottom:1px solid var(--line);padding:calc(var(--headH) + 46px) 0 210px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 420px at 12% 18%,var(--glow-a),transparent 70%),radial-gradient(700px 460px at 88% 30%,var(--glow-b),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:start}
+.overline{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze);font-weight:700;display:flex;align-items:center;gap:10px}
+.overline::before{content:"";width:34px;height:2px;background:var(--bronze)}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,56px);line-height:1.08;margin:14px 0 16px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:9px;background:var(--bronze-bg);z-index:-1;border-radius:3px}
+.lede{font-family:var(--serif);font-size:17.5px;line-height:1.7;color:var(--ink-soft);max-width:60ch}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.chip .ic{width:15px;height:15px;color:var(--bronze)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:700;border:1px solid transparent;transition:.2s;text-decoration:none}
+.btn-primary{background:var(--grad-primary);color:#F7F2E4;box-shadow:0 6px 18px rgba(46,107,117,.35)}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--bronze);color:var(--bronze);transform:translateY(-1px)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.leg-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:var(--shadow-sm);transition:.25s}
+.leg-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.leg-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-bottom:8px;color:#fff}
+.leg-card h3{font-size:13.5px;margin-bottom:3px}
+.leg-card p{font-size:12px;color:var(--ink-soft);line-height:1.45;margin-bottom:8px}
+.leg-card a{font-size:12px;font-weight:700;color:var(--teal);text-decoration:none}
+.leg-card a:hover{text-decoration:underline}
+.dossier{position:relative;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:24px 22px 20px;box-shadow:var(--shadow)}
+.dossier::before{content:"";position:absolute;inset:8px;border:1px dashed var(--line);border-radius:10px;pointer-events:none}
+.dos-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.seal{width:58px;height:58px;flex:none}
+.dos-head h2{font-family:var(--serif);font-size:20px;line-height:1.2}
+.dos-head small{color:var(--ink-soft);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dos-rows{display:grid;gap:9px;position:relative;z-index:1}
+.dos-row{display:grid;grid-template-columns:20px 96px 1fr;gap:9px;font-size:13px;align-items:baseline}
+.dos-row .ic{width:16px;height:16px;color:var(--bronze);align-self:center}
+.dos-row dt{color:var(--ink-soft);font-weight:600}
+.dos-row dd{font-family:var(--serif);font-size:13.5px;line-height:1.45}
+.stamp{position:absolute;top:-16px;right:-10px;transform:rotate(7deg);border:2.5px double var(--red);color:var(--red);border-radius:8px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:color-mix(in srgb,var(--card) 80%,transparent);text-align:center;line-height:1.5;box-shadow:var(--shadow-sm)}
+@supports not (background:color-mix(in srgb,red,blue)){.stamp{background:var(--card)}}
+.stamp small{display:block;font-size:9px;letter-spacing:.12em}
+.skyline{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:220px;color:var(--ink);z-index:1;pointer-events:none}
+.sky-far{stroke:var(--teal);opacity:.32;fill:none;stroke-width:1.6}
+.sky-main{stroke:currentColor;opacity:.82;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sky-main .fillmass{fill:var(--paper2);opacity:.55;stroke:currentColor}
+.win{fill:var(--amber);stroke:none;opacity:0}
+[data-theme="night"] .win{animation:winFlick 5s infinite}
+[data-theme="night"] .win:nth-of-type(2n){animation-delay:1.3s}
+[data-theme="night"] .win:nth-of-type(3n){animation-delay:2.6s}
+@keyframes winFlick{0%,100%{opacity:.12}45%{opacity:.9}60%{opacity:.5}}
+.waves path{stroke:var(--teal);fill:none;stroke-width:1.6;stroke-dasharray:16 12;animation:waveDrift 26s linear infinite alternate}
+.waves path:nth-child(2){opacity:.5;animation-duration:34s}
+.waves path:nth-child(3){opacity:.3;animation-duration:42s}
+@keyframes waveDrift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.bird{stroke:currentColor;fill:none;stroke-width:1.8;opacity:.6;animation:birdFly 18s ease-in-out infinite alternate}
+.b2{animation-duration:23s;animation-delay:-6s}
+@keyframes birdFly{from{transform:translate(0,0)}to{transform:translate(70px,-14px)}}
+.mote{position:absolute;border-radius:50%;background:var(--bronze);opacity:.3;z-index:1;animation:moteFloat 16s ease-in-out infinite}
+@keyframes moteFloat{0%,100%{transform:translateY(0);opacity:.12}50%{transform:translateY(-46px);opacity:.4}}
+.hero .overline,.hero h1,.hero .lede,.hero .chips,.hero .cta-row,.hero .legend,.hero .dossier{animation:riseIn .8s cubic-bezier(.2,.8,.25,1) both}
+.hero h1{animation-delay:.08s}.hero .lede{animation-delay:.16s}.hero .chips{animation-delay:.24s}.hero .cta-row{animation-delay:.32s}.hero .legend{animation-delay:.42s}.hero .dossier{animation-delay:.28s}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* ============ РАБОЧАЯ ОБЛАСТЬ ============ */
+.workspace{padding:34px 0 10px}
+.ws-tabs{display:none}
+.ws-grid{display:grid;grid-template-columns:minmax(380px,5fr) minmax(430px,6fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.reader{position:sticky;top:calc(var(--headH) + 14px);height:calc(100vh - var(--headH) - 28px);display:flex;flex-direction:column;overflow:hidden}
+.r-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:var(--card2);border-radius:15px 15px 0 0}
+.r-title{font-family:var(--serif);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--ink);margin-right:2px}
+.r-title .ic{color:var(--bronze)}
+.q-group{display:flex;align-items:center;gap:5px;flex:1 1 230px;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 6px}
+.q-group:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-bg)}
+.q-group .ic{width:16px;height:16px;color:var(--ink-soft);margin-left:4px}
+#q{flex:1;border:0;background:transparent;font-size:13.5px;padding:5px 4px;min-width:60px;color:var(--ink)}
+#q:focus{outline:none}
+#qCount{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.q-btn{width:26px;height:26px;border-radius:7px;border:0;background:transparent;color:var(--ink-soft);display:grid;place-items:center}
+.q-btn:hover:not(:disabled){background:var(--teal-bg);color:var(--teal)}
+.q-btn .ic{width:15px;height:15px}
+.r-tools{display:flex;align-items:center;gap:6px}
+.tool-btn{height:32px;min-width:32px;padding:0 7px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.2s;position:relative}
+.tool-btn:hover{border-color:var(--bronze);color:var(--bronze)}
+.tool-btn.on{border-color:var(--bronze);color:var(--bronze);background:var(--bronze-bg)}
+.tool-btn .ic{width:16px;height:16px}
+#fsVal{font-size:11px;color:var(--ink-soft);min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.locate-bar{display:none;align-items:center;gap:10px;padding:9px 14px;background:var(--teal-bg);border-bottom:1px solid var(--ok-line);font-size:13px;color:var(--teal);font-weight:600}
+.reader.locating .locate-bar{display:flex}
+.locate-bar .ic{color:var(--teal)}
+.locate-bar button{margin-left:auto;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700}
+.back-chip{display:none;margin:8px 14px 0;align-items:center;gap:7px;border:1px solid var(--bronze);color:var(--bronze);background:var(--bronze-bg);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;width:max-content}
+.back-chip.show{display:inline-flex}
+.reader-scroll{position:relative;overflow-y:auto;flex:1;padding:20px 22px 30px;scrollbar-color:var(--bronze) var(--card2)}
+.article-head{border-bottom:2px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:700;margin-bottom:8px}
+.article-head h2{font-family:var(--serif);font-size:26px;line-height:1.2;margin-bottom:8px}
+.art-src{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.art-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.art-hint{margin-top:11px;font-size:12.5px;color:var(--teal);display:flex;gap:7px;align-items:center;font-style:italic;font-family:var(--serif)}
+.para{display:grid;grid-template-columns:30px 1fr;gap:9px;padding:5px 6px;border-radius:10px;border-left:3px solid transparent;transition:background .3s,border-color .3s;margin-bottom:4px}
+.para-num{font-family:var(--serif);font-size:13px;color:var(--bronze);font-weight:700;text-align:right;padding-top:5px;user-select:none}
+.para-body{font-family:var(--serif);font-size:var(--readerFs,17px);line-height:1.78;text-align:left}
+.para.marked{border-left-color:var(--bronze);background:var(--mark-bg)}
+.para.marked .para-num::after{content:"✎";display:block;font-size:12px;color:var(--bronze)}
+.reader.pencil-on .para:hover{outline:1.5px dashed var(--bronze);outline-offset:2px;cursor:pointer}
+.reader.locating .para:hover{outline:2px dashed var(--teal);outline-offset:2px;cursor:crosshair;background:var(--teal-bg)}
+.reader.locating .para,.reader.pencil-on .para{cursor:pointer}
+.term{border-bottom:1.5px dotted var(--teal);cursor:help;transition:.15s}
+.term:hover{background:var(--teal-bg);color:var(--teal)}
+mark.hl{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark.hl.hl-cur{background:var(--hl-cur);outline:2px solid var(--bronze)}
+[data-theme="night"] mark.hl.hl-cur{color:#0E161D}
+.para.flash-ok{animation:flashOk 1.8s ease}
+.para.flash-bad{animation:flashBad 1.8s ease}
+.para.flash-ev{animation:flashEv 1.8s ease}
+@keyframes flashOk{0%,55%{background:var(--ok-bg);box-shadow:inset 0 0 0 2px var(--ok-line)}100%{background:transparent}}
+@keyframes flashBad{0%,55%{background:var(--bad-bg);box-shadow:inset 0 0 0 2px var(--bad-line)}100%{background:transparent}}
+@keyframes flashEv{0%,55%{background:var(--bronze-bg);box-shadow:inset 0 0 0 2px var(--bronze)}100%{background:transparent}}
+.article-src{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;font-family:var(--serif)}
+.article-src b{color:var(--ink)}
+/* ============ ЗАДАНИЯ ============ */
+.station{margin-bottom:26px}
+.st-head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+.st-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--hue);box-shadow:var(--shadow-sm);flex:none}
+.st-ic .ic{width:23px;height:23px}
+.st-head h3{font-family:var(--serif);font-size:21px;line-height:1.2}
+.st-head .st-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--hue);font-weight:800}
+.st-count{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--hue);border:1.5px solid var(--hue);border-radius:999px;padding:4px 12px;background:var(--card);font-variant-numeric:tabular-nums}
+.st-desc{font-size:13.5px;color:var(--ink-soft);margin:0 0 14px 57px;font-family:var(--serif);font-style:italic}
+.st-vocab{--hue:var(--bronze);--hue-bg:var(--bronze-bg)}
+.st-find{--hue:var(--teal);--hue-bg:var(--teal-bg)}
+.st-interp{--hue:var(--blue);--hue-bg:var(--blue-bg)}
+.st-eval{--hue:var(--red);--hue-bg:var(--red-bg)}
+.task{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--hue);border-radius:13px;padding:17px 18px 15px;margin-bottom:14px;box-shadow:var(--shadow-sm);transition:box-shadow .25s}
+.task:hover{box-shadow:var(--shadow)}
+.task.done{opacity:.96}
+.t-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px}
+.t-num{width:30px;height:30px;border-radius:50%;background:var(--hue);color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center;flex:none;margin-top:1px}
+.t-head h4{font-size:15.5px;line-height:1.3}
+.t-tag{font-size:11px;color:var(--hue);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.t-max{margin-left:auto;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--card2)}
+.t-prompt{font-family:var(--serif);font-size:15.5px;line-height:1.6;margin-bottom:13px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line-soft);border-radius:10px;padding:9px 12px;cursor:pointer;transition:.15s;background:var(--card);font-size:14px;line-height:1.5}
+.opt:hover{border-color:var(--hue)}
+.opt input{width:17px;height:17px;margin-top:2px;accent-color:var(--hue);flex:none}
+.opt.sel{border-color:var(--hue);background:var(--hue-bg)}
+.opt.is-correct{border-color:var(--ok-line);background:var(--ok-bg)}
+.opt.is-wrong{border-color:var(--bad-line);background:var(--bad-bg)}
+.opt .fix-tag{margin-left:auto;font-size:11px;font-weight:800;white-space:nowrap;padding-top:2px}
+.opt.is-correct .fix-tag{color:var(--ok)}
+.opt.is-wrong .fix-tag{color:var(--bad)}
+.num-in{width:100%;max-width:280px;border:0;border-bottom:2px solid var(--line);background:transparent;font-family:var(--serif);font-size:19px;padding:7px 4px;transition:.2s}
+.num-in:focus{outline:none;border-color:var(--hue)}
+.num-in.ok{border-color:var(--ok)}
+.num-in.bad{border-color:var(--bad)}
+.loc-view{border:2px dashed var(--line);border-radius:11px;padding:14px;text-align:center;font-size:14px;color:var(--ink-soft);background:var(--card2);margin-bottom:10px;font-family:var(--serif)}
+.loc-view.picked{border-color:var(--hue);color:var(--ink);background:var(--hue-bg);font-weight:700}
+.loc-view.ok{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok)}
+.loc-view.bad{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad)}
+.o-list{display:grid;gap:7px}
+.o-item{display:flex;align-items:center;gap:11px;text-align:left;border:1.5px solid var(--line-soft);border-radius:10px;padding:10px 12px;background:var(--card);font-size:13.8px;line-height:1.45;transition:.15s;color:var(--ink)}
+.o-item:hover:not(:disabled){border-color:var(--hue);transform:translateX(3px)}
+.o-badge{width:26px;height:26px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:800;font-size:12.5px;color:var(--ink-soft);flex:none}
+.o-item.picked{border-color:var(--hue);background:var(--hue-bg)}
+.o-item.picked .o-badge{border:0;background:var(--hue);color:#fff}
+.o-item.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.o-item.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.o-fix{margin-left:auto;font-size:11px;font-weight:800;color:var(--ok);white-space:nowrap}
+.o-reset{margin-top:8px;border:0;background:transparent;color:var(--ink-soft);font-size:12.5px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.o-reset:hover:not(:disabled){color:var(--red)}
+.m-rows{display:grid;gap:8px}
+.m-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.2fr);gap:10px;align-items:center;border:1.5px solid var(--line-soft);border-radius:10px;padding:8px 12px;background:var(--card)}
+.m-row.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.m-row.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.m-key{font-family:var(--serif);font-size:14.5px;font-weight:700}
+.m-sel{border:1.5px solid var(--line);border-radius:8px;background:var(--card2);padding:7px 8px;font-size:13px;width:100%}
+.m-sel:focus{outline:none;border-color:var(--hue)}
+.m-fix{grid-column:1/-1;font-size:12px;color:var(--ok);font-weight:700}
+.tf-rows{display:grid;gap:8px}
+.tf-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1.5px solid var(--line-soft);border-radius:10px;padding:9px 12px;background:var(--card);flex-wrap:wrap}
+.tf-row.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.tf-row.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.tf-txt{font-family:var(--serif);font-size:14px;line-height:1.5;flex:1 1 240px}
+.tf-seg{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.seg{position:relative;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;background:var(--card2);transition:.15s}
+.seg + .seg{border-left:1.5px solid var(--line)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg.sel{background:var(--hue);color:#fff}
+.seg.is-correct{background:var(--ok);color:#fff}
+.seg.is-wrong{background:var(--bad);color:#fff}
+.t-foot{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.t-note{font-size:11.5px;color:var(--ink-soft)}
+.t-check{margin-left:auto}
+.fb{margin-top:13px;border-radius:11px;padding:13px 15px;border:1px solid;animation:fbIn .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb-ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.fb-part{background:var(--warn-bg);border-color:var(--warn-line)}
+.fb-bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.fb-head{display:flex;align-items:center;gap:9px;font-size:14.5px;margin-bottom:7px}
+.fb-ok .fb-head{color:var(--ok)}.fb-part .fb-head{color:var(--warn)}.fb-bad .fb-head{color:var(--bad)}
+.fb-score{margin-left:auto;font-weight:800;font-size:12.5px;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
+.fb-detail{list-style:none;margin:0 0 8px;display:grid;gap:4px}
+.fb-detail li{font-size:13px;padding-left:16px;position:relative;line-height:1.5}
+.fb-detail li::before{content:"—";position:absolute;left:0;color:var(--ink-soft)}
+.fb-ans{font-size:13px;margin-bottom:7px;line-height:1.5}
+.fb-ans b{color:var(--ok)}
+.fb-ex{font-family:var(--serif);font-size:14px;line-height:1.65;color:var(--ink)}
+.fb-ev{margin-top:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft)}
+.ev-chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--bronze);color:var(--bronze);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;transition:.15s}
+.ev-chip:hover{background:var(--bronze);color:#fff;transform:translateY(-1px)}
+.ev-chip .ic{width:12px;height:12px}
+.ws-note{border:1.5px dashed var(--line);border-radius:12px;padding:13px 16px;font-size:13px;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start;background:var(--card2);font-family:var(--serif);line-height:1.6}
+.ws-note .ic{color:var(--bronze);margin-top:2px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* ============ ИТОГИ ============ */
+.results-sec{padding:44px 0 20px}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3vw,34px);display:flex;align-items:center;gap:13px}
+.sec-head h2 .ic{width:30px;height:30px;color:var(--bronze)}
+.sec-head p{color:var(--ink-soft);font-size:14.5px;margin-top:6px;max-width:72ch;font-family:var(--serif)}
+.name-row{display:flex;align-items:center;gap:11px;margin-bottom:18px;flex-wrap:wrap}
+.name-row label{font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+#studentName{border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:9px 13px;font-size:14px;min-width:260px;font-family:var(--serif)}
+#studentName:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-bg)}
+.res-grid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm)}
+.res-card h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.res-card h3 .ic{color:var(--bronze)}
+.dial-wrap{display:grid;place-items:center;text-align:center}
+.dial{width:170px;height:170px}
+.dial-track{fill:none;stroke:var(--line-soft);stroke-width:10}
+.dial-fg{fill:none;stroke:url(#dialGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.3,1)}
+.dial-num{font-family:var(--serif);font-size:34px;font-weight:700;fill:var(--ink)}
+.dial-sub{font-size:11px;fill:var(--ink-soft);font-family:var(--sans)}
+.mark-chip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;border:2px solid var(--bronze);color:var(--bronze);background:var(--bronze-bg)}
+.res-meta{display:grid;gap:6px;margin-top:15px;font-size:13px;color:var(--ink-soft);width:100%}
+.res-meta div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line-soft);padding-bottom:5px}
+.res-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:13px}
+.bar-row{display:grid;gap:5px}
+.bar-lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.bar-lab b{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.bar{height:14px;border-radius:7px;background:var(--paper2);overflow:hidden;border:1px solid var(--line-soft)}
+.bar-fill{height:100%;width:0;border-radius:7px;transition:width 1s cubic-bezier(.3,.9,.3,1)}
+.bf-vocab{background:var(--bronze);background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.22) 6px 8px)}
+.bf-find{background:var(--teal);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.22) 6px 8px)}
+.bf-interp{background:var(--blue);background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.22) 6px 8px)}
+.bf-eval{background:var(--red);background-image:repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.2) 6px 8px)}
+.err-list{display:grid;gap:11px}
+.err-item{border:1px solid var(--bad-line);border-left:4px solid var(--bad);border-radius:10px;padding:11px 14px;background:var(--bad-bg)}
+.err-item h4{font-size:13.5px;margin-bottom:5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.err-item h4 .n{color:var(--bad);font-weight:800}
+.err-item ul{list-style:none;display:grid;gap:3px;margin-bottom:6px}
+.err-item li{font-size:12.8px;line-height:1.5;padding-left:14px;position:relative}
+.err-item li::before{content:"·";position:absolute;left:2px;font-weight:900}
+.err-ok{display:flex;gap:12px;align-items:center;border:1px solid var(--ok-line);background:var(--ok-bg);border-radius:11px;padding:15px;font-family:var(--serif);font-size:15px;color:var(--ok)}
+.err-ok .ic{width:28px;height:28px}
+.advice{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:var(--ink-soft);line-height:1.6}
+.advice b{color:var(--ink)}
+.advice .fb-ev{margin-top:7px}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.empty-res{border:2px dashed var(--line);border-radius:15px;padding:44px 24px;text-align:center;background:var(--card)}
+.empty-res .ic{width:46px;height:46px;color:var(--bronze);margin-bottom:12px}
+.empty-res h3{font-family:var(--serif);font-size:21px;margin-bottom:7px}
+.empty-res p{color:var(--ink-soft);font-size:14px;max-width:52ch;margin:0 auto 18px;font-family:var(--serif);line-height:1.65}
+.pulse{animation:pulseSec 1.2s ease}
+@keyframes pulseSec{0%,60%{filter:drop-shadow(0 0 18px var(--glow-b))}100%{filter:none}}
+/* ============ УЧИТЕЛЮ ============ */
+.teacher-sec{padding:40px 0 30px}
+.t-block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.t-block h3{font-family:var(--serif);font-size:19px;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.t-block h3 .ic{color:var(--teal)}
+.passport{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
+.pp-item{border:1px solid var(--line-soft);border-radius:11px;padding:12px 14px;background:var(--card2)}
+.pp-item dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:800;margin-bottom:4px}
+.pp-item dd{font-size:13.8px;line-height:1.55;font-family:var(--serif)}
+.t-list{list-style:none;display:grid;gap:9px}
+.t-list li{display:flex;gap:10px;font-size:14px;line-height:1.6;font-family:var(--serif)}
+.t-list .ic{width:18px;height:18px;flex:none;margin-top:3px}
+.t-list .ok-i{color:var(--ok)}.t-list .warn-i{color:var(--warn)}.t-list .info-i{color:var(--blue)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;scrollbar-color:var(--bronze) var(--card2)}
+table.keys{width:100%;border-collapse:collapse;font-size:12.8px;min-width:820px}
+table.keys th{background:var(--ink);color:var(--paper);text-align:left;padding:9px 11px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+[data-theme="night"] table.keys th{background:var(--card2);color:var(--ink)}
+table.keys td{padding:9px 11px;border-top:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+table.keys tr:nth-child(even) td{background:var(--card2)}
+table.keys .k-num{font-weight:800;color:var(--bronze)}
+table.keys .k-ans{font-family:var(--serif)}
+.scale-t{width:100%;border-collapse:collapse;font-size:13.5px;max-width:520px}
+.scale-t td,.scale-t th{border:1px solid var(--line);padding:8px 13px;text-align:center}
+.scale-t th{background:var(--card2);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.scale-t b{font-size:17px;font-family:var(--serif)}
+.steps{counter-reset:st;display:grid;gap:9px;list-style:none}
+.steps li{counter-increment:st;display:flex;gap:12px;font-size:14px;line-height:1.6;font-family:var(--serif)}
+.steps li::before{content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--grad-primary);color:#fff;font-family:var(--sans);font-weight:800;font-size:12.5px;display:grid;place-items:center;flex:none;margin-top:2px}
+.legal{font-size:12.8px;color:var(--ink-soft);line-height:1.7;font-family:var(--serif)}
+/* ============ ПОДВАЛ ============ */
+footer{border-top:1px solid var(--line);background:var(--card2);padding:26px 0;margin-top:30px}
+.ft{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.ft .brand-seal{width:34px;height:34px}
+.ft a{color:var(--teal);font-weight:700;text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.ft-right{margin-left:auto;text-align:right}
+/* ============ ОВЕРЛЕИ ============ */
+.gloss-pop{position:fixed;z-index:1500;width:min(330px,calc(100vw - 24px));background:var(--card);border:1px solid var(--bronze);border-radius:13px;box-shadow:var(--shadow);padding:15px 16px;visibility:hidden;opacity:0;transform:translateY(6px);transition:.2s}
+.gloss-pop.open{visibility:visible;opacity:1;transform:none}
+.gloss-pop h4{font-family:var(--serif);font-size:16.5px;color:var(--bronze);margin-bottom:6px;padding-right:26px}
+.gloss-pop p{font-size:13.5px;line-height:1.65;font-family:var(--serif)}
+.gloss-pop .gp-close{position:absolute;top:9px;right:9px;width:26px;height:26px;border:0;background:transparent;color:var(--ink-soft);border-radius:7px;display:grid;place-items:center}
+.gloss-pop .gp-close:hover{background:var(--bad-bg);color:var(--bad)}
+.modal{position:fixed;inset:0;z-index:1600;display:none;place-items:center;background:var(--scrim);padding:18px}
+.modal.open{display:grid}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);width:min(560px,100%);max-height:min(82vh,720px);display:flex;flex-direction:column;animation:fbIn .3s cubic-bezier(.2,.8,.3,1)}
+.modal-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
+.modal-head h3{font-family:var(--serif);font-size:19px;flex:1}
+.modal-head .ic{color:var(--bronze)}
+.modal-body{padding:16px 20px;overflow-y:auto;scrollbar-color:var(--bronze) var(--card2)}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--line-soft);display:flex;gap:10px;justify-content:flex-end}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{filter:brightness(1.12)}
+#glossFilter{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--card2);padding:9px 13px;font-size:14px;margin-bottom:13px}
+#glossFilter:focus{outline:none;border-color:var(--teal)}
+.gl-item{border-bottom:1px dashed var(--line-soft);padding:9px 2px}
+.gl-item b{font-family:var(--serif);color:var(--bronze);font-size:15px;display:block;margin-bottom:2px}
+.gl-item p{font-size:13.3px;line-height:1.6;font-family:var(--serif)}
+#toasts{position:fixed;left:16px;bottom:16px;z-index:1700;display:grid;gap:9px;max-width:min(400px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 15px;font-size:13.5px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center;animation:toastIn .35s cubic-bezier(.2,.8,.3,1);line-height:1.45}
+[data-theme="night"] .toast{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.toast .ic{color:var(--bronze-br);flex:none}
+.toast button{border:1.5px solid var(--bronze-br);color:var(--bronze-br);background:transparent;border-radius:8px;padding:5px 12px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.toast button:hover{background:var(--bronze-br);color:#1F3340}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+.burst-dot{position:absolute;width:8px;height:8px;border-radius:50%;z-index:1800;pointer-events:none}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.8,.3,1),transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+#printRoot{display:none}
+/* ============ АДАПТИВ ============ */
+@media (max-width:1080px){
+  .hero{padding-bottom:170px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .dossier{max-width:560px}
+  .ws-tabs{display:flex;gap:6px;position:sticky;top:var(--headH);z-index:900;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line-soft);margin-bottom:14px}
+  .ws-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:10px;font-size:14px;font-weight:700;color:var(--ink-soft)}
+  .ws-tab.active{background:var(--grad-primary);color:#F7F2E4;border-color:transparent;box-shadow:var(--shadow-sm)}
+  .ws-grid{grid-template-columns:1fr}
+  .reader{position:static;height:calc(100vh - var(--headH) - 118px);min-height:420px}
+  .workspace[data-tab="text"] .tasks-col{display:none}
+  .workspace[data-tab="tasks"] .reader{display:none}
+  .res-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 26px)}
+  .tb-in{gap:9px;padding:8px 0}
+  .brand small{display:none}
+  .brand b{font-size:15px}
+  .nav{order:3;width:100%;justify-content:space-between}
+  .nav a{flex:1;text-align:center;padding:7px 6px;font-size:12.5px}
+  .hdr-nums{display:none}
+  .hero{padding-top:calc(var(--headH) + 60px);padding-bottom:130px}
+  .legend{grid-template-columns:1fr}
+  .skyline{height:150px}
+  .stamp{top:-13px;right:2px;font-size:9.5px;padding:5px 9px}
+  .m-row{grid-template-columns:1fr}
+  .st-desc{margin-left:0}
+  .para{grid-template-columns:24px 1fr;gap:7px}
+  .reader-scroll{padding:15px 13px 24px}
+  .res-actions .btn{flex:1;justify-content:center}
+  .ft-right{margin-left:0;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+/* ============ ПЕЧАТЬ ============ */
+@media print{
+  #app,.grain,#scrollProgress,#toasts,.modal,.gloss-pop{display:none !important}
+  #printRoot{display:block !important}
+  body{background:#fff;color:#111;font-family:Georgia,serif;font-size:12pt}
+  .pr-title{font-size:17pt;font-weight:bold;margin-bottom:2pt}
+  .pr-sub{font-size:10.5pt;color:#444;margin-bottom:12pt}
+  .pr-meta{font-size:11pt;margin-bottom:10pt;line-height:1.6}
+  .pr-table{width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:12pt}
+  .pr-table th,.pr-table td{border:1px solid #777;padding:4pt 6pt;text-align:left;vertical-align:top}
+  .pr-table th{background:#eee}
+  .pr-h{font-size:13pt;font-weight:bold;margin:12pt 0 6pt}
+  .pr-err{font-size:10.5pt;margin-bottom:6pt;line-height:1.5}
+  .pr-sign{margin-top:24pt;font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="scrollProgress" aria-hidden="true"></div>
+<div id="app">
+
+<!-- ======================= ШАПКА ======================= -->
+<header id="topbar">
+  <div class="wrap tb-in">
+    <a class="brand" href="#hero" aria-label="Наверх">
+      <span class="brand-seal" data-ic="feather"></span>
+      <span><small>Страница · литература</small><b>Достоевский: работа с текстом</b></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#workspace" data-nav="workspace" class="active">Текст и задания</a>
+      <a href="#results" data-nav="results">Итоги</a>
+      <a href="#teacher" data-nav="teacher">Учителю</a>
+    </nav>
+    <div class="hdr-prog" role="status" aria-live="polite">
+      <svg class="ring" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08040"/><stop offset=".55" stop-color="#2E6B75"/><stop offset="1" stop-color="#3D6B9E"/></linearGradient></defs>
+        <circle class="ring-bg" cx="20" cy="20" r="16"/>
+        <circle class="ring-fg" id="ringFg" cx="20" cy="20" r="16" transform="rotate(-90 20 20)"/>
+      </svg>
+      <span class="hdr-nums"><b id="hdrDone">0/12</b> заданий<br><b id="hdrScore">0</b> из 17 баллов</span>
+    </div>
+    <button class="icon-btn on" id="sndBtn" aria-pressed="true" title="Звук включён — нажмите, чтобы выключить"></button>
+    <button class="icon-btn" id="themeBtn" title="Тема оформления"></button>
+    <button class="icon-btn" id="resetBtn" title="Сбросить все ответы"></button>
+  </div>
+</header>
+
+<main>
+<!-- ======================= ГЕРОЙ ======================= -->
+<section class="hero" id="hero">
+  <span class="mote" style="left:8%;top:34%;width:6px;height:6px;animation-delay:-2s"></span>
+  <span class="mote" style="left:22%;top:58%;width:4px;height:4px;animation-delay:-7s"></span>
+  <span class="mote" style="left:46%;top:30%;width:5px;height:5px;animation-delay:-4s"></span>
+  <span class="mote" style="left:64%;top:52%;width:4px;height:4px;animation-delay:-11s"></span>
+  <span class="mote" style="left:81%;top:36%;width:7px;height:7px;animation-delay:-9s"></span>
+  <span class="mote" style="left:93%;top:60%;width:4px;height:4px;animation-delay:-13s"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="overline">Читательское расследование · 8–9 класс</p>
+      <h1>Достоевский: <em>биография как сюжет</em></h1>
+      <p class="lede">Перед вами энциклопедическая статья о писателе — и она читается почти как детектив: инсценировка казни, каторга, рулетка, романы наперегонки со временем. Ваша задача — <b>читать как следователь</b>: находить факты, связывать события и проверять каждый вывод текстом. Каждый ответ опирается на конкретный абзац.</p>
+      <div class="chips">
+        <span class="chip" data-ic="book">12 заданий</span>
+        <span class="chip" data-ic="scales">17 баллов</span>
+        <span class="chip" data-ic="clock">≈ 45 минут</span>
+        <span class="chip" data-ic="feather"><span id="heroWords">—</span> слов в тексте</span>
+        <span class="chip" data-ic="search"><span id="heroGloss">—</span> слов в словаре</span>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="startBtn">Начать работу <span data-ic="arrowR"></span></button>
+        <button class="btn btn-ghost" id="toTasksBtn">Сразу к заданиям</button>
+      </div>
+      <div class="legend">
+        <div class="leg-card"><span class="leg-ic" style="background:var(--teal)" data-ic="search"></span><h3>Улики</h3><p>Находить и извлекать информацию: факты, даты, детали.</p><a href="#st-find" class="js-st" data-st="st-find">к шагу 1 →</a></div>
+        <div class="leg-card"><span class="leg-ic" style="background:var(--blue)" data-ic="link"></span><h3>Связи</h3><p>Интегрировать и интерпретировать: события, герои, смыслы.</p><a href="#st-interp" class="js-st" data-st="st-interp">к шагу 2 →</a></div>
+        <div class="leg-card"><span class="leg-ic" style="background:var(--red)" data-ic="scales"></span><h3>Вердикт</h3><p>Осмысливать и оценивать: проверяем выводы и форму статьи.</p><a href="#st-eval" class="js-st" data-st="st-eval">к шагу 3 →</a></div>
+      </div>
+    </div>
+    <aside class="dossier" aria-label="Карточка дела">
+      <div class="stamp">Читать по тексту<small>дело № 1821–1881</small></div>
+      <div class="dos-head">
+        <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="var(--bronze)" stroke-width="2"/><circle cx="30" cy="30" r="22" fill="none" stroke="var(--bronze)" stroke-width="1" stroke-dasharray="3 3"/><text x="30" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="var(--bronze)">ФМД</text></svg>
+        <div><small>Материалы дела</small><h2>Энциклопедическая статья</h2></div>
+      </div>
+      <dl class="dos-rows">
+        <div class="dos-row"><span data-ic="feather"></span><dt>Фигурант</dt><dd>Фёдор Михайлович Достоевский, писатель, мыслитель, публицист</dd></div>
+        <div class="dos-row"><span data-ic="clock"></span><dt>Годы</dt><dd>1821–1881 · 18 нумерованных абзацев</dd></div>
+        <div class="dos-row"><span data-ic="target"></span><dt>Маршрут</dt><dd>Москва — Петербург — Омск — Семипалатинск — Европа — Старая Русса — Петербург</dd></div>
+        <div class="dos-row"><span data-ic="book"></span><dt>Показания</dt><dd>БСЭ (3-е изд.), КЛЭ, «История русской литературы», словарь «Русские писатели. 1800–1917»</dd></div>
+        <div class="dos-row"><span data-ic="search"></span><dt>Вещдок</dt><dd>Словарь эпохи: термины в тексте открыты по клику</dd></div>
+      </dl>
+    </aside>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="sky-far" d="M0 190V170h55v10h70v-16h60v12h80v-8h90v14h120v-10h100v8h110v-14h90v12h120v-8h110v10h100v-12h80v14h55v20"/>
+    <g class="sky-main">
+      <rect class="fillmass" x="150" y="158" width="150" height="42"/>
+      <rect class="fillmass" x="205" y="120" width="40" height="38"/>
+      <path d="M225 120V48"/><path d="M221 52h8l-4-10z"/>
+      <path d="M370 200q30-26 60 0M430 200q30-26 60 0M490 200q30-26 60 0M360 188h200"/>
+      <rect class="fillmass" x="580" y="150" width="180" height="50"/>
+      <path d="M596 150v50M612 150v50M628 150v50M644 150v50M660 150v50M676 150v50M692 150v50M708 150v50M724 150v50M740 150v50"/>
+      <path d="M570 150l100-28 100 28"/>
+      <path d="M622 104a48 48 0 0 1 96 0"/>
+      <rect x="660" y="72" width="20" height="20"/><path d="M660 72a10 10 0 0 1 20 0M670 62V50M665 56h10"/>
+      <rect class="fillmass" x="980" y="168" width="280" height="32"/>
+      <path d="M1092 200v-14a18 18 0 0 1 36 0v14"/>
+      <rect class="fillmass" x="1080" y="118" width="60" height="50"/>
+      <path d="M1110 118V36"/><circle cx="1110" cy="32" r="3"/><path d="M1110 29V18M1105 23h10"/>
+      <path d="M1280 200v-26h50v26M1330 200v-34h60v34M1390 200v-20h50v20"/>
+      <path d="M0 200h1440"/>
+      <rect class="win" x="212" y="130" width="6" height="9"/><rect class="win" x="230" y="130" width="6" height="9"/>
+      <rect class="win" x="662" y="78" width="5" height="8"/><rect class="win" x="672" y="78" width="5" height="8"/>
+      <rect class="win" x="1092" y="130" width="7" height="10"/><rect class="win" x="1108" y="130" width="7" height="10"/><rect class="win" x="1124" y="130" width="7" height="10"/>
+      <rect class="win" x="1345" y="176" width="6" height="8"/><rect class="win" x="1365" y="176" width="6" height="8"/>
+    </g>
+    <g class="waves"><path d="M0 212h1440"/><path d="M0 222h1440"/><path d="M0 232h1440"/></g>
+    <path class="bird b1" d="M310 74q7-8 14 0q7-8 14 0"/>
+    <path class="bird b2" d="M905 52q6-7 12 0q6-7 12 0"/>
+  </svg>
+</section>
+
+<!-- ======================= ТЕКСТ + ЗАДАНИЯ ======================= -->
+<section class="workspace wrap" id="workspace" data-tab="text">
+  <div class="ws-tabs" role="tablist" aria-label="Переключение панелей">
+    <button class="ws-tab active" id="tabTextBtn" role="tab" aria-selected="true"><span data-ic="book"></span> Текст</button>
+    <button class="ws-tab" id="tabTasksBtn" role="tab" aria-selected="false"><span data-ic="feather"></span> Задания <span id="tabTasksCount">0/12</span></button>
+  </div>
+  <div class="ws-grid">
+    <!-- ЧИТАЛКА -->
+    <article class="reader panel" id="readerPanel" aria-label="Текст статьи">
+      <div class="r-toolbar">
+        <span class="r-title"><span data-ic="book"></span>Текст</span>
+        <div class="q-group">
+          <span data-ic="search"></span>
+          <input id="q" type="text" placeholder="Поиск по тексту…" aria-label="Поиск по тексту">
+          <span id="qCount" aria-live="polite"></span>
+          <button class="q-btn" id="qPrev" title="Предыдущее совпадение" disabled></button>
+          <button class="q-btn" id="qNext" title="Следующее совпадение" disabled></button>
+          <button class="q-btn" id="qClear" title="Очистить поиск" disabled></button>
+        </div>
+        <div class="r-tools">
+          <button class="tool-btn" id="fsMinus" title="Уменьшить шрифт">А−</button>
+          <span id="fsVal">17</span>
+          <button class="tool-btn" id="fsPlus" title="Увеличить шрифт">А+</button>
+          <button class="tool-btn" id="pencilBtn" title="Карандаш: отмечайте важные абзацы кликом"><span data-ic="pencil"></span><span class="bdg" id="pencilCount" hidden>0</span></button>
+          <button class="tool-btn" id="glossBtn" title="Весь словарь эпохи"><span data-ic="book"></span></button>
+        </div>
+      </div>
+      <div class="locate-bar" id="locateBar"><span data-ic="target"></span><span id="locateBarTxt"></span><button id="locateCancel">Отмена</button></div>
+      <button class="back-chip" id="backChip"><span data-ic="arrowR"></span><span id="backChipTxt">Вернуться к заданию</span></button>
+      <div class="reader-scroll" id="readerScroll">
+        <header class="article-head">
+          <p class="kicker">Энциклопедическая статья · источник для расследования</p>
+          <h2>Достоевский Федор Михайлович</h2>
+          <p class="art-src">По материалам 3-го издания «Большой советской энциклопедии», «Краткой литературной энциклопедии», «Истории русской литературы» в 4 томах и биобиблиографического словаря «Русские писатели. 1800—1917». Подпись: И. П.</p>
+          <div class="art-meta">
+            <span class="chip" data-ic="feather"><span id="artWords">—</span> слов</span>
+            <span class="chip" data-ic="clock">≈ <span id="artRead">—</span> мин чтения</span>
+            <span class="chip">18 абзацев</span>
+          </div>
+          <p class="art-hint"><span data-ic="pencil"></span>Слова с пунктиром открывают словарь. Номера абзацев — ваши ссылки-доказательства.</p>
+        </header>
+        <div id="articleParas"></div>
+        <div class="article-src"><b>И. П.</b><br>По материалам 3-го издания «Большой советской энциклопедии», «Краткой литературной энциклопедии», «Истории русской литературы» в 4 томах и биобиблиографического словаря «Русские писатели. 1800—1917».<br><span style="font-size:11.5px">Орфография источника сохранена.</span></div>
+      </div>
+    </article>
+    <!-- ЗАДАНИЯ -->
+    <section class="tasks-col" id="tasksPanel" aria-label="Задания">
+      <div class="station st-vocab reveal" id="st-vocab">
+        <div class="st-head"><span class="st-ic" data-ic="book"></span><div><span class="st-kicker">Разминка</span><h3>Словарь эпохи</h3></div><span class="st-count" data-g="vocab">0/1</span></div>
+        <p class="st-desc">Без старинных слов дело не раскрыть: проверяем «вещдоки» языка.</p>
+        <div class="st-cards" data-cards="vocab"></div>
+      </div>
+      <div class="station st-find reveal" id="st-find">
+        <div class="st-head"><span class="st-ic" data-ic="search"></span><div><span class="st-kicker">Шаг 1 · Улики</span><h3>Находить и извлекать информацию</h3></div><span class="st-count" data-g="find">0/4</span></div>
+        <p class="st-desc">Факты лежат на виду — но только для того, кто читает внимательно.</p>
+        <div class="st-cards" data-cards="find"></div>
+      </div>
+      <div class="station st-interp reveal" id="st-interp">
+        <div class="st-head"><span class="st-ic" data-ic="link"></span><div><span class="st-kicker">Шаг 2 · Связи</span><h3>Интегрировать и интерпретировать</h3></div><span class="st-count" data-g="interp">0/4</span></div>
+        <p class="st-desc">Собираем разрозненные показания в единую картину: даты, герои, смыслы.</p>
+        <div class="st-cards" data-cards="interp"></div>
+      </div>
+      <div class="station st-eval reveal" id="st-eval">
+        <div class="st-head"><span class="st-ic" data-ic="scales"></span><div><span class="st-kicker">Шаг 3 · Вердикт</span><h3>Осмысливать и оценивать</h3></div><span class="st-count" data-g="eval">0/3</span></div>
+        <p class="st-desc">Следователь не верит на слово — даже автору статьи. Проверяем выводы и приёмы.</p>
+        <div class="st-cards" data-cards="eval"></div>
+      </div>
+      <div class="ws-note reveal"><span data-ic="scales"></span><span>Ответ фиксируется с первой попытки — как в настоящем расследовании. После проверки открывается пояснение и номер абзаца-основания: нажмите на него, чтобы увидеть доказательство в тексте. Пройти заново можно кнопкой сброса в шапке.</span></div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= ИТОГИ ======================= -->
+<section class="results-sec wrap reveal" id="results">
+  <div class="sec-head">
+    <h2><span data-ic="scales"></span>Итоги и разбор ошибок</h2>
+    <p>Протокол собирается автоматически: баллы по каждому умению, разбор каждой ошибки с абзацем-доказательством и рекомендации, что перечитать.</p>
+  </div>
+  <div class="name-row">
+    <label for="studentName">Фамилия и имя ученика:</label>
+    <input id="studentName" type="text" placeholder="для протокола (необязательно)" maxlength="60">
+  </div>
+  <div id="resultsBody"></div>
+  <div class="res-actions">
+    <button class="btn btn-ghost" id="printBtn"><span data-ic="printer"></span>Печать протокола</button>
+    <button class="btn btn-ghost" id="docBtn"><span data-ic="download"></span>Скачать .doc</button>
+    <button class="btn btn-ghost" id="copyBtn"><span data-ic="copy"></span>Скопировать результат</button>
+    <button class="btn btn-primary" id="retryBtn"><span data-ic="reset"></span>Пройти заново</button>
+  </div>
+</section>
+
+<!-- ======================= УЧИТЕЛЮ ======================= -->
+<section class="teacher-sec wrap" id="teacher">
+  <div class="sec-head reveal">
+    <h2><span data-ic="book"></span>Учителю</h2>
+    <p>Паспорт тренажёра, полные ключи, критерии и отчёт о проверке материала. Тренажёр автономен: работает без интернета, прогресс хранится в браузере на устройстве ученика, данные никуда не отправляются.</p>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="feather"></span>Паспорт</h3>
+    <dl class="passport">
+      <div class="pp-item"><dt>Тема</dt><dd>Ф. М. Достоевский: работа с биографическим текстом (энциклопедическая статья)</dd></div>
+      <div class="pp-item"><dt>Класс</dt><dd>8–9 (возможно использование в 9–11 как повторение биографии)</dd></div>
+      <div class="pp-item"><dt>Тип</dt><dd>Интерактивный тренажёр смыслового чтения по модели читательской грамотности; не является экзаменационным КИМ</dd></div>
+      <div class="pp-item"><dt>Время</dt><dd>Чтение ≈ <span id="ppRead">—</span> мин (при 150 сл/мин) + задания 20–25 мин ≈ 40–45 мин суммарно</dd></div>
+      <div class="pp-item"><dt>Объём текста</dt><dd><span id="ppWords">—</span> слов, 18 нумерованных абзацев, словарь эпохи — <span id="ppGloss">—</span> слова</dd></div>
+      <div class="pp-item"><dt>Оценивание</dt><dd>12 заданий, максимум 17 баллов; частичные баллы за многоэлементные задания; шкала ниже</dd></div>
+      <div class="pp-item"><dt>Формат работы</dt><dd>Индивидуально или в паре; компьютер, планшет, интерактивная панель; файл .html открывается офлайн</dd></div>
+      <div class="pp-item"><dt>Результат</dt><dd>Протокол: печать, файл .doc, копирование текста; разбор ошибок с абзацами-основаниями</dd></div>
+    </dl>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="target"></span>Цели и планируемые результаты</h3>
+    <ul class="t-list">
+      <li><span class="ok-i" data-ic="check"></span><span><b>Находить и извлекать информацию:</b>locate-задание по абзацам, числовой ответ, выбор нескольких позиций с опорой на даты текста (задания 2–5).</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Интегрировать и интерпретировать:</b> хронологическая лента, соотнесение «герой — роман», понимание авторской мысли и причины трагизма героя (задания 6–9).</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Осмысливать и оценивать:</b> проверка утверждений на верность тексту, оценка роли цитат в статье, поиск суждения, противоречащего тексту (задания 10–12).</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Метапредметные (ФГОС ООО, смысловое чтение):</b> аргументация текстом, работа с нумерованными абзацами как с источником, самопроверка и работа над ошибками.</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Предметные:</b> биография и творческий путь Достоевского, литературные понятия (натуральная школа, почвенничество, полифонизм, роман воспитания), словарь эпохи.</span></li>
+    </ul>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="book"></span>Карта заданий и ключи</h3>
+    <div class="table-wrap">
+      <table class="keys"><thead><tr><th>№</th><th>Группа умений</th><th>Задание</th><th>Механика</th><th>Ответ</th><th>Балл</th><th>Основание</th></tr></thead><tbody id="keyTableBody"></tbody></table>
+    </div>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="scales"></span>Критерии и шкала</h3>
+    <ul class="t-list" style="margin-bottom:14px">
+      <li><span class="info-i" data-ic="check"></span>Задания с одним ответом (2, 3, 4, 8, 9, 11, 12) — 1 балл, «всё или ничего».</li>
+      <li><span class="info-i" data-ic="check"></span>Множественный выбор (5): точное совпадение — 2 балла; одна ошибка (лишнее или пропуск) — 1 балл; иначе 0.</li>
+      <li><span class="info-i" data-ic="check"></span>Хронология (6): все 5 позиций верны — 2 балла; 3–4 верные позиции — 1 балл; иначе 0.</li>
+      <li><span class="info-i" data-ic="check"></span>Соотнесение «герой — роман» (7): 5 верных — 2 балла; 3–4 — 1 балл; иначе 0. Словарь (1): 4 верных — 2 балла; 2–3 — 1 балл; иначе 0.</li>
+      <li><span class="info-i" data-ic="check"></span>«Верно / неверно» (10): 4 верных — 2 балла; 3 — 1 балл; иначе 0. Ответ каждого задания фиксируется с первой попытки.</li>
+    </ul>
+    <table class="scale-t"><tr><th>Баллы</th><td>15–17</td><td>12–14</td><td>8–11</td><td>0–7</td></tr><tr><th>Отметка</th><td><b>5</b></td><td><b>4</b></td><td><b>3</b></td><td>без отметки: повторная попытка после перечитывания</td></tr></table>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="arrowR"></span>Как провести занятие</h3>
+    <ol class="steps">
+      <li>Раздайте ученикам сам файл .html (или откройте страницу на панели). Интернет не нужен; прогресс сохраняется в браузере автоматически.</li>
+      <li>5–7 минут: беглое чтение с «карандашом» — ученики отмечают важные абзацы и кликают незнакомые слова (словарь эпохи).</li>
+      <li>15–20 минут: разминка и шаги 1–3. Напоминайте: ответ фиксируется с первой попытки, спорные места проверяйте поиском по тексту.</li>
+      <li>5–7 минут: разбор ошибок в разделе «Итоги» — по каждому абзацу-основанию. Приём «толстые и тонкие вопросы»: пусть ученики задают друг другу вопросы по статье.</li>
+      <li>Протокол: печать, .doc или копирование результата. Для повторной попытки — кнопка сброса в шапке (с возможностью отмены).</li>
+    </ol>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="check"></span>Отчёт о проверке материала</h3>
+    <ul class="t-list">
+      <li><span class="ok-i" data-ic="check"></span><span><b>Проверено:</b> все 12 заданий решены по предоставленному тексту; каждому ответу сопоставлен абзац-основание (ссылки в карте заданий кликабельны).</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Проверено:</b> числа и даты сверены внутри текста: 8 месяцев следствия и 4 года каторги; годы произведений 1845, 1846, 1848, 1859, 1861, 1861–1862; хронологический ряд 22.12.1849 → 4.10.1866 → зима 1867 → июль 1871 → 1880 однозначен.</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Проверено:</b> дистракторы не допускают второго правильного ответа; «Неточка Незванова» (1849, неоконченная) сознательно исключена из задания 5, чтобы не было пограничного случая.</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Пересчитано:</b> максимум 17 баллов (2+1+1+1+2+2+2+1+1+2+1+1), пороги частичных баллов и шкала отметок согласованы с картой заданий.</span></li>
+      <li><span class="ok-i" data-ic="check"></span><span><b>Авторское право:</b> дословно цитируются только слова самого Достоевского и текст предоставленной статьи (объект анализа); идеи М. М. Бахтина в заданиях и пояснениях изложены косвенной речью с указанием работы «Проблемы поэтики Достоевского» (1963).</span></li>
+      <li><span class="warn-i" data-ic="alert"></span><span><b>Не проверено:</b> внешняя сверка с печатными изданиями БСЭ, КЛЭ и словаря «Русские писатели» — текст принят в редакции составителя, орфография источника сохранена (включая написание без «ё» и форму «во многих отношения» в абз. 6). Перед уроком рекомендуется контрольный прогон одного задания на школьном устройстве.</span></li>
+      <li><span class="info-i" data-ic="alert"></span><span><b>Открытый вопрос:</b> подпись автора статьи «И. П.» не атрибутирована; при издании материала на сайте укажите источник так, как он дан в конце статьи.</span></li>
+    </ul>
+  </div>
+  <div class="t-block reveal">
+    <h3><span data-ic="scales"></span>Правовая заметка</h3>
+    <p class="legal">Текст статьи приводится по указанным справочным изданиям с сохранением подписи «И. П.» и является объектом учебного анализа. Цитаты Ф. М. Достоевского — общественное достояние. Материал предназначен для некоммерческого учебного использования; свободная перепродажа и коммерческое распространение не допускаются.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <span class="brand-seal" data-ic="feather"></span>
+    <span><b>Страница · русский язык и литература</b> — авторский интерактивный тренажёр.<br>Материал для некоммерческого учебного использования. Работает офлайн: сохраните страницу и откройте в браузере.</span>
+    <span class="ft-right">Сообщество: <a href="https://vk.com/club236063959" target="_blank" rel="noopener">vk.com/club236063959</a><br>© 2026 · Сделано с уважением к тексту</span>
+  </div>
+</footer>
+</div><!-- /app -->
+
+<!-- ======================= ОВЕРЛЕИ ======================= -->
+<div class="gloss-pop" id="glossPop" role="dialog" aria-label="Толкование слова">
+  <button class="gp-close" id="glossPopClose" aria-label="Закрыть"></button>
+  <h4 id="glossPopTitle"></h4><p id="glossPopBody"></p>
+</div>
+<div class="modal" id="glossModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-label="Словарь эпохи">
+    <div class="modal-head"><span data-ic="book"></span><h3>Словарь эпохи</h3><button class="icon-btn" id="glossModalClose" aria-label="Закрыть словарь"></button></div>
+    <div class="modal-body"><input id="glossFilter" type="text" placeholder="Найти слово…"><div id="glossModalBody"></div></div>
+  </div>
+</div>
+<div class="modal" id="confirmModal" aria-hidden="true">
+  <div class="modal-card" role="alertdialog" aria-label="Подтверждение">
+    <div class="modal-head"><span data-ic="alert"></span><h3>Начать заново?</h3></div>
+    <div class="modal-body"><p id="confirmText" style="font-family:var(--serif);font-size:15px;line-height:1.65">Все ответы, баллы и пометки карандашом будут очищены. Имя и настройки оформления сохранятся. Действие можно отменить сразу после сброса.</p></div>
+    <div class="modal-foot"><button class="btn btn-ghost btn-sm" id="confirmCancel">Отмена</button><button class="btn btn-danger btn-sm" id="confirmOk">Сбросить</button></div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script>
+(function(){'use strict';
+/* ================= ИКОНКИ ================= */
+const IC={
+feather:'<path d="M20 4c-6 0-12 4-14 12l-2 4 4-2c8-2 12-8 12-14z"/><path d="M6 16L16 6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+chevU:'<path d="M6 14l6-6 6 6"/>',chevD:'<path d="M6 10l6 6 6-6"/>',
+pencil:'<path d="M12 20h9"/><path d="M16.5 3.5l4 4L7 21l-5 1 1-5L16.5 3.5z"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+sndOn:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+sndOff:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16 9l6 6M22 9l-6 6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+dusk:'<path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V3M4.2 10.2l1.4 1.4M18.4 11.6l1.4-1.4M1 18h2M21 18h2M8 6l4 3 4-3"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+reset:'<path d="M3 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.7-8.6L3 10"/>',
+printer:'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+check:'<path d="M20 6L9 17l-5-5"/>',
+target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+scales:'<path d="M12 4v17M8 21h8M5 7h14"/><circle cx="12" cy="4" r="1"/><path d="M5 7l-3 6a3.2 3.2 0 0 0 6 0L5 7zM19 7l-3 6a3.2 3.2 0 0 0 6 0L19 7z"/>',
+arrowR:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ev:'<path d="M7 17L17 7M8 7h9v9"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+alert:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
+half:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>'
+};
+function icon(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>';}
+document.querySelectorAll('[data-ic]').forEach(el=>{el.insertAdjacentHTML('afterbegin',icon(el.dataset.ic));});
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BH=RM?'auto':'smooth';
+function debounce(fn,ms){let t;return function(){clearTimeout(t);const a=arguments;t=setTimeout(()=>fn.apply(null,a),ms);};}
+function fmtTime(ms){const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+' мин '+(s%60)+' с';}
+/* ================= ТЕКСТ СТАТЬИ ================= */
+const PARAS=[
+{n:1,h:`Достоевский Федор Михайлович [30.10(11.11).1821, Москва, — 28.1(9.2).1881, Петербург], русский писатель, мыслитель и публицист. Родился в семье <span class="term" data-t="lekar">лекаря</span> Мариинской больницы для бедных. Окончив в 1843 г. Петербургское военно-инженерное училище, был зачислен на службу в <span class="term" data-t="chert">чертежную</span> инженерного департамента, но уже через год подал в отставку, решив всецело посвятить себя литературе. Первой опубликованной литературной работой Достоевского стал перевод повести О. де Бальзака «Евгения Гранде».`},
+{n:2,h:`В творчестве Достоевского 1840-х — 1850-х годов сказалось влияние Гоголя — поэтики его «петербургских повестей» и темы «<span class="term" data-t="mch">маленького человека</span>». Первый роман Достоевского «Бедные люди» (1845) сразу выдвинул его в ряд признанных писателей «гоголевского направления» — <span class="term" data-t="natur">натуральной школы</span>. В. Г. Белинский высоко оценил роман за изображение социальной трагедии обитателей «петербургских углов». В рецензии на следующую повесть Достоевского — «петербургскую поэму» «Двойник» (1846) — Белинский, отметив «огромную силу творчества» молодого писателя, резко критически отозвался о «фантастическом колорите» этого произведения. Позднее появились рассказ «Господин Прохарчин» (1846), повести «Хозяйка» (1847) и «Белые ночи» (1848), неоконченный роман «Неточка Незванова» (1849). В них явственнее обнаружились те черты поэтики Достоевского, которые выделяли его из среды писателей натуральной школы: углубленный <span class="term" data-t="psy">психологизм</span>, исключительность характеров и ситуаций.`},
+{n:3,h:`В 1847 г. Достоевский разошелся с кружком Белинского, стал посетителем «пятниц» М. В. Буташевича-Петрашевского и увлекся учением социалиста-утописта Ш. Фурье. Привлеченный по делу петрашевцев, провел восемь месяцев в Алексеевском <span class="term" data-t="ravelin">равелине</span> Петропавловской крепости под следствием. В 1849 г. приговорен к смертной казни, которая по резолюции Николая I была в последний момент заменена 4-летней <span class="term" data-t="katorga">каторгой</span> с лишением «всех <span class="term" data-t="prava">прав состояния</span>» и последующим определением в рядовые. 22 декабря 1849 г. Достоевский пережил обряд приготовления к расстрелу на Семеновском плацу в Петербурге. 24 декабря, закованный в <span class="term" data-t="kandaly">кандалы</span>, отправлен в Тобольск, а оттуда — «чернорабочим» на каторгу в Омский <span class="term" data-t="ostrog">острог</span> (1850—1854). На каторге книги и журналы были запрещены — единственным разрешенным чтением было <span class="term" data-t="evangelie">Евангелие</span>. В эти годы у Достоевского усилились эпилептические припадки (первые признаки эпилепсии проявились еще в 1846 г.). После отбытия каторги доставлен по <span class="term" data-t="etap">этапу</span> в Семипалатинск и зачислен солдатом в Сибирский 7-й линейный батальон. Весной 1857 г. писателю было возвращено <span class="term" data-t="dvor">потомственное дворянство</span> и право печататься, но <span class="term" data-t="nadzor">полицейский надзор</span> над ним сохранялся до 1875 г.`},
+{n:4,h:`В 1854 г. в Семипалатинске Достоевский сблизился с Марией Дмитриевной Исаевой, женой чиновника таможенной службы А. И. Исаева. В 1857 г., через два года после смерти мужа, М. Д. Исаева после долгих колебаний вышла замуж за Достоевского. Напряженная история их взаимоотношений отразилась в романе «Униженные и оскорбленные» (отношения Ивана Петровича и Наташи). Брак был неудачен; по признанию самого писателя, супруги были «положительно несчастны вместе». Исаева-Достоевская умерла от <span class="term" data-t="chahotka">чахотки</span> в 1864 г.`},
+{n:5,h:`18 марта 1859 г. Достоевский по прошению был уволен в отставку в чине <span class="term" data-t="podpor">подпоручика</span> и переехал в Тверь, а в декабре 1859 г. получил разрешение на переезд в Петербург. Опубликовал повести «Дядюшкин сон» (1859), «Село Степанчиково и его обитатели» (1859), роман «Униженные и оскорбленные» (1861). Новую прозу Достоевского современная критика не оценила и обошла почти полным молчанием. Напротив, «Записки из Мертвого дома» (1861—1862) — крупнейшее произведение, написанное Достоевским вскоре после каторги и о каторге, имело огромный успех. И. С. Тургенев сравнивал «Записки» с Дантовым «Адом», А. И. Герцен — со «Страшным судом» Микеланджело.`},
+{n:6,h:`В Сибири, по признанию Достоевского, изменились «постепенно и после очень-очень долгого времени» его убеждения. В предреформенные годы (1859—1861) он сблизился с литературным критиком и поэтом Аполлоном Григорьевым, философом и историком литературы Н. Н. Страховым. Журналы «Время» и «Эпоха», которые Ф. М. Достоевский издавал вместе со своим старшим братом М. М. Достоевским (до его смерти в 1864 г.), пропагандировали теорию «<span class="term" data-t="pochva">почвенничества</span>», во многих отношения близкую к <span class="term" data-t="slavyan">славянофильству</span>. С другой стороны, «почвенничество» было попыткой создать платформу, которая примирила бы <span class="term" data-t="zapad">западников</span> и славянофилов, «цивилизацию» и народное начало. С позиции почвеннических идеалов он обличал и западноевропейскую культуру, знакомство с которой произошло во время заграничных поездок писателя в 1862—1863 гг. («Зимние заметки о летних впечатлениях», 1863), и духовное «подполье» русского невротика-индивидуалиста («Записки из подполья», 1864). Позже Достоевский писал: «Я горжусь, что впервые вывел настоящего человека русского большинства и впервые разоблачил его уродливую и трагическую сторону. Трагизм состоит в сознании уродливости... Только я один вывел трагизм подполья, состоящий в страдании, в самоказни, в сознании лучшего и в невозможности достичь его...» Провозглашая <span class="term" data-t="messian">мессианскую</span> роль России и пропагандируя религиозно-нравственное совершенствование, Достоевский резко полемизировал с идеологами революционной демократии (журнал «Современник») и особенно с радикалами-<span class="term" data-t="positiv">позитивистами</span> (журнал «Русское слово»).`},
+{n:7,h:`На 1861—1866 гг. приходится бурный и мучительный любовный роман Достоевского с Аполлинарией Прокофьевной Сусловой. Болезненные, на грани психопаталогии отношения Сусловой с Достоевским оставили глубокий след в творчестве писателя. Она стала <span class="term" data-t="proto">прототипом</span> ряда ключевых женских образов в романах Достоевского — прежде всего, Полины в «Игроке» (Полина — домашнее имя Сусловой) и Настасьи Филипповны в «Идиоте». Впоследствии Суслова вышла замуж за В. В. Розанова, который был младше ее на 17 лет.`},
+{n:8,h:`В 1866 г. из-за финансовых трудностей Достоевский был вынужден одновременно работать сразу над двумя романами. 4 октября 1866 г. он начал диктовать <span class="term" data-t="steno">стенографистке</span> Анне Григорьевне Сниткиной роман «Игрок», в котором отразилось многолетнее пагубное увлечение писателя азартной игрой в <span class="term" data-t="ruletka">рулетку</span>, не раз заставлявшее его проигрывать «всё дотла». Еще раньше, летом 1866 г., был начат роман «Преступление и наказание» — «психологический отчет одного преступления», ставший сюжетной канвой романа, главную мысль которого Достоевский очертил так: «Неразрешимые вопросы восстают перед убийцею, неподозреваемые и неожиданные чувства мучают его сердце. Божия правда, земной закон берет свое, и он — кончает тем, что принужден сам на себя донести. Принужден, чтобы хотя погибнуть в каторге, но примкнуть опять к людям...». В «Преступлении и наказании» органично переплетаются философские диспуты, пророческие сны, исповеди и кошмары, гротескно-карикатурные сцены, неожиданно переходящие в трагические и символические встречи и беседы героев, апокалиптический образ призрачного Петербурга, ставший одной из основ «петербургского текста русской литературы» (определение В. Н. Топорова). Роман, по словам самого автора, «удался чрезвычайно» и поднял его «репутацию как писателя».`},
+{n:9,h:`Зимой 1867 г. Сниткина стала женой Достоевского. В апреле они отправились в Европу. Заграничная поездка 1867—1871 гг. сделала Достоевского наблюдателем крупнейших событий западноевропейской общественной жизни — франко-прусской войны, Парижской Коммуны (1871), бурного развития европейского анархизма, возглавляемого М. А. Бакуниным. В Женеве, Веве (близ Женевы) и Флоренции написан роман «Идиот» (1868), о котором автор говорил: «Главная мысль романа — изобразить положительно прекрасного человека. Труднее этого нет ничего на свете, а особенно теперь». Трагедия Мышкина — в несоответствии идеально доброго, доверчивого правдолюбца реальной жизни. Поэтому он и смешон и трагичен, подобно <span class="term" data-t="kihote">Дон Кихоту</span>, с которым он ассоциируется в романе.`},
+{n:10,h:`В Дрездене начат <span class="term" data-t="antinig">антинигилистический</span> роман «Бесы» (1870—1872). Непосредственным толчком к созданию романа послужило «<span class="term" data-t="nechaev">нечаевское дело</span>». Деятельность тайного общества «Народная расправа» и его руководителя С. Г. Нечаева, убийство пятью членами организации слушателя Петровской земледельческой академии И. И. Иванова — вот события, легшие в основу «Бесов» и получившие в романе философско-психологическую интерпретацию. Работа над романами постоянно прерывается запойной игрой в рулетку (в Баден-Бадене в 1867 г., в Висбадене в 1871 г.). В июле 1871 г. Достоевские возвращаются в Россию. С 1872 по 1878 г. они прожили в городе Старая Русса Новгородской губернии в доме на набережной реки Перерытица. В настоящее время там находится Дом-музей Достоевского.`},
+{n:11,h:`В 1873—1874 гг. Достоевский редактировал ультраправый журнал-газету «Гражданин», где начал печатать «Дневник писателя», который отдельными выпусками продолжал издавать ежемесячно в 1876—1877 гг.; один выпуск вышел в 1880 г., еще один — в 1881 г. Наряду с размышлениями на злободневные темы общественной жизни, литературно-критическими откликами и воспоминаниями в них помещено несколько художественных произведений: «Мальчик у Христа на елке», «Кроткая», «Сон смешного человека» и др. В «Дневнике писателя» опубликована и речь о Пушкине, прочитанная на пушкинском празднике 1880 г. В ней Достоевский выдвинул концепцию «<span class="term" data-t="otzyv">всемирной отзывчивости</span>» как главной характеристики творчества величайшего национального поэта России.`},
+{n:12,h:`Последними крупными произведениями Достоевского стали романы «Подросток» (1875) и «Братья Карамазовы» (1879—1880). «Подросток» — «<span class="term" data-t="romanv">роман воспитания</span>», в котором личность и мировоззрение героя формируются в обстановке всеобщего разложения и распада устоев общества. «Братья Карамазовы» — итоговое произведение Достоевского, в котором его важнейшие философские, социальные, этические и религиозные идеи нашли наивысшее художественное воплощение. История Карамазовых, как писал автор, — это не просто семейная хроника, а типизированное и обобщенное «изображение нашей современной действительности, нашей современной интеллигентной России». Роман, оконченный за четыре месяца до смерти писателя, был написан в его последней петербургской квартире (Кузнечный переулок, 5/2), где Достоевский поселился в 1878 г. Сейчас там располагается Литературно-мемориальный музей Достоевского.`},
+{n:13,h:`Достоевский говорил о себе: «Я — дитя века, дитя неверия и сомнения до сих пор и даже (я знаю это) до гробовой крышки. Каких страшных мучений стоило и стоит мне теперь эта жажда верить, которая тем сильнее в душе моей, чем более во мне доводов противных». У Достоевского был, по выражению Н. К. Михайловского, «жестокий талант»: его мир — это мир человеческих страданий и <span class="term" data-t="psychopat">психопатологии</span>, трагедия ущемленной и униженной личности. Достоевский показал, как подавление достоинства человека разрушает его душу, раздваивает его сознание; появляется, с одной стороны, ощущение своего ничтожества, с другой — зреет протест и бунт против реальности. Так возникла галерея персонажей-бунтовщиков от «подпольного человека» в «Записках из подполья» до Ивана Карамазова в «Братьях Карамазовых». Признавая свободу личности, Достоевский вместе с тем считал, что неограниченное своеволие влечет за собой антигуманные поступки. Преступления он рассматривал как наиболее типичное проявление закона индивидуалистического самоутверждения. В революционном движении Достоевский видел анархо-индивидуалистическое бунтарство (роман «Бесы»): в революционной практике торжествует безнравственная идея «цель оправдывает средства». В «Бесах» поступки персонажей связывает в единый сюжет убийство, в «Братьях Карамазовых» — отцеубийство.`},
+{n:14,h:`Бесам индивидуализма Достоевский противопоставляет <span class="term" data-t="bogochel">богочеловека</span> — Христа, воплощение высшего нравственного идеала. Однако принять этот идеал непросто. Из трех братьев Карамазовых ему следует только младший, Алеша. Старший из братьев, Дмитрий — человек страстный и увлекающийся, неспособный владеть своими страстями, а потому доходящий порой до безобразных поступков, но в то же время великодушный и благородный в душе. Средний брат, Иван, отказывается признать благость сотворенного Богом мира (это мир зла, а не добра) и христианскую этику (она противоречит человеческому разуму). В легенде о <span class="term" data-t="inkviz">великом инквизиторе</span>, являющейся философской кульминацией романа, Иван рисует картину современного мира, который предался власти дьявола и отверг Христа, утратив веру в него, но прикрываясь при этом Его именем. Персонажам, владеющим силой аналитического всеразрушающего разума, Достоевский противопоставляет «кротких» героев, обладающих добрым сердцем, наделенным тонкой душевной интуицией. Таковы Соня Мармеладова («Преступление и наказание»), Лев Мышкин («Идиот»), Алеша Карамазов («Братья Карамазовы»), готовые пострадать за всё человечество.`},
+{n:15,h:`Фактическим убийцей отца семейства Федора Карамазова является его незаконнорожденный сын, лакей Смердяков — вульгарный «<span class="term" data-t="dvoinik">двойник</span>» Ивана. Но, как показывает читателю Достоевский, нравственная ответственность за убийство падает и на обоих старших Карамазовых. Оба они хотя и не совершили убийства, но в душе осудили отца и желали его смерти. Иван был непосредственным вдохновителем Смердякова: утверждениями, что «умному человеку» «все позволено», он заронил в голову Смердякова мысль о преступлении и дал молчаливое согласие на убийство.`},
+{n:16,h:`Достоевский создал особую разновидность романной поэтики, которую охарактеризовал следующим образом: «У меня свой особенный взгляд на действительность (в искусстве) и то что большинство называет почти фантастическим и исключительным, то для меня иногда составляет самую сущность действительного. Обыденность явлений и казенный взгляд на них по-моему не есть еще <span class="term" data-t="realizm">реализм</span>, а даже напротив». Вместе с тем динамичность композиции, драматическая напряженность в развитии конфликтов, экспрессивность слога, психопаталогические, сновиденческие и фантастические мотивы лишь подчеркивают и оттеняют идеологическое противостояние героев.`},
+{n:17,h:`М. М. Бахтин разработал получившую широкое признание концепцию «<span class="term" data-t="poly">полифонизма</span>» романов Достоевского: «Множественность самостоятельных и неслиянных голосов и сознаний, подлинная полифония полноценных голосов действительно является основною особенностью романов Достоевского» (М. М. Бахтин. Проблемы поэтики Достоевского. М., 1963. С. 7). Достоевский — создатель идеологического романа, в котором развитие сюжета определяется главным образом борьбой идей, столкновением мировоззрений, воплощенных в характерах персонажей. Этим и объясняется мощное воздействие Достоевского не только на художественную культуру, но и на философскую и эстетическую мысль XX столетия. Противоречивость творчества Достоевского определила прямо противоположные интерпретации его деятельности как художника и мыслителя. Русские <span class="term" data-t="symbol">символисты</span> выделяли в его творчестве иррациональные и патологические элементы. Немецкие <span class="term" data-t="express">экспрессионисты</span> учились у Достоевского заостренному драматизму и психологизму. Русские религиозные философы считали его христианским вероучителем (В. В. Розанов, Д. С. Мережковский, Н. А. Бердяев). Французские <span class="term" data-t="exist">экзистенциалисты</span> (Ж.-П. Сартр, А. Камю) видели в Достоевском своего идейного предшественника наряду с С. Кьеркегором и Ф. Ницше. Огромное влияние Достоевский оказал на творчество классика японской литературы Акутогаву Рюноскэ. Более того, целый этап в развитии новой японской литературы, пришедшийся на межвоенные десятилетия, принято называть «эрой Достоевского».`},
+{n:18,h:`Достоевский умер 28 января 1881 г. Прощание с писателем состоялось 31 января при огромном стечении народа. Похоронен в Александро-Невской <span class="term" data-t="lavra">лавре</span> в Петербурге.`}
+];
+/* ================= СЛОВАРЬ ================= */
+const GLOSS={
+lekar:{t:'Лекарь',d:'Устаревшее слово: врач.'},
+chert:{t:'Чертежная',d:'Отдел или помещение, где чертят планы и чертежи; здесь — служба при инженерном департаменте.'},
+mch:{t:'«Маленький человек»',d:'Литературный тип: скромный, бедный, беззащитный человек, которого не замечает «большой» мир. Сочувствие к нему — важная традиция русской литературы.'},
+natur:{t:'Натуральная школа',d:'Направление русской литературы 1840-х годов, связанное с Гоголем: правдивое изображение быта, социальной среды, жизни «маленького человека».'},
+psy:{t:'Психологизм',d:'Углубленное изображение внутренней жизни героя: мотивов, борьбы чувств и мыслей.'},
+ravelin:{t:'Равелин',d:'Вспомогательное укрепление перед крепостным рвом. Алексеевский равелин Петропавловской крепости использовался как тюрьма для политических заключенных.'},
+katorga:{t:'Каторга',d:'Тяжелейшее уголовное наказание: принудительный труд в отдаленных местах страны с лишением прав состояния.'},
+prava:{t:'«Права состояния»',d:'Права, связанные с сословием (дворянством, мещанством и т. п.). Лишение «всех прав состояния» означало гражданскую смерть: человек терял чин, имущественные и семейные права.'},
+kandaly:{t:'Кандалы',d:'Металлические оковы для ног заключенных.'},
+ostrog:{t:'Острог',d:'Тюрьма (устаревшее слово). Омский острог — крепость-тюрьма, где Достоевский отбывал каторгу.'},
+evangelie:{t:'Евангелие',d:'Четыре первые книги Нового Завета, повествующие о жизни и учении Иисуса Христа.'},
+etap:{t:'Этап',d:'Пересылка заключенных под конвоем к месту наказания; также партия ссыльных и путь их следования.'},
+dvor:{t:'Потомственное дворянство',d:'Дворянское достоинство, передающееся по наследству, в отличие от личного дворянства.'},
+nadzor:{t:'Полицейский надзор',d:'Наблюдение полиции за политически неблагонадежными: ограничения места жительства, занятий, передвижений.'},
+chahotka:{t:'Чахотка',d:'Устаревшее название туберкулеза легких.'},
+podpor:{t:'Подпоручик',d:'Младший офицерский чин, ниже поручика.'},
+pochva:{t:'Почвенничество',d:'Учение русских мыслителей 1860-х годов о сближении образованного общества с народной «почвой»; попытка примирить западников и славянофилов.'},
+slavyan:{t:'Славянофильство',d:'Течение русской мысли 1840–1850-х годов, отстаивавшее самобытный путь России, отличный от западноевропейского.'},
+zapad:{t:'Западники',d:'Сторонники развития России по общеевропейскому пути.'},
+messian:{t:'Мессианский',d:'Связанный с верой в особую, спасительную миссию народа или страны (от слова «мессия» — посланник, спаситель).'},
+positiv:{t:'Позитивисты',d:'Сторонники философии, признающей достоверным только опытное научное знание и отвергающей рассуждения о «первых причинах» бытия.'},
+proto:{t:'Прототип',d:'Реальный человек, послуживший прообразом литературного героя.'},
+steno:{t:'Стенографистка',d:'Специалистка по стенографии — скоростной записи живой речи специальными знаками. Так Анна Сниткина записала «Игрока» под диктовку автора.'},
+ruletka:{t:'Рулетка',d:'Азартная игра: шарик бросают на вращающееся колесо с пронумерованными ячейками; игроки ставят на числа и цвета.'},
+kihote:{t:'Дон Кихот',d:'Герой романа Сервантеса: бескорыстный мечтатель, смешной и трогательный в своей преданности высокому идеалу.'},
+antinig:{t:'Антинигилистический роман',d:'Произведение, критически изображающее нигилистов — людей, отрицающих традиционные нравственные и общественные ценности.'},
+nechaev:{t:'«Нечаевское дело»',d:'Судебный процесс 1871 года над членами тайного общества «Народная расправа», убившими студента И. И. Иванова по указанию руководителя С. Г. Нечаева.'},
+otzyv:{t:'«Всемирная отзывчивость»',d:'Понятие пушкинской речи Достоевского (1880): способность поэта откликаться на дух и боль всех народов, всечеловечность его гения.'},
+romanv:{t:'Роман воспитания',d:'Жанр, в центре которого — становление личности героя, его взросление и поиск мировоззрения.'},
+psychopat:{t:'Психопатология',d:'Болезненные нарушения душевной жизни; в статье слово передает надрывную, болезненную напряженность внутреннего мира героев.'},
+bogochel:{t:'Богочеловек',d:'Христос в христианском вероучении: соединивший божественную и человеческую природу; у Достоевского — высший нравственный идеал.'},
+inkviz:{t:'Великий инквизитор',d:'Персонаж «легенды», которую рассказывает Иван Карамазов: церковный владыка, отвергающий свободу людей во имя их «счастья».'},
+dvoinik:{t:'Двойник',d:'Персонаж, воплощающий темную, сниженную сторону другого героя. У Достоевского Смердяков — карикатурное отражение идей Ивана.'},
+realizm:{t:'Реализм',d:'Художественный метод правдивого изображения действительности. Достоевский спорил с узким, «казенным» его пониманием, включая в реализм исключительное и фантастическое.'},
+poly:{t:'Полифонизм',d:'«Многоголосие» романа: множество самостоятельных, неслиянных голосов и сознаний героев. Понятие разработано М. М. Бахтиным в книге «Проблемы поэтики Достоевского» (1963).'},
+symbol:{t:'Символисты',d:'Поэты и мыслители рубежа XIX–XX веков: искусство для них — постижение высших смыслов через символы.'},
+express:{t:'Экспрессионисты',d:'Направление в искусстве начала XX века (особенно немецком): заостренный драматизм, крик страдающего человека.'},
+exist:{t:'Экзистенциалисты',d:'Философы XX века (Сартр, Камю), размышляющие о существовании личности, свободе выбора и ответственности.'},
+lavra:{t:'Александро-Невская лавра',d:'Главный монастырь Петербурга; на его некрополях похоронены выдающиеся деятели русской культуры.'}
+};
+/* ================= ГРУППЫ И ЗАДАНИЯ ================= */
+const GROUPS={
+vocab:{name:'Словарь эпохи',short:'словарь',mech:'соотнесение'},
+find:{name:'Находить и извлекать информацию',short:'поиск информации'},
+interp:{name:'Интегрировать и интерпретировать',short:'интерпретация'},
+eval:{name:'Осмысливать и оценивать',short:'оценка'}
+};
+const TASKS=[
+{id:'t1',n:1,group:'vocab',type:'match',max:2,title:'Словарь эпохи',
+ prompt:'Соотнесите слово из текста с его значением. Одно значение лишнее.',
+ rows:['равелин','этап','почвенничество','полифонизм'],
+ options:['«Многоголосие» романа: самостоятельные, неслиянные голоса героев','Направление 1840-х годов, изображавшее быт «маленького человека»','Вспомогательное крепостное укрепление; в тексте — тюрьма в Петропавловской крепости','Учение о сближении образованного общества с народной «почвой»','Пересылка заключенных под конвоем; партия ссыльных и путь их следования'],
+ answer:{0:2,1:4,2:3,3:0},
+ correctText:'равелин — крепостное укрепление-тюрьма; этап — пересылка под конвоем; почвенничество — сближение с народной «почвой»; полифонизм — многоголосие романа',
+ explain:'Слова растут из текста: равелин и этап встречаются в абзаце 3, почвенничество — в абзаце 6, полифонизм — в абзаце 17. Лишнее толкование — натуральная школа: о ней речь в абзаце 2, но ни одно из четырех слов ею не объясняется.',
+ evidence:[3,6,17]},
+{id:'t2',n:2,group:'find',type:'single',max:1,title:'Первая публикация',
+ prompt:'Что стало первой опубликованной литературной работой Достоевского?',
+ options:['Роман «Бедные люди»','Перевод повести О. де Бальзака «Евгения Гранде»','Повесть «Двойник»','«Записки из Мертвого дома»'],answer:1,
+ correctText:'перевод повести О. де Бальзака «Евгения Гранде»',
+ explain:'Абзац 1 называет первой опубликованной работой перевод повести Бальзака «Евгения Гранде». Ловушка — «Бедные люди»: это первый роман (1845, абзац 2), но не первая публикация.',
+ evidence:[1,2]},
+{id:'t3',n:3,group:'find',type:'number',max:1,title:'Срок в равелине',
+ prompt:'Сколько месяцев Достоевский провел под следствием в Алексеевском равелине Петропавловской крепости? Ответьте числом или словом.',
+ correctText:'8 (восемь) месяцев',
+ explain:'В абзаце 3 сказано: под следствием в Алексеевском равелине писатель провел восемь месяцев. Четыре года — срок каторги, не путайте эти числа.',
+ evidence:[3]},
+{id:'t4',n:4,group:'find',type:'locate',max:1,title:'Разрешенное чтение',
+ prompt:'Отметьте в тексте абзац, где сказано, какое чтение было единственным разрешенным на каторге. Нажмите кнопку — и кликните нужный абзац слева (на телефоне откроется вкладка «Текст»).',
+ answer:3,correctText:'абзац 3',
+ explain:'О запрещенных книгах и единственном разрешенном чтении — Евангелии — сообщает абзац 3: там же описаны Омский острог и кандалы.',
+ evidence:[3]},
+{id:'t5',n:5,group:'find',type:'multi',max:2,title:'До каторги',
+ prompt:'Отметьте все произведения, созданные до ареста и каторги (до 1849 года). Годы найдите в тексте.',
+ options:['«Дядюшкин сон»','«Бедные люди»','«Записки из Мертвого дома»','«Двойник»','«Униженные и оскорбленные»','«Белые ночи»'],
+ answer:[1,3,5],correctText:'«Бедные люди» (1845), «Двойник» (1846), «Белые ночи» (1848)',
+ explain:'Сверяем годы: «Бедные люди» — 1845, «Двойник» — 1846, «Белые ночи» — 1848 (абзац 2). «Дядюшкин сон» — 1859, «Униженные и оскорбленные» — 1861, «Записки из Мертвого дома» — 1861–1862 (абзац 5): все это написано после каторги.',
+ evidence:[2,5]},
+{id:'t6',n:6,group:'interp',type:'order',max:2,title:'Хронология событий',
+ prompt:'Кликайте по событиям в том порядке, в каком они происходили: первый клик — самое раннее событие. Повторный клик снимает номер.',
+ items:[{t:'Анна Сниткина становится женой писателя',rank:3},{t:'Речь о Пушкине на пушкинском празднике',rank:5},{t:'Обряд приготовления к расстрелу на Семеновском плацу',rank:1},{t:'Возвращение Достоевских из Европы в Россию',rank:4},{t:'Начало диктовки «Игрока» стенографистке',rank:2}],
+ correctText:'обряд приготовления к расстрелу (22.12.1849) → диктовка «Игрока» (4.10.1866) → брак со Сниткиной (зима 1867) → возвращение в Россию (июль 1871) → речь о Пушкине (1880)',
+ explain:'Даты из текста: обряд приготовления к расстрелу — 22 декабря 1849 (абзац 3); диктовка «Игрока» начата 4 октября 1866 (абзац 8); Сниткина стала женой зимой 1867 (абзац 9); возвращение в Россию — июль 1871 (абзац 10); речь о Пушкине — 1880 (абзац 11).',
+ evidence:[3,8,9,10,11]},
+{id:'t7',n:7,group:'interp',type:'match',max:2,title:'Герой и роман',
+ prompt:'Соотнесите героя и произведение, в котором он живет. Один роман лишний.',
+ rows:['Полина','Настасья Филипповна','Соня Мармеладова','Смердяков','Иван Петрович и Наташа'],
+ options:['«Бесы»','«Игрок»','«Идиот»','«Преступление и наказание»','«Братья Карамазовы»','«Униженные и оскорбленные»'],
+ answer:{0:1,1:2,2:3,3:4,4:5},
+ correctText:'Полина — «Игрок»; Настасья Филипповна — «Идиот»; Соня Мармеладова — «Преступление и наказание»; Смердяков — «Братья Карамазовы»; Иван Петрович и Наташа — «Униженные и оскорбленные»',
+ explain:'Полина и Настасья Филипповна названы в абзаце 7 (их прототип — А. П. Суслова); отношения Ивана Петровича и Наташи — в абзаце 4; Соня Мармеладова — в абзаце 14; Смердяков — в абзаце 15. «Бесы» — лишний роман: ни один из этих героев в нем не живет.',
+ evidence:[4,7,14,15]},
+{id:'t8',n:8,group:'interp',type:'single',max:1,title:'Трагизм Мышкина',
+ prompt:'Почему князь Мышкин, по мысли автора статьи, «и смешон и трагичен»?',
+ options:['Из-за того, что князь беден и зависит от чужой милости','Из-за болезни, которая делает его поведение странным','Из-за несоответствия идеально доброго, доверчивого правдолюбца реальной жизни','Из-за того, что он притворяется простодушным ради выгоды'],answer:2,
+ correctText:'из-за несоответствия идеально доброго, доверчивого правдолюбца реальной жизни',
+ explain:'Абзац 9 объясняет: трагедия Мышкина — в несоответствии идеально доброго, доверчивого правдолюбца реальной жизни; потому он и смешон, и трагичен, как Дон Кихот.',
+ evidence:[9]},
+{id:'t9',n:9,group:'interp',type:'single',max:1,title:'Замысел «Преступления и наказания»',
+ prompt:'Какую главную мысль романа автор статьи передает словами самого Достоевского?',
+ options:['Страх перед судом — единственное, что заставляет преступника признаться','Нравственный закон не дает жить в разрыве с людьми: герой принужден сам донести на себя, чтобы вновь примкнуть к людям, даже ценой каторги','Сильный человек вправе переступить закон и остаться правым','Преступление искупается добрыми делами без признания и наказания'],answer:1,
+ correctText:'нравственный закон迫使… — нет: нравственный закон принуждает героя признаться, чтобы «примкнуть опять к людям»',
+ explain:'В абзаце 8 приведены слова самого Достоевского о замысле: «Божия правда, земной закон берет свое» — герой «принужден сам на себя донести», чтобы «примкнуть опять к людям». Это мысль о нравственном законе, а не о страхе или выгоде.',
+ evidence:[8]},
+{id:'t10',n:10,group:'eval',type:'tf',max:2,title:'Верно / неверно',
+ prompt:'Проверьте утверждения по тексту: отметьте «Верно» или «Неверно» для каждого.',
+ rows:[
+ {t:'И. С. Тургенев сравнивал «Записки из Мертвого дома» с Дантовым «Адом».',a:true},
+ {t:'Роман «Бедные люди» современная критика обошла почти полным молчанием.',a:false},
+ {t:'Полицейский надзор прекратился в 1857 году, когда писателю вернули дворянство.',a:false},
+ {t:'Речь о Пушкине была напечатана в «Дневнике писателя».',a:true}],
+ correctText:'1 — верно; 2 — неверно; 3 — неверно; 4 — верно',
+ explain:'1 — верно: сравнение с Дантовым «Адом» приписано Тургеневу в абзаце 5. 2 — неверно: молчанием критика встретила новую прозу 1859–1861 годов (абзац 5), а «Бедные люди» сразу выдвинули автора (абзац 2). 3 — неверно: дворянство вернули в 1857, но надзор сохранялся до 1875 (абзац 3). 4 — верно: речь о Пушкине напечатана в «Дневнике писателя» (абзац 11).',
+ evidence:[2,3,5,11]},
+{id:'t11',n:11,group:'eval',type:'single',max:1,title:'Зачем автору цитаты',
+ prompt:'Зачем автор статьи так часто дает слово самому Достоевскому — приводит его письма и признания?',
+ options:['Чтобы выводы о писателе опирались на его собственные признания: читатель слышит голос героя статьи','Чтобы заменить недостающие биографические факты догадками автора','Потому что в справочной статье запрещен пересказ чужих слов','Чтобы отвлечь читателя от противоречий в биографии'],answer:0,
+ correctText:'признания самого писателя служат доказательством выводов автора',
+ explain:'Статья снова и снова дает слово самому писателю (абзацы 6, 8, 13, 16): его признания служат доказательством выводов автора. Так характеристика опирается не на пересказ, а на голос героя статьи — это прием убедительности.',
+ evidence:[6,8,13,16]},
+{id:'t12',n:12,group:'eval',type:'single',max:1,title:'Ложный вывод',
+ prompt:'Какое суждение противоречит тексту статьи?',
+ options:['Успех «Записок из Мертвого дома» контрастировал с молчанием критики о новой прозе','Женские образы романов связаны с реальными людьми из жизни писателя','Ссылка и каторга не изменили убеждений писателя','Достоевский повлиял на литературу и мысль XX века далеко за пределами России'],answer:2,
+ correctText:'«Ссылка и каторга не изменили убеждений писателя» — противоречит абзацу 6',
+ explain:'Абзац 6 прямо говорит: в Сибири убеждения писателя изменились, пусть «постепенно и после очень-очень долгого времени». Остальные суждения текст подтверждает: контраст успеха и молчания — абзац 5, связь героинь с Сусловой — абзац 7, влияние на XX век — абзац 17.',
+ evidence:[5,6,7,17]}
+];
+TASKS[8].correctText='нравственный закон принуждает героя признаться, чтобы «примкнуть опять к людям», даже ценой каторги';
+const MAX_TOTAL=TASKS.reduce((s,t)=>s+t.max,0);
+const GROUP_MAX={};TASKS.forEach(t=>{GROUP_MAX[t.group]=(GROUP_MAX[t.group]||0)+t.max;});
+const ADVICE_PARAS={vocab:[3,6,17],find:[1,2,3,5],interp:[4,7,8,9,10,11,14,15],eval:[2,5,6,11,13,16,17]};
+/* ================= СОСТОЯНИЕ ================= */
+const KEY='dostoevsky-reading-v1';
+let S={answers:{},results:{},marks:[],name:'',sound:true,theme:'day',fs:17,pencil:false,startAt:null,lastTick:null,elapsedMs:0,finishedAt:null,celebrated:false};
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===1&&d.S){S=Object.assign(S,d.S);S.lastTick=null;}}}catch(e){}
+const save=debounce(function(){try{localStorage.setItem(KEY,JSON.stringify({v:1,S:Object.assign({},S,{lastTick:null})}));}catch(e){}},250);
+/* ================= DOM ================= */
+const readerPanel=$('#readerPanel'),readerScroll=$('#readerScroll'),articleParas=$('#articleParas'),tasksPanel=$('#tasksPanel'),workspace=$('#workspace');
+const ringFg=$('#ringFg'),hdrDone=$('#hdrDone'),hdrScore=$('#hdrScore');
+const resultsBody=$('#resultsBody'),printRoot=$('#printRoot');
+/* ================= ЗВУК ================= */
+let AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
+function tone(f,t0,dur,type,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+t0;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol||0.1,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.start(t);o.stop(t+dur+0.05);}
+const SND={
+ok(){tone(659.25,0,.22,'sine',.1);tone(880,.13,.3,'sine',.1);},
+part(){tone(523.25,0,.28,'sine',.09);},
+bad(){tone(220,0,.25,'triangle',.08);tone(174.6,.12,.3,'triangle',.07);},
+tick(){tone(740,0,.06,'sine',.045);},
+finish(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.13,.32,'sine',.09));}
+};
+/* ================= ТОСТЫ / МОДАЛИ ================= */
+const toasts=$('#toasts');
+function toast(msg,opts){opts=opts||{};while(toasts.children.length>=3)toasts.firstChild.remove();const el=document.createElement('div');el.className='toast';el.innerHTML=icon(opts.icon||'feather')+'<span>'+msg+'</span>';if(opts.action){const b=document.createElement('button');b.textContent=opts.action.label;b.addEventListener('click',function(){opts.action.fn();kill();});el.appendChild(b);}toasts.appendChild(el);let killed=false;function kill(){if(killed)return;killed=true;el.classList.add('out');setTimeout(()=>el.remove(),320);}setTimeout(kill,opts.ms||(opts.action?8000:4500));}
+const confirmModal=$('#confirmModal');let pendingConfirm=null;
+function openConfirm(fn){pendingConfirm=fn;confirmModal.classList.add('open');confirmModal.setAttribute('aria-hidden','false');$('#confirmCancel').focus();}
+function closeConfirm(){confirmModal.classList.remove('open');confirmModal.setAttribute('aria-hidden','true');pendingConfirm=null;}
+$('#confirmCancel').addEventListener('click',closeConfirm);
+$('#confirmOk').addEventListener('click',function(){const fn=pendingConfirm;closeConfirm();if(fn)fn();});
+confirmModal.addEventListener('click',function(e){if(e.target===confirmModal)closeConfirm();});
+const glossModal=$('#glossModal');
+function openGlossModal(){glossModal.classList.add('open');glossModal.setAttribute('aria-hidden','false');$('#glossFilter').value='';renderGlossList('');$('#glossFilter').focus();}
+function closeGlossModal(){glossModal.classList.remove('open');glossModal.setAttribute('aria-hidden','true');}
+$('#glossModalClose').innerHTML=icon('x');
+$('#glossModalClose').addEventListener('click',closeGlossModal);
+glossModal.addEventListener('click',function(e){if(e.target===glossModal)closeGlossModal();});
+function renderGlossList(filter){const f=filter.trim().toLowerCase();const keys=Object.keys(GLOSS).sort((a,b)=>GLOSS[a].t.localeCompare(GLOSS[b].t,'ru'));$('#glossModalBody').innerHTML=keys.filter(k=>!f||GLOSS[k].t.toLowerCase().includes(f)||GLOSS[k].d.toLowerCase().includes(f)).map(k=>'<div class="gl-item"><b>'+esc(GLOSS[k].t)+'</b><p>'+esc(GLOSS[k].d)+'</p></div>').join('')||'<p style="color:var(--ink-soft);font-size:13.5px">Ничего не найдено.</p>';}
+$('#glossFilter').addEventListener('input',function(){renderGlossList(this.value);});
+/* ================= ПОПОВЕР СЛОВАРЯ ================= */
+const glossPop=$('#glossPop');
+$('#glossPopClose').innerHTML=icon('x');
+$('#glossPopClose').addEventListener('click',closeGlossPop);
+function openGlossPop(key,rect){const g=GLOSS[key];if(!g)return;$('#glossPopTitle').textContent=g.t;$('#glossPopBody').textContent=g.d;glossPop.classList.add('open');glossPop.style.visibility='hidden';const w=glossPop.offsetWidth,h=glossPop.offsetHeight,vw=innerWidth,vh=innerHeight;let left=Math.min(Math.max(12,rect.left),vw-w-12);let top=rect.bottom+8;if(top+h>vh-12)top=Math.max(12,rect.top-h-8);glossPop.style.left=left+'px';glossPop.style.top=top+'px';glossPop.style.visibility='';}
+function closeGlossPop(){glossPop.classList.remove('open');}
+document.addEventListener('click',function(e){if(glossPop.classList.contains('open')&&!glossPop.contains(e.target)&&!e.target.closest('.term'))closeGlossPop();});
+addEventListener('scroll',closeGlossPop,{passive:true});
+/* ================= СТАТЬЯ ================= */
+articleParas.innerHTML=PARAS.map(p=>'<div class="para" data-n="'+p.n+'" id="para-'+p.n+'"><span class="para-num">'+p.n+'</span><div class="para-body">'+p.h+'</div></div>').join('');
+const WORDS=PARAS.map(p=>p.h.replace(/<[^>]+>/g,' ')).join(' ').split(/\s+/).filter(w=>w.length>0).length;
+const READ_MIN=Math.max(1,Math.round(WORDS/150));
+const wordsFmt=WORDS.toLocaleString('ru-RU');
+$('#heroWords').textContent=wordsFmt;$('#artWords').textContent=wordsFmt;$('#artRead').textContent=READ_MIN;
+$('#ppRead').textContent=READ_MIN;$('#ppWords').textContent=wordsFmt;
+const GLOSS_N=Object.keys(GLOSS).length;
+$('#heroGloss').textContent=GLOSS_N;$('#ppGloss').textContent=GLOSS_N;
+function applyMarks(){$$('.para').forEach(p=>{p.classList.toggle('marked',S.marks.includes(+p.dataset.n));});const c=$('#pencilCount');c.textContent=S.marks.length;c.hidden=S.marks.length===0;}
+function scrollReaderTo(el){const r=el.getBoundingClientRect(),c=readerScroll.getBoundingClientRect();readerScroll.scrollTo({top:readerScroll.scrollTop+(r.top-c.top)-c.height/2+r.height/2,behavior:BH});}
+function flashPara(n,kind){const p=$('#para-'+n);if(!p)return;p.classList.remove('flash-ok','flash-bad','flash-ev');void p.offsetWidth;p.classList.add('flash-'+kind);setTimeout(()=>p.classList.remove('flash-'+kind),1900);}
+/* ---- режимы: locate / карандаш ---- */
+let mode='none',locateTask=null,backTask=null;
+function setMode(m,taskId){mode=m;locateTask=taskId||null;readerPanel.classList.toggle('locating',m==='locate');readerPanel.classList.toggle('pencil-on',m==='pencil');$('#pencilBtn').classList.toggle('on',m==='pencil');S.pencil=(m==='pencil');if(m==='locate'){const t=TASKS.find(x=>x.id===taskId);$('#locateBarTxt').textContent='Задание №'+t.n+' «'+t.title+'»: кликните абзац-ответ в тексте.';if(isMobile()){setTab('text');scrollToWorkspace();}}save();}
+function clearMode(){setMode('none');}
+$('#locateCancel').addEventListener('click',clearMode);
+$('#pencilBtn').addEventListener('click',function(){if(mode==='pencil')clearMode();else setMode('pencil');});
+readerScroll.addEventListener('scroll',closeGlossPop,{passive:true});
+readerScroll.addEventListener('click',function(e){
+  const term=e.target.closest('.term');
+  if(term){e.stopPropagation();openGlossPop(term.dataset.t,term.getBoundingClientRect());return;}
+  const para=e.target.closest('.para');if(!para)return;
+  const n=+para.dataset.n;
+  if(mode==='locate'&&locateTask){
+    S.answers[locateTask]=n;const t=TASKS.find(x=>x.id===locateTask);
+    refreshLocate(t);updateTaskControls(t);SND.tick();clearMode();save();
+    if(isMobile()){setTab('tasks');scrollToCard(t.id);}
+    toast('Отмечен абзац '+n+'. Теперь нажмите «Проверить» в задании №'+t.n+'.',{icon:'target'});
+    return;
+  }
+  if(mode==='pencil'){
+    const i=S.marks.indexOf(n);if(i>=0)S.marks.splice(i,1);else S.marks.push(n);
+    applyMarks();SND.tick();save();
+  }
+});
+/* ---- поиск по тексту ---- */
+const q=$('#q'),qCount=$('#qCount'),qPrev=$('#qPrev'),qNext=$('#qNext'),qClear=$('#qClear');
+qPrev.innerHTML=icon('chevU');qNext.innerHTML=icon('chevD');qClear.innerHTML=icon('x');
+let qMarks=[],qIdx=-1;
+function clearSearchMarks(){$$('mark.hl').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent));});$$('.para-body').forEach(b=>b.normalize());qMarks=[];qIdx=-1;}
+function updateQNav(){const has=qMarks.length>0;qPrev.disabled=!has;qNext.disabled=!has;qClear.disabled=!has&&q.value==='';qCount.textContent=has?((qIdx+1)+'/'+qMarks.length):(q.value.trim().length>=2?'0 совп.':'');}
+function setCurrentMark(scroll){qMarks.forEach(m=>m.classList.remove('hl-cur'));if(qIdx>=0&&qMarks[qIdx]){qMarks[qIdx].classList.add('hl-cur');if(scroll)scrollReaderTo(qMarks[qIdx]);}updateQNav();}
+function doSearch(){
+  clearSearchMarks();
+  const query=q.value.trim();
+  if(query.length<2){updateQNav();return;}
+  const pattern=query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[еёЕЁ]/g,'[её]');
+  let re;try{re=new RegExp(pattern,'gi');}catch(e){updateQNav();return;}
+  $$('.para-body').forEach(body=>{
+    const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null);
+    const nodes=[];let node;while(node=walker.nextNode()){if(node.data.trim())nodes.push(node);}
+    nodes.forEach(nd=>{
+      const text=nd.data;re.lastIndex=0;const ms=[];let m;
+      while(m=re.exec(text)){ms.push({i:m.index,len:m[0].length,s:m[0]});if(m.index===re.lastIndex)re.lastIndex++;}
+      if(!ms.length)return;
+      const frag=document.createDocumentFragment();let last=0;
+      ms.forEach(mm=>{frag.appendChild(document.createTextNode(text.slice(last,mm.i)));const mk=document.createElement('mark');mk.className='hl';mk.textContent=mm.s;frag.appendChild(mk);qMarks.push(mk);last=mm.i+mm.len;});
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      nd.replaceWith(frag);
+    });
+  });
+  qIdx=qMarks.length?0:-1;setCurrentMark(true);
+}
+q.addEventListener('input',debounce(doSearch,220));
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();qStep(1);}if(e.key==='Escape'){q.value='';clearSearchMarks();updateQNav();}});
+function qStep(d){if(!qMarks.length)return;qIdx=(qIdx+d+qMarks.length)%qMarks.length;setCurrentMark(true);}
+qPrev.addEventListener('click',()=>qStep(-1));
+qNext.addEventListener('click',()=>qStep(1));
+qClear.addEventListener('click',function(){q.value='';clearSearchMarks();updateQNav();q.focus();});
+/* ---- переход к абзацу-основанию ---- */
+function scrollToWorkspace(){const y=workspace.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--headH'))||76)-10;window.scrollTo({top:y,behavior:BH});}
+function gotoEvidence(n,taskId){
+  scrollToWorkspace();
+  if(isMobile()){setTab('text');if(taskId){backTask=taskId;const t=TASKS.find(x=>x.id===taskId);$('#backChipTxt').textContent='Вернуться к заданию №'+t.n;$('#backChip').classList.add('show');}}
+  setTimeout(()=>{const p=$('#para-'+n);if(p){scrollReaderTo(p);flashPara(n,'ev');}},isMobile()?250:80);
+}
+$('#backChip').addEventListener('click',function(){this.classList.remove('show');if(backTask){setTab('tasks');scrollToCard(backTask);backTask=null;}});
+document.addEventListener('click',function(e){const chip=e.target.closest('.ev-chip');if(chip){gotoEvidence(+chip.dataset.p,chip.dataset.task||null);}});
+/* ================= РЕНДЕР ЗАДАНИЙ ================= */
+const TYPE_MECH={single:'один ответ',multi:'несколько ответов',number:'число / слово',locate:'отметить абзац',order:'хронология',match:'соотнесение',tf:'верно / неверно'};
+function taskCardHTML(t){
+  let body='';
+  if(t.type==='single'||t.type==='multi'){
+    const inp=t.type==='single'?'radio':'checkbox';
+    body='<div class="opts">'+t.options.map((o,i)=>'<label class="opt" data-opt="'+i+'"><input type="'+inp+'" name="'+t.id+'" value="'+i+'"><span>'+esc(o)+'</span><span class="fix-tag"></span></label>').join('')+'</div>';
+  }else if(t.type==='number'){
+    body='<input type="text" class="num-in" data-id="'+t.id+'" inputmode="numeric" maxlength="20" placeholder="например: 8" aria-label="Ответ числом или словом">';
+  }else if(t.type==='locate'){
+    body='<div class="loc-view" data-loc="'+t.id+'">Абзац не отмечен</div><button class="btn btn-ghost btn-sm locate-arm" data-id="'+t.id+'">'+icon('target')+' Отметить абзац в тексте</button>';
+  }else if(t.type==='order'){
+    body='<div class="o-list">'+t.items.map((it,i)=>'<button class="o-item" data-idx="'+i+'" data-id="'+t.id+'"><span class="o-badge"></span><span>'+esc(it.t)+'</span><span class="o-fix" hidden></span></button>').join('')+'</div><button class="o-reset" data-id="'+t.id+'">'+icon('reset')+' сбросить порядок</button>';
+  }else if(t.type==='match'){
+    body='<div class="m-rows">'+t.rows.map((r,i)=>'<div class="m-row" data-row="'+i+'"><span class="m-key">'+esc(r)+'</span><select class="m-sel" data-id="'+t.id+'" data-row="'+i+'" aria-label="'+esc(r)+'"><option value="">— выберите —</option>'+t.options.map((o,j)=>'<option value="'+j+'">'+esc(o)+'</option>').join('')+'</select><span class="m-fix" hidden></span></div>').join('')+'</div>';
+  }else if(t.type==='tf'){
+    body='<div class="tf-rows">'+t.rows.map((r,i)=>'<div class="tf-row" data-row="'+i+'"><span class="tf-txt">'+(i+1)+'. '+esc(r.t)+'</span><span class="tf-seg"><label class="seg" data-v="t"><input type="radio" name="'+t.id+'-'+i+'" value="t">Верно</label><label class="seg" data-v="f"><input type="radio" name="'+t.id+'-'+i+'" value="f">Неверно</label></span></div>').join('')+'</div>';
+  }
+  return '<article class="task" id="card-'+t.id+'" data-id="'+t.id+'">'
+    +'<div class="t-head"><span class="t-num">'+t.n+'</span><div><h4>'+esc(t.title)+'</h4><span class="t-tag">'+GROUPS[t.group].short+'</span></div><span class="t-max">'+t.max+' б.</span></div>'
+    +'<p class="t-prompt">'+esc(t.prompt)+'</p>'
+    +'<div class="t-body">'+body+'</div>'
+    +'<div class="t-foot"><span class="t-note">'+TYPE_MECH[t.type]+' · ответ фиксируется</span><button class="btn btn-primary btn-sm t-check" data-id="'+t.id+'" disabled>Проверить</button></div>'
+    +'<div class="fb-slot" aria-live="polite"></div></article>';
+}
+function renderTasks(){['vocab','find','interp','eval'].forEach(g=>{tasksPanel.querySelector('[data-cards="'+g+'"]').innerHTML=TASKS.filter(t=>t.group===g).map(taskCardHTML).join('');});}
+renderTasks();
+function card(t){return $('#card-'+t.id);}
+/* ---- черновики ---- */
+function hasDraft(t){const a=S.answers[t.id];
+  switch(t.type){
+    case 'single':return Number.isInteger(a);
+    case 'multi':return Array.isArray(a)&&a.length>0;
+    case 'number':return typeof a==='string'&&a.trim().length>0;
+    case 'locate':return Number.isInteger(a);
+    case 'order':return Array.isArray(a)&&a.length===t.items.length;
+    case 'match':return a&&t.rows.every((r,i)=>a[i]!==undefined&&a[i]!=='');
+    case 'tf':return a&&t.rows.every((r,i)=>a[i]==='t'||a[i]==='f');
+  }return false;}
+function updateTaskControls(t){const c=card(t);if(!c)return;const btn=c.querySelector('.t-check');if(S.results[t.id]){btn.disabled=true;return;}btn.disabled=!hasDraft(t);}
+function refreshOrder(t){const c=card(t),a=S.answers[t.id]||[],done=!!S.results[t.id];const seq=t.items.map((it,i)=>i).sort((x,y)=>t.items[x].rank-t.items[y].rank);
+  c.querySelectorAll('.o-item').forEach(b=>{const i=+b.dataset.idx,pos=a.indexOf(i);b.classList.toggle('picked',pos>=0);b.querySelector('.o-badge').textContent=pos>=0?(pos+1):'';const fix=b.querySelector('.o-fix');
+    if(done){const ok=seq[pos]===i&&pos>=0;b.classList.toggle('ok',pos>=0&&a[pos]===seq[pos]);b.classList.toggle('bad',pos>=0&&a[pos]!==seq[pos]);fix.hidden=false;fix.textContent='верно: '+t.items[i].rank;}else{fix.hidden=true;b.classList.remove('ok','bad');}});}
+function refreshLocate(t){const c=card(t),v=c.querySelector('.loc-view'),a=S.answers[t.id],done=S.results[t.id];
+  if(Number.isInteger(a)){v.textContent='Отмечен абзац '+a;v.classList.add('picked');c.querySelector('.locate-arm').innerHTML=icon('target')+' Отметить другой абзац';}
+  else{v.textContent='Абзац не отмечен';v.classList.remove('picked');}
+  if(done){v.classList.remove('picked');v.classList.add(a===t.answer?'ok':'bad');v.textContent=(a===t.answer?'Верно: абзац '+a:'Вы отметили абзац '+a+' · верно: абзац '+t.answer);}}
+function applyDraftUI(t){const a=S.answers[t.id];if(a===undefined||a===null)return;const c=card(t);
+  if(t.type==='single'){const r=c.querySelector('input[value="'+a+'"]');if(r){r.checked=true;r.closest('.opt').classList.add('sel');}}
+  else if(t.type==='multi'){(a||[]).forEach(i=>{const r=c.querySelector('input[value="'+i+'"]');if(r){r.checked=true;r.closest('.opt').classList.add('sel');}});}
+  else if(t.type==='number'){c.querySelector('.num-in').value=a;}
+  else if(t.type==='locate'){refreshLocate(t);}
+  else if(t.type==='order'){refreshOrder(t);}
+  else if(t.type==='match'){t.rows.forEach((r,i)=>{const sel=c.querySelector('.m-sel[data-row="'+i+'"]');if(a[i]!==undefined&&a[i]!=='')sel.value=a[i];});}
+  else if(t.type==='tf'){t.rows.forEach((r,i)=>{if(a[i]){const inp=c.querySelector('input[name="'+t.id+'-'+i+'"][value="'+a[i]+'"]');if(inp){inp.checked=true;inp.closest('.seg').classList.add('sel');}}});}}
+/* ---- визуальная разметка после проверки ---- */
+function markTaskUI(t){const a=S.answers[t.id],c=card(t);
+  if(t.type==='single'){c.querySelectorAll('.opt').forEach(l=>{const i=+l.dataset.opt;if(i===t.answer){l.classList.add('is-correct');l.querySelector('.fix-tag').textContent='✓ верно';}else if(i===a){l.classList.add('is-wrong');l.querySelector('.fix-tag').textContent='✗ ваш выбор';}});}
+  else if(t.type==='multi'){c.querySelectorAll('.opt').forEach(l=>{const i=+l.dataset.opt,should=t.answer.includes(i),picked=(a||[]).includes(i);if(should){l.classList.add('is-correct');l.querySelector('.fix-tag').textContent=picked?'✓':'нужно было отметить';}else if(picked){l.classList.add('is-wrong');l.querySelector('.fix-tag').textContent='✗ лишнее';}});}
+  else if(t.type==='number'){const inp=c.querySelector('.num-in');inp.classList.add(S.results[t.id].score>0?'ok':'bad');}
+  else if(t.type==='locate'){refreshLocate(t);}
+  else if(t.type==='order'){refreshOrder(t);}
+  else if(t.type==='match'){t.rows.forEach((r,i)=>{const row=c.querySelector('.m-row[data-row="'+i+'"]'),ok=+a[i]===t.answer[i];row.classList.add(ok?'ok':'bad');if(!ok){const f=row.querySelector('.m-fix');f.hidden=false;f.textContent='верно: '+t.options[t.answer[i]];}});}
+  else if(t.type==='tf'){t.rows.forEach((r,i)=>{const row=c.querySelector('.tf-row[data-row="'+i+'"]'),user=a[i]==='t',ok=user===r.a;row.classList.add(ok?'ok':'bad');row.querySelectorAll('.seg').forEach(s=>{const v=s.dataset.v==='t';if(v===r.a)s.classList.add('is-correct');else if(v===user)s.classList.add('is-wrong');});});}}
+function disableTask(t){const c=card(t);c.querySelectorAll('input,select,button').forEach(el=>el.disabled=true);c.classList.add('done');const btn=c.querySelector('.t-check');btn.innerHTML=icon('check')+' Проверено';}
+/* ---- проверка ---- */
+function ensureTimer(){if(!S.startAt){S.startAt=Date.now();S.lastTick=Date.now();}else if(!S.lastTick&&!S.finishedAt){S.lastTick=Date.now();}}
+function addTick(){if(S.lastTick){S.elapsedMs+=Date.now()-S.lastTick;S.lastTick=Date.now();}}
+const CHECKERS={
+single(t,a){const ok=a===t.answer;return{score:ok?1:0,detail:ok?[]:['Ваш ответ: '+t.options[a],'Верно: '+t.options[t.answer]],userText:t.options[a]};},
+number(t,a){const norm=String(a).toLowerCase().replace(/ё/g,'е').trim().replace(/\s+/g,' ');const ok=/^(8|восемь)( месяц(ев|а)?)?$/.test(norm);return{score:ok?1:0,detail:ok?[]:['Ваш ответ: '+a,'Верно: 8 (восемь) месяцев'],userText:String(a)};},
+locate(t,a){const ok=a===t.answer;return{score:ok?1:0,detail:ok?[]:['Вы отметили абзац '+a+'.','Верно: абзац '+t.answer+'.'],userText:'абзац '+a};},
+multi(t,a){const picked=a||[],extra=picked.filter(i=>!t.answer.includes(i)),missed=t.answer.filter(i=>!picked.includes(i));const d=extra.length+missed.length;const score=d===0?2:d===1?1:0;const detail=[];extra.forEach(i=>detail.push('Лишнее: '+t.options[i]));missed.forEach(i=>detail.push('Пропущено: '+t.options[i]));return{score,detail,userText:picked.map(i=>t.options[i]).join(', ')||'—'};},
+order(t,a){const seq=t.items.map((it,i)=>i).sort((x,y)=>t.items[x].rank-t.items[y].rank);let c=0;const detail=[];seq.forEach((ci,pos)=>{if(a[pos]===ci)c++;else detail.push('Место '+(pos+1)+': у вас «'+t.items[a[pos]].t+'», верно «'+t.items[ci].t+'»');});const score=c===5?2:c>=3?1:0;return{score,detail,userText:a.map(i=>t.items[i].t).join(' → ')};},
+match(t,a){let c=0;const detail=[];t.rows.forEach((r,i)=>{if(+a[i]===t.answer[i])c++;else detail.push(r+': у вас «'+(t.options[a[i]]||'—')+'», верно «'+t.options[t.answer[i]]+'»');});const full=t.rows.length;const score=c===full?2:(full===4?(c>=2?1:0):(c>=3?1:0));return{score,detail,userText:t.rows.map((r,i)=>r+' — '+(t.options[a[i]]||'—')).join('; ')};},
+tf(t,a){let c=0;const detail=[];t.rows.forEach((r,i)=>{const user=a[i]==='t';if(user===r.a)c++;else detail.push('Утверждение '+(i+1)+': у вас «'+(user?'верно':'неверно')+'», по тексту «'+(r.a?'верно':'неверно')+'»');});const score=c===4?2:c===3?1:0;return{score,detail,userText:t.rows.map((r,i)=>(i+1)+') '+(a[i]==='t'?'В':'Н')).join(' ')};}
+};
+function renderFeedback(t,r){
+  const status=r.score===r.max?'ok':r.score===0?'bad':'part';
+  const label=status==='ok'?'Верно':status==='bad'?'Неверно':'Частично верно';
+  const icn=status==='ok'?'check':status==='bad'?'x':'half';
+  const ev=t.evidence.map(p=>'<button class="ev-chip" data-p="'+p+'" data-task="'+t.id+'">абз. '+p+' '+icon('ev')+'</button>').join('');
+  card(t).querySelector('.fb-slot').innerHTML='<div class="fb fb-'+status+'"><div class="fb-head">'+icon(icn)+'<b>'+label+'</b><span class="fb-score">+'+r.score+' из '+r.max+'</span></div>'
+    +(r.detail.length?'<ul class="fb-detail">'+r.detail.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>':'')
+    +'<p class="fb-ans"><b>Ответ:</b> '+esc(t.correctText)+'</p><p class="fb-ex">'+esc(t.explain)+'</p>'
+    +'<div class="fb-ev">Основание: '+ev+'</div></div>';
+}
+function burst(el,colors){if(RM||!el.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2+scrollX,cy=r.top+r.height/2+scrollY;
+  for(let i=0;i<10;i++){const d=document.createElement('span');d.className='burst-dot';d.style.background=colors[i%colors.length];d.style.left=cx+'px';d.style.top=cy+'px';document.body.appendChild(d);
+    const ang=Math.random()*Math.PI*2,dist=42+Math.random()*46;
+    d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(calc(-50% + '+(Math.cos(ang)*dist)+'px), calc(-50% + '+(Math.sin(ang)*dist)+'px)) scale(.2)',opacity:0}],{duration:520+Math.random()*300,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove();}}
+function checkTask(id){
+  const t=TASKS.find(x=>x.id===id);if(!t||S.results[id]||!hasDraft(t))return;
+  ensureTimer();addTick();
+  const r=CHECKERS[t.type](t,S.answers[id]);r.max=t.max;S.results[id]=r;
+  markTaskUI(t);disableTask(t);renderFeedback(t,r);
+  if(t.type==='locate'){flashPara(t.answer,'ok');if(S.answers[id]!==t.answer)flashPara(S.answers[id],'bad');}
+  const c=card(t),btn=c.querySelector('.t-check');
+  if(r.score===r.max){SND.ok();burst(btn,['#2F7D4F','#B08040','#2E6B75']);}
+  else if(r.score>0){SND.part();burst(btn,['#C07A18','#B08040']);}
+  else{SND.bad();c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),450);}
+  if(Object.keys(S.results).length===TASKS.length&&!S.finishedAt){
+    S.finishedAt=Date.now();addTick();S.lastTick=null;
+    if(!S.celebrated){S.celebrated=true;SND.finish();toast('Все 12 заданий проверены! Протокол собран.',{icon:'scales',action:{label:'Открыть итоги',fn:()=>$('#results').scrollIntoView({behavior:BH})}});$('#results').classList.add('pulse');setTimeout(()=>$('#results').classList.remove('pulse'),1400);}
+  }
+  updateHeader();buildResults();save();
+}
+/* ---- делегирование событий заданий ---- */
+tasksPanel.addEventListener('click',function(e){
+  const chk=e.target.closest('.t-check');if(chk){checkTask(chk.dataset.id);return;}
+  const oi=e.target.closest('.o-item');if(oi&&!oi.disabled){const t=TASKS.find(x=>x.id===oi.dataset.id);const a=S.answers[t.id]||(S.answers[t.id]=[]);const i=+oi.dataset.idx;const pos=a.indexOf(i);if(pos>=0)a.splice(pos,1);else if(a.length<t.items.length)a.push(i);refreshOrder(t);updateTaskControls(t);ensureTimer();SND.tick();save();return;}
+  const or=e.target.closest('.o-reset');if(or&&!or.disabled){const t=TASKS.find(x=>x.id===or.dataset.id);S.answers[t.id]=[];refreshOrder(t);updateTaskControls(t);save();return;}
+  const la=e.target.closest('.locate-arm');if(la&&!la.disabled){setMode('locate',la.dataset.id);return;}
+});
+tasksPanel.addEventListener('change',function(e){
+  const c=e.target.closest('.task');if(!c)return;const t=TASKS.find(x=>x.id===c.dataset.id);if(!t||S.results[t.id])return;
+  ensureTimer();
+  if(t.type==='single'&&e.target.type==='radio'){S.answers[t.id]=+e.target.value;c.querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  else if(t.type==='multi'&&e.target.type==='checkbox'){S.answers[t.id]=Array.from(c.querySelectorAll('input:checked')).map(i=>+i.value);c.querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  else if(t.type==='match'&&e.target.classList.contains('m-sel')){const a=S.answers[t.id]||(S.answers[t.id]={});a[+e.target.dataset.row]=e.target.value;}
+  else if(t.type==='tf'&&e.target.type==='radio'){const a=S.answers[t.id]||(S.answers[t.id]={});const i=+e.target.name.split('-').pop();a[i]=e.target.value;const seg=e.target.closest('.tf-seg');seg.querySelectorAll('.seg').forEach(s=>s.classList.toggle('sel',s.querySelector('input').checked));}
+  updateTaskControls(t);save();
+});
+tasksPanel.addEventListener('input',function(e){
+  if(e.target.classList.contains('num-in')){const t=TASKS.find(x=>x.id===e.target.dataset.id);if(!t||S.results[t.id])return;ensureTimer();S.answers[t.id]=e.target.value;updateTaskControls(t);save();}
+});
+tasksPanel.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target.classList.contains('num-in')){e.preventDefault();const t=TASKS.find(x=>x.id===e.target.dataset.id);const btn=card(t).querySelector('.t-check');if(!btn.disabled)btn.click();}
+});
+/* ================= ШАПКА / ПРОГРЕСС ================= */
+function groupScore(g){let s=0;TASKS.forEach(t=>{if(t.group===g&&S.results[t.id])s+=S.results[t.id].score;});return s;}
+function totalScore(){return Object.values(S.results).reduce((s,r)=>s+r.score,0);}
+function updateHeader(){
+  const done=Object.keys(S.results).length,score=totalScore();
+  hdrDone.textContent=done+'/'+TASKS.length;hdrScore.textContent=score;
+  ringFg.style.strokeDashoffset=(100.53*(1-done/TASKS.length)).toFixed(2);
+  $('#tabTasksCount').textContent=done+'/'+TASKS.length;
+  ['vocab','find','interp','eval'].forEach(g=>{const total=TASKS.filter(t=>t.group===g).length,d=TASKS.filter(t=>t.group===g&&S.results[t.id]).length;const el=tasksPanel.querySelector('.st-count[data-g="'+g+'"]');if(el)el.textContent=d+'/'+total;});
+  const none=done===0;$('#printBtn').disabled=none;$('#docBtn').disabled=none;$('#copyBtn').disabled=none;
+}
+/* ================= ИТОГИ ================= */
+function markFor(score){return score>=15?'5':score>=12?'4':score>=8?'3':'—';}
+function elapsedNow(){return S.elapsedMs+(S.lastTick?Date.now()-S.lastTick:0);}
+function buildResults(){
+  const done=Object.keys(S.results).length;
+  if(done===0){resultsBody.innerHTML='<div class="empty-res">'+icon('feather')+'<h3>Протокол пуст</h3><p>Проверьте первое задание — и здесь появятся баллы по каждому умению, разбор ошибок с абзацами-доказательствами и рекомендации, что перечитать.</p><button class="btn btn-primary js-to-tasks">К заданиям '+icon('arrowR')+'</button></div>';return;}
+  const score=totalScore(),fin=!!S.finishedAt,mark=fin?markFor(score):'в работе';
+  const bars=['vocab','find','interp','eval'].map(g=>{const gs=groupScore(g),gm=GROUP_MAX[g],pc=Math.round(gs/gm*100);return '<div class="bar-row"><div class="bar-lab"><span>'+GROUPS[g].name+'</span><b>'+gs+'/'+gm+'</b></div><div class="bar"><div class="bar-fill bf-'+g+'" data-w="'+pc+'"></div></div></div>';}).join('');
+  const errs=TASKS.filter(t=>S.results[t.id]&&S.results[t.id].score<t.max);
+  const errHTML=errs.length?('<div class="err-list">'+errs.map(t=>{const r=S.results[t.id];return '<div class="err-item"><h4><span class="n">№'+t.n+'</span> '+esc(t.title)+' <span style="color:var(--ink-soft);font-weight:600;font-size:12px">+'+r.score+' из '+t.max+'</span></h4>'+(r.detail.length?'<ul>'+r.detail.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul>':'')+'<div class="fb-ev">Верно: '+esc(t.correctText)+' · '+t.evidence.map(p=>'<button class="ev-chip" data-p="'+p+'" data-task="'+t.id+'">абз. '+p+' '+icon('ev')+'</button>').join('')+'</div></div>';}).join('')+'</div>')
+    :('<div class="err-ok">'+icon('check')+'<span>Ни одной ошибки — расследование проведено безупречно. Каждый вывод опирается на текст.</span></div>');
+  const weak=['vocab','find','interp','eval'].map(g=>({g,r:groupScore(g)/GROUP_MAX[g]})).filter(x=>x.r<1).sort((a,b)=>a.r-b.r).slice(0,2);
+  const advice=weak.length?('<div class="advice"><b>Что перечитать:</b> '+weak.map(x=>GROUPS[x.g].name.toLowerCase()+' — абзацы '+ADVICE_PARAS[x.g].slice(0,6).map(p=>'<button class="ev-chip" data-p="'+p+'">'+p+'</button>').join(' ')).join('<br>')+'</div>'):'';
+  resultsBody.innerHTML='<div class="res-grid">'
+    +'<div class="res-card"><h3>'+icon('scales')+'Общий результат</h3><div class="dial-wrap">'
+    +'<svg class="dial" viewBox="0 0 120 120"><defs><linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08040"/><stop offset=".55" stop-color="#2E6B75"/><stop offset="1" stop-color="#3D6B9E"/></linearGradient></defs><circle class="dial-track" cx="60" cy="60" r="52"/><circle class="dial-fg" id="dialFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/><text class="dial-num" x="60" y="60" text-anchor="middle">'+score+'</text><text class="dial-sub" x="60" y="76" text-anchor="middle">из '+MAX_TOTAL+' баллов</text></svg>'
+    +'<span class="mark-chip">'+(fin?'Отметка: '+mark:'Работа продолжается')+'</span>'
+    +'<div class="res-meta"><div><span>Проверено заданий</span><b>'+done+'/'+TASKS.length+'</b></div><div><span>Время работы</span><b id="timeVal">'+fmtTime(elapsedNow())+'</b></div><div><span>Пометки карандашом</span><b>'+S.marks.length+' абз.</b></div></div>'
+    +'</div></div>'
+    +'<div style="display:grid;gap:16px"><div class="res-card"><h3>'+icon('target')+'Владение умениями</h3><div class="bars">'+bars+'</div>'+advice+'</div>'
+    +'<div class="res-card"><h3>'+icon('search')+'Разбор ошибок</h3>'+errHTML+'</div></div></div>';
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{$$('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%');const d=$('#dialFg');if(d)d.style.strokeDashoffset=(326.7*(1-score/MAX_TOTAL)).toFixed(1);});});
+}
+setInterval(function(){const el=$('#timeVal');if(el&&S.startAt&&!S.finishedAt)el.textContent=fmtTime(elapsedNow());},1000);
+document.addEventListener('visibilitychange',function(){if(document.hidden){addTick();S.lastTick=null;}else if(S.startAt&&!S.finishedAt){S.lastTick=Date.now();}save();});
+$('#studentName').value=S.name||'';
+$('#studentName').addEventListener('input',debounce(function(){S.name=$('#studentName').value;save();},300));
+/* ================= ПРОТОКОЛ: печать / .doc / копия ================= */
+function reportData(){
+  const done=Object.keys(S.results).length,score=totalScore(),fin=!!S.finishedAt;
+  return{
+    name:(S.name||'').trim()||'________________________',
+    date:new Date().toLocaleDateString('ru-RU'),
+    done,score,fin,mark:fin?markFor(score):'работа не завершена',
+    time:fmtTime(elapsedNow()),
+    rows:TASKS.map(t=>{const r=S.results[t.id];return{n:t.n,title:t.title,group:GROUPS[t.group].short,score:r?r.score:null,max:t.max,status:r?(r.score===t.max?'верно':r.score===0?'неверно':'частично'):'не выполнено',ev:t.evidence.join(', ')};}),
+    groups:['vocab','find','interp','eval'].map(g=>({name:GROUPS[g].name,s:groupScore(g),m:GROUP_MAX[g]})),
+    errs:TASKS.filter(t=>S.results[t.id]&&S.results[t.id].score<t.max).map(t=>({n:t.n,title:t.title,correct:t.correctText,ev:t.evidence.join(', '),detail:S.results[t.id].detail}))
+  };
+}
+function buildPrint(){
+  const d=reportData();
+  printRoot.innerHTML='<div class="pr-title">Протокол: читательская грамотность · Ф. М. Достоевский</div>'
+  +'<div class="pr-sub">Интерактивный тренажёр по энциклопедической статье (БСЭ, КЛЭ и др.) · авторский материал сообщества «Страница»</div>'
+  +'<div class="pr-meta">Ученик: <b>'+esc(d.name)+'</b> · Дата: '+d.date+' · Время работы: '+d.time+'<br>Выполнено: <b>'+d.done+' из '+TASKS.length+'</b> · Баллы: <b>'+d.score+' из '+MAX_TOTAL+'</b> · Отметка: <b>'+d.mark+'</b>'+(d.fin?'':' (промежуточный результат)')+'</div>'
+  +'<table class="pr-table"><tr><th>№</th><th>Задание</th><th>Группа умений</th><th>Балл</th><th>Результат</th><th>Абзацы</th></tr>'
+  +d.rows.map(r=>'<tr><td>'+r.n+'</td><td>'+esc(r.title)+'</td><td>'+r.group+'</td><td>'+(r.score===null?'—':r.score)+'/'+r.max+'</td><td>'+r.status+'</td><td>'+r.ev+'</td></tr>').join('')+'</table>'
+  +'<div class="pr-h">По группам умений</div><table class="pr-table"><tr><th>Умение</th><th>Баллы</th></tr>'+d.groups.map(g=>'<tr><td>'+g.name+'</td><td>'+g.s+'/'+g.m+'</td></tr>').join('')+'</table>'
+  +(d.errs.length?'<div class="pr-h">Работа над ошибками</div>'+d.errs.map(e=>'<div class="pr-err"><b>№'+e.n+' '+esc(e.title)+'</b><br>'+e.detail.map(x=>esc(x)).join('<br>')+'<br>Верно: '+esc(e.correct)+' (абз. '+e.ev+')</div>').join(''):'<div class="pr-h">Ошибок нет.</div>')
+  +'<div class="pr-sign">Подпись учителя ____________________</div>';
+}
+addEventListener('beforeprint',buildPrint);
+$('#printBtn').addEventListener('click',function(){buildPrint();window.print();});
+$('#docBtn').addEventListener('click',function(){
+  const d=reportData();
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Протокол</title><style>body{font-family:Georgia,serif;font-size:12pt;color:#1F3340}h1{font-size:16pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #888;padding:4pt 6pt;font-size:10.5pt;text-align:left}th{background:#EEE7D6}.m{color:#555;font-size:10.5pt}</style></head><body>'
+  +'<h1>Протокол: читательская грамотность · Ф. М. Достоевский</h1>'
+  +'<p class="m">Тренажёр по энциклопедической статье (по материалам БСЭ, КЛЭ и др.) · сообщество «Страница» · некоммерческое учебное использование</p>'
+  +'<p>Ученик: <b>'+esc(d.name)+'</b> · Дата: '+d.date+' · Время работы: '+d.time+'<br>Выполнено: <b>'+d.done+' из '+TASKS.length+'</b> · Баллы: <b>'+d.score+' из '+MAX_TOTAL+'</b> · Отметка: <b>'+d.mark+'</b></p>'
+  +'<table><tr><th>№</th><th>Задание</th><th>Группа</th><th>Балл</th><th>Результат</th><th>Абзацы</th></tr>'+d.rows.map(r=>'<tr><td>'+r.n+'</td><td>'+esc(r.title)+'</td><td>'+r.group+'</td><td>'+(r.score===null?'—':r.score)+'/'+r.max+'</td><td>'+r.status+'</td><td>'+r.ev+'</td></tr>').join('')+'</table>'
+  +'<h2 style="font-size:13pt">По группам умений</h2><table><tr><th>Умение</th><th>Баллы</th></tr>'+d.groups.map(g=>'<tr><td>'+g.name+'</td><td>'+g.s+'/'+g.m+'</td></tr>').join('')+'</table>'
+  +(d.errs.length?'<h2 style="font-size:13pt">Работа над ошибками</h2>'+d.errs.map(e=>'<p><b>№'+e.n+' '+esc(e.title)+'</b><br>'+e.detail.map(x=>esc(x)).join('<br>')+'<br>Верно: '+esc(e.correct)+' (абз. '+e.ev+')</p>').join(''):'<p><b>Ошибок нет.</b></p>')
+  +'<p>Подпись учителя ____________________</p></body></html>';
+  const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Протокол_Достоевский.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Файл .doc сохранён в загрузки.',{icon:'download'});
+});
+$('#copyBtn').addEventListener('click',function(){
+  const d=reportData();
+  const lines=['Протокол: читательская грамотность · Ф. М. Достоевский','Ученик: '+d.name+' · '+d.date,'Выполнено: '+d.done+'/'+TASKS.length+' · Баллы: '+d.score+'/'+MAX_TOTAL+' · Отметка: '+d.mark,'Время: '+d.time,'','По умениям:',...d.groups.map(g=>'· '+g.name+': '+g.s+'/'+g.m)];
+  if(d.errs.length){lines.push('','Ошибки:');d.errs.forEach(e=>lines.push('№'+e.n+' '+e.title+' — верно: '+e.correct+' (абз. '+e.ev+')'));}
+  const text=lines.join('\n');
+  function ok(){toast('Результат скопирован в буфер обмена.',{icon:'copy'});}
+  function fallback(){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok();}catch(e){toast('Не удалось скопировать — используйте .doc или печать.',{icon:'alert'});}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fallback);else fallback();
+});
+/* ================= СБРОС / UNDO ================= */
+function restoreAll(){TASKS.forEach(t=>{applyDraftUI(t);if(S.results[t.id]){markTaskUI(t);disableTask(t);renderFeedback(t,S.results[t.id]);}updateTaskControls(t);});}
+function doReset(){
+  const snapshot=JSON.parse(JSON.stringify(S));
+  S.answers={};S.results={};S.marks=[];S.startAt=null;S.lastTick=null;S.elapsedMs=0;S.finishedAt=null;S.celebrated=false;
+  clearMode();renderTasks();applyMarks();updateHeader();buildResults();save();
+  toast('Работа сброшена. Можно начать заново.',{icon:'reset',action:{label:'Вернуть',fn:function(){
+    const keep={name:S.name,theme:S.theme,fs:S.fs,sound:S.sound};Object.assign(S,snapshot,keep);
+    clearMode();renderTasks();restoreAll();applyMarks();updateHeader();buildResults();save();
+    toast('Прогресс восстановлен.',{icon:'check'});
+  }}});
+}
+$('#resetBtn').innerHTML=icon('reset');
+$('#resetBtn').addEventListener('click',()=>openConfirm(doReset));
+$('#retryBtn').addEventListener('click',()=>openConfirm(doReset));
+/* ================= ТЕМА / ШРИФТ / ЗВУК ================= */
+const THEMES=['day','sepia','night'],THEME_IC={day:'sun',sepia:'dusk',night:'moon'},THEME_NAME={day:'День',sepia:'Сепия',night:'Ночь'};
+function applyTheme(){document.documentElement.dataset.theme=S.theme;const b=$('#themeBtn');b.innerHTML=icon(THEME_IC[S.theme]);b.title='Тема: '+THEME_NAME[S.theme]+' — нажмите для смены';}
+$('#themeBtn').addEventListener('click',function(){S.theme=THEMES[(THEMES.indexOf(S.theme)+1)%THEMES.length];applyTheme();save();});
+function applyFs(){document.documentElement.style.setProperty('--readerFs',S.fs+'px');$('#fsVal').textContent=S.fs;$('#fsMinus').disabled=S.fs<=14;$('#fsPlus').disabled=S.fs>=22;}
+$('#fsMinus').addEventListener('click',function(){S.fs=Math.max(14,S.fs-1);applyFs();save();});
+$('#fsPlus').addEventListener('click',function(){S.fs=Math.min(22,S.fs+1);applyFs();save();});
+function applySound(){const b=$('#sndBtn');b.innerHTML=icon(S.sound?'sndOn':'sndOff');b.classList.toggle('on',S.sound);b.setAttribute('aria-pressed',S.sound);b.title=S.sound?'Звук включён — нажмите, чтобы выключить':'Звук выключен — нажмите, чтобы включить';}
+$('#sndBtn').addEventListener('click',function(){S.sound=!S.sound;applySound();if(S.sound)SND.tick();save();});
+$('#glossBtn').addEventListener('click',openGlossModal);
+/* ================= ВКЛАДКИ / НАВИГАЦИЯ ================= */
+function isMobile(){return innerWidth<=1080;}
+function setTab(tab){workspace.dataset.tab=tab;$('#tabTextBtn').classList.toggle('active',tab==='text');$('#tabTasksBtn').classList.toggle('active',tab==='tasks');$('#tabTextBtn').setAttribute('aria-selected',tab==='text');$('#tabTasksBtn').setAttribute('aria-selected',tab==='tasks');}
+$('#tabTextBtn').addEventListener('click',()=>setTab('text'));
+$('#tabTasksBtn').addEventListener('click',()=>setTab('tasks'));
+function scrollToCard(id){const el=$('#card-'+id);if(el){const y=el.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--headH'))||76)-70;window.scrollTo({top:y,behavior:BH});}}
+$('#startBtn').addEventListener('click',function(){setTab('text');scrollToWorkspace();});
+$('#toTasksBtn').addEventListener('click',function(){setTab('tasks');scrollToWorkspace();if(!isMobile())scrollToCard('t1');});
+document.addEventListener('click',function(e){
+  const st=e.target.closest('.js-st');if(st){e.preventDefault();setTab('tasks');const el=document.getElementById(st.dataset.st);if(el)el.scrollIntoView({behavior:BH});return;}
+  const tt=e.target.closest('.js-to-tasks');if(tt){setTab('tasks');scrollToWorkspace();}
+});
+/* ---- активный пункт меню / прогресс прокрутки ---- */
+const navLinks=$$('.nav a');
+if('IntersectionObserver' in window){
+  const secObs=new IntersectionObserver(function(entries){entries.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.dataset.nav===en.target.id));}});},{rootMargin:'-38% 0px -55% 0px'});
+  ['workspace','results','teacher'].forEach(id=>secObs.observe(document.getElementById(id)));
+  const revObs=new IntersectionObserver(function(entries){entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target);}});},{threshold:.1});
+  $$('.reveal').forEach(el=>revObs.observe(el));
+}else{$$('.reveal').forEach(el=>el.classList.add('in'));}
+let scrollTick=false;
+addEventListener('scroll',function(){if(scrollTick)return;scrollTick=true;requestAnimationFrame(function(){const h=document.documentElement,max=h.scrollHeight-innerHeight;$('#scrollProgress').style.width=(max>0?(h.scrollTop/max*100):0)+'%';scrollTick=false;});},{passive:true});
+function setHeadH(){document.documentElement.style.setProperty('--headH',$('#topbar').offsetHeight+'px');}
+addEventListener('resize',debounce(setHeadH,150));
+/* ---- Esc ---- */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(confirmModal.classList.contains('open'))closeConfirm();
+    else if(glossModal.classList.contains('open'))closeGlossModal();
+    else if(glossPop.classList.contains('open'))closeGlossPop();
+    else if(mode!=='none')clearMode();
+  }
+});
+/* ================= ТАБЛИЦА КЛЮЧЕЙ ================= */
+$('#keyTableBody').innerHTML=TASKS.map(t=>'<tr><td class="k-num">'+t.n+'</td><td>'+GROUPS[t.group].short+'</td><td>'+esc(t.title)+'</td><td>'+TYPE_MECH[t.type]+'</td><td class="k-ans">'+esc(t.correctText)+'</td><td>'+t.max+'</td><td>'+t.evidence.map(p=>'<button class="ev-chip" data-p="'+p+'">'+p+'</button>').join(' ')+'</td></tr>').join('');
+/* ================= СТАРТ ================= */
+applyTheme();applyFs();applySound();setHeadH();
+restoreAll();applyMarks();updateHeader();buildResults();updateQNav();
+if(Object.keys(S.results).length>0)toast('Прогресс восстановлен: проверено '+Object.keys(S.results).length+' из 12 заданий.',{icon:'check'});
+})();
+</script>
+</body><!-- ============================================================
+     ГРАМОТА И СЕРТИФИКАТ · модуль награждения
+     Как подключить: открой сохранённый файл dostoevsky.html в Блокноте,
+     найди самый конец файла — закрывающий тег </body> — и вставь этот
+     блок ПЕРЕД ним. Сохрани (UTF-8). Всё.
+     Модуль работает и как отдельная страница: если данных тренажёра
+     нет, учитель оформляет награду вручную (баллы и ошибки — степперы).
+     ============================================================ -->
+<style>
+/* ---------- палитра модуля наследует язык тренажёра ---------- */
+:root{
+  --aw-ink:#1F3340; --aw-paper:#F5EFE2; --aw-card:#FBF7EC; --aw-card2:#F2EAD8;
+  --aw-line:#D9CCB1; --aw-soft:#54646D; --aw-teal:#2E6B75; --aw-bronze:#B08040;
+  --aw-blue:#3D6B9E; --aw-red:#B3372B; --aw-green:#2F7D4F; --aw-amber:#C07A18;
+  --aw-shadow:0 14px 40px rgba(31,51,64,.16),0 3px 8px rgba(31,51,64,.1);
+}
+[data-theme="night"]{
+  --aw-ink:#EAE1CC; --aw-paper:#0E161D; --aw-card:#17242E; --aw-card2:#1C2B36;
+  --aw-line:#2C3E4A; --aw-soft:#A3B1B5; --aw-teal:#5FB0BA; --aw-bronze:#D3A45C;
+  --aw-blue:#7FA8D9; --aw-red:#E06A55; --aw-green:#6FBF8A; --aw-amber:#E0A34E;
+  --aw-shadow:0 14px 40px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4);
+}
+[data-theme="sepia"]{
+  --aw-ink:#33291B; --aw-paper:#EFE0C0; --aw-card:#F6ECD4; --aw-card2:#EDDFBE;
+  --aw-line:#D2BC8E; --aw-soft:#6B5C42; --aw-teal:#2C6068; --aw-bronze:#A8762F;
+}
+/* ---------- карточка награды в итогах ---------- */
+#awardSec{margin-top:16px;border:1.5px solid var(--aw-bronze);border-radius:14px;background:
+  linear-gradient(135deg,var(--aw-card) 0%,var(--aw-card2) 55%,var(--aw-card) 100%);
+  box-shadow:var(--aw-shadow);padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+#awardSec::before{content:"";position:absolute;inset:6px;border:1px dashed var(--aw-line);border-radius:10px;pointer-events:none}
+#awardSec .aw-medal{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 32% 28%,var(--aw-bronze),var(--aw-red) 78%);box-shadow:0 6px 16px rgba(179,55,43,.35)}
+#awardSec .aw-medal.cert{background:radial-gradient(circle at 32% 28%,var(--aw-teal),var(--aw-blue) 78%);box-shadow:0 6px 16px rgba(46,107,117,.35)}
+#awardSec .aw-medal.pending{background:radial-gradient(circle at 32% 28%,var(--aw-soft),var(--aw-ink) 80%)}
+#awardSec .aw-medal svg{width:30px;height:30px}
+#awardSec h3{font-family:Georgia,'Times New Roman',serif;font-size:19px;margin-bottom:3px;color:var(--aw-ink)}
+#awardSec p{font-size:13.5px;color:var(--aw-soft);line-height:1.55;max-width:64ch;font-family:Georgia,serif}
+#awardSec .btn{margin-left:auto}
+/* ---------- плавающая кнопка ---------- */
+#awLaunch{position:fixed;right:18px;bottom:18px;z-index:1400;width:56px;height:56px;border-radius:50%;border:2px solid var(--aw-bronze);
+  background:radial-gradient(circle at 32% 28%,var(--aw-card),var(--aw-card2));color:var(--aw-bronze);display:grid;place-items:center;
+  box-shadow:var(--aw-shadow);transition:.25s;cursor:pointer}
+#awLaunch:hover{transform:translateY(-3px) rotate(-6deg);color:var(--aw-red);border-color:var(--aw-red)}
+#awLaunch svg{width:28px;height:28px}
+#awLaunch .aw-ping{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--aw-bronze);animation:awPing 2.6s ease-out infinite;pointer-events:none}
+@keyframes awPing{0%{transform:scale(.8);opacity:.8}70%{transform:scale(1.35);opacity:0}100%{opacity:0}}
+/* ---------- модальное окно ---------- */
+#awModal{position:fixed;inset:0;z-index:1650;display:none;background:rgba(14,22,29,.62);backdrop-filter:blur(6px);padding:16px}
+#awModal.open{display:grid;place-items:center}
+#awCard{width:min(1240px,100%);height:min(92vh,900px);background:var(--aw-paper);border:1px solid var(--aw-line);border-radius:16px;
+  box-shadow:var(--aw-shadow);display:flex;flex-direction:column;overflow:hidden;animation:awIn .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes awIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+#awHead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--aw-line);background:var(--aw-card)}
+#awHead h2{font-family:Georgia,serif;font-size:20px;color:var(--aw-ink);flex:1;display:flex;align-items:center;gap:10px}
+#awHead h2 svg{width:24px;height:24px;color:var(--aw-bronze)}
+#awHead .aw-verdict{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 13px;border:1.5px solid currentColor}
+#awHead .aw-verdict.g{color:var(--aw-bronze)} #awHead .aw-verdict.c{color:var(--aw-teal)}
+#awClose{width:36px;height:36px;border-radius:10px;border:1px solid var(--aw-line);background:var(--aw-card2);color:var(--aw-soft);display:grid;place-items:center;cursor:pointer}
+#awClose:hover{color:var(--aw-red);border-color:var(--aw-red)}
+#awBody{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+#awCtrls{border-right:1px solid var(--aw-line);background:var(--aw-card);overflow-y:auto;padding:16px;scrollbar-color:var(--aw-bronze) var(--aw-card2);scrollbar-width:thin}
+#awCtrls::-webkit-scrollbar{width:10px}
+#awCtrls::-webkit-scrollbar-track{background:var(--aw-card2)}
+#awCtrls::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--aw-bronze),var(--aw-teal));border-radius:8px;border:2px solid var(--aw-card2)}
+.aw-group{margin-bottom:16px}
+.aw-group h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aw-bronze);font-weight:800;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.aw-group h4::after{content:"";flex:1;height:1px;background:var(--aw-line)}
+.aw-field{display:grid;gap:4px;margin-bottom:9px}
+.aw-field label{font-size:12px;font-weight:700;color:var(--aw-soft)}
+.aw-field input[type=text],.aw-field input[type=date],.aw-field select{border:1.5px solid var(--aw-line);border-radius:9px;background:var(--aw-card2);
+  padding:8px 10px;font-size:13.5px;color:var(--aw-ink);font-family:Georgia,serif;width:100%}
+.aw-field input:focus,.aw-field select:focus{outline:none;border-color:var(--aw-teal);box-shadow:0 0 0 3px rgba(46,107,117,.14)}
+.aw-row{display:flex;gap:8px;align-items:center}
+.aw-step{display:flex;align-items:center;border:1.5px solid var(--aw-line);border-radius:9px;overflow:hidden;background:var(--aw-card2)}
+.aw-step button{width:30px;height:32px;border:0;background:transparent;color:var(--aw-ink);font-size:16px;font-weight:800;cursor:pointer}
+.aw-step button:hover{background:var(--aw-teal);color:#fff}
+.aw-step output{min-width:44px;text-align:center;font-weight:800;font-size:14px;color:var(--aw-ink);font-variant-numeric:tabular-nums}
+.aw-range{width:100%;accent-color:var(--aw-bronze)}
+.aw-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--aw-line);border-radius:9px;
+  padding:7px 10px;background:var(--aw-card2);margin-bottom:7px;cursor:pointer;font-size:13px;font-weight:600;color:var(--aw-ink)}
+.aw-toggle input{position:absolute;opacity:0;pointer-events:none}
+.aw-toggle .aw-knob{width:36px;height:20px;border-radius:999px;background:var(--aw-line);position:relative;transition:.2s;flex:none}
+.aw-toggle .aw-knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--aw-card);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.aw-toggle input:checked + .aw-knob{background:var(--aw-teal)}
+.aw-toggle input:checked + .aw-knob::after{left:18px}
+.aw-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aw-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:800;
+  border:1.5px solid var(--aw-line);background:var(--aw-card2);color:var(--aw-ink);cursor:pointer;transition:.2s;font-family:'Segoe UI',Arial,sans-serif}
+.aw-btn:hover{border-color:var(--aw-bronze);color:var(--aw-bronze);transform:translateY(-1px)}
+.aw-btn.primary{background:linear-gradient(135deg,var(--aw-teal),var(--aw-blue));border-color:transparent;color:#F7F2E4;box-shadow:0 5px 14px rgba(46,107,117,.35)}
+.aw-btn.primary:hover{filter:brightness(1.1);color:#fff}
+.aw-btn.wide{grid-column:1/-1}
+.aw-btn svg{width:16px;height:16px}
+#awPreviewWrap{overflow:auto;padding:22px;display:grid;place-items:start center;background:
+  radial-gradient(700px 400px at 20% 0%,rgba(46,107,117,.1),transparent 70%),
+  radial-gradient(700px 400px at 85% 100%,rgba(176,128,64,.12),transparent 70%),var(--aw-paper);
+  scrollbar-color:var(--aw-bronze) var(--aw-card2);scrollbar-width:thin}
+#awPreviewWrap::-webkit-scrollbar{width:11px;height:11px}
+#awPreviewWrap::-webkit-scrollbar-track{background:var(--aw-card2)}
+#awPreviewWrap::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--aw-bronze),var(--aw-teal));border-radius:8px;border:2px solid var(--aw-card2)}
+#awPreview{width:min(560px,100%);filter:drop-shadow(0 18px 34px rgba(31,51,64,.28));transition:filter .3s}
+#awPreview svg{width:100%;height:auto;display:block;border-radius:3px}
+#awHint{font-size:12px;color:var(--aw-soft);margin-top:10px;font-family:Georgia,serif;font-style:italic;text-align:center}
+/* ---------- печать ---------- */
+#awardPrint{display:none}
+@media print{
+  body.aw-printing #app{display:none !important}
+  body.aw-printing #printRoot{display:none !important}
+  body.aw-printing #awardPrint{display:block !important}
+  body.aw-printing #awModal,body.aw-printing #awLaunch,body.aw-printing #toasts{display:none !important}
+  #awardPrint{width:100%}
+  #awardPrint svg{width:190mm;height:auto;display:block;margin:0 auto}
+  @page{size:A4 portrait;margin:10mm}
+}
+@media (max-width:900px){
+  #awBody{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #awCtrls{border-right:0;border-bottom:1px solid var(--aw-line);max-height:44vh}
+  #awCard{height:94vh}
+  #awardSec .btn{margin-left:0;width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  #awLaunch .aw-ping{animation:none}
+  #awCard{animation:none}
+}
+</style>
+
+<div id="awardPrint" aria-hidden="true"></div>
+
+<div id="awModal" role="dialog" aria-label="Оформление награды" aria-hidden="true">
+  <div id="awCard">
+    <div id="awHead">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M12 6.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9.1 8.6l2-.3z"/></svg>Награда участника расследования</h2>
+      <span class="aw-verdict g" id="awVerdict">Грамота</span>
+      <button id="awClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="awBody">
+      <div id="awCtrls">
+        <div class="aw-group"><h4>Кому</h4>
+          <div class="aw-field"><label for="awName">Фамилия и имя ученика</label><input type="text" id="awName" maxlength="60" placeholder="например: Анна Куропаткина"></div>
+          <div class="aw-field"><label for="awClass">Класс</label><input type="text" id="awClass" maxlength="20" placeholder="9 «А»"></div>
+          <div class="aw-field"><label for="awSchool">Школа / сообщество</label><input type="text" id="awSchool" maxlength="70" value="Сообщество «Страница» · русский язык и литература"></div>
+        </div>
+        <div class="aw-group"><h4>За что</h4>
+          <div class="aw-field"><label for="awType">Тип награды</label><select id="awType"><option value="auto">Авто: грамота при 0–1 ошибке, иначе сертификат</option><option value="gramota">Грамота (принудительно)</option><option value="cert">Сертификат (принудительно)</option></select></div>
+          <div class="aw-field"><label>Баллы и ошибки (можно править вручную)</label>
+            <div class="aw-row">
+              <span class="aw-step"><button type="button" data-step="score:-1" aria-label="Меньше баллов">−</button><output id="awScoreOut">17</output><button type="button" data-step="score:1" aria-label="Больше баллов">+</button></span>
+              <span style="font-size:12px;color:var(--aw-soft)">из 17</span>
+              <span class="aw-step" style="margin-left:auto"><button type="button" data-step="errs:-1" aria-label="Меньше ошибок">−</button><output id="awErrsOut">0</output><button type="button" data-step="errs:1" aria-label="Больше ошибок">+</button></span>
+              <span style="font-size:12px;color:var(--aw-soft)">ош.</span>
+            </div>
+          </div>
+          <div class="aw-field"><label for="awDate">Дата</label><input type="date" id="awDate"></div>
+          <div class="aw-field"><label for="awTeacher">Подпись учителя (ФИО)</label><input type="text" id="awTeacher" maxlength="60" placeholder="Т. В. Куропаткина"></div>
+        </div>
+        <div class="aw-group"><h4>Оформление</h4>
+          <div class="aw-field"><label for="awPalette">Палитра бланка</label><select id="awPalette"><option value="paper">Бумага и чернила</option><option value="sepia">Сепия</option><option value="parade">Парадная: ночь и золото</option></select></div>
+          <div class="aw-field"><label for="awOrn">Орнамент: <output id="awOrnOut">2</output> / 3</label><input type="range" class="aw-range" id="awOrn" min="0" max="3" step="1" value="2"></div>
+          <div class="aw-field"><label for="awNameSize">Кегль имени: <output id="awNameSizeOut">44</output></label><input type="range" class="aw-range" id="awNameSize" min="26" max="56" step="1" value="44"></div>
+          <label class="aw-toggle"><span>Сургучная печать ФМД</span><input type="checkbox" id="awSeal" checked><span class="aw-knob"></span></label>
+          <label class="aw-toggle"><span>Линия подписи</span><input type="checkbox" id="awSign" checked><span class="aw-knob"></span></label>
+          <label class="aw-toggle"><span>Петербургский силуэт</span><input type="checkbox" id="awSky" checked><span class="aw-knob"></span></label>
+        </div>
+        <div class="aw-group"><h4>Действия</h4>
+          <div class="aw-btns">
+            <button class="aw-btn primary wide" id="awPrintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Печать А4</button>
+            <button class="aw-btn" id="awPngBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>PNG</button>
+            <button class="aw-btn" id="awSvgBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>SVG</button>
+            <button class="aw-btn" id="awDocBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v8h6"/></svg>Word .doc</button>
+            <button class="aw-btn" id="awRandomBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/></svg>Случайный стиль</button>
+            <button class="aw-btn wide" id="awResetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.7-8.6L3 10"/></svg>Вернуть авто-настройки</button>
+          </div>
+        </div>
+      </div>
+      <div id="awPreviewWrap">
+        <div>
+          <div id="awPreview"></div>
+          <p id="awHint">Предпросмотр один к одному с печатью. Меняй настройки слева — бланк перерисовывается сразу.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="awLaunch" title="Оформить грамоту или сертификат" aria-label="Оформить награду">
+  <span class="aw-ping"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M12 6.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9.1 8.6l2-.3z"/></svg>
+</button>
+
+<script>
+(function(){'use strict';
+/* ================= данные тренажёра ================= */
+var KEY='dostoevsky-reading-v1',MAX=17,TOTAL=12;
+function readTrainer(){try{var raw=localStorage.getItem(KEY);if(!raw)return null;var d=JSON.parse(raw);return d&&d.v===1&&d.S?d.S:null;}catch(e){return null;}}
+function compute(){
+  var S=readTrainer();
+  if(!S||!S.results)return{has:false,done:0,score:0,errs:0,name:'',sound:true};
+  var ids=Object.keys(S.results),score=0,errs=0;
+  ids.forEach(function(id){var r=S.results[id];score+=r.score;if(r.score<r.max)errs++;});
+  return{has:true,done:ids.length,score:score,errs:errs,name:S.name||'',sound:S.sound!==false};
+}
+/* ================= состояние бланка ================= */
+var A={name:'',cls:'',school:'Сообщество «Страница» · русский язык и литература',type:'auto',score:17,errs:0,
+  date:new Date().toISOString().slice(0,10),teacher:'',palette:'paper',orn:2,nameSize:44,seal:true,sign:true,sky:true,manual:false};
+function syncFromTrainer(force){
+  var c=compute();
+  if(c.has){
+    if(!A.manual||force){A.score=c.score;A.errs=c.errs;}
+    if(!A.name||force)A.name=c.name;
+  }
+  return c;
+}
+function verdict(){ if(A.type==='gramota')return'g'; if(A.type==='cert')return'c'; return A.errs<=1?'g':'c'; }
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function xml(s){return esc(s);}
+/* ================= палитры бланка ================= */
+var PAL={
+  paper:{bg:'#F8F2E4',bg2:'#F1E8D4',ink:'#1F3340',soft:'#5A6A73',accent:'#B08040',accent2:'#2E6B75',line:'#C9B98F',seal:'#B3372B',sealInk:'#F8F2E4',gold:'#C99A55'},
+  sepia:{bg:'#EFE2C4',bg2:'#E6D5AE',ink:'#33291B',soft:'#6B5C42',accent:'#A8762F',accent2:'#2C6068',line:'#C8AE7C',seal:'#A83226',sealInk:'#EFE2C4',gold:'#B08040'},
+  parade:{bg:'#14212B',bg2:'#0F1B24',ink:'#F0E6D0',soft:'#A3B1B5',accent:'#D3A45C',accent2:'#7FA8D9',line:'#3E5566',seal:'#C99A55',sealInk:'#14212B',gold:'#E2BB79'}
+};
+/* ================= вспомогательная геометрия ================= */
+function wrapText(text,maxChars){
+  var words=String(text).split(/\s+/),lines=[],cur='';
+  words.forEach(function(w){
+    if((cur+' '+w).trim().length>maxChars&&cur){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();
+  });
+  if(cur)lines.push(cur);
+  return lines;
+}
+function serial(){
+  var s=A.name+'|'+A.date+'|'+A.score+'|'+A.errs,h=0;
+  for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}
+  return 'Д-'+(A.date||'2026').slice(0,4)+'-'+String(1000+h%9000);
+}
+function skyline(x,y,w,color,op){
+  var s=w/1440,g='<g transform="translate('+x+','+y+') scale('+s+')" stroke="'+color+'" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="'+op+'">';
+  g+='<path d="M150 200v-42h150v42M205 158v-38h40v38M225 120V48M221 52h8l-4-10z"/>';
+  g+='<path d="M370 200q30-26 60 0M430 200q30-26 60 0M490 200q30-26 60 0M360 188h200"/>';
+  g+='<path d="M580 200v-50h180v50M570 150l100-28 100 28M622 104a48 48 0 0 1 96 0M660 92v-20h20v20M660 72a10 10 0 0 1 20 0M670 62V50"/>';
+  g+='<path d="M596 150v50M628 150v50M660 150v50M692 150v50M724 150v50"/>';
+  g+='<path d="M980 200v-32h280v32M1092 200v-14a18 18 0 0 1 36 0v14M1080 168v-50h60v50M1110 118V36"/><circle cx="1110" cy="32" r="3"/>';
+  g+='<path d="M1280 200v-26h50v26M1330 200v-34h60v34M1390 200v-20h50v20M0 200h1440"/>';
+  g+='</g>';return g;
+}
+function laurel(cx,cy,mirror,color){
+  var m=mirror?-1:1,g='<g transform="translate('+cx+','+cy+') scale('+m+',1)" stroke="'+color+'" fill="none" stroke-width="2" opacity=".85">';
+  g+='<path d="M0 60 Q-14 20 -6 -34"/>';
+  for(var i=0;i<7;i++){var t=i/6,yy=52-t*84,xx=-4-t*8;
+    g+='<ellipse cx="'+(xx-9)+'" cy="'+yy+'" rx="9" ry="3.6" transform="rotate(-32 '+(xx-9)+' '+yy+')" fill="'+color+'" stroke="none" opacity=".8"/>';
+    g+='<ellipse cx="'+(xx+7)+'" cy="'+(yy-4)+'" rx="9" ry="3.6" transform="rotate(28 '+(xx+7)+' '+(yy-4)+')" fill="'+color+'" stroke="none" opacity=".8"/>';}
+  g+='</g>';return g;
+}
+function corners(p){
+  var g='',cs=[[40,40,1,1],[754,40,-1,1],[40,1083,1,-1],[754,1083,-1,-1]];
+  cs.forEach(function(c){
+    g+='<g transform="translate('+c[0]+','+c[1]+') scale('+c[2]+','+c[3]+')" stroke="'+p.accent+'" fill="none" stroke-width="2.2" stroke-linecap="round">';
+    g+='<path d="M0 44 Q0 0 44 0"/><path d="M8 44 Q8 8 44 8" opacity=".65"/>';
+    g+='<path d="M14 30 q10 -14 24 -16" opacity=".8"/><circle cx="12" cy="12" r="3.4" fill="'+p.accent+'" stroke="none"/>';
+    g+='<path d="M20 4 q6 6 4 12M4 20 q6 6 12 4" opacity=".7"/></g>';
+  });
+  return g;
+}
+function guilloche(y,p,op){
+  var g='<g stroke="'+p.accent2+'" fill="none" stroke-width="1" opacity="'+op+'">',d1='',d2='';
+  for(var x=60;x<=734;x+=28){d1+='M'+x+' '+y+' q14 -12 28 0 ';d2+='M'+x+' '+(y+6)+' q14 12 28 0 ';}
+  g+='<path d="'+d1+'"/><path d="'+d2+'"/></g>';return g;
+}
+function sealSVG(x,y,p){
+  var g='<g transform="translate('+x+','+y+') rotate(-8)">';
+  g+='<path d="M-14 34 L-26 78 L-8 66 L2 82 L10 40" fill="'+p.seal+'" opacity=".85"/>';
+  g+='<path d="M14 34 L26 78 L8 66 L-2 82 L-10 40" fill="'+p.seal+'" opacity=".7"/>';
+  g+='<circle r="46" fill="'+p.seal+'"/><circle r="46" fill="none" stroke="'+p.sealInk+'" stroke-width="1.6" opacity=".7"/>';
+  g+='<circle r="37" fill="none" stroke="'+p.sealInk+'" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>';
+  g+='<text y="7" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="'+p.sealInk+'" letter-spacing="1">ФМД</text>';
+  g+='<text y="24" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="'+p.sealInk+'" letter-spacing="2" opacity=".9">1821 · 1881</text>';
+  g+='</g>';return g;
+}
+/* ================= сборка бланка SVG ================= */
+function awardSVG(){
+  var p=PAL[A.palette]||PAL.paper,v=verdict(),isG=v==='g';
+  var title=isG?'ГРАМОТА':'СЕРТИФИКАТ';
+  var reason=A.errs===0&&isG?'за безошибочное читательское расследование':(isG?'за отличное читательское расследование':'за участие в читательском расследовании');
+  var sub='по энциклопедической статье о Ф. М. Достоевском';
+  var enc=A.errs===0?'Ни одной ошибки: каждый вывод опирается на текст.':(A.errs===1?'Одна неточность — и всё же блестящее внимание к тексту.':'Внимание к тексту растёт с каждой попыткой. Продолжай!');
+  var name=A.name.trim()||'________________________';
+  var nameSize=Math.min(A.nameSize,Math.floor(640/Math.max(1,name.length*0.56)));
+  nameSize=Math.max(22,nameSize);
+  var nameLines=name.length>30?wrapText(name,26):[name];
+  var reasonLines=wrapText(reason,52);
+  var dateStr=A.date?new Date(A.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'«___» __________ 2026 г.';
+  var W=794,H=1123,cx=W/2;
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="Georgia, \'Times New Roman\', serif">';
+  s+='<defs><linearGradient id="awbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.bg+'"/><stop offset=".5" stop-color="'+p.bg2+'"/><stop offset="1" stop-color="'+p.bg+'"/></linearGradient>';
+  s+='<radialGradient id="awglow" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="'+p.accent+'" stop-opacity=".14"/><stop offset="1" stop-color="'+p.accent+'" stop-opacity="0"/></radialGradient>';
+  s+='<pattern id="awgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 0v26M0 13h26" stroke="'+p.line+'" stroke-width=".5" opacity=".35"/></pattern></defs>';
+  s+='<rect width="'+W+'" height="'+H+'" fill="url(#awbg)"/>';
+  if(A.orn>=3)s+='<rect width="'+W+'" height="'+H+'" fill="url(#awgrid)"/>';
+  s+='<rect width="'+W+'" height="'+H+'" fill="url(#awglow)"/>';
+  s+='<rect x="24" y="24" width="'+(W-48)+'" height="'+(H-48)+'" fill="none" stroke="'+p.accent+'" stroke-width="3"/>';
+  s+='<rect x="38" y="38" width="'+(W-76)+'" height="'+(H-76)+'" fill="none" stroke="'+p.accent+'" stroke-width="1.2"/>';
+  if(A.orn>=1)s+=corners(p);
+  if(A.orn>=2){s+=guilloche(96,p,.6);s+=guilloche(1010,p,.5);}
+  /* шапка */
+  s+='<text x="'+cx+'" y="76" text-anchor="middle" font-size="11" letter-spacing="4" fill="'+p.soft+'">СТРАНИЦА · РУССКИЙ ЯЗЫК И ЛИТЕРАТУРА</text>';
+  if(A.orn>=2){s+=laurel(cx-190,168,false,p.accent);s+=laurel(cx+190,168,true,p.accent);}
+  s+='<text x="'+cx+'" y="176" text-anchor="middle" font-size="'+(isG?62:50)+'" font-weight="bold" letter-spacing="'+(isG?14:8)+'" fill="'+p.ink+'">'+title+'</text>';
+  s+='<path d="M'+(cx-150)+' 200 H'+(cx+150)+'" stroke="'+p.accent+'" stroke-width="2"/>';
+  s+='<circle cx="'+cx+'" cy="200" r="4" fill="'+p.accent+'"/>';
+  s+='<text x="'+cx+'" y="252" text-anchor="middle" font-size="17" font-style="italic" fill="'+p.soft+'">награждается</text>';
+  /* имя */
+  var ny=320;
+  nameLines.forEach(function(ln,i){s+='<text x="'+cx+'" y="'+(ny+i*(nameSize+10))+'" text-anchor="middle" font-size="'+nameSize+'" font-weight="bold" fill="'+p.accent2+'">'+xml(ln)+'</text>';});
+  var afterName=ny+(nameLines.length-1)*(nameSize+10);
+  if(A.cls.trim())s+='<text x="'+cx+'" y="'+(afterName+40)+'" text-anchor="middle" font-size="16" fill="'+p.soft+'">ученик'+(A.cls.trim()?' '+xml(A.cls.trim())+' класса':'')+'</text>';
+  /* за что */
+  var ry=afterName+92;
+  reasonLines.forEach(function(ln,i){s+='<text x="'+cx+'" y="'+(ry+i*26)+'" text-anchor="middle" font-size="19" font-style="italic" fill="'+p.ink+'">'+xml(ln)+'</text>';});
+  s+='<text x="'+cx+'" y="'+(ry+reasonLines.length*26+16)+'" text-anchor="middle" font-size="14" fill="'+p.soft+'">'+xml(sub)+'</text>';
+  /* медальон результата */
+  var my=ry+reasonLines.length*26+112;
+  s+='<circle cx="'+cx+'" cy="'+my+'" r="56" fill="none" stroke="'+p.accent+'" stroke-width="2.5"/>';
+  s+='<circle cx="'+cx+'" cy="'+my+'" r="48" fill="none" stroke="'+p.accent+'" stroke-width="1" stroke-dasharray="4 4"/>';
+  s+='<text x="'+cx+'" y="'+(my+8)+'" text-anchor="middle" font-size="40" font-weight="bold" fill="'+p.ink+'">'+A.score+'</text>';
+  s+='<text x="'+cx+'" y="'+(my+30)+'" text-anchor="middle" font-size="12" fill="'+p.soft+'">из '+MAX+' баллов</text>';
+  s+='<text x="'+cx+'" y="'+(my+82)+'" text-anchor="middle" font-size="13.5" fill="'+p.soft+'">Ошибок: '+A.errs+' · '+xml(enc)+'</text>';
+  /* девиз */
+  s+='<text x="'+cx+'" y="'+(my+116)+'" text-anchor="middle" font-size="13" font-style="italic" fill="'+p.accent2+'">«Внимание к тексту — высшая форма уважения к автору»</text>';
+  /* дата и подпись */
+  var sy=my+176;
+  s+='<text x="120" y="'+sy+'" font-size="14" fill="'+p.ink+'">'+xml(dateStr)+'</text>';
+  s+='<path d="M120 '+(sy+10)+' H300" stroke="'+p.line+'" stroke-width="1"/>';
+  s+='<text x="120" y="'+(sy+26)+'" font-size="10.5" fill="'+p.soft+'">дата</text>';
+  if(A.sign){
+    s+='<path d="M470 '+(sy+10)+' H674" stroke="'+p.line+'" stroke-width="1"/>';
+    s+='<text x="470" y="'+sy+'" font-size="14" font-style="italic" fill="'+p.ink+'">'+xml(A.teacher.trim()||'________________')+'</text>';
+    s+='<text x="470" y="'+(sy+26)+'" font-size="10.5" fill="'+p.soft+'">подпись учителя</text>';
+  }
+  if(A.school.trim())s+='<text x="'+cx+'" y="'+(sy+64)+'" text-anchor="middle" font-size="12" fill="'+p.soft+'">'+xml(A.school.trim())+'</text>';
+  /* низ */
+  if(A.sky)s+=skyline(117,940,560,p.ink,.5);
+  if(A.seal)s+=sealSVG(660,930,p);
+  s+='<text x="'+cx+'" y="1078" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="'+p.soft+'">№ '+serial()+' · выдано по итогам интерактивного тренажёра читательской грамотности</text>';
+  s+='</svg>';
+  return s;
+}
+/* ================= звук ================= */
+var AC=null;
+function chime(kind){
+  var c=compute();if(c.sound===false)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var seq=kind==='g'?[523.25,659.25,783.99,1046.5]:[440,554.37,659.25];
+    seq.forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+      var t=AC.currentTime+i*.12;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+      o.start(t);o.stop(t+.4);
+    });
+  }catch(e){}
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=['#B08040','#2E6B75','#B3372B','#3D6B9E','#C99A55'];
+  for(var i=0;i<26;i++){
+    var d=document.createElement('span');
+    d.style.cssText='position:fixed;z-index:1900;width:9px;height:13px;top:-20px;left:'+(8+Math.random()*84)+'vw;background:'+cols[i%cols.length]+';pointer-events:none;border-radius:2px;opacity:.95';
+    document.body.appendChild(d);
+    var fall=d.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:'translateY('+(70+Math.random()*25)+'vh) rotate('+(360+Math.random()*540)+'deg)',opacity:0}],{duration:1600+Math.random()*1400,easing:'cubic-bezier(.2,.6,.4,1)',delay:Math.random()*350});
+    fall.onfinish=(function(el){return function(){el.remove();};})(d);
+  }
+}
+/* ================= DOM ================= */
+var $=function(s){return document.querySelector(s);};
+var modal=$('#awModal'),preview=$('#awPreview'),launch=$('#awLaunch'),printRoot=$('#awardPrint');
+var els={name:$('#awName'),cls:$('#awClass'),school:$('#awSchool'),type:$('#awType'),date:$('#awDate'),teacher:$('#awTeacher'),
+  palette:$('#awPalette'),orn:$('#awOrn'),nameSize:$('#awNameSize'),seal:$('#awSeal'),sign:$('#awSign'),sky:$('#awSky'),
+  scoreOut:$('#awScoreOut'),errsOut:$('#awErrsOut'),ornOut:$('#awOrnOut'),nameSizeOut:$('#awNameSizeOut'),verdict:$('#awVerdict')};
+function fillControls(){
+  els.name.value=A.name;els.cls.value=A.cls;els.school.value=A.school;els.type.value=A.type;els.date.value=A.date;els.teacher.value=A.teacher;
+  els.palette.value=A.palette;els.orn.value=A.orn;els.nameSize.value=A.nameSize;els.seal.checked=A.seal;els.sign.checked=A.sign;els.sky.checked=A.sky;
+  els.scoreOut.textContent=A.score;els.errsOut.textContent=A.errs;els.ornOut.textContent=A.orn;els.nameSizeOut.textContent=A.nameSize;
+}
+function render(){
+  preview.innerHTML=awardSVG();
+  var v=verdict();
+  els.verdict.textContent=v==='g'?'Грамота':'Сертификат';
+  els.verdict.className='aw-verdict '+(v==='g'?'g':'c');
+  els.scoreOut.textContent=A.score;els.errsOut.textContent=A.errs;els.ornOut.textContent=A.orn;els.nameSizeOut.textContent=A.nameSize;
+}
+var renderSoon=(function(){var t;return function(){clearTimeout(t);t=setTimeout(render,60);};})();
+/* ================= карточка в итогах ================= */
+var awardSec=null;
+function medalSVG(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M12 6.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9.1 8.6l2-.3z"/></svg>';}
+function ensureCard(){
+  var actions=document.querySelector('#results .res-actions');
+  if(!actions)return;
+  if(!awardSec){
+    awardSec=document.createElement('div');awardSec.id='awardSec';
+    actions.parentNode.insertBefore(awardSec,actions);
+  }
+}
+function refreshCard(){
+  ensureCard();if(!awardSec)return;
+  var c=compute();
+  if(!c.has){awardSec.style.display='none';return;}
+  awardSec.style.display='flex';
+  var pending=c.done<TOTAL,v=verdict(),isG=v==='g';
+  var head=pending?'Награда пока запечатана':(isG?(A.errs===0?'Грамота за безошибочное расследование!':'Грамота за отличное расследование!'):'Сертификат участника готов');
+  var txt=pending?('Проверено '+c.done+' из '+TOTAL+' заданий. Грамота выдаётся за 0–1 ошибку, сертификат — каждому, кто дошёл до конца. Допроверь задания — и печать сломана.')
+    :(isG?('Результат: '+c.score+' из '+MAX+' баллов, ошибок: '+c.errs+'. Бланк с сургучной печатью, петербургским силуэтом и твоим именем — можно печатать, сохранять в PNG или Word.')
+        :('Результат: '+c.score+' из '+MAX+' баллов. Сертификат подтверждает: ты дочитал расследование до конца и проверил каждый вывод текстом. Это уже мастерство.'));
+  awardSec.innerHTML='<span class="aw-medal '+(pending?'pending':(isG?'':'cert'))+'">'+medalSVG()+'</span><div><h3>'+head+'</h3><p>'+txt+'</p></div>'
+    +'<button class="btn btn-primary" id="awOpenBtn"'+(pending?' disabled':'')+'>'+medalSVG().replace('viewBox','width="16" height="16" viewBox')+' '+(pending?'Допроверь задания':'Оформить награду')+'</button>';
+  var b=$('#awOpenBtn');if(b)b.addEventListener('click',openModal);
+  launch.querySelector('.aw-ping').style.display=pending?'none':'block';
+}
+/* ================= открытие / закрытие ================= */
+function openModal(){
+  syncFromTrainer(false);fillControls();render();
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  launch.style.display='none';document.body.style.overflow='hidden';
+  chime(verdict());if(verdict()==='g')confetti();
+  setTimeout(function(){els.name.focus();},120);
+}
+function closeModal(){
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  launch.style.display='grid';document.body.style.overflow='';
+}
+launch.addEventListener('click',openModal);
+$('#awClose').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+/* ================= живые настройки ================= */
+els.name.addEventListener('input',function(){A.name=this.value;renderSoon();});
+els.cls.addEventListener('input',function(){A.cls=this.value;renderSoon();});
+els.school.addEventListener('input',function(){A.school=this.value;renderSoon();});
+els.type.addEventListener('change',function(){A.type=this.value;render();});
+els.date.addEventListener('change',function(){A.date=this.value;render();});
+els.teacher.addEventListener('input',function(){A.teacher=this.value;renderSoon();});
+els.palette.addEventListener('change',function(){A.palette=this.value;render();});
+els.orn.addEventListener('input',function(){A.orn=+this.value;render();});
+els.nameSize.addEventListener('input',function(){A.nameSize=+this.value;render();});
+els.seal.addEventListener('change',function(){A.seal=this.checked;render();});
+els.sign.addEventListener('change',function(){A.sign=this.checked;render();});
+els.sky.addEventListener('change',function(){A.sky=this.checked;render();});
+document.querySelectorAll('[data-step]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var parts=b.dataset.step.split(':'),k=parts[0],d=+parts[1];
+    A.manual=true;
+    if(k==='score')A.score=Math.max(0,Math.min(MAX,A.score+d));
+    else A.errs=Math.max(0,Math.min(TOTAL,A.errs+d));
+    render();refreshCard();
+  });
+});
+$('#awResetBtn').addEventListener('click',function(){
+  A.manual=false;A.type='auto';A.palette='paper';A.orn=2;A.nameSize=44;A.seal=true;A.sign=true;A.sky=true;
+  A.cls='';A.teacher='';A.school='Сообщество «Страница» · русский язык и литература';A.date=new Date().toISOString().slice(0,10);
+  syncFromTrainer(true);fillControls();render();refreshCard();
+});
+$('#awRandomBtn').addEventListener('click',function(){
+  var ps=['paper','sepia','parade'];A.palette=ps[Math.floor(Math.random()*3)];
+  A.orn=Math.floor(Math.random()*4);A.nameSize=34+Math.floor(Math.random()*18);
+  A.seal=Math.random()>.25;A.sky=Math.random()>.2;
+  fillControls();render();
+});
+/* ================= экспорт ================= */
+function fname(ext){
+  var base=(verdict()==='g'?'Gramota':'Sertifikat')+'_'+(A.name.trim()||'uchenik').replace(/[^\wа-яА-ЯёЁ-]+/g,'_').slice(0,40);
+  return base+'.'+ext;
+}
+function download(blob,name){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+$('#awSvgBtn').addEventListener('click',function(){
+  download(new Blob([awardSVG()],{type:'image/svg+xml;charset=utf-8'}),fname('svg'));
+});
+$('#awPngBtn').addEventListener('click',function(){
+  var svg=awardSVG(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  var img=new Image();
+  img.onload=function(){
+    var scale=2,c=document.createElement('canvas');c.width=794*scale;c.height=1123*scale;
+    var ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(function(b){if(b)download(b,fname('png'));},'image/png');
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);alert('Не удалось собрать PNG в этом браузере — используй SVG или печать.');};
+  img.src=url;
+});
+$('#awDocBtn').addEventListener('click',function(){
+  var v=verdict(),isG=v==='g',p=PAL[A.palette]||PAL.paper;
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+ (isG?'Грамота':'Сертификат') +'</title>'
+  +'<style>@page{size:A4 portrait;margin:2cm}body{font-family:Georgia,serif;color:'+p.ink+';text-align:center;background:'+p.bg+'}'
+  +'.frame{border:3px double '+p.accent+';padding:36pt 28pt;margin:8pt}'
+  +'h1{font-size:34pt;letter-spacing:10pt;margin:14pt 0 6pt;color:'+p.ink+'}'
+  +'.k{font-size:9pt;letter-spacing:3pt;color:'+p.soft+'}.n{font-size:26pt;font-weight:bold;color:'+p.accent2+';margin:16pt 0 4pt}'
+  +'.r{font-size:14pt;font-style:italic;margin:14pt 0 4pt}.s{font-size:11pt;color:'+p.soft+'}'
+  +'.score{font-size:22pt;font-weight:bold;margin:16pt 0 2pt}.m{font-size:10.5pt;font-style:italic;color:'+p.accent2+';margin:12pt 0}'
+  +'table.sig{width:100%;margin-top:28pt;font-size:11pt}td{border-top:1px solid '+p.line+';padding-top:4pt}'
+  +'.seal{margin-top:18pt;font-size:12pt;font-weight:bold;color:'+p.seal+';letter-spacing:2pt}</style></head><body><div class="frame">'
+  +'<div class="k">СТРАНИЦА · РУССКИЙ ЯЗЫК И ЛИТЕРАТУРА</div>'
+  +'<h1>'+(isG?'ГРАМОТА':'СЕРТИФИКАТ')+'</h1>'
+  +'<div class="s">награждается</div>'
+  +'<div class="n">'+esc(A.name.trim()||'________________________')+'</div>'
+  +'<div class="s">'+esc(A.cls.trim()?('ученик '+A.cls.trim()+' класса'):'')+'</div>'
+  +'<div class="r">'+esc(A.errs===0&&isG?'за безошибочное читательское расследование':(isG?'за отличное читательское расследование':'за участие в читательском расследовании'))+'</div>'
+  +'<div class="s">по энциклопедической статье о Ф. М. Достоевском</div>'
+  +'<div class="score">'+A.score+' из '+MAX+' баллов</div>'
+  +'<div class="s">Ошибок: '+A.errs+'</div>'
+  +'<div class="m">«Внимание к тексту — высшая форма уважения к автору»</div>'
+  +'<table class="sig"><tr><td style="width:45%">'+esc(A.date?new Date(A.date+'T12:00:00').toLocaleDateString('ru-RU'):'')+'<br><span class="s">дата</span></td>'
+  +'<td style="width:10%;border:0"></td>'
+  +'<td style="width:45%">'+esc(A.teacher.trim()||'________________')+'<br><span class="s">подпись учителя</span></td></tr></table>'
+  +'<div class="s" style="margin-top:14pt">'+esc(A.school.trim())+'</div>'
+  +'<div class="seal">ФМД · 1821–1881</div>'
+  +'<div class="s" style="margin-top:10pt">№ '+serial()+'</div>'
+  +'</div></body></html>';
+  download(new Blob(['\ufeff'+html],{type:'application/msword'}),fname('doc'));
+});
+/* ================= печать ================= */
+function doPrint(){
+  printRoot.innerHTML=awardSVG();
+  document.body.classList.add('aw-printing');
+  window.print();
+}
+window.addEventListener('afterprint',function(){document.body.classList.remove('aw-printing');});
+window.addEventListener('beforeprint',function(){if(modal.classList.contains('open')){printRoot.innerHTML=awardSVG();document.body.classList.add('aw-printing');}});
+$('#awPrintBtn').addEventListener('click',doPrint);
+/* ================= наблюдение за итогами ================= */
+var rb=document.getElementById('resultsBody');
+if(rb&&'MutationObserver' in window){new MutationObserver(function(){refreshCard();}).observe(rb,{childList:true,subtree:true});}
+window.addEventListener('storage',function(e){if(e.key===KEY){refreshCard();if(modal.classList.contains('open')&&!A.manual){syncFromTrainer(false);fillControls();render();}}});
+setInterval(function(){if(!modal.classList.contains('open'))refreshCard();},2500);
+/* ================= старт ================= */
+syncFromTrainer(true);fillControls();render();refreshCard();
+})();
+</script>
+</html>
