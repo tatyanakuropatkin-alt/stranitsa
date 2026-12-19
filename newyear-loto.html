@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Новогоднее лото-рулетка «Лента жизни Ф. М. Достоевского»: 24 сорбонки-вопроса по биографии, горизонтальная шкала времени, копилка фактов, цитаты-подарки, честная опора 50/50 без спойлеров, итог, отметка и грамота / диплом / сертификат.">
+<title>Новогоднее лото-рулетка · Лента жизни Достоевского</title>
+<!-- ПОРТРЕТЫ: положите рядом с этим файлом два изображения и назовите их
+     dostoevsky-foto.jpg        (сепийная фотография 1860-х)
+     dostoevsky-perov-1872.jpg  (В. Г. Перов, 1872, май)
+     Если файлов нет — страница покажет гравюру-стилизацию и продолжит работать. -->
+<style>
+:root{
+  --night:#0B1520; --night2:#101E2B; --panel:#152430; --panel2:#1B2C3A; --line:#2C4152; --line2:#22364a;
+  --snow:#F4F7F5; --ink:#EAF2F2; --soft:#9FB4BD;
+  --gold:#E8B54A; --gold2:#F5D386; --red:#D64533; --ice:#6FC3D9; --fir:#2F7D4F; --blue:#7FA8D9; --mag:#C77FB0;
+  --paper:#F3E9D2; --paper2:#E9DCC0; --pink:#1F3340; --psoft:#5A6A73; --pline:#C9B98F;
+  --ok:#5FBF8A; --okbg:rgba(95,191,138,.14); --bad:#E06A55; --badbg:rgba(224,106,85,.13); --warn:#E0A34E; --warnbg:rgba(224,163,78,.14);
+  --shadow:0 16px 44px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.4);
+  --serif:Georgia,'Times New Roman',serif; --sans:'Segoe UI',system-ui,Arial,sans-serif;
+  --headH:64px;
+}
+[data-theme="paper"]{
+  --night:#F5EFE2; --night2:#EDE4D0; --panel:#FBF7EC; --panel2:#F2EAD8; --line:#D9CCB1; --line2:#E6DCC6;
+  --snow:#1F3340; --ink:#1F3340; --soft:#54646D;
+  --gold:#B08040; --gold2:#C99A55; --red:#B3372B; --ice:#2E6B75; --fir:#2F7D4F; --blue:#3D6B9E; --mag:#9A5B86;
+  --ok:#2F7D4F; --okbg:rgba(47,125,79,.1); --bad:#B3372B; --badbg:rgba(179,55,43,.09); --warn:#B07212; --warnbg:rgba(192,122,24,.12);
+  --shadow:0 12px 32px rgba(31,51,64,.14),0 2px 6px rgba(31,51,64,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold) var(--night2);scrollbar-width:thin}
+body{background:var(--night);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;transition:background .4s,color .4s}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--night2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--ice));border-radius:8px;border:2px solid var(--night2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold2),var(--ice))}
+::selection{background:var(--gold);color:#1F3340}
+button{font-family:var(--sans);cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+input,select{font-family:var(--sans);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(700px 420px at 12% -6%,rgba(111,195,217,.14),transparent 70%),
+  radial-gradient(760px 460px at 88% 4%,rgba(232,181,74,.12),transparent 70%),
+  radial-gradient(900px 600px at 50% 110%,rgba(47,125,79,.12),transparent 70%)}
+[data-theme="paper"] .aurora{background:radial-gradient(700px 420px at 12% -6%,rgba(46,107,117,.1),transparent 70%),radial-gradient(760px 460px at 88% 4%,rgba(176,128,64,.12),transparent 70%)}
+.wrap{width:min(1360px,100% - 36px);margin-inline:auto;position:relative;z-index:2}
+.ic{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px}
+#top{position:fixed;top:0;left:0;right:0;z-index:1000;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+@supports not (background:color-mix(in srgb,red,blue)){#top{background:var(--panel)}}
+.tb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand .bs{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--gold),var(--red) 82%);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+.brand b{font-family:var(--serif);font-size:16px;display:block;line-height:1.15}
+.brand small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.hchip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--soft);background:var(--panel2)}
+.hchip b{color:var(--gold);font-variant-numeric:tabular-nums}
+.ibtn{width:37px;height:37px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--soft);display:grid;place-items:center;transition:.2s;position:relative}
+.ibtn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.ibtn.on{border-color:var(--gold);color:var(--gold);background:var(--warnbg)}
+.ibtn .bdg{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 3px}
+.garland{position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.garland i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px var(--gold);animation:tw 2.4s ease-in-out infinite}
+.garland i:nth-child(4n+2){background:var(--red);box-shadow:0 0 10px 2px var(--red);animation-delay:.6s}
+.garland i:nth-child(4n+3){background:var(--ice);box-shadow:0 0 10px 2px var(--ice);animation-delay:1.2s}
+.garland i:nth-child(4n+4){background:var(--fir);box-shadow:0 0 10px 2px var(--fir);animation-delay:1.8s}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.hero{padding:calc(var(--headH) + 40px) 0 26px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center}
+.overline{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800;display:flex;align-items:center;gap:10px}
+.overline::before{content:"";width:32px;height:2px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,52px);line-height:1.1;margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.lede{font-family:var(--serif);font-size:16.5px;line-height:1.7;color:var(--soft);max-width:62ch}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:600;color:var(--soft)}
+.chip .ic{width:15px;height:15px;color:var(--gold)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:800;border:1px solid transparent;transition:.2s;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--red));color:#20140a;box-shadow:0 6px 20px rgba(214,69,51,.35)}
+[data-theme="paper"] .btn-gold{color:#fff}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.portrait{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.portrait .frame{position:relative;border:3px double var(--gold);border-radius:10px;overflow:hidden;aspect-ratio:4/4.6;background:var(--night2)}
+.portrait img,.portrait svg{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .pcap{margin-top:10px;font-family:var(--serif);font-size:13px;color:var(--soft);line-height:1.5;min-height:40px}
+.portrait .pcap b{color:var(--gold)}
+.pstamp{position:absolute;top:-14px;right:-8px;transform:rotate(6deg);border:2.5px double var(--red);color:var(--red);border-radius:8px;padding:6px 11px;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--panel);text-align:center;line-height:1.5}
+.pstamp small{display:block;font-size:9px}
+.game{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;padding-bottom:26px}
+.pult{position:sticky;top:calc(var(--headH) + 14px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - var(--headH) - 28px);overflow-y:auto;scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+.pult::-webkit-scrollbar{width:9px}
+.pult::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--ice));border-radius:8px;border:2px solid var(--panel2)}
+.pult h3{font-family:var(--serif);font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.pult h3 .ic{color:var(--gold)}
+.wheelwrap{position:relative;width:100%;aspect-ratio:1;margin-bottom:12px}
+.wheelwrap svg{width:100%;height:100%;display:block}
+#wheelRot{transition:transform 2.6s cubic-bezier(.15,.85,.25,1);transform-origin:50% 50%}
+.pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--gold);filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));z-index:3}
+.spinbtn{width:100%;justify-content:center;margin-bottom:12px}
+.stake{display:none;align-items:center;gap:8px;border:1.5px solid var(--red);color:var(--red);background:var(--badbg);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.stake.show{display:flex}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ro{border:1px solid var(--line2);border-radius:11px;padding:9px 11px;background:var(--panel2)}
+.ro dt{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:800}
+.ro dd{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.ro dd small{font-size:12px;color:var(--soft);font-family:var(--sans)}
+.ctrl{display:grid;gap:5px;margin-bottom:10px}
+.ctrl label{font-size:12px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between}
+.ctrl select,.ctrl input[type=text]{border:1.5px solid var(--line);border-radius:9px;background:var(--panel2);padding:8px 10px;font-size:13px;width:100%}
+.ctrl select:focus,.ctrl input:focus{outline:none;border-color:var(--gold)}
+.ctrl input[type=range]{width:100%;accent-color:var(--gold)}
+.power{display:flex;align-items:center;gap:9px;width:100%;border:1.5px solid var(--ice);color:var(--ice);background:rgba(111,195,217,.1);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:12px}
+.power .bdg{margin-left:auto;background:var(--ice);color:#0B1520;border-radius:999px;padding:1px 9px;font-size:12px}
+.boardhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.boardhead h2{font-family:var(--serif);font-size:24px;display:flex;align-items:center;gap:11px}
+.boardhead h2 .ic{color:var(--gold);width:26px;height:26px}
+.boardhead p{font-size:13px;color:var(--soft);width:100%;font-family:var(--serif);font-style:italic}
+.loto{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.dec{display:grid;gap:10px;align-content:start}
+.dec h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:800;text-align:center;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.card{position:relative;perspective:900px;min-height:118px}
+.card .in{position:relative;width:100%;height:100%;min-height:118px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.card.open .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.face.back{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1.5px solid var(--line);color:var(--soft);cursor:pointer;transition:.2s}
+.face.back:hover{border-color:var(--gold);transform:translateY(-2px)}
+.face.back .q{font-family:var(--serif);font-size:26px;color:var(--gold)}
+.face.back .fl{width:26px;height:26px;color:var(--ice);opacity:.8}
+.face.front{transform:rotateY(180deg);background:linear-gradient(165deg,var(--paper),var(--paper2));border:1.5px solid var(--pline);color:var(--pink);cursor:pointer}
+.face.front .yr{font-family:var(--serif);font-size:19px;font-weight:800;color:var(--red)}
+.face.front .tt{font-size:11.5px;line-height:1.35;font-weight:600}
+.face.front .st{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.face.front.ok .st{color:var(--fir)}
+.face.front.bad .st{color:var(--red)}
+.tlsec{padding:26px 0}
+.tlhead{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.tlhead h2{font-family:var(--serif);font-size:24px;display:flex;gap:11px;align-items:center}
+.tlhead h2 .ic{color:var(--gold);width:26px;height:26px}
+.tlhead p{font-size:13px;color:var(--soft);font-family:var(--serif);font-style:italic;width:100%}
+.tlscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+.tlscroll::-webkit-scrollbar{height:11px}
+.tlscroll::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--gold),var(--ice));border-radius:8px;border:2px solid var(--panel2)}
+.tl{position:relative;width:1560px;height:250px}
+.tl .axis{position:absolute;left:40px;right:60px;top:125px;height:3px;background:linear-gradient(90deg,var(--ice),var(--gold),var(--red));border-radius:2px}
+.tl .tick{position:absolute;top:118px;width:2px;height:17px;background:var(--soft)}
+.tl .tick span{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--soft);font-weight:700;white-space:nowrap}
+.pin{position:absolute;width:150px;transform:translateX(-50%);cursor:pointer;text-align:center}
+.pin .dot{width:15px;height:15px;border-radius:50%;margin:0 auto;border:2.5px solid var(--night);box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(232,181,74,.5);background:var(--gold);transition:.2s}
+.pin.bad .dot{background:var(--red);box-shadow:0 0 0 2px var(--red),0 0 12px rgba(214,69,51,.5)}
+.pin .stem{width:2px;height:26px;background:var(--line);margin:0 auto}
+.pin .lab{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:5px 7px;font-size:10.5px;line-height:1.3;color:var(--ink)}
+.pin .lab b{display:block;font-family:var(--serif);font-size:13px;color:var(--gold)}
+.pin:hover .dot{transform:scale(1.3)}
+.pin.l0{top:20px}
+.pin.l0 .stem{order:2}
+.pin.l1{top:150px}
+.pin.ghost .dot{background:var(--panel2);box-shadow:0 0 0 2px var(--line);border-color:var(--night)}
+.pin.ghost .lab{opacity:.45;border-style:dashed}
+.pin.ghost{cursor:default}
+.tl .star{position:absolute;right:14px;top:96px;text-align:center;color:var(--gold)}
+.tl .star svg{width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(232,181,74,.7));animation:tw 3s ease-in-out infinite}
+.tl .star span{display:block;font-size:11px;font-weight:800;letter-spacing:.1em}
+.ressec{padding:26px 0}
+.resgrid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.rcard h3{font-size:15px;margin-bottom:13px;display:flex;gap:9px;align-items:center}
+.rcard h3 .ic{color:var(--gold)}
+.dialwrap{display:grid;place-items:center;text-align:center}
+.dial{width:168px;height:168px}
+.dial .tr{fill:none;stroke:var(--line2);stroke-width:10}
+.dial .fg{fill:none;stroke:url(#dg);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.3,1)}
+.dial .num{font-family:var(--serif);font-size:34px;font-weight:700;fill:var(--ink)}
+.dial .sub{font-size:11px;fill:var(--soft)}
+.tierchip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;border:2px solid var(--gold);color:var(--gold);background:var(--warnbg)}
+.rmeta{display:grid;gap:6px;margin-top:14px;font-size:13px;color:var(--soft);width:100%}
+.rmeta div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line2);padding-bottom:5px}
+.rmeta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:11px}
+.brow{display:grid;gap:4px}
+.brow .bl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600}
+.brow .bl b{color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{height:13px;border-radius:7px;background:var(--panel2);border:1px solid var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.3,.9,.3,1)}
+.resactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.emptyres{border:2px dashed var(--line);border-radius:15px;padding:38px 22px;text-align:center;background:var(--panel)}
+.emptyres .ic{width:44px;height:44px;color:var(--gold);margin-bottom:10px}
+.emptyres h3{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.emptyres p{color:var(--soft);font-size:14px;max-width:54ch;margin:0 auto 16px;font-family:var(--serif)}
+#factsDrawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:1500;background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(102%);transition:transform .35s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column}
+#factsDrawer.open{transform:none}
+.fdhead{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.fdhead h3{font-family:var(--serif);font-size:18px;flex:1}
+.fdbody{overflow-y:auto;padding:14px 18px;scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+.fitem{border-bottom:1px dashed var(--line2);padding:10px 2px}
+.fitem b{font-family:var(--serif);color:var(--gold);font-size:14.5px;display:block}
+.fitem p{font-size:13px;line-height:1.6;font-family:var(--serif);margin:3px 0}
+.fitem .src{font-size:11px;color:var(--soft)}
+.modal{position:fixed;inset:0;z-index:1600;display:none;place-items:center;background:rgba(4,8,12,.66);backdrop-filter:blur(6px);padding:16px}
+.modal.open{display:grid}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:min(680px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:mi .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes mi{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mhead h3{font-family:var(--serif);font-size:19px;flex:1}
+.mhead .ic{color:var(--gold)}
+.mbody{padding:16px 18px;overflow-y:auto;scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+.mfoot{padding:13px 18px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.qyear{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:800;margin-bottom:6px}
+.stakeTag{display:inline-block;margin-left:9px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:999px;padding:2px 10px;vertical-align:2px;font-family:var(--sans)}
+.qtext{font-family:var(--serif);font-size:17px;line-height:1.6;margin-bottom:13px}
+.qopts{display:grid;gap:8px}
+.qopt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;background:var(--panel2);color:var(--ink);font-size:14px;line-height:1.5;transition:.15s}
+.qopt:hover:not(:disabled){border-color:var(--gold);transform:translateX(3px)}
+.qopt .k{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none;color:var(--soft)}
+.qopt.ok{border-color:var(--ok);background:var(--okbg)}
+.qopt.ok .k{background:var(--ok);border-color:var(--ok);color:#0B1520}
+.qopt.bad{border-color:var(--bad);background:var(--badbg)}
+.qopt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.qopt.gone{opacity:.3;text-decoration:line-through}
+.qhint{margin-top:11px;font-size:12.5px;color:var(--ice);font-style:italic;font-family:var(--serif)}
+.qfb{margin-top:13px;border-radius:12px;padding:13px 15px;border:1px solid}
+.qfb.ok{background:var(--okbg);border-color:var(--ok)}
+.qfb.bad{background:var(--badbg);border-color:var(--bad)}
+.qfb h4{font-size:15px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.qfb.ok h4{color:var(--ok)}.qfb.bad h4{color:var(--bad)}
+.qfb .fact{font-family:var(--serif);font-size:14px;line-height:1.65;margin:7px 0}
+.qfb .fact b{color:var(--gold)}
+.qfb .src{font-size:11.5px;color:var(--soft)}
+.giftTheme{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.giftQuote{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);line-height:1.55;font-style:italic;color:var(--ink);margin:6px 0 14px;padding-left:16px;border-left:3px solid var(--gold)}
+.giftBy{font-family:var(--serif);font-size:14px;color:var(--soft);text-align:right}
+.giftBy b{color:var(--gold)}
+#awCard{width:min(1220px,100%);height:min(92vh,900px)}
+#awBody{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
+#awCtrls{border-right:1px solid var(--line);background:var(--panel2);overflow-y:auto;padding:15px;scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+.awg{margin-bottom:14px}
+.awg h4{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px;display:flex;gap:7px;align-items:center}
+.awg h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.awf{display:grid;gap:4px;margin-bottom:8px}
+.awf label{font-size:11.5px;font-weight:700;color:var(--soft)}
+.awf input,.awf select{border:1.5px solid var(--line);border-radius:9px;background:var(--panel);padding:7px 9px;font-size:13px;color:var(--ink);width:100%;font-family:var(--serif)}
+.awf input:focus,.awf select:focus{outline:none;border-color:var(--gold)}
+.awf input[type=range]{accent-color:var(--gold);padding:0}
+.awt{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--panel);margin-bottom:6px;cursor:pointer;font-size:12.5px;font-weight:600}
+.awt input{position:absolute;opacity:0;pointer-events:none}
+.awt .kn{width:34px;height:19px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none}
+.awt .kn::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--panel2);transition:.2s}
+.awt input:checked + .kn{background:var(--fir)}
+.awt input:checked + .kn::after{left:17px}
+.awbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.awbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);transition:.2s}
+.awbtn:hover{border-color:var(--gold);color:var(--gold)}
+.awbtn.pri{background:linear-gradient(135deg,var(--gold),var(--red));border-color:transparent;color:#20140a;grid-column:1/-1}
+[data-theme="paper"] .awbtn.pri{color:#fff}
+.awbtn.wide{grid-column:1/-1}
+#awPrevWrap{overflow:auto;padding:20px;display:grid;place-items:start center;background:radial-gradient(600px 380px at 20% 0%,rgba(111,195,217,.1),transparent 70%),radial-gradient(600px 380px at 85% 100%,rgba(232,181,74,.12),transparent 70%),var(--night);scrollbar-color:var(--gold) var(--panel2);scrollbar-width:thin}
+#awPrev{width:min(540px,100%);filter:drop-shadow(0 16px 32px rgba(0,0,0,.4))}
+#awPrev svg{width:100%;height:auto;display:block}
+#toasts{position:fixed;left:16px;bottom:16px;z-index:1700;display:grid;gap:9px;max-width:min(400px,calc(100vw - 32px))}
+.toast{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 15px;font-size:13.5px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center;animation:mi .3s;line-height:1.45}
+.toast .ic{color:var(--gold);flex:none}
+.toast button{border:1.5px solid var(--gold);color:var(--gold);background:transparent;border-radius:8px;padding:5px 12px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.toast.out{animation:mo .3s forwards}
+@keyframes mo{to{opacity:0;transform:translateY(10px)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:24px 0;margin-top:26px;position:relative;z-index:2}
+.ft{font-size:12.5px;color:var(--soft);line-height:1.7}
+.ft b{color:var(--ink)}
+.ft .vnote{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-family:var(--serif)}
+#printRoot{display:none}
+@media print{
+  body.aw-printing #app,body.aw-printing .grain,body.aw-printing #snow,body.aw-printing #toasts,body.aw-printing .modal,body.aw-printing #factsDrawer{display:none!important}
+  body.aw-printing #printRoot{display:block!important}
+  #printRoot svg{width:190mm;height:auto;display:block;margin:0 auto}
+  @page{size:A4 portrait;margin:10mm}
+}
+@media (max-width:1080px){
+  .game{grid-template-columns:1fr}
+  .pult{position:static;max-height:none}
+  .hero-grid{grid-template-columns:1fr}
+  .loto{grid-template-columns:repeat(3,1fr)}
+  .resgrid{grid-template-columns:1fr}
+  #awBody{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #awCtrls{border-right:0;border-bottom:1px solid var(--line);max-height:42vh}
+}
+@media (max-width:640px){
+  .loto{grid-template-columns:repeat(2,1fr)}
+  .brand small{display:none}
+  .hchip.hideS{display:none}
+  .wrap{width:calc(100% - 24px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="app">
+<header id="top">
+  <div class="wrap tb">
+    <a class="brand" href="#hero"><span class="bs" data-ic="star"></span><span><small>Страница · новогоднее</small><b>Лента жизни Достоевского</b></span></a>
+    <span class="hchip hideS">Сорбонки <b id="hOpen">0/24</b></span>
+    <span class="hchip">Баллы <b id="hScore">0</b></span>
+    <button class="ibtn on" id="sndBtn" title="Звук" aria-pressed="true"></button>
+    <button class="ibtn" id="themeBtn" title="Тема"></button>
+    <button class="ibtn" id="factsBtn" title="Копилка фактов"><span data-ic="book"></span><span class="bdg" id="factsBdg">0</span></button>
+    <button class="ibtn" id="resetBtn" title="Начать заново"><span data-ic="reset"></span></button>
+    <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap" id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="overline">Новогоднее лото-рулетка · 1821–1881 → 2027</p>
+      <h1>Лента жизни <em>Ф. М. Достоевского</em></h1>
+      <p class="lede">Крути новогоднюю рулетку, открывай <b>сорбонки</b> — и отвечай на вопрос по биографии. В окне вопроса нет ни подсказок, ни заголовков-дубликатов: если застряла, опора — <b>«Аня помогает»</b>, она убирает неверные варианты, не выдавая верный. За каждым ответом спрятан <b>новый факт</b>: то, чего не было в вопросе. Верные ответы ложатся булавками на <b>горизонтальную шкалу времени</b>, ошибки — тоже: лента учит и тех, и других. Иногда рулетка дарит <b>цитату от самого Достоевского</b>. Дошёл до 1881-го — получи итог, отметку и награду.</p>
+      <div class="chips">
+        <span class="chip" data-ic="card">24 сорбонки</span>
+        <span class="chip" data-ic="clock">6 десятилетий</span>
+        <span class="chip" data-ic="star">≈ 20 минут</span>
+        <span class="chip" data-ic="book">копилка фактов</span>
+      </div>
+      <div class="cta">
+        <button class="btn btn-gold" id="startBtn"><span data-ic="wheel"></span>Крутить рулетку</button>
+        <button class="btn btn-ghost" id="toTlBtn">Смотреть ленту</button>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="pstamp">С Новым годом<small>дело № 1821–1881</small></div>
+      <div class="frame" id="pFrame"></div>
+      <figcaption class="pcap" id="pCap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap game" id="game">
+  <aside class="pult" id="pult">
+    <h3><span data-ic="wheel"></span>Новогодняя рулетка</h3>
+    <div class="wheelwrap">
+      <div class="pointer"></div>
+      <svg viewBox="0 0 300 300" id="wheelSvg" aria-label="Рулетка десятилетий">
+        <g id="wheelRot"></g>
+        <circle cx="150" cy="150" r="34" fill="var(--panel)" stroke="var(--gold)" stroke-width="3"/>
+        <path d="M150 128l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="var(--gold)"/>
+      </svg>
+    </div>
+    <button class="btn btn-gold spinbtn" id="spinBtn"><span data-ic="wheel"></span>Крутить!</button>
+    <div class="stake" id="stakeBanner"><span data-ic="alert"></span>Рулетка судьбы: следующий вопрос ×2 — верно +20, ошибка −10.</div>
+    <div class="power" id="anyaInfo" title="Заряды подсказки 50/50 — тратятся в окне вопроса"><span data-ic="heart"></span>Аня помогает<span class="bdg" id="anyaBdg">0</span></div>
+    <dl class="readouts">
+      <div class="ro"><dt>Баллы</dt><dd id="roScore">0</dd></div>
+      <div class="ro"><dt>Серия</dt><dd id="roStreak">0 <small>подряд</small></dd></div>
+      <div class="ro"><dt>Верно</dt><dd id="roAcc">0<small>/24</small></dd></div>
+      <div class="ro"><dt>Вращений</dt><dd id="roSpins">0</dd></div>
+    </dl>
+    <div class="ctrl"><label for="diffSel">Сложность</label><select id="diffSel"><option value="easy">Снежинка: 3 варианта + «Аня помогает»</option><option value="norm" selected>Метель: 4 варианта + «Аня помогает»</option><option value="hard">Вьюга: 4 варианта, без подсказок (для сильных)</option></select></div>
+    <div class="ctrl"><label for="speedRng">Темп рулетки <output id="speedOut">2.6 с</output></label><input type="range" id="speedRng" min="1.2" max="4.5" step="0.1" value="2.6"></div>
+    <div class="ctrl"><label for="portSel">Портрет</label><select id="portSel"><option value="perov">Перов, 1872</option><option value="foto">Фотография 1860-х</option><option value="eng">Гравюра-стилизация</option></select></div>
+    <button class="btn btn-ghost btn-sm" id="resetBtn2" style="width:100%;justify-content:center"><span data-ic="reset"></span>Начать заново</button>
+  </aside>
+
+  <section id="boardSec">
+    <div class="boardhead">
+      <h2><span data-ic="card"></span>Лото-сорбонки</h2>
+      <p>Крути рулетку — она выберет десятилетие и перевернёт одну закрытую карточку. Отвечай — и карточка останется открытой, а факт уйдёт в копилку и на ленту. В окне вопроса только сам вопрос и варианты: ни подсказок, ни заголовка, который дублировал бы ответ.</p>
+    </div>
+    <div class="loto" id="loto"></div>
+  </section>
+</section>
+
+<section class="wrap tlsec reveal" id="tlSec">
+  <div class="tlhead"><h2><span data-ic="line"></span>Временная шкала · 1821–1881</h2><p>Горизонтальная ось времени: каждое отвеченное событие прикалывается булавкой к своему году. Наведи или нажми — прочитаешь факт ещё раз.</p></div>
+  <div class="tlscroll" id="tlScroll"><div class="tl" id="tl"></div></div>
+</section>
+
+<section class="wrap ressec reveal" id="resSec">
+  <div class="boardhead"><h2><span data-ic="scales"></span>Итог и награда</h2><p>Награда считается по доле верных ответов: грамота — 23–24 (без ошибок или с одной), диплом — 18–22, сертификат — до 17 (всем, кто дошёл до конца ленты).</p></div>
+  <div id="resBody"></div>
+  <div class="resactions">
+    <button class="btn btn-gold" id="awardBtn" disabled><span data-ic="medal"></span>Оформить награду</button>
+    <button class="btn btn-ghost" id="copyBtn" disabled><span data-ic="copy"></span>Скопировать итог</button>
+    <button class="btn btn-ghost" id="factsBtn2"><span data-ic="book"></span>Копилка фактов</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <b>Страница · русский язык и литература.</b> Новогоднее лото-рулетка по энциклопедической статье о Ф. М. Достоевском (БСЭ, КЛЭ и др.), по воспоминаниям А. Г. Достоевской и по собраниям сочинений писателя. Материал для некоммерческого учебного использования; работает офлайн, прогресс хранится в браузере.
+    <div class="vnote"><b>Проверка материала:</b> все 24 вопроса и 24 «новых факта» сверены с текстом статьи (номера абзацев указаны в копилке) и с воспоминаниями А. Г. Достоевской (общественное достояние): диктовка «Игрока» 4–29 октября 1866, гонорар 50 рублей, расписка квартального надзирателя 31 октября в 22:00, предложение 8 ноября 1866, венчание 15 февраля 1867; портрет В. Г. Перова подписан «1872, май». Цитаты-подарки («Тебе от Достоевского») — общественное достояние, даны дословно; тематическая рубрикация — по формулировкам составителя материала, точная библиографическая привязка каждой цитаты к тому и странице не сверялась — при издании уточните по ПСС. <b>Уязвимость закрыта дважды:</b> текстовые подсказки удалены полностью, а тематический заголовок карточки (название произведения или события) больше не показывается в окне вопроса — он остался только меткой булавки на ленте и в копилке фактов, поскольку в окне вопроса буквально дублировал правильный вариант. Год-хронология в самом тексте вопроса оставлен как проверяемое знание, а не как подсказка-дубликат. Единственная опора до ответа — «Аня помогает» (50/50), убирающая неверные варианты без выдачи верного; в режиме «Вьюга» она отключена. Номер абзаца-основания остаётся только в разборе после ответа и в копилке фактов. Спорные цифры штрафного срока по контракту Стелловского в игре не используются. Портреты подкладываются файлами рядом со страницей; без них показывается гравюра-стилизация.</div>
+  </div>
+</footer>
+</div>
+
+<div id="factsDrawer" aria-hidden="true">
+  <div class="fdhead"><h3>Копилка фактов</h3><button class="ibtn" id="fdClose" aria-label="Закрыть"><span data-ic="x"></span></button></div>
+  <div class="fdbody" id="fdBody"></div>
+</div>
+
+<div class="modal" id="qModal" aria-hidden="true"><div class="mcard">
+  <div class="mhead"><span data-ic="card"></span><h3 id="qTitle">Сорбонка</h3><button class="ibtn" id="qClose" aria-label="Закрыть"><span data-ic="x"></span></button></div>
+  <div class="mbody" id="qBody"></div>
+  <div class="mfoot" id="qFoot"></div>
+</div></div>
+
+<div class="modal" id="giftModal" aria-hidden="true"><div class="mcard" style="width:min(560px,100%)">
+  <div class="mhead"><span data-ic="gift"></span><h3>Тебе от Достоевского</h3><button class="ibtn" id="giftClose" aria-label="Закрыть"><span data-ic="x"></span></button></div>
+  <div class="mbody" id="giftBody"></div>
+  <div class="mfoot"><button class="btn btn-ghost btn-sm" id="giftSkip">Закрыть</button><button class="btn btn-gold btn-sm" id="giftTake"><span data-ic="star"></span>Забрать подарок (+15)</button></div>
+</div></div>
+
+<div class="modal" id="factModal" aria-hidden="true"><div class="mcard" style="width:min(520px,100%)">
+  <div class="mhead"><span data-ic="star"></span><h3 id="fmTitle">Факт</h3><button class="ibtn" id="fmClose" aria-label="Закрыть"><span data-ic="x"></span></button></div>
+  <div class="mbody"><p class="qyear" id="fmYear"></p><p class="qtext" id="fmText"></p><p class="qhint" id="fmSrc"></p></div>
+  <div class="mfoot"><button class="btn btn-ghost btn-sm" id="fmOk">Закрыть</button></div>
+</div></div>
+
+<div class="modal" id="awardModal" aria-hidden="true"><div class="mcard" id="awCard">
+  <div class="mhead"><span data-ic="medal"></span><h3>Награда участника</h3><span class="tierchip" id="awTier">Грамота</span><button class="ibtn" id="awClose" aria-label="Закрыть"><span data-ic="x"></span></button></div>
+  <div id="awBody">
+    <div id="awCtrls">
+      <div class="awg"><h4>Кому</h4>
+        <div class="awf"><label for="awName">Фамилия и имя</label><input type="text" id="awName" maxlength="60"></div>
+        <div class="awf"><label for="awClass">Класс</label><input type="text" id="awClass" maxlength="20" placeholder="9 «А»"></div>
+        <div class="awf"><label for="awSchool">Школа / сообщество</label><input type="text" id="awSchool" maxlength="70"></div>
+      </div>
+      <div class="awg"><h4>За что</h4>
+        <div class="awf"><label for="awType">Тип награды</label><select id="awType"><option value="auto">Авто по результату</option><option value="g">Грамота — 23–24 верных (0–1 ошибка)</option><option value="d">Диплом — 18–22 верных</option><option value="c">Сертификат — до 17 верных</option></select></div>
+        <div class="awf"><label for="awDate">Дата</label><input type="date" id="awDate"></div>
+        <div class="awf"><label for="awTeacher">Подпись учителя</label><input type="text" id="awTeacher" maxlength="60"></div>
+      </div>
+      <div class="awg"><h4>Оформление</h4>
+        <div class="awf"><label for="awPal">Палитра</label><select id="awPal"><option value="night">Ночь и золото</option><option value="paper">Бумага</option><option value="fir">Ель и киноварь</option></select></div>
+        <div class="awf"><label for="awOrn">Орнамент <output id="awOrnOut">2</output>/3</label><input type="range" id="awOrn" min="0" max="3" step="1" value="2"></div>
+        <div class="awf"><label for="awNs">Кегль имени <output id="awNsOut">42</output></label><input type="range" id="awNs" min="26" max="54" step="1" value="42"></div>
+        <label class="awt"><span>Снежинки и ель</span><input type="checkbox" id="awSnow" checked><span class="kn"></span></label>
+        <label class="awt"><span>Сургучная печать ФМД</span><input type="checkbox" id="awSeal" checked><span class="kn"></span></label>
+        <label class="awt"><span>Линия подписи</span><input type="checkbox" id="awSign" checked><span class="kn"></span></label>
+        <label class="awt"><span>Петербургский силуэт</span><input type="checkbox" id="awSky" checked><span class="kn"></span></label>
+      </div>
+      <div class="awg"><h4>Действия</h4>
+        <div class="awbtns">
+          <button class="awbtn pri" id="awPrint"><span data-ic="printer"></span>Печать А4</button>
+          <button class="awbtn" id="awPng"><span data-ic="img"></span>PNG</button>
+          <button class="awbtn" id="awSvg"><span data-ic="down"></span>SVG</button>
+          <button class="awbtn" id="awDoc"><span data-ic="doc"></span>Word</button>
+          <button class="awbtn" id="awRand"><span data-ic="dice"></span>Случайно</button>
+          <button class="awbtn wide" id="awReset"><span data-ic="reset"></span>Авто-настройки</button>
+        </div>
+      </div>
+    </div>
+    <div id="awPrevWrap"><div id="awPrev"></div></div>
+  </div>
+</div></div>
+
+<div class="modal" id="confirmModal" aria-hidden="true"><div class="mcard" style="width:min(460px,100%)">
+  <div class="mhead"><span data-ic="alert"></span><h3>Начать заново?</h3></div>
+  <div class="mbody"><p style="font-family:var(--serif);font-size:15px;line-height:1.65">Все открытые сорбонки, баллы и булавки на ленте будут очищены. Имя и настройки сохранятся. Действие можно отменить сразу после сброса.</p></div>
+  <div class="mfoot"><button class="btn btn-ghost btn-sm" id="cfCancel">Отмена</button><button class="btn btn-gold btn-sm" id="cfOk">Сбросить</button></div>
+</div></div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script>
+(function(){'use strict';
+var IC={star:'<path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.5 6.6L12 16.3 6.3 19.8l1.5-6.6-5.1-4.4 6.7-.6z"/>',
+wheel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"/>',
+card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+line:'<path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
+scales:'<path d="M12 4v17M8 21h8M5 7h14"/><path d="M5 7l-3 6a3.2 3.2 0 0 0 6 0L5 7zM19 7l-3 6a3.2 3.2 0 0 0 6 0L19 7z"/>',
+medal:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+reset:'<path d="M3 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.7-8.6L3 10"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+check:'<path d="M20 6L9 17l-5-5"/>',
+alert:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/>',
+heart:'<path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M12 8S9 2 6.5 4 9 8 12 8zM12 8s3-6 5.5-4S15 8 12 8z"/>',
+sndOn:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+sndOff:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M16 9l6 6M22 9l-6 6"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+printer:'<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+down:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v8h6"/>',
+dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/>',
+flake:'<path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3M12 2l2 3M12 22l-2-3M12 22l2-3"/>',
+arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>'};
+function icon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>';}
+document.querySelectorAll('[data-ic]').forEach(function(el){el.insertAdjacentHTML('afterbegin',icon(el.dataset.ic));});
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var CARDS=[
+{id:1,y:1821,yl:'1821',d:'20',t:'Рождение в Москве',q:'Где и в какой семье родился Достоевский?',o:['В Москве, в семье лекаря Мариинской больницы для бедных','В Петербурге, в семье офицера','В Москве, в семье купца','В Туле, в семье помещика'],a:0,f:'Дата рождения двойная: 30 октября (11 ноября) 1821 года — старый и новый стиль.',s:'абз. 1'},
+{id:2,y:1843,yl:'1843',d:'40',t:'Военно-инженерное училище',q:'Что окончил Достоевский в 1843 году?',o:['Московский университет','Петербургское военно-инженерное училище','Царскосельский лицей','Академию художеств'],a:1,f:'Через год после училища он подал в отставку, решив всецело посвятить себя литературе.',s:'абз. 1'},
+{id:3,y:1845,yl:'1845',d:'40',t:'«Бедные люди»',q:'Какой роман сразу выдвинул Достоевского в признанные писатели?',o:['«Двойник»','«Идиот»','«Бедные люди»','«Подросток»'],a:2,f:'Белинский оценил роман за изображение социальной трагедии обитателей «петербургских углов».',s:'абз. 2'},
+{id:4,y:1846,yl:'1846',d:'40',t:'«Двойник» и «Прохарчин»',q:'Что появилось в 1846 году?',o:['«Двойник» и «Господин Прохарчин»','«Белые ночи»','«Хозяйка»','«Неточка Незванова»'],a:0,f:'В 1846 году проявились первые признаки эпилепсии.',s:'абз. 2–3'},
+{id:5,y:1847,yl:'1847',d:'40',t:'«Пятницы» Петрашевского',q:'Чьи «пятницы» стал посещать Достоевский в 1847 году?',o:['В. Г. Белинского','Н. А. Некрасова','А. Н. Майкова','М. В. Буташевича-Петрашевского'],a:3,f:'Там он увлёкся учением социалиста-утописта Шарля Фурье.',s:'абз. 3'},
+{id:6,y:1848,yl:'1848',d:'40',t:'«Белые ночи»',q:'Какая повесть вышла в 1848 году?',o:['«Хозяйка»','«Белые ночи»','«Двойник»','«Кроткая»'],a:1,f:'В 1849 году остался неоконченным роман «Неточка Незванова».',s:'абз. 2'},
+{id:7,y:1849,yl:'1849',d:'40',t:'Семёновский плац',q:'Что пережил Достоевский 22 декабря 1849 года?',o:['Обряд приготовления к расстрелу на Семёновском плацу','Побег из крепости','Венчание','Отставку'],a:0,f:'По его рассказу, записанному женой, он был восьмым в третьем ряду и знал, что жить остаётся «пять минут»; после замены казни каторгой пел в каземате от радости.',s:'абз. 3; воспоминания А. Г. Достоевской'},
+{id:8,y:1850,yl:'1850–54',d:'50',t:'Омский острог',q:'Где Достоевский отбывал каторгу в 1850–1854 годах?',o:['Алексеевский равелин','Семипалатинск','Омский острог','Тобольский острог'],a:2,f:'Единственным разрешённым чтением на каторге было Евангелие.',s:'абз. 3'},
+{id:9,y:1854,yl:'1854',d:'50',t:'Семипалатинск, солдат',q:'Куда доставлен Достоевский после каторги и кем зачислен?',o:['В Петербург, офицером','В Семипалатинск, солдатом Сибирского 7-го линейного батальона','В Тверь, чиновником','В Москву, инженером'],a:1,f:'Там он сблизился с Марией Дмитриевной Исаевой, женой таможенного чиновника.',s:'абз. 3–4'},
+{id:10,y:1857,yl:'1857',d:'50',t:'Дворянство возвращено',q:'Что вернули писателю весной 1857 года?',o:['Потомственное дворянство и право печататься','Чин генерала','Журнал «Время»','Свободу без надзора'],a:0,f:'Полицейский надзор над ним сохранялся до 1875 года.',s:'абз. 3'},
+{id:11,y:1859,yl:'1859',d:'50',t:'Отставка и Петербург',q:'В каком чине уволен в отставку в 1859 году?',o:['Поручик','Капитан','Прапорщик','Подпоручик'],a:3,f:'В декабре 1859 года получил разрешение переехать в Петербург.',s:'абз. 5'},
+{id:12,y:1861,yl:'1861',d:'60',t:'Молчание критики',q:'Как критика встретила «Униженных и оскорблённых» и новую прозу?',o:['Восторгом','Почти полным молчанием','Запретом','Премией'],a:1,f:'Напротив, «Записки из Мёртвого дома» имели огромный успех.',s:'абз. 5'},
+{id:13,y:1862,yl:'1862–63',d:'60',t:'«Зимние заметки»',q:'Что написал Достоевский о заграничных поездках 1862–1863 годов?',o:['«Записки из Мёртвого дома»','«Дневник писателя»','«Зимние заметки о летних впечатлениях»','«Подросток»'],a:2,f:'С позиции почвенничества он обличал и западноевропейскую культуру, и русское духовное «подполье».',s:'абз. 6'},
+{id:14,y:1864,yl:'1864',d:'60',t:'«Записки из подполья»',q:'Что вышло в 1864 году?',o:['«Записки из подполья»','«Идиот»','«Бесы»','«Подросток»'],a:0,f:'В том же году умерли жена и старший брат Михаил.',s:'абз. 4, 6'},
+{id:15,y:1866,yl:'1866',d:'60',t:'«Игрок» за 26 дней',q:'Как был создан «Игрок» в 1866 году?',o:['Написан в тюрьме','Переведён с французского','Написан вчетвером с друзьями','Продиктован стенографистке Анне Сниткиной'],a:3,f:'Диктовка шла с 4 по 29 октября — 26 дней; гонорар стенографистке — 50 рублей; рукопись сдана под расписку квартального надзирателя 31 октября в десять вечера.',s:'абз. 8; воспоминания А. Г. Достоевской'},
+{id:16,y:1867,yl:'1867',d:'60',t:'Брак со Сниткиной',q:'Что случилось зимой 1867 года?',o:['Выход «Идиота»','Сниткина стала женой Достоевского','Возвращение в Россию','Речь о Пушкине'],a:1,f:'Предложение (8 ноября 1866) он сделал через «сюжет» о немолодом больном художнике; венчание — 15 февраля 1867 года.',s:'абз. 9; воспоминания А. Г. Достоевской'},
+{id:17,y:1868,yl:'1868',d:'60',t:'«Идиот»',q:'Где написан «Идиот»?',o:['Женева, Веве, Флоренция','Петербург','Старая Русса','Дрезден'],a:0,f:'Главная мысль, по автору: изобразить положительно прекрасного человека; Мышкин ассоциируется с Дон Кихотом.',s:'абз. 9'},
+{id:18,y:1870,yl:'1870–72',d:'70',t:'«Бесы»',q:'Что послужило толчком к «Бесам»?',o:['Пушкинский праздник','Парижская коммуна','«Нечаевское дело»','Отмена крепостного права'],a:2,f:'В основу легло убийство студента И. И. Иванова пятью членами организации.',s:'абз. 10'},
+{id:19,y:1871,yl:'1871',d:'70',t:'Возвращение в Россию',q:'Когда Достоевские вернулись в Россию?',o:['Апрель 1867','Июль 1871','Декабрь 1859','Март 1880'],a:1,f:'За границей он наблюдал франко-прусскую войну и Парижскую коммуну.',s:'абз. 9–10'},
+{id:20,y:1872,yl:'1872–78',d:'70',t:'Старая Русса',q:'Где Достоевские прожили с 1872 по 1878 год?',o:['Старая Русса','Тверь','Дрезден','Семипалатинск'],a:0,f:'В мае 1872 года В. Г. Перов написал знаменитый портрет писателя (ныне в Третьяковской галерее); в Старой Руссе сейчас Дом-музей Достоевского.',s:'абз. 10; подпись на портрете'},
+{id:21,y:1873,yl:'1873–77',d:'70',t:'«Дневник писателя»',q:'Что начал печатать Достоевский в «Гражданине» в 1873–1874 годах?',o:['«Братьев Карамазовых»','«Подростка»','«Идиота»','«Дневник писателя»'],a:3,f:'Отдельными выпусками «Дневник» выходил ежемесячно в 1876–1877, ещё по выпуску в 1880 и 1881 годах.',s:'абз. 11'},
+{id:22,y:1875,yl:'1875',d:'70',t:'«Подросток»',q:'Какой роман 1875 года назван «романом воспитания»?',o:['«Идиот»','«Подросток»','«Бесы»','«Кроткая»'],a:1,f:'Личность героя формируется на фоне всеобщего распада устоев общества.',s:'абз. 12'},
+{id:23,y:1880,yl:'1880',d:'80',t:'Пушкинская речь',q:'Что прочитал Достоевский на пушкинском празднике 1880 года?',o:['Речь о Пушкине с идеей «всемирной отзывчивости»','Роман «Подросток»','Лекцию о стенографии','Письмо Стелловскому'],a:0,f:'Речь о Пушкине напечатана в «Дневнике писателя».',s:'абз. 11'},
+{id:24,y:1881,yl:'1881',d:'80',t:'Александро-Невская лавра',q:'Где похоронен Достоевский?',o:['Москва, Новодевичье','Старая Русса','Александро-Невская лавра, Петербург','Омск'],a:2,f:'Прощание 31 января прошло при огромном стечении народа.',s:'абз. 18'}
+];
+var DECS=[{k:'20',lab:'1820-е',c:'#E8B54A'},{k:'40',lab:'1840-е',c:'#D64533'},{k:'50',lab:'1850-е',c:'#6FC3D9'},{k:'60',lab:'1860-е',c:'#2F7D4F'},{k:'70',lab:'1870-е',c:'#7FA8D9'},{k:'80',lab:'1880-е',c:'#C77FB0'}];
+var SECT=DECS.map(function(d){return{type:'dec',k:d.k,lab:d.lab,c:d.c};}).concat([{type:'risk',lab:'Рулетка судьбы',c:'#D64533'},{type:'gift',lab:'Подарок',c:'#E8B54A'}]);
+var GIFTS=[
+{theme:'Искренность',q:'Главное, самому себе не лгите.'},
+{theme:'Искренность',q:'Сколько зла можно устранить откровенностью!'},
+{theme:'Мужество',q:'Трус тот, кто боится и бежит; а кто боится и не бежит, тот еще не трус.'},
+{theme:'Мужество',q:'Все в руках человека, и все-то он мимо носу проносит, единственно от одной трусости.'},
+{theme:'Милосердие',q:'Сострадание есть главнейший и, может быть, единственный закон бытия всего человечества.'},
+{theme:'Добро и зло',q:'Оправдайте, не карайте, но назовите зло злом.'},
+{theme:'Справедливость',q:'Добрые дела не остаются без награды, и добродетель всегда будет увенчана венцом справедливости Божией, рано ли, поздно ли.'},
+{theme:'Честность',q:'Честный человек ничего не должен бояться!'}
+];
+var KEY='dostoevsky-newyear-loto-v4';
+var S={opened:{},score:0,streak:0,best:0,charges:0,stake:false,spins:0,diff:'norm',speed:2.6,sound:true,theme:'night',port:'perov',name:'',cls:'',school:'Сообщество «Страница» · русский язык и литература',teacher:'',date:new Date().toISOString().slice(0,10),finished:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.v===4&&d.S)S=Object.assign(S,d.S);}}catch(e){}
+var save=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify({v:4,S:S}));}catch(e){}},250);};})();
+var AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}}
+function tone(f,t0,dur,type,vol){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);var t=c.currentTime+t0;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol||.09,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.05);}
+var SND={tick:function(){tone(1200,0,.04,'square',.03);},flip:function(){tone(500,0,.12,'triangle',.06);tone(760,.06,.12,'triangle',.05);},ok:function(){tone(659,0,.2);tone(880,.12,.28);},bad:function(){tone(220,0,.24,'triangle',.08);tone(174,.12,.3,'triangle',.07);},gift:function(){[523,659,784,1046].forEach(function(f,i){tone(f,i*.1,.3);});},fin:function(){[523,659,784,1046,1318].forEach(function(f,i){tone(f,i*.12,.4);});}};
+var toasts=$('#toasts');
+function toast(msg,opts){opts=opts||{};while(toasts.children.length>=3)toasts.firstChild.remove();var el=document.createElement('div');el.className='toast';el.innerHTML=icon(opts.icon||'star')+'<span>'+msg+'</span>';if(opts.action){var b=document.createElement('button');b.textContent=opts.action.label;b.onclick=function(){opts.action.fn();kill();};el.appendChild(b);}toasts.appendChild(el);var k=false;function kill(){if(k)return;k=true;el.classList.add('out');setTimeout(function(){el.remove();},320);}setTimeout(kill,opts.action?8000:4200);}
+function openM(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');}
+function closeM(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true');}
+['#qClose','#fmClose','#fmOk','#awClose','#giftClose','#giftSkip'].forEach(function(s){$(s).addEventListener('click',function(){closeM('#qModal');closeM('#factModal');closeM('#awardModal');closeM('#giftModal');});});
+[['#qModal'],['#factModal'],['#awardModal'],['#confirmModal'],['#giftModal']].forEach(function(p){$(p[0]).addEventListener('click',function(e){if(e.target===$(p[0]))closeM(p[0]);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeM('#qModal');closeM('#factModal');closeM('#awardModal');closeM('#confirmModal');closeM('#giftModal');$('#factsDrawer').classList.remove('open');}});
+(function(){var cv=$('#snow'),ctx=cv.getContext('2d'),fl=[],run=true;function rs(){cv.width=innerWidth;cv.height=innerHeight;}rs();addEventListener('resize',rs);var N=RM?0:90;for(var i=0;i<N;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,w:Math.random()*6.28});document.addEventListener('visibilitychange',function(){run=!document.hidden;});function loop(){requestAnimationFrame(loop);if(!run||RM)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(244,247,245,.75)';for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-6;f.x=Math.random()*cv.width;}ctx.globalAlpha=.35+f.r/4;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();}ctx.globalAlpha=1;}loop();})();
+var ENG='<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="460" fill="#101E2B"/><g stroke="#E8B54A" fill="none" stroke-width="2" stroke-linecap="round"><path d="M200 60c-46 0-78 34-78 84 0 30 10 56 26 72 14 14 32 22 52 22s38-8 52-22c16-16 26-42 26-72 0-50-32-84-78-84z"/><path d="M138 120c-8 26-6 52 4 70M262 120c8 26 6 52-4 70"/><path d="M150 96c14-16 34-24 50-24s36 8 50 24"/><path d="M164 150c8-6 20-6 28 0M208 150c8-6 20-6 28 0"/><path d="M196 160v26c0 6-4 10-8 12M186 206c8 6 20 6 28 0"/><path d="M150 200c-4 40 8 78 50 92 42-14 54-52 50-92"/><path d="M160 214c6 34 18 58 40 68M240 214c-6 34-18 58-40 68M176 224c4 26 12 44 24 52M224 224c-4 26-12 44-24 52"/><path d="M120 300c-30 16-48 44-54 90M280 300c30 16 48 44 54 90"/><path d="M140 292c16 20 40 30 60 30s44-10 60-30"/><path d="M150 380c20 14 40 20 50 20s30-6 50-20M160 400c16 10 30 14 40 14s24-4 40-14"/><path d="M120 300l30 90M280 300l-30 90"/></g><text x="200" y="440" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#9FB4BD">гравюра-стилизация</text></svg>';
+var PCAP={perov:'<b>В. Г. Перов.</b> Портрет Ф. М. Достоевского. 1872, май. Третьяковская галерея. Подпись художника видна справа внизу.',foto:'<b>Фотография.</b> 1860-е годы. Сепийный кабинетный портрет.',eng:'<b>Гравюра-стилизация.</b> Положите рядом файлы dostoevsky-perov-1872.jpg и dostoevsky-foto.jpg — появятся подлинные портреты.'};
+function renderPortrait(){var f=$('#pFrame');var kind=S.port;var html='';if(kind==='perov')html='<img src="dostoevsky-perov-1872.jpg" alt="Портрет Достоевского работы Перова, 1872" onerror="this.parentNode.innerHTML=window.__ENG">';else if(kind==='foto')html='<img src="dostoevsky-foto.jpg" alt="Фотография Достоевского 1860-х" onerror="this.parentNode.innerHTML=window.__ENG">';else html=ENG;f.innerHTML=html;$('#pCap').innerHTML=PCAP[kind];}
+window.__ENG=ENG;
+$('#portSel').addEventListener('change',function(){S.port=this.value;renderPortrait();save();});
+var rot=0,spinning=false,tickI=null;
+function buildWheel(){var g=$('#wheelRot');var html='';for(var i=0;i<8;i++){var a0=(-90+i*45)*Math.PI/180,a1=(-90+(i+1)*45)*Math.PI/180;var x0=150+140*Math.cos(a0),y0=150+140*Math.sin(a0),x1=150+140*Math.cos(a1),y1=150+140*Math.sin(a1);html+='<path d="M150 150 L'+x0+' '+y0+' A140 140 0 0 1 '+x1+' '+y1+' Z" fill="'+SECT[i].c+'" opacity="'+(i%2?'.85':'.95')+'" stroke="var(--night)" stroke-width="2"/>';var am=(-90+i*45+22.5)*Math.PI/180;var tx=150+95*Math.cos(am),ty=150+95*Math.sin(am);var deg=-90+i*45+22.5+90;html+='<text x="'+tx+'" y="'+ty+'" transform="rotate('+deg+' '+tx+' '+ty+')" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#101418">'+esc(SECT[i].lab)+'</text>';}html+='<circle cx="150" cy="150" r="140" fill="none" stroke="var(--gold)" stroke-width="4"/>';g.innerHTML=html;}
+buildWheel();
+function spin(){if(spinning||S.finished)return;var left=CARDS.filter(function(c){return!S.opened[c.id];});if(!left.length){finish();return;}spinning=true;$('#spinBtn').disabled=true;var idx=Math.floor(Math.random()*8);var target=-(idx*45+22.5);var delta=((target-rot)%360+360)%360;rot=rot+360*4+delta;var dur=RM?.4:S.speed;$('#wheelRot').style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';$('#wheelRot').style.transform='rotate('+rot+'deg)';tickI=setInterval(function(){SND.tick();},90);setTimeout(function(){clearInterval(tickI);spinning=false;$('#spinBtn').disabled=false;S.spins++;resolveSector(SECT[idx]);},dur*1000+60);updateHUD();save();}
+function resolveSector(sec){if(sec.type==='risk'){S.stake=true;$('#stakeBanner').classList.add('show');toast('Рулетка судьбы! Следующий вопрос со ставкой ×2.',{icon:'alert'});SND.flip();updateHUD();save();return;}if(sec.type==='gift'){showGift(GIFTS[Math.floor(Math.random()*GIFTS.length)]);return;}var pool=CARDS.filter(function(c){return c.d===sec.k&&!S.opened[c.id];});if(!pool.length){pool=CARDS.filter(function(c){return!S.opened[c.id];});toast('Десятилетие '+sec.lab+' закрыто — рулетка дарит сюрприз.',{icon:'wheel'});}if(!pool.length){finish();return;}var card=pool[Math.floor(Math.random()*pool.length)];openQuestion(card);}
+$('#spinBtn').addEventListener('click',spin);
+function buildBoard(){var l=$('#loto');l.innerHTML=DECS.map(function(d){var cs=CARDS.filter(function(c){return c.d===d.k;});return '<div class="dec"><h4>'+d.lab+'</h4>'+cs.map(function(c){var op=S.opened[c.id];return '<div class="card'+(op?' open':'')+'" id="card-'+c.id+'"><div class="in"><button class="face back" data-card="'+c.id+'" aria-label="Сорбонка '+c.yl+'"><span class="fl">'+icon('flake')+'</span><span class="q">?</span><span style="font-size:10.5px">'+c.yl+'</span></button><button class="face front'+(op?(op.ok?' ok':' bad'):'')+'" data-card="'+c.id+'"><span class="yr">'+c.yl+'</span><span class="tt">'+esc(c.t)+'</span><span class="st">'+(op?(op.ok?'✓ верно':'✗ метель'):'')+'</span></button></div></div>';}).join('')+'</div>';}).join('');}
+buildBoard();
+$('#loto').addEventListener('click',function(e){var b=e.target.closest('[data-card]');if(!b)return;var c=CARDS.find(function(x){return x.id===+b.dataset.card;});var op=S.opened[c.id];if(op){showFact(c.yl+' · '+c.t,c.yl,c.f,c.s);}else{openQuestion(c);}});
+var qCard=null,qStake=false,qDone=false;
+function openQuestion(c){qCard=c;qDone=false;qStake=S.stake;S.stake=false;$('#stakeBanner').classList.remove('show');$('#qTitle').innerHTML='Сорбонка'+(qStake?' <span class="stakeTag">ставка ×2</span>':'');var opts=c.o.map(function(o,i){return{i:i,t:o};});if(S.diff==='easy'){var wrong=opts.filter(function(o){return o.i!==c.a;});var keep=wrong.slice(0,2);opts=opts.filter(function(o){return o.i===c.a||keep.indexOf(o)>=0;});}var body='<p class="qtext">'+esc(c.q)+'</p><div class="qopts">'+opts.map(function(o,n){return '<button class="qopt" data-i="'+o.i+'"><span class="k">'+String.fromCharCode(1040+n)+'</span><span>'+esc(o.t)+'</span></button>';}).join('')+'</div><div id="qFb"></div>';$('#qBody').innerHTML=body;var foot='';if(S.diff!=='hard'){foot='<button class="btn btn-ghost btn-sm" id="qAnya">'+icon('heart')+' Аня помогает ('+S.charges+')</button>';}$('#qFoot').innerHTML=foot;openM('#qModal');SND.flip();if(S.diff!=='hard'){$('#qAnya').addEventListener('click',anyaHelp);}$('#qBody').querySelectorAll('.qopt').forEach(function(b){b.addEventListener('click',function(){answer(+b.dataset.i,b);});});}
+function anyaHelp(){if(S.charges<=0||qDone||S.diff==='hard')return;S.charges--;var btns=Array.prototype.slice.call($('#qBody').querySelectorAll('.qopt'));var wrong=btns.filter(function(b){return +b.dataset.i!==qCard.a&&!b.classList.contains('gone');});wrong.slice(0,2).forEach(function(b){b.classList.add('gone');b.disabled=true;});$('#qAnya').disabled=S.charges<=0;$('#qAnya').innerHTML=icon('heart')+' Аня помогает ('+S.charges+')';toast('Аня убрала два неверных варианта. Она умела держать слово — и текст.',{icon:'heart'});SND.flip();updateHUD();save();}
+function answer(i,btn){if(qDone)return;qDone=true;var c=qCard;var ok=i===c.a;$('#qBody').querySelectorAll('.qopt').forEach(function(b){b.disabled=true;var bi=+b.dataset.i;if(bi===c.a)b.classList.add('ok');else if(bi===i)b.classList.add('bad');});var pts=0;if(ok){pts=qStake?20:10+Math.min(S.streak,3)*2;S.streak++;S.best=Math.max(S.best,S.streak);if(S.diff!=='hard'&&S.streak%3===0){S.charges++;toast('Серия '+S.streak+'! Аня дарит подсказку 50/50.',{icon:'heart'});}}else{pts=qStake?-10:0;S.streak=0;}S.score=Math.max(0,S.score+pts);S.opened[c.id]={ok:ok,pts:pts};var fb=$('#qFb');fb.innerHTML='<div class="qfb '+(ok?'ok':'bad')+'"><h4>'+icon(ok?'check':'x')+(ok?'Верно! +'+pts+' баллов':'Метель. Верный ответ: '+esc(c.o[c.a]))+'</h4><p class="fact"><b>А знаете ли вы?</b> '+esc(c.f)+'</p><p class="src">Основание: '+esc(c.s)+'</p></div>';$('#qFoot').innerHTML='<button class="btn btn-gold btn-sm" id="qTake">'+icon('line')+' Забрать на ленту</button>';$('#qTake').addEventListener('click',function(){closeM('#qModal');takeCard(c,ok);});if(ok)SND.ok();else SND.bad();updateHUD();save();}
+function takeCard(c,ok){var el=$('#card-'+c.id);el.classList.add('open');var fr=el.querySelector('.face.front');fr.classList.add(ok?'ok':'bad');fr.querySelector('.st').textContent=ok?'✓ верно':'✗ метель';addPin(c,ok);addFact(c);updateHUD();buildResults();save();var left=CARDS.filter(function(x){return!S.opened[x.id];}).length;if(left===0){setTimeout(finish,500);}else{toast(ok?'Булавка на ленте: '+c.yl+'. Осталось '+left+' сорбонок.':'Булавка «метель» на ленте: '+c.yl+'. Факт всё равно твой.',{icon:'line'});}}
+function buildTL(){var tl=$('#tl');var W=1560,L=40,R=60,span=1881-1821;var html='<div class="axis"></div>';for(var yr=1820;yr<=1880;yr+=10){var x=L+(yr-1821)/span*(W-L-R);html+='<div class="tick" style="left:'+x+'px"><span>'+yr+'</span></div>';}html+='<div class="star">'+icon('star')+'<span>2027</span></div>';CARDS.forEach(function(c,i){var x=L+(c.y-1821)/span*(W-L-R);var lane=i%2;var op=S.opened[c.id];html+='<div class="pin l'+lane+(op?'':' ghost')+(op&&!op.ok?' bad':'')+'" id="pin-'+c.id+'" data-pin="'+c.id+'" style="left:'+x+'px"><div class="lab"><b>'+c.yl+'</b>'+esc(c.t)+'</div><div class="stem"></div><div class="dot"></div></div>';});tl.innerHTML=html;tl.querySelectorAll('.pin').forEach(function(p){p.addEventListener('click',function(){var c=CARDS.find(function(x){return x.id===+p.dataset.pin;});if(S.opened[c.id])showFact(c.yl+' · '+c.t,c.yl,c.f,c.s);});});}
+buildTL();
+function addPin(c,ok){var p=$('#pin-'+c.id);if(!p)return;p.classList.remove('ghost');p.classList.toggle('bad',!ok);var sc=$('#tlScroll');var x=parseFloat(p.style.left);sc.scrollTo({left:Math.max(0,x-sc.clientWidth/2),behavior:RM?'auto':'smooth'});}
+function addFact(c){renderFacts();}
+function renderFacts(){var got=CARDS.filter(function(c){return S.opened[c.id];});$('#factsBdg').textContent=got.length;$('#fdBody').innerHTML=got.length?got.map(function(c){return '<div class="fitem"><b>'+c.yl+' · '+esc(c.t)+'</b><p>'+esc(c.f)+'</p><span class="src">Основание: '+esc(c.s)+'</span></div>';}).join(''):'<p style="color:var(--soft);font-size:13.5px;font-family:var(--serif)">Пока пусто. Отвечай на сорбонки — каждый ответ приносит новый факт.</p>';}
+renderFacts();
+function showFact(t,y,f,s){$('#fmTitle').textContent=t;$('#fmYear').textContent=y;$('#fmText').textContent=f;$('#fmSrc').textContent='Основание: '+s;openM('#factModal');}
+function showGift(g){$('#giftBody').innerHTML='<span class="giftTheme">'+esc(g.theme)+'</span><p class="giftQuote">«'+esc(g.q)+'»</p><p class="giftBy">— <b>Ф. М. Достоевский</b></p>';openM('#giftModal');SND.gift();$('#giftTake').onclick=function(){S.score+=15;closeM('#giftModal');toast('+15 баллов: подарок от Достоевского забран!',{icon:'gift'});updateHUD();save();};}
+function toggleFacts(){$('#factsDrawer').classList.toggle('open');}
+$('#factsBtn').addEventListener('click',toggleFacts);$('#factsBtn2').addEventListener('click',toggleFacts);$('#fdClose').addEventListener('click',toggleFacts);
+function acc(){var n=0;CARDS.forEach(function(c){if(S.opened[c.id]&&S.opened[c.id].ok)n++;});return n;}
+function tier(){var a=acc();return a>=23?'g':a>=18?'d':'c';}
+function mark(){var a=acc();return a>=23?'5':a>=18?'4':a>=12?'3':'—';}
+function updateHUD(){$('#hOpen').textContent=Object.keys(S.opened).length+'/24';$('#hScore').textContent=S.score;$('#roScore').textContent=S.score;$('#roStreak').innerHTML=S.streak+' <small>подряд</small>';$('#roAcc').innerHTML=acc()+'<small>/24</small>';$('#roSpins').textContent=S.spins;$('#anyaBdg').textContent=S.charges;$('#anyaInfo').style.display=S.diff==='hard'?'none':'';$('#awardBtn').disabled=!S.finished;$('#copyBtn').disabled=!S.finished;$('#stakeBanner').classList.toggle('show',S.stake);}
+function buildResults(){var done=Object.keys(S.opened).length;if(!done){$('#resBody').innerHTML='<div class="emptyres">'+icon('star')+'<h3>Лента пока пуста</h3><p>Крути рулетку и отвечай на сорбонки: итог, отметка и награда соберутся здесь, когда лента дойдёт до 1881 года.</p><button class="btn btn-gold" onclick="document.getElementById(\'spinBtn\').click()">Крутить!</button></div>';return;}var a=acc(),t=tier(),tl={g:'Грамота',d:'Диплом',c:'Сертификат'}[t];var bars=DECS.map(function(d,i){var cs=CARDS.filter(function(c){return c.d===d.k;});var ok=cs.filter(function(c){return S.opened[c.id]&&S.opened[c.id].ok;}).length;var pc=Math.round(ok/cs.length*100);var pat=['45deg','135deg','90deg','0deg','45deg','135deg'][i];return '<div class="brow"><div class="bl"><span>'+d.lab+'</span><b>'+ok+'/'+cs.length+'</b></div><div class="bar"><i data-w="'+pc+'" style="background:'+d.c+';background-image:repeating-linear-gradient('+pat+',transparent 0 6px,rgba(255,255,255,.22) 6px 8px)"></i></div></div>';}).join('');$('#resBody').innerHTML='<div class="resgrid"><div class="rcard"><h3>'+icon('scales')+'Общий итог</h3><div class="dialwrap"><svg class="dial" viewBox="0 0 120 120"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B54A"/><stop offset=".55" stop-color="#6FC3D9"/><stop offset="1" stop-color="#D64533"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="52"/><circle class="fg" id="dialFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/><text class="num" x="60" y="60" text-anchor="middle">'+S.score+'</text><text class="sub" x="60" y="76" text-anchor="middle">баллов</text></svg><span class="tierchip">'+(S.finished?tl+' · отметка '+mark():'В пути · верно '+a+'/24')+'</span><div class="rmeta"><div><span>Открыто сорбонок</span><b>'+done+'/24</b></div><div><span>Верных ответов</span><b>'+a+'/24</b></div><div><span>Лучшая серия</span><b>'+S.best+'</b></div><div><span>Вращений</span><b>'+S.spins+'</b></div></div></div></div><div class="rcard"><h3>'+icon('line')+'По десятилетиям</h3><div class="bars">'+bars+'</div></div></div>';requestAnimationFrame(function(){requestAnimationFrame(function(){$$('#resBody .bar i').forEach(function(b){b.style.width=b.dataset.w+'%';});var df=$('#dialFg');if(df)df.style.strokeDashoffset=(326.7*(1-a/24)).toFixed(1);});});}
+buildResults();updateHUD();
+function finish(){if(S.finished)return;S.finished=true;SND.fin();updateHUD();buildResults();save();toast('Лента дошла до 1881 года! Итог и награда готовы.',{icon:'medal',action:{label:'Оформить',fn:openAward}});setTimeout(openAward,700);}
+var AP={pal:'night',orn:2,ns:42,snow:true,seal:true,sign:true,sky:true,type:'auto'};
+var APAL={night:{bg:'#14212B',bg2:'#0F1B24',ink:'#F0E6D0',soft:'#A3B1B5',acc:'#E8B54A',acc2:'#6FC3D9',line:'#3E5566',seal:'#D64533',sealInk:'#F0E6D0'},paper:{bg:'#F8F2E4',bg2:'#F1E8D4',ink:'#1F3340',soft:'#5A6A73',acc:'#B08040',acc2:'#2E6B75',line:'#C9B98F',seal:'#B3372B',sealInk:'#F8F2E4'},fir:{bg:'#122A1E',bg2:'#0D2016',ink:'#F2E9D2',soft:'#A8BBA8',acc:'#E8B54A',acc2:'#D64533',line:'#2F5540',seal:'#D64533',sealInk:'#F2E9D2'}};
+function awTier(){return AP.type==='auto'?tier():AP.type;}
+function awWord(){return{g:'ГРАМОТА',d:'ДИПЛОМ',c:'СЕРТИФИКАТ'}[awTier()];}
+function awReason(){var t=awTier();var a=acc();if(t==='g')return a===24?'за безошибочное прохождение новогодней ленты жизни':'за прохождение новогодней ленты жизни с одной ошибкой';if(t==='d')return 'за хорошее прохождение новогодней ленты жизни';return 'за участие в новогодней ленте жизни';}
+function serial(){var s=S.name+S.date+S.score,h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'НГ-'+(S.date||'2026').slice(0,4)+'-'+String(1000+h%9000);}
+function flake(x,y,r,c){var g='<g transform="translate('+x+','+y+')" stroke="'+c+'" stroke-width="1.6" fill="none" opacity=".8">';for(var i=0;i<6;i++){g+='<path d="M0 0L0 '+(-r)+'M0 '+(-r*0.6)+'l'+(-r*0.25)+' '+(-r*0.25)+'M0 '+(-r*0.6)+'l'+(r*0.25)+' '+(-r*0.25)+'" transform="rotate('+(i*60)+')"/>';}return g+'</g>';}
+function fir(x,y,m,c){var g='<g transform="translate('+x+','+y+') scale('+m+',1)" stroke="'+c+'" fill="none" stroke-width="2" opacity=".85"><path d="M0 0Q30 -10 60 -6"/>';for(var i=0;i<6;i++){var t=i/5,xx=8+t*46,yy=-2-t*4;g+='<path d="M'+xx+' '+yy+'l-6 -12M'+xx+' '+yy+'l2 -13M'+xx+' '+yy+'l8 -11"/>';}return g+'</g>';}
+function awSVG(){var p=APAL[AP.pal],W=794,H=1123,cx=W/2;var name=(S.name||'').trim()||'________________________';var ns=Math.max(22,Math.min(AP.ns,Math.floor(640/Math.max(1,name.length*0.56))));var nl=name.length>30?wrap(name,26):[name];var rl=wrap(awReason(),52);var dateStr=S.date?new Date(S.date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'«___» __________ 2026 г.';var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="Georgia,\'Times New Roman\',serif"><defs><linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.bg+'"/><stop offset=".5" stop-color="'+p.bg2+'"/><stop offset="1" stop-color="'+p.bg+'"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#ab)"/><rect x="24" y="24" width="'+(W-48)+'" height="'+(H-48)+'" fill="none" stroke="'+p.acc+'" stroke-width="3"/><rect x="38" y="38" width="'+(W-76)+'" height="'+(H-76)+'" fill="none" stroke="'+p.acc+'" stroke-width="1.2"/>';if(AP.orn>=1){[[40,40,1,1],[754,40,-1,1],[40,1083,1,-1],[754,1083,-1,-1]].forEach(function(c){s+='<g transform="translate('+c[0]+','+c[1]+') scale('+c[2]+','+c[3]+')" stroke="'+p.acc+'" fill="none" stroke-width="2"><path d="M0 44Q0 0 44 0"/><path d="M8 44Q8 8 44 8" opacity=".6"/><circle cx="12" cy="12" r="3" fill="'+p.acc+'"/></g>';});}if(AP.snow&&AP.orn>=2){s+=flake(90,90,26,p.acc2)+flake(704,90,26,p.acc2)+flake(90,1033,22,p.acc2)+flake(704,1033,22,p.acc2);}s+='<text x="'+cx+'" y="76" text-anchor="middle" font-size="11" letter-spacing="4" fill="'+p.soft+'">СТРАНИЦА · НОВОГОДНЕЕ ЛОТО-РУЛЕТКА</text>';if(AP.snow){s+='<path d="M'+cx+' 108l7 16 17 2-12 12 3 17-15-9-15 9 3-17-12-12 17-2z" fill="'+p.acc+'"/>';}s+='<text x="'+cx+'" y="186" text-anchor="middle" font-size="'+(awTier()==='g'?60:awTier()==='d'?54:44)+'" font-weight="bold" letter-spacing="10" fill="'+p.ink+'">'+awWord()+'</text><path d="M'+(cx-150)+' 208H'+(cx+150)+'" stroke="'+p.acc+'" stroke-width="2"/><circle cx="'+cx+'" cy="208" r="4" fill="'+p.acc+'"/><text x="'+cx+'" y="256" text-anchor="middle" font-size="17" font-style="italic" fill="'+p.soft+'">награждается</text>';var ny=322;nl.forEach(function(ln,i){s+='<text x="'+cx+'" y="'+(ny+i*(ns+10))+'" text-anchor="middle" font-size="'+ns+'" font-weight="bold" fill="'+p.acc2+'">'+esc(ln)+'</text>';});var an=ny+(nl.length-1)*(ns+10);if(S.cls.trim())s+='<text x="'+cx+'" y="'+(an+40)+'" text-anchor="middle" font-size="16" fill="'+p.soft+'">ученик '+esc(S.cls.trim())+' класса</text>';var ry=an+92;rl.forEach(function(ln,i){s+='<text x="'+cx+'" y="'+(ry+i*26)+'" text-anchor="middle" font-size="19" font-style="italic" fill="'+p.ink+'">'+esc(ln)+'</text>';});s+='<text x="'+cx+'" y="'+(ry+rl.length*26+16)+'" text-anchor="middle" font-size="14" fill="'+p.soft+'">Ф. М. Достоевского · 1821–1881</text>';var my=ry+rl.length*26+112;s+='<circle cx="'+cx+'" cy="'+my+'" r="56" fill="none" stroke="'+p.acc+'" stroke-width="2.5"/><circle cx="'+cx+'" cy="'+my+'" r="48" fill="none" stroke="'+p.acc+'" stroke-width="1" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(my+8)+'" text-anchor="middle" font-size="38" font-weight="bold" fill="'+p.ink+'">'+acc()+'/24</text><text x="'+cx+'" y="'+(my+30)+'" text-anchor="middle" font-size="12" fill="'+p.soft+'">верных · '+S.score+' баллов</text><text x="'+cx+'" y="'+(my+82)+'" text-anchor="middle" font-size="13.5" fill="'+p.soft+'">Отметка: '+mark()+' · лучшая серия: '+S.best+'</text><text x="'+cx+'" y="'+(my+116)+'" text-anchor="middle" font-size="13" font-style="italic" fill="'+p.acc2+'">«Внимание к тексту — высшая форма уважения к автору»</text>';var sy=my+176;s+='<text x="120" y="'+sy+'" font-size="14" fill="'+p.ink+'">'+esc(dateStr)+'</text><path d="M120 '+(sy+10)+'H300" stroke="'+p.line+'"/><text x="120" y="'+(sy+26)+'" font-size="10.5" fill="'+p.soft+'">дата</text>';if(AP.sign){s+='<path d="M470 '+(sy+10)+'H674" stroke="'+p.line+'"/><text x="470" y="'+sy+'" font-size="14" font-style="italic" fill="'+p.ink+'">'+esc(S.teacher.trim()||'________________')+'</text><text x="470" y="'+(sy+26)+'" font-size="10.5" fill="'+p.soft+'">подпись учителя</text>';}if(S.school.trim())s+='<text x="'+cx+'" y="'+(sy+64)+'" text-anchor="middle" font-size="12" fill="'+p.soft+'">'+esc(S.school.trim())+'</text>';if(AP.sky)s+=skyline(117,940,560,p.ink,.5);if(AP.seal)s+=seal(660,930,p);if(AP.snow){s+=fir(120,1010,1,p.acc2)+fir(674,1010,-1,p.acc2);}s+='<text x="'+cx+'" y="1078" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="'+p.soft+'">№ '+serial()+' · новогодняя лента жизни · 2027</text></svg>';return s;}
+function wrap(t,m){var w=String(t).split(/\s+/),l=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>m&&c){l.push(c);c=x;}else c=(c+' '+x).trim();});if(c)l.push(c);return l;}
+function skyline(x,y,w,c,o){var s=w/1440,g='<g transform="translate('+x+','+y+') scale('+s+')" stroke="'+c+'" fill="none" stroke-width="2.4" opacity="'+o+'"><path d="M150 200v-42h150v42M205 158v-38h40v38M225 120V48"/><path d="M580 200v-50h180v50M570 150l100-28 100 28M622 104a48 48 0 0 1 96 0"/><path d="M980 200v-32h280v32M1080 168v-50h60v50M1110 118V36"/><path d="M0 200h1440"/></g>';return g;}
+function seal(x,y,p){return '<g transform="translate('+x+','+y+') rotate(-8)"><path d="M-14 34L-26 78L-8 66L2 82L10 40" fill="'+p.seal+'" opacity=".85"/><path d="M14 34L26 78L8 66L-2 82L-10 40" fill="'+p.seal+'" opacity=".7"/><circle r="46" fill="'+p.seal+'"/><circle r="37" fill="none" stroke="'+p.sealInk+'" stroke-width="1.2" stroke-dasharray="3 3"/><text y="7" text-anchor="middle" font-size="22" font-weight="bold" fill="'+p.sealInk+'">ФМД</text><text y="24" text-anchor="middle" font-size="7.5" fill="'+p.sealInk+'" letter-spacing="2">1821 · 1881</text></g>';}
+function awRender(){$('#awPrev').innerHTML=awSVG();$('#awTier').textContent={g:'Грамота',d:'Диплом',c:'Сертификат'}[awTier()];$('#awOrnOut').textContent=AP.orn;$('#awNsOut').textContent=AP.ns;}
+function awFill(){$('#awName').value=S.name;$('#awClass').value=S.cls;$('#awSchool').value=S.school;$('#awTeacher').value=S.teacher;$('#awDate').value=S.date;$('#awType').value=AP.type;$('#awPal').value=AP.pal;$('#awOrn').value=AP.orn;$('#awNs').value=AP.ns;$('#awSnow').checked=AP.snow;$('#awSeal').checked=AP.seal;$('#awSign').checked=AP.sign;$('#awSky').checked=AP.sky;}
+function openAward(){awFill();awRender();openM('#awardModal');SND.gift();}
+$('#awardBtn').addEventListener('click',openAward);
+$('#awName').addEventListener('input',function(){S.name=this.value;awRender();save();});
+$('#awClass').addEventListener('input',function(){S.cls=this.value;awRender();save();});
+$('#awSchool').addEventListener('input',function(){S.school=this.value;awRender();save();});
+$('#awTeacher').addEventListener('input',function(){S.teacher=this.value;awRender();save();});
+$('#awDate').addEventListener('change',function(){S.date=this.value;awRender();save();});
+$('#awType').addEventListener('change',function(){AP.type=this.value;awRender();});
+$('#awPal').addEventListener('change',function(){AP.pal=this.value;awRender();});
+$('#awOrn').addEventListener('input',function(){AP.orn=+this.value;awRender();});
+$('#awNs').addEventListener('input',function(){AP.ns=+this.value;awRender();});
+[['#awSnow','snow'],['#awSeal','seal'],['#awSign','sign'],['#awSky','sky']].forEach(function(p){$(p[0]).addEventListener('change',function(){AP[p[1]]=this.checked;awRender();});});
+$('#awReset').addEventListener('click',function(){AP={pal:'night',orn:2,ns:42,snow:true,seal:true,sign:true,sky:true,type:'auto'};awFill();awRender();});
+$('#awRand').addEventListener('click',function(){var ps=['night','paper','fir'];AP.pal=ps[Math.floor(Math.random()*3)];AP.orn=Math.floor(Math.random()*4);AP.ns=34+Math.floor(Math.random()*16);AP.snow=Math.random()>.2;awFill();awRender();});
+function fname(ext){return({g:'Gramota',d:'Diplom',c:'Sertifikat'}[awTier()])+'_'+(S.name.trim()||'uchenik').replace(/[^\wа-яА-ЯёЁ-]+/g,'_').slice(0,40)+'.'+ext;}
+function dl(blob,n){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+$('#awSvg').addEventListener('click',function(){dl(new Blob([awSVG()],{type:'image/svg+xml'}),fname('svg'));});
+$('#awPng').addEventListener('click',function(){var url=URL.createObjectURL(new Blob([awSVG()],{type:'image/svg+xml'}));var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=1588;c.height=2246;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(function(b){if(b)dl(b,fname('png'));},'image/png');};img.onerror=function(){URL.revokeObjectURL(url);toast('PNG не собрался — используй SVG или печать.',{icon:'alert'});};img.src=url;});
+$('#awDoc').addEventListener('click',function(){var p=APAL[AP.pal];var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:A4;margin:2cm}body{font-family:Georgia,serif;text-align:center;color:'+p.ink+';background:'+p.bg+'}.f{border:3px double '+p.acc+';padding:36pt 28pt}h1{font-size:32pt;letter-spacing:8pt}.n{font-size:25pt;font-weight:bold;color:'+p.acc2+'}.r{font-size:14pt;font-style:italic}.s{font-size:11pt;color:'+p.soft+'}.sc{font-size:22pt;font-weight:bold}table{width:100%;margin-top:26pt;font-size:11pt}td{border-top:1px solid '+p.line+';padding-top:4pt}</style></head><body><div class="f"><div class="s">СТРАНИЦА · НОВОГОДНЕЕ ЛОТО-РУЛЕТКА</div><h1>'+awWord()+'</h1><div class="s">награждается</div><div class="n">'+esc(S.name.trim()||'________________')+'</div><div class="s">'+esc(S.cls.trim()?('ученик '+S.cls.trim()+' класса'):'')+'</div><div class="r">'+esc(awReason())+'</div><div class="s">Ф. М. Достоевского · 1821–1881</div><div class="sc">'+acc()+'/24 · '+S.score+' баллов</div><div class="s">Отметка: '+mark()+'</div><table><tr><td style="width:45%">'+esc(S.date||'')+'<br><span class="s">дата</span></td><td style="width:10%;border:0"></td><td style="width:45%">'+esc(S.teacher.trim()||'________________')+'<br><span class="s">подпись учителя</span></td></tr></table><div class="s" style="margin-top:14pt">'+esc(S.school.trim())+'</div><div class="s" style="margin-top:10pt;color:'+p.seal+';font-weight:bold">ФМД · 1821–1881 · № '+serial()+'</div></div></body></html>';dl(new Blob(['\ufeff'+html],{type:'application/msword'}),fname('doc'));});
+function doPrint(){$('#printRoot').innerHTML=awSVG();document.body.classList.add('aw-printing');window.print();}
+window.addEventListener('afterprint',function(){document.body.classList.remove('aw-printing');});
+window.addEventListener('beforeprint',function(){if($('#awardModal').classList.contains('open')){$('#printRoot').innerHTML=awSVG();document.body.classList.add('aw-printing');}});
+$('#awPrint').addEventListener('click',doPrint);
+$('#copyBtn').addEventListener('click',function(){var t={g:'Грамота',d:'Диплом',c:'Сертификат'}[tier()];var lines=['Новогоднее лото-рулетка «Лента жизни Достоевского»','Ученик: '+(S.name||'—')+' · '+S.date,'Верно: '+acc()+'/24 · баллов: '+S.score+' · отметка: '+mark(),'Награда: '+t+' · лучшая серия: '+S.best+' · вращений: '+S.spins];var txt=lines.join('\n');function ok(){toast('Итог скопирован.',{icon:'copy'});}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();function fb(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok();}catch(e){toast('Не удалось скопировать.',{icon:'alert'});}}});
+$('#diffSel').addEventListener('change',function(){S.diff=this.value;updateHUD();save();});
+$('#speedRng').addEventListener('input',function(){S.speed=+this.value;$('#speedOut').textContent=S.speed.toFixed(1)+' с';save();});
+$('#speedOut').textContent=S.speed.toFixed(1)+' с';$('#speedRng').value=S.speed;$('#diffSel').value=S.diff;$('#portSel').value=S.port;
+function applyTheme(){document.documentElement.dataset.theme=S.theme;$('#themeBtn').innerHTML=icon(S.theme==='night'?'sun':'moon');$('#themeBtn').title=S.theme==='night'?'Включить бумажную тему':'Включить ночную тему';}
+$('#themeBtn').addEventListener('click',function(){S.theme=S.theme==='night'?'paper':'night';applyTheme();save();});
+function applySnd(){$('#sndBtn').innerHTML=icon(S.sound?'sndOn':'sndOff');$('#sndBtn').classList.toggle('on',S.sound);$('#sndBtn').setAttribute('aria-pressed',S.sound);}
+$('#sndBtn').addEventListener('click',function(){S.sound=!S.sound;applySnd();if(S.sound)SND.tick();save();});
+var pending=null;
+function askReset(){openM('#confirmModal');pending=doReset;}
+$('#resetBtn').addEventListener('click',askReset);$('#resetBtn2').addEventListener('click',askReset);
+$('#cfCancel').addEventListener('click',function(){closeM('#confirmModal');pending=null;});
+$('#cfOk').addEventListener('click',function(){closeM('#confirmModal');if(pending)pending();pending=null;});
+function doReset(){var snap=JSON.parse(JSON.stringify(S));S.opened={};S.score=0;S.streak=0;S.best=0;S.charges=0;S.stake=false;S.spins=0;S.finished=false;buildBoard();buildTL();renderFacts();buildResults();updateHUD();save();toast('Лента очищена. Можно начать заново.',{icon:'reset',action:{label:'Вернуть',fn:function(){var keep={name:S.name,cls:S.cls,school:S.school,teacher:S.teacher,date:S.date,theme:S.theme,port:S.port,sound:S.sound,diff:S.diff,speed:S.speed};Object.assign(S,snap,keep);buildBoard();buildTL();renderFacts();buildResults();updateHUD();save();toast('Прогресс восстановлен.',{icon:'check'});}}});}
+$('#startBtn').addEventListener('click',function(){$('#game').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(spin,400);});
+$('#toTlBtn').addEventListener('click',function(){$('#tlSec').scrollIntoView({behavior:RM?'auto':'smooth'});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});$$('.reveal').forEach(function(el){io.observe(el);});}else{$$('.reveal').forEach(function(el){el.classList.add('in');});}
+function headH(){document.documentElement.style.setProperty('--headH',$('#top').offsetHeight+'px');}
+addEventListener('resize',headH);headH();
+applyTheme();applySnd();renderPortrait();updateHUD();
+if(Object.keys(S.opened).length)toast('Прогресс восстановлен: открыто '+Object.keys(S.opened).length+' из 24 сорбонок.',{icon:'check'});
+})();
+</script>
+</body>
+</html>
