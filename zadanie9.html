@@ -3,132 +3,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Задание 9 ЕГЭ. Гласные в корне — интерактивная доска</title>
+<title>Задание 9 ЕГЭ · Гласные в корне — интерактивная доска</title>
 <style>
-:root{--ink:#1F3340;--blue:#1F3A5F;--teal:#0F5F5C;--red:#B02A1F;--green:#1D6B3A;--ochre:#8A5A20;--line:#D7E1E7;--bg:#EEF3F6;--fs:26px}
+:root{
+  --ink:#12303C; --ink-soft:#3C5A66; --paper:#F4EFE4; --paper-2:#FBF7EE; --surface:#FFFDF7;
+  --line:#DED4C2; --line-soft:#EAE2D4;
+  --teal:#0F6B63; --teal-2:#12857A; --blue:#1F4E8C; --red:#C42B1C; --amber:#C98A16; --green:#1E7A46; --violet:#6B4A8F;
+  --track:#EDE5D6; --thumb:#C9BCA4; --thumb-h:#A8977B; --scrim:rgba(18,48,60,.55);
+  --fs:26px; --pad:14px; --rowpad:12px; --gap:10px;
+  --shadow:0 1px 0 rgba(18,48,60,.05), 0 8px 22px -18px rgba(18,48,60,.55);
+}
+body.board{
+  --ink:#F2EDE0; --ink-soft:#BFD3CB; --paper:#10322C; --paper-2:#0D2A31; --surface:#16403A;
+  --line:#2C5C53; --line-soft:#245049;
+  --teal:#3FBFA8; --teal-2:#57D6BE; --blue:#7FB2F0; --red:#FF8570; --amber:#E8B44A; --green:#63D08D; --violet:#C3A0E8;
+  --track:#123A34; --thumb:#2F6B60; --thumb-h:#3E8A7C; --scrim:rgba(6,22,20,.66);
+  --shadow:0 1px 0 rgba(0,0,0,.2), 0 10px 26px -20px #000;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
-#app{height:100vh;display:flex;flex-direction:column}
-header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:2px solid var(--line);flex-wrap:wrap}
-.brand{font-weight:bold;color:var(--blue);font-size:16px}
-.tabs{display:flex;gap:8px}
-.tab{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:20px;padding:6px 15px;font-size:15px;cursor:pointer}
-.tab.on{background:var(--blue);color:#fff}
-.meta{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:14px;flex-wrap:wrap}
-.chip{background:#F4F8FA;border:1px solid var(--line);border-radius:8px;padding:5px 9px}
-.chip b{color:var(--blue)}
-#timer.warn{color:var(--red);font-weight:bold}
-.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px;color:var(--ink)}
+html{scrollbar-color:var(--thumb) var(--track);scrollbar-width:thin}
+*::-webkit-scrollbar{width:12px;height:12px}
+*::-webkit-scrollbar-track{background:var(--track)}
+*::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:9px;border:3px solid var(--track)}
+*::-webkit-scrollbar-thumb:hover{background:var(--thumb-h)}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(900px 520px at 8% -8%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 60%),
+   radial-gradient(760px 460px at 102% 4%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 62%),
+   radial-gradient(680px 520px at 50% 118%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 60%),
+   repeating-linear-gradient(0deg, color-mix(in srgb, var(--ink) 4%, transparent) 0 1px, transparent 1px 4px);
+  opacity:.55}
+#app{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+header{flex:0 0 auto;background:color-mix(in srgb, var(--surface) 92%, transparent);border-bottom:2px solid var(--line);box-shadow:var(--shadow)}
+.hrow{display:flex;align-items:center;gap:10px;padding:9px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:bold;color:var(--ink);font-size:15px;letter-spacing:.2px}
+.seal{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:17px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 4px 12px -6px var(--teal)}
+.tabs{display:flex;gap:6px;background:var(--track);padding:4px;border-radius:22px}
+.tab{border:0;background:transparent;color:var(--ink-soft);border-radius:18px;padding:7px 16px;font-size:14px;cursor:pointer;font-weight:bold;transition:background .18s,color .18s,transform .12s}
+.tab.on{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff}
+.tab:active{transform:scale(.97)}
+.meta{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.chip b{color:var(--ink)}
+.chip.warn{border-color:var(--amber);color:var(--amber)}
+.chip.danger{border-color:var(--red);color:var(--red);font-weight:bold}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 10px;cursor:pointer;font-size:13px;color:var(--ink);transition:border-color .16s,color .16s,transform .12s,background .16s}
 .mini:hover{border-color:var(--teal);color:var(--teal)}
+.mini:active{transform:scale(.96)}
+.mini.act{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-color:transparent}
+.rail{display:flex;gap:4px;padding:0 14px 8px}
+.seg{flex:1;height:5px;border-radius:4px;background:var(--track);transition:background .25s}
+.seg.now{background:linear-gradient(90deg,var(--teal),var(--blue))}
+.seg.ok{background:var(--green)}
+.seg.bad{background:var(--red)}
+.seg.done{background:var(--ink-soft)}
+.tbar{height:3px;background:var(--track)}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--green));transition:width 1s linear,background .4s}
+.tbar.low i{background:linear-gradient(90deg,var(--amber),var(--red))}
 .screen{flex:1 1 auto;min-height:0;display:none;flex-direction:column;overflow:hidden}
 .screen.on{display:flex}
 .pad{padding:16px;overflow:auto}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 auto 14px;max-width:1120px}
-h1{font-size:23px;color:var(--blue);margin:0 0 8px}
-h2{font-size:19px;color:var(--blue);margin:14px 0 8px}
-h3{font-size:16px;color:var(--teal);margin:12px 0 6px}
-p{margin:6px 0;line-height:1.5}
-a{color:var(--teal)}
-.small{font-size:13px;color:#5A6B75}
-.rule{border-left:5px solid var(--blue);background:#F5F8FB;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
-.formula{border-left:5px solid var(--teal);background:#F1F7F6;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
-.trap{border-left:5px solid var(--red);background:#FDF3F2;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
-.teacher{border-left:5px solid var(--ochre);background:#FBF6EE;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
-.okbox{border-left:5px solid var(--green);background:#F1F8F3;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 auto 14px;max-width:1140px;box-shadow:var(--shadow)}
+h1{font-family:Georgia,serif;font-size:24px;color:var(--ink);margin:0 0 8px;line-height:1.25}
+h2{font-family:Georgia,serif;font-size:19px;color:var(--teal);margin:14px 0 8px}
+h3{font-size:15px;color:var(--blue);margin:12px 0 6px;letter-spacing:.2px}
+p{margin:6px 0;line-height:1.55}
+a{color:var(--blue)}
+.small{font-size:13px;color:var(--ink-soft)}
+.rule,.formula,.trap,.teacher,.okbox{border-left:5px solid var(--blue);background:var(--paper-2);padding:10px 14px;border-radius:0 12px 12px 0;margin:10px 0}
+.formula{border-color:var(--teal)} .trap{border-color:var(--red)} .teacher{border-color:var(--amber)} .okbox{border-color:var(--green)}
 .grid2{display:flex;gap:14px;flex-wrap:wrap}
 .grid2>div{flex:1 1 300px}
-label{display:block;font-size:14px;color:var(--blue);margin:8px 0 3px}
-input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:Arial}
-.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:16px;cursor:pointer}
-.btn.blue{background:var(--blue)}
-.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+label{display:block;font-size:13px;color:var(--ink-soft);margin:8px 0 3px}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:Arial;background:var(--paper-2);color:var(--ink)}
+input[type=text]:focus{outline:2px solid color-mix(in srgb,var(--teal) 55%,transparent);outline-offset:1px}
+.btn{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;border:0;border-radius:11px;padding:12px 22px;font-size:16px;cursor:pointer;font-weight:bold;transition:transform .12s,filter .16s}
+.btn:hover{filter:brightness(1.06)} .btn:active{transform:scale(.98)}
+.btn.blue{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
 .btn:disabled{opacity:.45;cursor:default}
 .task-top{flex:0 0 auto;padding:10px 16px 0}
-.task-title{font-size:14px;color:var(--ochre);font-weight:bold}
-.task-q{font-size:clamp(15px,1.45vw,20px);margin-top:4px}
-.rows{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:10px 16px}
-.row{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;cursor:pointer;flex:1 1 0;min-height:56px}
-.row .num{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:2px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:bold}
-.row.sel{border-color:var(--teal);background:#F0F7F6}
-.row.sel .num{background:var(--teal);color:#fff;border-color:var(--teal)}
-.row.good{border-color:var(--green);background:#F1F8F3}
-.row.good .num{background:var(--green);color:#fff;border-color:var(--green)}
-.row.bad{border-color:var(--red);background:#FDF2F1}
-.row.bad .num{background:var(--red);color:#fff;border-color:var(--red)}
+.task-title{font-size:13px;color:var(--amber);font-weight:bold;letter-spacing:.4px;text-transform:uppercase}
+.task-q{font-size:clamp(15px,1.4vw,19px);margin-top:5px;color:var(--ink)}
+.rows{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--gap);padding:10px 16px}
+.row{display:flex;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--line);border-radius:15px;padding:var(--rowpad) 16px;cursor:pointer;flex:1 1 0;min-height:56px;box-shadow:var(--shadow);
+  animation:rowIn .24s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0ms);transition:border-color .16s,background .16s,transform .12s}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.row:active{transform:scale(.995)}
+.row .num{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:bold;font-family:Georgia,serif;transition:background .16s,color .16s,border-color .16s}
+.row.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--surface))}
+.row.sel .num{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-color:transparent}
+.row.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+.row.good .num{background:var(--green);color:#fff;border-color:transparent}
+.row.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--surface))}
+.row.bad .num{background:var(--red);color:#fff;border-color:transparent}
 .row.miss{border-color:var(--green);border-style:dashed}
-.words{font-size:var(--fs);line-height:1.35}
+.words{font-size:var(--fs);line-height:1.36}
 .gap{color:var(--red);font-weight:bold}
 .ins{color:var(--green);font-weight:bold}
-.ctx{color:#5A6B75;font-size:.72em}
-.wrd{cursor:pointer;border-bottom:1px dotted #9DB0BA;color:inherit}
+.ctx{color:var(--ink-soft);font-size:.7em}
+.wrd{cursor:pointer;border-bottom:1px dotted color-mix(in srgb,var(--teal) 60%,transparent)}
 .wrd:hover{color:var(--teal)}
-.fb{flex:0 0 auto;max-height:44vh;overflow:auto;border-top:2px solid var(--line);background:#fff;padding:10px 16px}
-.actions{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 16px;background:#fff;border-top:2px solid var(--line);flex-wrap:wrap}
-.kbd{margin-left:auto;font-size:13px;color:#5A6B75}
+.fb{flex:0 0 auto;max-height:44vh;overflow:auto;border-top:2px solid var(--line);background:var(--surface);padding:10px 16px}
+.actions{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--surface);border-top:2px solid var(--line);flex-wrap:wrap}
+.kbd{margin-left:auto;font-size:12px;color:var(--ink-soft)}
 .t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .t th,.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.t th{background:#F4F8FA;color:var(--blue)}
-.b{display:inline-block;border-radius:6px;padding:0 6px;font-size:12px;color:#fff;white-space:nowrap}
-.bP{background:var(--blue)}.bS{background:var(--ochre)}.bC{background:var(--teal)}.bSH{background:#6B4A8F}.bC2{background:#4A5A6A}
-.verdict-ok{color:var(--green);font-weight:bold}
-.verdict-no{color:var(--red);font-weight:bold}
-.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(31,51,64,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
-.modal.on{display:flex}
-.modal-box{background:#fff;border-radius:14px;max-width:1040px;width:100%;max-height:92vh;overflow:auto;padding:18px 22px}
-.modal-box.narrow{max-width:520px}
-.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.modal-head h2{margin:0}
+.t th{background:var(--paper-2);color:var(--blue)}
+.b{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;color:#fff;white-space:nowrap}
+.bP{background:var(--blue)}.bS{background:var(--amber)}.bC{background:var(--teal)}.bSH{background:var(--violet)}.bC2{background:var(--ink-soft)}
+.vok{color:var(--green);font-weight:bold}.vno{color:var(--red);font-weight:bold}
+.modal{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal.on{display:flex;animation:fade .16s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;max-width:1040px;width:100%;max-height:92vh;overflow:auto;padding:18px 22px;box-shadow:0 30px 60px -30px #000}
+.mbox.narrow{max-width:520px}
+.mhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.mhead h2{margin:0}
 .close{margin-left:auto}
 .grade-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.grade{width:88px;height:88px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:bold;color:#fff;flex:0 0 auto}
-.g5{background:var(--green)}.g4{background:var(--teal)}.g3{background:var(--ochre)}.g2{background:var(--red)}
-.score{font-size:26px;color:var(--blue);font-weight:bold}
-.award-wrap{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;overflow:auto}
+.grade{width:92px;height:92px;border-radius:20px;display:grid;place-items:center;font-size:50px;font-weight:bold;color:#fff;font-family:Georgia,serif;flex:0 0 auto;box-shadow:0 14px 30px -18px currentColor}
+.g5{background:linear-gradient(135deg,var(--green),var(--teal))}
+.g4{background:linear-gradient(135deg,var(--teal),var(--blue))}
+.g3{background:linear-gradient(135deg,var(--amber),#A66A12)}
+.g2{background:linear-gradient(135deg,var(--red),#8E1E12)}
+.score{font-size:25px;color:var(--ink);font-weight:bold;font-family:Georgia,serif}
+.award-wrap{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;overflow:auto}
 .award-wrap svg{max-width:100%;height:auto;display:block;margin:0 auto}
 .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:90;background:var(--ink);color:var(--paper);
+  padding:12px 18px;border-radius:12px;font-size:14px;max-width:min(560px,92vw);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 18px 40px -22px #000}
+body.board #toast{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.warn{border-left:5px solid var(--amber)}
+body.compact{--fs:20px;--rowpad:8px;--gap:7px}
 @media (max-width:900px){
-:root{--fs:18px}
-header{gap:6px;padding:6px 10px}
-.brand{font-size:13px}
-.tab{padding:5px 12px;font-size:13px}
-.meta{font-size:12px;gap:5px}
-.chip{padding:4px 7px}
-.mini{padding:5px 8px;font-size:12px}
-.task-top{padding:8px 10px 0}
-.task-q{font-size:14px}
-.rows{gap:8px;padding:8px 10px}
-.row{flex:0 0 auto;min-height:0;align-items:flex-start;padding:10px 12px;gap:10px}
-.row .num{width:38px;height:38px;font-size:18px;border-radius:10px}
-.words{font-size:var(--fs);line-height:1.45}
-.kbd{font-size:11px}
-.fb{max-height:50vh}
-.pad{padding:10px}
-.card{padding:13px 15px}
-h1{font-size:19px}
-.grade{width:64px;height:64px;font-size:34px}
-.score{font-size:20px}
+  :root{--fs:18px;--rowpad:10px}
+  .hrow{gap:6px;padding:7px 10px}
+  .brand{font-size:13px}.seal{width:26px;height:26px;font-size:15px}
+  .tab{padding:6px 12px;font-size:13px}
+  .chip{padding:4px 7px;font-size:12px}.mini{padding:5px 8px;font-size:12px}
+  .rail{padding:0 10px 6px}
+  .task-top{padding:8px 10px 0}.task-q{font-size:14px}
+  .rows{padding:8px 10px}
+  .row{flex:0 0 auto;min-height:0;align-items:flex-start;gap:10px}
+  .row .num{width:38px;height:38px;font-size:17px;border-radius:10px}
+  .words{line-height:1.45}
+  .fb{max-height:50vh}.pad{padding:10px}.card{padding:13px 15px}
+  h1{font-size:19px}.grade{width:66px;height:66px;font-size:36px}.score{font-size:19px}
+  .kbd{display:none}
 }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand">Задание 9 ЕГЭ · Гласные в корне</div>
-    <div class="tabs">
-      <button class="tab on" id="tabTrain">Тренажёр</button>
-      <button class="tab" id="tabControl">Контрольный</button>
+    <div class="hrow">
+      <div class="brand"><span class="seal">9</span>Задание 9 ЕГЭ · Гласные в корне</div>
+      <div class="tabs">
+        <button class="tab on" id="tabTrain">Тренажёр</button>
+        <button class="tab" id="tabControl">Контрольный</button>
+      </div>
+      <div class="meta">
+        <span class="chip" id="chipVar">Вариант № —</span>
+        <span class="chip" id="chipProg">Задание — / 10</span>
+        <span class="chip" id="chipTimer">—</span>
+        <button class="mini" id="btnMinus" title="Уменьшить буквы">А−</button>
+        <button class="mini" id="btnPlus" title="Увеличить буквы">А+</button>
+        <button class="mini" id="btnDense" title="Плотность строк">Плотно</button>
+        <button class="mini" id="btnTheme" title="Светлая доска / тёмная доска">Доска</button>
+        <button class="mini act" id="btnSound" title="Звук">Звук вкл</button>
+        <button class="mini" id="btnFull">На весь экран</button>
+        <button class="mini" id="btnHelp">Опора</button>
+        <button class="mini" id="btnTeacher">Учителю</button>
+      </div>
     </div>
-    <div class="meta">
-      <span class="chip" id="chipVar">Вариант № —</span>
-      <span class="chip" id="chipProg">Задание — / 10</span>
-      <span class="chip" id="timer">—</span>
-      <button class="mini" id="fsBtn">На весь экран</button>
-      <button class="mini" id="fsMinus">А−</button>
-      <button class="mini" id="fsPlus">А+</button>
-      <button class="mini" id="helpBtn">Опора</button>
-      <button class="mini" id="teacherBtn">Учителю</button>
-    </div>
+    <div class="rail" id="rail"></div>
+    <div class="tbar" id="tbar"><i></i></div>
   </header>
 
   <section class="screen on" id="scStart">
@@ -137,16 +193,15 @@ h1{font-size:19px}
         <h2>Незавершённая контрольная</h2>
         <p id="resumeInfo"></p>
         <div class="rowbtns"><button class="btn blue" id="resumeBtn">Продолжить контрольную</button></div>
-        <p class="small">Время не восстанавливается: отсчёт идёт от момента первого запуска.</p>
+        <p class="small">Время не восстанавливается: отсчёт идёт от первого запуска.</p>
       </div>
       <div class="card">
-        <h1>Интерактивная доска: правописание гласных в корне</h1>
-        <p class="small">Формат — демоверсия ФИПИ 2027 (проект), задание 9; код содержания 3.7.2, код требования 3.9; базовый уровень, 1 балл за задание (спецификация 2027, обобщённый план).</p>
-        <div class="rule"><b>Главное правило линии.</b> Сравниваем <b>буквы</b>, а не правила. В одном ряду могут стоять слова на разные правила: если пропущенная буква совпала во всех трёх словах — ряд входит в ответ.</div>
-        <div class="formula"><b>Слово по тапу.</b> Нажмите на любое слово (оно подчёркнуто пунктиром) — откроется его значение. Во время контрольной показывается только значение и пояснение в скобках; проверочное слово и правило спрячутся до конца работы.</div>
+        <h1>Правописание гласных в корне: доска на весь класс</h1>
+        <p class="small">Формат — демоверсия ФИПИ 2027 (проект), задание 9; код содержания 3.7.2, требование 3.9; базовый уровень, 1 балл за задание (спецификация 2027, обобщённый план).</p>
+        <div class="rule"><b>Главное правило линии.</b> Сравниваем <b>буквы</b>, а не правила. В ряду могут стоять слова на разные правила: если пропущенная буква совпала во всех трёх словах — ряд входит в ответ.</div>
         <div class="grid2">
-          <div class="formula"><b>Тренажёр.</b> 10 заданий без ограничения времени. После каждого задания — проверка: буква в каждом слове, тип гласной, проверочное слово или правило.</div>
-          <div class="formula"><b>Контрольный.</b> 10 заданий, 15 минут. Опора и переключение вкладок закрыты до конца работы. Отметка, разбор и ключи открываются сразу после завершения.</div>
+          <div class="formula"><b>Тренажёр.</b> 10 заданий без лимита времени. Проверка после каждого задания: буква в каждом слове, тип гласной, проверочное слово или правило. Тап по слову открывает его значение.</div>
+          <div class="formula"><b>Контрольный.</b> 10 заданий, 15 минут. Опора, подсказки по словам и переключение вкладок закрыты до конца работы. Отметка, разбор и ключи открываются сразу после завершения.</div>
         </div>
         <div class="trap"><b>Каждый запуск — новый вариант.</b> Меняются набор слов, порядок рядов и слов, номер варианта. Ученик записывает № варианта в тетрадь: по нему работа воспроизводится один в один.</div>
         <div class="grid2">
@@ -158,14 +213,11 @@ h1{font-size:19px}
           <button class="btn" id="startBtn">Начать</button>
           <button class="btn ghost" id="helpBtn2">Открыть опору</button>
         </div>
-        <h3>Шкала отметки</h3>
-        <p class="small">10 и 9 верных — «5»; 8 и 7 — «4»; 6 и 5 — «3»; 4 и меньше — «2», линию нужно повторить. Диплом победителя задания 9 — только за 10 из 10, остальным — сертификат.</p>
+        <h3>Шкала отметки и награждение</h3>
+        <p class="small">10 и 9 верных — «5»; 8 и 7 — «4»; 6 и 5 — «3»; 4 и меньше — «2». Диплом победителя задания 9 — только за 10 из 10, остальным — сертификат.</p>
         <p class="small">Ответ записывается цифрами рядов без пробелов и запятых. Порядок цифр значения не имеет, но ответ должен полностью совпадать с эталоном: лишняя цифра лишает балла (спецификация 2027, п. 10).</p>
       </div>
-      <div class="card">
-        <p class="small"><b>Авторский материал сообщества «Страница. Русский язык и литература. Материалы»:</b>
-        <a href="https://vk.ru/club236063959" target="_blank" rel="noopener">vk.ru/club236063959</a>. Некоммерческое использование.</p>
-      </div>
+      <div class="card"><p class="small"><b>Страница. Русский язык и литература. Материалы:</b> <a href="https://vk.ru/club236063959" target="_blank" rel="noopener">vk.ru/club236063959</a>. Авторский материал, некоммерческое использование.</p></div>
     </div>
   </section>
 
@@ -180,101 +232,94 @@ h1{font-size:19px}
       <button class="btn" id="mainBtn">Проверить</button>
       <button class="btn ghost" id="stopBtn">Завершить</button>
       <button class="btn ghost" id="hintBtn">Подсказка</button>
-      <span class="kbd">Цифра 1–5 или кружок — выбрать ряд · слово — значение · Enter — далее</span>
+      <span class="kbd" id="boardNote">Цифра 1–5 или кружок — выбрать ряд · слово — значение · Enter — далее</span>
     </div>
   </section>
 
-  <section class="screen" id="scResult">
-    <div class="pad" id="resultBody"></div>
-  </section>
+  <section class="screen" id="scResult"><div class="pad" id="resultBody"></div></section>
 </div>
 
-<div class="modal" id="mHelp">
-  <div class="modal-box">
-    <div class="modal-head"><h2>Опора по заданию 9</h2><button class="mini close" data-close="mHelp">Закрыть</button></div>
-    <div class="rule"><b>Что делаем.</b> В каждом ряду вставляем буквы и сравниваем их. Совпали все три — ряд в ответ. Правила при этом могут быть разными.</div>
-    <div class="formula"><b>Порядок проверки.</b> 1) Это чередующийся корень из списка? Тогда работаю по его условию и не проверяю ударением. 2) Если нет — пробую поставить ударение на эту гласную. 3) Не получается — вспоминаю словарное написание. 4) Перед гласной шипящая или Ц — включаю особое правило.</div>
-    <div class="formula"><b>Слово по тапу.</b> Если смысл слова непонятен, нажмите на него — откроется значение. Это не подсказка буквы: во время контрольной значение показано, а проверочное слово и правило скрыты до конца работы.</div>
-    <h3>Чередование: четыре группы условий</h3>
-    <table class="t">
-      <tr><th>Условие</th><th>Корни</th><th>Как пишу</th></tr>
-      <tr><td>Суффикс -а- после корня</td><td>бер/бир, дер/дир, мер/мир, пер/пир, тер/тир, блест/блист, жег/жиг, стел/стил, чет/чит; кас/кос; им/ин — а(я)</td><td>Есть -а- — И (в кас/кос — А), нет -а- — Е (в кас/кос — О); в им/ин при -а- пишу ИМ/ИН, без -а- — А/Я</td></tr>
-      <tr><td>Следующая согласная</td><td>лаг/лож; раст/ращ/рос; скак/скок</td><td>Перед Г — А, перед Ж — О; перед СТ и Щ — А, перед С — О; перед К — А, перед Ч — О</td></tr>
-      <tr><td>Ударение</td><td>гар/гор; зар/зор; клан/клон; твар/твор</td><td>гар/гор без ударения О; зар/зор без ударения А; клан/клон и твар/твор без ударения О. Под ударением пишу то, что слышу</td></tr>
-      <tr><td>Значение</td><td>мак/мок(моч); равн/ровн; плав/плов/плыв</td><td>мак — «погружать», мок — «пропускать жидкость»; равн — «равный», ровн — «ровный»; обычно плав-, но пловец, пловчиха, плывун</td></tr>
-    </table>
-    <h3>Слова-исключения (навигатор ФИПИ)</h3>
-    <p class="small">полог; росток, ростовщик, Ростов, Ростислав, отрасль, подростковый, на вырост; скачок, скачкообразный; выгарки, изгарь, пригарь; утварь; сочетать, сочетание, словосочетание, бракосочетание, чета; обжиг, отжиг, розжиг, выжиг (существительные); выжимка, подниму; равнина, равняйсь, равнение, поравняться, уровень, поровну, ровесник, выровнять; промокательная, промокнуть.</p>
-    <div class="trap"><b>Скачу или скочу.</b> Ставим глагол в прошедшее время: перескочу препятствие — перескочил; перескачу на коне — перескакал. Так же: вскочу (вскочил) — вскачу (вскакал), заскочу (заскочил) — заскачу (заскакал), подскочу (подскочил) — подскачу (подскакал), проскочу (проскочил) — проскачу (проскакал).</div>
-    <h3>Ё и О после шипящих в корне</h3>
-    <p>Ё — если есть однокоренное слово с Е: шёпот — шептать, чёрный — чернеть, чёрствый — черстветь, жёлудь — желуди, щётка — щетина, пчёлы — пчела, решётка — решето, щёлка — щель, пощёчина — щеки, зачёт — зачесть.</p>
-    <p>О — в словах, которые запоминаем по списку навигатора ФИПИ: шов, шорох, шок, шомпол, крыжовник, изжога, капюшон, трущоба, чащоба, чопорный, обжора, мажор. Различаем по части речи: он ожёг руку (глагол) — сильный ожог (существительное).</p>
-    <p class="small">В заимствованных словах после шипящей без ударения пишется О: шоколад, шоссе, шофёр — это словарные слова.</p>
-    <h3>И и Ы после Ц в корне</h3>
-    <p>Основное написание — И: цирк, цифра, цитата, циркуль, цистерна, цилиндр, цивилизация, панцирь. Слова-исключения с Ы: цыган, цыплёнок, на цыпочках, цыц, цыкать (цыкнуть).</p>
-    <h3>Демоверсия ФИПИ 2027, задание 9 (проект)</h3>
-    <table class="t">
-      <tr><th>Ряд</th><th>Разбор</th><th>Буквы</th><th>Вывод</th></tr>
-      <tr><td>1</td><td>возражать — А (словарное); атаковать — А (словарное); расположение — О (лаг/лож: перед Ж)</td><td>А–А–О</td><td>не годится</td></tr>
-      <tr><td>2</td><td>помогать (другу) — О (помо́щь); зарница — А (зар/зор без ударения); заточить (карандаш) — О (зато́чка)</td><td>О–А–О</td><td>не годится</td></tr>
-      <tr><td>3</td><td>эксперимент — И (словарное); увлекаться — Е (увле́чь); сминать (бумагу) — И (им/а: при суффиксе -а-)</td><td>И–Е–И</td><td>не годится</td></tr>
-      <tr><td>4</td><td>пощадить (противника) — А (поща́да); частота (пульса) — А (ча́стый); сожалеть — А (жа́ль)</td><td>А–А–А</td><td class="verdict-ok">годится</td></tr>
-      <tr><td>5</td><td>тревога — Е (словарное); запретить — Е (запре́т); поседели (волосы) — Е (сед)</td><td>Е–Е–Е</td><td class="verdict-ok">годится</td></tr>
-    </table>
-    <div class="okbox"><b>Ответ демоверсии: 45.</b> Совпадает с таблицей правильных ответов демоверсии 2027 (позиция 9).</div>
-    <p class="small">Опоры: навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»; справочник ИРЯ РАН «Орфографическое комментирование русского словаря» (§§ 18, 20, 21, 24, 27, 28); демоверсия, спецификация и кодификатор ЕГЭ 2027 (проект). Морфемный разбор слов в материале не даётся: объяснение опирается на проверочное слово, правило или пометку «словарное».</p>
-  </div>
-</div>
+<div class="modal" id="mHelp"><div class="mbox">
+  <div class="mhead"><h2>Опора по заданию 9</h2><button class="mini close" data-close="mHelp">Закрыть</button></div>
+  <div class="rule"><b>Что делаем.</b> В каждом ряду вставляем буквы и сравниваем их. Совпали все три — ряд в ответ. Правила при этом могут быть разными.</div>
+  <div class="formula"><b>Порядок проверки.</b> 1) Это чередующийся корень из списка? Работаю по его условию и не проверяю ударением. 2) Если нет — пробую поставить ударение на эту гласную. 3) Не получается — вспоминаю словарное написание. 4) Перед гласной шипящая или Ц — включаю особое правило.</div>
+  <h3>Чередование: четыре группы условий</h3>
+  <table class="t">
+    <tr><th>Условие</th><th>Корни</th><th>Как пишу</th></tr>
+    <tr><td>Суффикс -а- после корня</td><td>бер/бир, дер/дир, мер/мир, пер/пир, тер/тир, блест/блист, жег/жиг, стел/стил, чет/чит; кас/кос; им/ин — а(я)</td><td>Есть -а- — И (в кас/кос — А), нет -а- — Е (в кас/кос — О); в им/ин при -а- пишу ИМ/ИН, без -а- — А/Я</td></tr>
+    <tr><td>Следующая согласная</td><td>лаг/лож; раст/ращ/рос; скак/скок</td><td>Перед Г — А, перед Ж — О; перед СТ и Щ — А, перед С — О; перед К — А, перед Ч — О</td></tr>
+    <tr><td>Ударение</td><td>гар/гор; зар/зор; клан/клон; твар/твор</td><td>гар/гор без ударения О; зар/зор без ударения А; клан/клон и твар/твор без ударения О. Под ударением пишу то, что слышу</td></tr>
+    <tr><td>Значение</td><td>мак/мок(моч); равн/ровн; плав/плов/плыв</td><td>мак — «погружать», мок — «пропускать жидкость»; равн — «равный», ровн — «ровный»; обычно плав-, но пловец, пловчиха, плывун</td></tr>
+  </table>
+  <h3>Слова (навигатор ФИПИ)</h3>
+  <p class="small">полог; росток, ростовщик, Ростов, Ростислав, отрасль, подростковый, на вырост; скачок, скачкообразный; выгарки, изгарь, пригарь; утварь; сочетать, сочетание, словосочетание, бракосочетание, чета; обжиг, отжиг, розжиг, выжиг (существительные); выжимка, подниму; равнина, равняйсь, равнение, поравняться, уровень, поровну, ровесник, выровнять; промокательная, промокнуть.</p>
+  <div class="trap"><b>Скачу или скочу.</b> Ставим глагол в прошедшее время: перескочу препятствие — перескочил; перескачу на коне — перескакал. Так же: вскочу (вскочил) — вскачу (вскакал), заскочу (заскочил) — заскачу (заскакал), подскочу (подскочил) — подскачу (подскакал), проскочу (проскочил) — проскачу (проскакал).</div>
+  <h3>Ё и О после шипящих в корне</h3>
+  <p>Ё — если есть однокоренное слово с Е: шёпот — шептать, чёрный — чернеть, чёрствый — черстветь, жёлудь — желуди, щётка — щетина, пчёлы — пчела, решётка — решето, щёлка — щель, пощёчина — щеки, зачёт — зачесть.</p>
+  <p>О — в словах, которые запоминаем по списку навигатора ФИПИ: шов, шорох, шок, шомпол, крыжовник, изжога, капюшон, трущоба, чащоба, чопорный, обжора, мажор. Различаем по части речи: он ожёг руку (глагол) — сильный ожог (существительное).</p>
+  <p class="small">В заимствованных словах после шипящей без ударения пишется О: шоколад, шоссе, шофёр — это словарные слова.</p>
+  <h3>И и Ы после Ц в корне</h3>
+  <p>Основное написание — И: цирк, цифра, цитата, циркуль, цистерна, цилиндр, цивилизация, панцирь. Слова-исключения с Ы: цыган, цыплёнок, на цыпочках, цыц, цыкать (цыкнуть).</p>
+  <h3>Демоверсия ФИПИ 2027, задание 9 (проект)</h3>
+  <table class="t">
+    <tr><th>Ряд</th><th>Разбор</th><th>Буквы</th><th>Вывод</th></tr>
+    <tr><td>1</td><td>возражать — А (словарное); атаковать — А (словарное); расположение — О (лаг/лож: перед Ж)</td><td>А–А–О</td><td>не годится</td></tr>
+    <tr><td>2</td><td>помогать (другу) — О (помо́щь); зарница — А (зар/зор без ударения); заточить (карандаш) — О (зато́чка)</td><td>О–А–О</td><td>не годится</td></tr>
+    <tr><td>3</td><td>эксперимент — И (словарное); увлекаться — Е (увле́чь); сминать (бумагу) — И (им/а: при суффиксе -а-)</td><td>И–Е–И</td><td>не годится</td></tr>
+    <tr><td>4</td><td>пощадить (противника) — А (поща́да); частота (пульса) — А (ча́стый); сожалеть — А (жа́ль)</td><td>А–А–А</td><td class="vok">годится</td></tr>
+    <tr><td>5</td><td>тревога — Е (словарное); запретить — Е (запре́т); поседели (волосы) — Е (сед)</td><td>Е–Е–Е</td><td class="vok">годится</td></tr>
+  </table>
+  <div class="okbox"><b>Ответ демоверсии: 45.</b> Совпадает с таблицей правильных ответов демоверсии 2027 (позиция 9).</div>
+  <p class="small">Опоры: навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»; справочник ИРЯ РАН «Орфографическое комментирование русского словаря» (§§ 18, 20, 21, 24, 27, 28); демоверсия, спецификация и кодификатор ЕГЭ 2027 (проект). Состав слова не разбирается: опора — проверочное слово, правило или пометка «словарное / запомнить».</p>
+</div></div>
 
-<div class="modal" id="mWord">
-  <div class="modal-box narrow">
-    <div class="modal-head"><h2 id="mwTitle">Слово</h2><button class="mini close" data-close="mWord">Закрыть</button></div>
-    <div id="mwBody"></div>
-  </div>
-</div>
+<div class="modal" id="mWord"><div class="mbox narrow">
+  <div class="mhead"><h2 id="mwTitle">Слово</h2><button class="mini close" data-close="mWord">Закрыть</button></div>
+  <div id="mwBody"></div>
+</div></div>
 
-<div class="modal" id="mTeacher">
-  <div class="modal-box">
-    <div class="modal-head"><h2>Учителю</h2><button class="mini close" data-close="mTeacher">Закрыть</button></div>
-    <h3>Паспорт</h3>
-    <table class="t">
-      <tr><th>Параметр</th><th>Содержание</th></tr>
-      <tr><td>Линия</td><td>Задание 9 части 1 ЕГЭ по русскому языку: правописание гласных в корне</td></tr>
-      <tr><td>Коды</td><td>Элемент содержания 3.7.2; требование 3.9 (кодификатор 2027, проект)</td></tr>
-      <tr><td>Уровень и балл</td><td>Базовый; 1 балл за задание, только за полное совпадение с эталоном (спецификация 2027, п. 10)</td></tr>
-      <tr><td>Формат работы</td><td>27 заданий, часть 1 — 26 заданий и 28 баллов, всего 50 первичных баллов, 210 минут (спецификация 2027, п. 5, 8, табл. 2)</td></tr>
-      <tr><td>Статистика</td><td>Средний процент выполнения задания 9 в 2025 году — 56 % (Методические рекомендации ФИПИ 2026, табл. 3)</td></tr>
-      <tr><td>Хронометраж доски</td><td>Тренажёр — без лимита; контрольный — 15 минут на 10 заданий (1,5 минуты на задание). Рекомендация по темпу, не норма ФИПИ</td></tr>
-      <tr><td>Шкала отметки</td><td>10–9 — «5»; 8–7 — «4»; 6–5 — «3»; 4 и меньше — «2». Авторская шкала</td></tr>
-      <tr><td>Награждение</td><td>Диплом победителя задания 9 — за 10 из 10; сертификат — остальным</td></tr>
-      <tr><td>Объяснения</td><td>Только проверочное слово, условие правила или пометка «словарное / запомнить». Состав слова не выделяется</td></tr>
-      <tr><td>Слово по тапу</td><td>Значение слова открывается нажатием; во время контрольной проверочное слово и правило скрыты до конца работы</td></tr>
-    </table>
-    <h3>Как собирается вариант</h3>
-    <p>Банк — 308 слов с проверенной буквой, типом, опорой и (для трудных слов) значением. Генератор собирает 10 заданий по 5 рядов из 3 слов; в каждом задании 2 или 3 верных ряда; слова внутри задания не повторяются; ряды и слова перемешиваются. Номер варианта — зерно генератора: по нему вариант воспроизводится один в один.</p>
-    <h3>Ключи к текущему варианту</h3>
-    <div class="teacher" id="keysLock">Ключи и полный разбор открываются после завершения тренажёра или контрольной работы.</div>
-    <div class="rowbtns">
-      <button class="btn blue" id="keysPrint">Печать ключей</button>
-      <button class="btn ghost" id="keysShow">Показать ключи на экране</button>
-    </div>
-    <div id="keysBox"></div>
-    <div id="serviceBox"></div>
-    <h3>Источники</h3>
-    <ol class="small">
-      <li>ФИПИ. Демоверсия КИМ ЕГЭ 2027 по русскому языку (проект): задание 9, таблица правильных ответов (позиция 9 — 45), система оценивания части 1.</li>
-      <li>ФИПИ. Спецификация КИМ ЕГЭ 2027 (проект): п. 5, 8, 10, 11, табл. 2, приложение «Обобщённый план».</li>
-      <li>ФИПИ. Кодификатор ЕГЭ 2027 (проект): раздел 1 п. 3.9, раздел 2 п. 3.7.2.</li>
-      <li>ФИПИ. Методические рекомендации обучающимся по организации самостоятельной подготовки к ЕГЭ 2026. Русский язык / Р. А. Дощинский, Л. Н. Абрамовская, С. Л. Иванов: табл. 3, советы по заполнению бланков.</li>
-      <li>Навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»: список словарных слов, корни с чередованием, особые слова, примечание о формах скачу / скочу.</li>
-      <li>Приложенный материал «Задание 9 ЕГЭ. Правописание гласных в корне»: банк слов, разборы, памятка.</li>
-      <li>Вспомогательные неофициальные источники (только языковой материал): 3.shkolkovo.online/catalog/11550 и 100ballnik.com — прототипы сборников Дощинского.</li>
-      <li>ИРЯ РАН. «Орфографическое комментирование русского словаря» (Е. В. Бешенкова, О. Е. Иванова), oross.ruslang.ru: §§ 18, 20, 21, 24, 27, 28.</li>
-      <li>Сообщество «Страница. Русский язык и литература. Материалы»: <a href="https://vk.ru/club236063959" target="_blank" rel="noopener">vk.ru/club236063959</a>.</li>
-    </ol>
-    <p class="small">Авторский учебный материал. Некоммерческое использование.</p>
+<div class="modal" id="mTeacher"><div class="mbox">
+  <div class="mhead"><h2>Учителю</h2><button class="mini close" data-close="mTeacher">Закрыть</button></div>
+  <h3>Паспорт</h3>
+  <table class="t">
+    <tr><th>Параметр</th><th>Содержание</th></tr>
+    <tr><td>Линия</td><td>Задание 9 части 1 ЕГЭ по русскому языку: правописание гласных в корне</td></tr>
+    <tr><td>Коды</td><td>Элемент содержания 3.7.2; требование 3.9 (кодификатор 2027, проект)</td></tr>
+    <tr><td>Уровень и балл</td><td>Базовый; 1 балл за задание, только за полное совпадение с эталоном (спецификация 2027, п. 10)</td></tr>
+    <tr><td>Формат работы</td><td>27 заданий, часть 1 — 26 заданий и 28 баллов, всего 50 первичных баллов, 210 минут (спецификация 2027, п. 5, 8, табл. 2)</td></tr>
+    <tr><td>Статистика</td><td>Средний процент выполнения задания 9 в 2025 году — 56 % (Методические рекомендации ФИПИ 2026, табл. 3)</td></tr>
+    <tr><td>Хронометраж доски</td><td>Тренажёр — без лимита; контрольный — 15 минут на 10 заданий (1,5 минуты на задание). Рекомендация по темпу, не норма ФИПИ</td></tr>
+    <tr><td>Шкала отметки</td><td>10–9 — «5»; 8–7 — «4»; 6–5 — «3»; 4 и меньше — «2». Авторская шкала</td></tr>
+    <tr><td>Награждение</td><td>Диплом победителя задания 9 — за 10 из 10; сертификат — остальным</td></tr>
+    <tr><td>Объяснения</td><td>Проверочное слово, условие правила или пометка «словарное / запомнить». Состав слова не выделяется</td></tr>
+    <tr><td>Подсказки по словам</td><td>Только в тренажёре и после завершения работы. Во время контрольной тап по слову выбирает ряд и ничего не раскрывает</td></tr>
+  </table>
+  <h3>Как собирается вариант</h3>
+  <p>Банк — 308 слов с проверенной буквой, типом, опорой и значением. Генератор собирает 10 заданий по 5 рядов из 3 слов; в каждом задании 2 или 3 верных ряда; слова внутри задания не повторяются; ряды и слова перемешиваются. Номер варианта — зерно генератора: по нему вариант воспроизводится один в один.</p>
+  <h3>Ключи к текущему варианту</h3>
+  <div class="teacher" id="keysLock">Ключи и полный разбор открываются после завершения тренажёра или контрольной работы.</div>
+  <div class="rowbtns">
+    <button class="btn blue" id="keysPrint">Печать ключей</button>
+    <button class="btn ghost" id="keysShow">Показать ключи на экране</button>
   </div>
-</div>
+  <div id="keysBox"></div>
+  <div id="serviceBox"></div>
+  <h3>Источники</h3>
+  <ol class="small">
+    <li>ФИПИ. Демоверсия КИМ ЕГЭ 2027 по русскому языку (проект): задание 9, таблица правильных ответов (позиция 9 — 45), система оценивания части 1.</li>
+    <li>ФИПИ. Спецификация КИМ ЕГЭ 2027 (проект): п. 5, 8, 10, 11, табл. 2, приложение «Обобщённый план».</li>
+    <li>ФИПИ. Кодификатор ЕГЭ 2027 (проект): раздел 1 п. 3.9, раздел 2 п. 3.7.2.</li>
+    <li>ФИПИ. Методические рекомендации обучающимся по организации самостоятельной подготовки к ЕГЭ 2026. Русский язык / Р. А. Дощинский, Л. Н. Абрамовская, С. Л. Иванов: табл. 3.</li>
+    <li>Навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»: список словарных слов, корни с чередованием, особые слова, примечание о формах скачу / скочу.</li>
+    <li>Приложенный материал «Задание 9 ЕГЭ. Правописание гласных в корне»: банк слов, разборы, памятка.</li>
+    <li>Вспомогательные неофициальные источники (только языковой материал): 3.shkolkovo.online/catalog/11550 и 100ballnik.com — прототипы сборников Дощинского.</li>
+    <li>ИРЯ РАН. «Орфографическое комментирование русского словаря» (Е. В. Бешенкова, О. Е. Иванова), oross.ruslang.ru: §§ 18, 20, 21, 24, 27, 28.</li>
+    <li>Сообщество «Страница. Русский язык и литература. Материалы»: <a href="https://vk.ru/club236063959" target="_blank" rel="noopener">vk.ru/club236063959</a>.</li>
+  </ol>
+  <p class="small">Авторский учебный материал. Некоммерческое использование.</p>
+</div></div>
+
+<div id="toast"></div>
 
 <script>
 var BANK_RAW = `
@@ -282,1030 +327,931 @@ var BANK_RAW = `
 зат{о}чить|П|проверочное: зато́чка|карандаш|придавать остроту лезвию
 пощ{а}дить|П|проверочное: поща́да|противника|простить, не наказывать
 ч{а}стота|П|проверочное: ча́стый|пульса|число повторений в единицу времени
-ч{и}стота|П|проверочное: чи́стый|помыслов|отсутствие примесей
-сож{а}леть|П|проверочное: жа́ль|о случившемся|испытывать жалость
-запр{е}тить|П|проверочное: запре́т||наложить запрет
+ч{и}стота|П|проверочное: чи́стый|помыслов|нравственная безупречность
+сож{а}леть|П|проверочное: жа́ль|о случившемся|испытывать жалость, печалиться
+запр{е}тить|П|проверочное: запре́т||не разрешать, налагать запрет
 пос{е}деть|П|проверочное: сед|от горя|стать седым
 пос{е}дели|П|проверочное: сед|волосы|стали седыми
 ум{а}лять|П|проверочное: ма́лый|значение|преуменьшать, принижать
-ум{и}ляться|П|проверочное: ми́лый|глядя на ребёнка|проявлять нежность, умиление
-разр{е}дить|П|проверочное: ре́дко|грядки|уменьшить число растений
-прор{е}дить|П|проверочное: ре́дко|всходы|сделать реже
-разр{я}дить|П|проверочное: заря́д|ружьё|снарядить порохом
-увл{е}каться|П|проверочное: увле́чь||интересоваться, быть захваченным
+ум{и}ляться|П|проверочное: ми́лый|глядя на ребёнка|испытывать умиление, нежность
+разр{е}дить|П|проверочное: ре́дко|грядки|удалить часть растений, сделать реже
+прор{е}дить|П|проверочное: ре́дко|всходы|сделать реже, убрать лишнее
+разр{я}дить|П|проверочное: заря́д|ружьё|снарядить зарядом
+увл{е}каться|П|проверочное: увле́чь||сильно интересоваться чем-либо
 уд{и}вительный|П|проверочное: ди́во||вызывающий удивление
-посв{е}тить|П|проверочное: свет|фонариком|направить свет
-посв{я}тить|П|проверочное: свя́то|песню другу|посвятить, dedicated
-осв{е}щение|П|проверочное: свет|прожектором|направление света
+посв{е}тить|П|проверочное: свет|фонариком|направить свет на что-либо
+посв{я}тить|П|проверочное: свя́то|песню другу|адресовать кому-либо, посвятить
+осв{е}щение|П|проверочное: свет|прожектором|освещённость, свет от приборов
 отв{а}рить|П|проверочное: ва́рит|картофель|сварить до готовности
 отв{о}рить|П|проверочное: затво́р|дверь|открыть створку, затвор
-пол{о}скать|П|проверочное: поло́щет|бельё|мыть, полоскать в воде
-пол{а}скать|П|проверочное: ла́ска|котёнка|гладить, ласкать
+пол{о}скать|П|проверочное: поло́щет|бельё|ополаскивать в воде
+пол{а}скать|П|проверочное: ла́ска|котёнка|гладить, проявлять ласку
 прим{е}рять|П|проверочное: приме́рка|платье|надевать для пробы
-прим{и}рять|П|проверочное: мир|друзей|совмещать, приводить к миру
-прим{и}рение|П|проверочное: мир|сторон|состояние согласия
-укр{о}щение|П|проверочное: кро́ткий|хищников|приручение
-насл{а}ждение|П|проверочное: сла́дкий||наслаждение, удовольствие
+прим{и}рять|П|проверочное: мир|друзей|восстанавливать согласие
+прим{и}рение|П|проверочное: мир|сторон|прекращение вражды, согласие
+укр{о}щение|П|проверочное: кро́ткий|хищников|приручение, усмирение
+насл{а}ждение|П|проверочное: сла́дкий||удовольствие, радость
 погл{о}щение|П|проверочное: гло́тка|влаги|впитывание
 упр{о}щение|П|проверочное: про́сто||сведение к более простому
-обл{е}гчить|П|проверочное: ле́гче||сделать легче
-сокр{а}щение|П|проверочное: кра́ткий||короткая форма слова
+обл{е}гчить|П|проверочное: ле́гче||сделать менее трудным
+сокр{а}щение|П|проверочное: кра́ткий||уменьшение; краткая форма слова
 пок{а}рать|П|проверочное: ка́ра|обидчика|наказать
-ог{о}рчение|П|проверочное: го́ре||чувство горя
+ог{о}рчение|П|проверочное: го́ре||печаль, досада
 ут{е}шительный|П|проверочное: уте́ха||приносящий утешение
-с{е}дина|П|проверочное: сед|в волосах|седой волос
+с{е}дина|П|проверочное: сед|в волосах|седые волосы
 см{я}гчить|П|проверочное: мя́гкий|тон|сделать мягче
-аккомп{а}немент|С|словарное слово (навигатор ФИПИ)||сопровождение музыки
-{а}ннотация|С|словарное слово (навигатор ФИПИ)||краткое изложение содержания
-{а}ппаратура|С|словарное слово (навигатор ФИПИ)||совокупность приборов
+аккомп{а}немент|С|словарное слово (навигатор ФИПИ)||музыкальное сопровождение
+{а}ннотация|С|словарное слово (навигатор ФИПИ)||краткое изложение содержания книги
+{а}ппаратура|С|словарное слово (навигатор ФИПИ)||совокупность приборов, устройств
 {а}ромат|С|словарное слово (навигатор ФИПИ)||приятный запах
-{а}ттракцион|С|словарное слово (навигатор ФИПИ)||развлекательное зрелище
-б{а}гаж|С|словарное слово (навигатор ФИПИ)||вещи, беремые в дорогу
-б{а}гровый|С|словарное слово (навигатор ФИПИ)||ярко-красный, тёмно-алый
+{а}ттракцион|С|словарное слово (навигатор ФИПИ)||развлечение с острыми ощущениями
+б{а}гаж|С|словарное слово (навигатор ФИПИ)||вещи, которые берут в дорогу
+б{а}гровый|С|словарное слово (навигатор ФИПИ)||тёмно-красный с синеватым оттенком
 б{а}дминтон|С|словарное слово (навигатор ФИПИ)||игра с воланом и ракетками
-в{а}кцина|С|словарное слово (навигатор ФИПИ)||препарат против инфекции
-возр{а}жать|С|словарное слово (навигатор ФИПИ)||протестовать, возражать
-выр{а}жение|С|словарное слово (навигатор ФИПИ)||мысль, выраженная словами
-к{а}мпания|С|словарное: кампания — мероприятие|по посадке деревьев|совокупность мероприятий общей цели
-к{а}сатка|С|словарное: касатка — птица|птица|хищная птица семейства соколиных
+в{а}кцина|С|словарное слово (навигатор ФИПИ)||препарат для предупреждения инфекции
+возр{а}жать|С|словарное слово (навигатор ФИПИ)||не соглашаться, спорить
+выр{а}жение|С|словарное слово (навигатор ФИПИ)||мысль, выраженная словами; оборот речи
+к{а}мпания|С|словарное: кампания — мероприятие|по посадке деревьев|совокупность мероприятий одной цели
+к{а}сатка|С|словарное: касатка — птица|птица|деревенская ласточка, птица семейства ласточек
 п{а}лисадник|С|словарное слово (навигатор ФИПИ)||небольшой сад перед домом
-подр{а}жать|С|словарное слово (навигатор ФИПИ)||стремиться быть похожим|герою
-тр{а}мвай|С|словарное слово (навигатор ФИПИ)||рельсовый электротранспорт
-ат{а}ковать|С|словарное слово (навигатор ФИПИ)||нападать
+подр{а}жать|С|словарное слово (навигатор ФИПИ)||стремиться быть похожим на кого-либо|герою
+тр{а}мвай|С|словарное слово (навигатор ФИПИ)||городской рельсовый электротранспорт
+ат{а}ковать|С|словарное слово (навигатор ФИПИ)||нападать, наносить удар
 б{е}рёза|С|словарное слово (навигатор ФИПИ)||дерево с белой корой
-бюлл{е}тень|С|словарное слово (навигатор ФИПИ)||печатное издание с объявлениями
-в{е}лосипед|С|словарное слово (навигатор ФИПИ)||двухколёсный транспорт
-в{е}стибюль|С|словарное слово (навигатор ФИПИ)||входное помещение здания
-в{е}теран|С|словарное слово (навигатор ФИПИ)||человек с большим стажем
-г{е}рой|С|словарное слово (навигатор ФИПИ)||действующее лицо; храбрец
+бюлл{е}тень|С|словарное слово (навигатор ФИПИ)||краткое официальное сообщение; лист для голосования
+в{е}лосипед|С|словарное слово (навигатор ФИПИ)||двухколёсная машина, приводимая педалями
+в{е}стибюль|С|словарное слово (навигатор ФИПИ)||входное помещение общественного здания
+в{е}теран|С|словарное слово (навигатор ФИПИ)||человек с большим стажем, участник прошлых событий
+г{е}рой|С|словарное слово (навигатор ФИПИ)||главное действующее лицо; человек выдающейся смелости
 д{е}баты|С|словарное слово (навигатор ФИПИ)||публичные споры, прения
-ин{е}й|С|словарное слово (навигатор ФИПИ)||лёд в виде кристаллов на охлаждённых предметах
+ин{е}й|С|словарное слово (навигатор ФИПИ)||тонкий слой ледяных кристаллов на охлаждённых предметах
 инж{е}нер|С|словарное слово (навигатор ФИПИ)||специалист технической профессии
 инт{е}ллигент|С|словарное слово (навигатор ФИПИ)||образованный, воспитанный человек
-комп{е}тентный|С|словарное слово (навигатор ФИПИ)||знающий, сведущий в деле
-л{е}генда|С|словарное слово (навигатор ФИПИ)||предание; также актёр высшего класса
+комп{е}тентный|С|словарное слово (навигатор ФИПИ)||знающий, сведущий в своём деле
+л{е}генда|С|словарное слово (навигатор ФИПИ)||народное предание; перен. знаменитость
 м{е}тафора|С|словарное слово (навигатор ФИПИ)||переносное значение по сходству
-п{е}йзаж|С|словарное слово (навигатор ФИПИ)||вид природы
-р{е}жиссёр|С|словарное слово (навигатор ФИПИ)||руководитель постановки
+п{е}йзаж|С|словарное слово (навигатор ФИПИ)||вид природы; картина с видом природы
+р{е}жиссёр|С|словарное слово (навигатор ФИПИ)||руководитель постановки спектакля, фильма
 р{е}месло|С|словарное слово (навигатор ФИПИ)||профессия ручного труда
-тр{е}вога|С|словарное; в форме трево́жный гласная тоже безударная||сигнал об опасности; беспокойство
+тр{е}вога|С|словарное; в форме трево́жный гласная тоже безударная||беспокойство; сигнал об опасности
 ш{е}ренга|С|словарное слово (навигатор ФИПИ)||строй людей в одну линию
 аб{и}туриент|С|словарное слово (навигатор ФИПИ)||поступающий в учебное заведение
-б{и}рюзовый|С|словарное слово (навигатор ФИПИ)||цвета бирюзы, голубовато-зелёный
-в{и}негрет|С|словарное слово (навигатор ФИПИ)||салат из варёных овощей; смесь разного
-в{и}ртуоз|С|словарное слово (навигатор ФИПИ)||искусный исполнитель
+б{и}рюзовый|С|словарное слово (навигатор ФИПИ)||голубовато-зелёный, цвета бирюзы
+в{и}негрет|С|словарное слово (навигатор ФИПИ)||салат из варёных овощей; перен. смесь разного
+в{и}ртуоз|С|словарное слово (навигатор ФИПИ)||искусный исполнитель, мастер своего дела
 г{и}потеза|С|словарное слово (навигатор ФИПИ)||научное предположение, требующее проверки
 д{и}апазон|С|словарное слово (навигатор ФИПИ)||пределы, размах чего-либо
 д{и}рижёр|С|словарное слово (навигатор ФИПИ)||руководитель оркестра, хора
 д{и}сциплина|С|словарное слово (навигатор ФИПИ)||порядок, система правил; учебный предмет
-ж{и}раф|С|словарное слово (навигатор ФИПИ)||высокое африканское животное
-{и}ждивенец|С|словарное слово (навигатор ФИПИ)||человек на чужом содержании
+ж{и}раф|С|словарное слово (навигатор ФИПИ)||высокое африканское животное с длинной шеей
+{и}ждивенец|С|словарное слово (навигатор ФИПИ)||человек, живущий на чужом содержании
 {и}ллюзия|С|словарное слово (навигатор ФИПИ)||обман восприятия; мнимое представление
-{и}нициатива|С|словарное слово (навигатор ФИПИ)||самостоятельность, почин
+{и}нициатива|С|словарное слово (навигатор ФИПИ)||первый шаг, почин в каком-либо деле
 к{и}нематограф|С|словарное слово (навигатор ФИПИ)||искусство и техника создания фильмов
-с{и}мпатия|С|словарное слово (навигатор ФИПИ)||расположение, доброе чувство
-ст{и}пендия|С|словарное слово (навигатор ФИПИ)||выплата учащимся, студентам
+с{и}мпатия|С|словарное слово (навигатор ФИПИ)||расположение, доброе чувство к кому-либо
+ст{и}пендия|С|словарное слово (навигатор ФИПИ)||денежная выплата учащимся, студентам
 ун{и}кальный|С|словарное слово (навигатор ФИПИ)||единственный в своём роде
 ф{и}олетовый|С|словарное слово (навигатор ФИПИ)||тёмно-лиловый цвет
 чемп{и}он|С|словарное слово (навигатор ФИПИ)||победитель соревнований
 экспер{и}мент|С|словарное слово (навигатор ФИПИ)||опыт, научная проба
-в{о}кзал|С|словарное слово (навигатор ФИПИ)||здание железнодорожного сообщения
+в{о}кзал|С|словарное слово (навигатор ФИПИ)||здание для обслуживания пассажиров железной дороги
 в{о}лейбол|С|словарное слово (навигатор ФИПИ)||игра с мячом через сетку
-г{о}ризонт|С|словарное слово (навигатор ФИПИ)||линия, отделяющая небо от земли, воды
+г{о}ризонт|С|словарное слово (навигатор ФИПИ)||линия, отделяющая небо от земли или воды
 гр{о}мадный|С|словарное слово (навигатор ФИПИ)||очень большой
 к{о}варный|С|словарное слово (навигатор ФИПИ)||хитрый, склонный к обману
-к{о}лоссальный|С|словарное слово (навигатор ФИПИ)||огромный
-к{о}мпания|С|словарное: компания — группа людей|друзей|группа людей, связанных общим делом
+к{о}лоссальный|С|словарное слово (навигатор ФИПИ)||огромный, поразительный по величине
+к{о}мпания|С|словарное: компания — группа людей|друзей|группа людей; торговое объединение
 к{о}мпьютер|С|словарное слово (навигатор ФИПИ)||электронная вычислительная машина
 к{о}нфорка|С|словарное слово (навигатор ФИПИ)||часть плиты с нагревателем
 к{о}рифей|С|словарное; ударение на Е: корифе́й — запомнить О||признанный мастер, выдающийся деятель
-к{о}сатка|С|словарное: косатка — морское млекопитающее|дельфин|крупный чёрно-белый дельфин
+к{о}сатка|С|словарное: косатка — морское млекопитающее|дельфин|крупное чёрно-белое морское млекопитающее семейства дельфиновых
 м{о}тив|С|словарное слово (навигатор ФИПИ)||причина, побуждение; музыкальная тема
 об{о}рона|С|словарное слово (навигатор ФИПИ)||защита от нападения
 с{о}нет|С|словарное слово (навигатор ФИПИ)||стихотворение из 14 строк
-тр{о}ллейбус|С|словарное слово (навигатор ФИПИ)||электробус с рогатками
-тр{о}туар|С|словарное слово (навигатор ФИПИ)||мостовая для пешеходов
+тр{о}ллейбус|С|словарное слово (навигатор ФИПИ)||городской электротранспорт с питанием от контактной сети
+тр{о}туар|С|словарное слово (навигатор ФИПИ)||дорожка для пешеходов вдоль улицы
 чел{о}век|С|словарное слово (навигатор ФИПИ)||представитель человеческого рода
-б{о}гатырь|С|словарное слово (навигатор ФИПИ)||силач, великан; былинный воин
+б{о}гатырь|С|словарное слово (навигатор ФИПИ)||силач; герой былин
 ш{о}колад|С|словарное: безударная О после шипящей в заимствовании||кондитерское изделие из какао
 ш{о}ссе|С|словарное: безударная О после шипящей в заимствовании||улучшенная загородная дорога
 ш{о}фёр|С|словарное: безударная О после шипящей в заимствовании||водитель автомобиля
 м{я}теж|С|словарное слово (навигатор ФИПИ)||восстание, бунт
 см{я}тение|С|словарное слово (навигатор ФИПИ)||волнение, растерянность
-параш{ю}т|С|словарное слово (навигатор ФИПИ)||устройство для спуска с высоты
-ж{ю}ри|С|словарное слово (навигатор ФИПИ)||судьи на конкурсе|конкурса
-бл{и}стать|Ч|блест/блист: при суффиксе -а- — И||сиять, играть красками
-бл{и}стательный|Ч|блест/блист: при суффиксе -а- — И||великолепный, блестящий
+параш{ю}т|С|словарное слово (навигатор ФИПИ)||устройство для замедленного спуска с высоты
+ж{ю}ри|С|словарное слово (навигатор ФИПИ)||группа судей на конкурсе|конкурса
+бл{и}стать|Ч|блест/блист: при суффиксе -а- — И||сиять, поражать красотой
+бл{и}стательный|Ч|блест/блист: при суффиксе -а- — И||великолепный, выдающийся
 бл{е}стеть|Ч|блест/блист: без суффикса -а- — Е||излучать блеск
 бл{е}снуть|Ч|блест/блист: без суффикса -а- — Е||на мгновение засиять
-зам{и}рать|Ч|мер/мир: при суффиксе -а- — И|от восторга|слабеть, замирать
+зам{и}рать|Ч|мер/мир: при суффиксе -а- — И|от восторга|застывать, терять подвижность
 зам{е}реть|Ч|мер/мир: без суффикса -а- — Е|от восторга|перестать двигаться
-выт{и}рать|Ч|тер/тир: при суффиксе -а- — И||удалять влагу тряпкой
-выт{е}реть|Ч|тер/тир: без суффикса -а- — Е||стёрться, износиться
+выт{и}рать|Ч|тер/тир: при суффиксе -а- — И||удалять влагу, грязь тряпкой
+выт{е}реть|Ч|тер/тир: без суффикса -а- — Е||удалить влагу, грязь
 прот{и}рать|Ч|тер/тир: при суффиксе -а- — И||вытирать поверхность
-прот{е}реть|Ч|тер/тир: без суффикса -а- — Е|пыль|сделать чистым, протереть
-соб{и}рать|Ч|бер/бир: при суффиксе -а- — И||соединять в целое
-соб{е}ру|Ч|бер/бир: без суффикса -а- — Е||форма будущего времени собрать
+прот{е}реть|Ч|тер/тир: без суффикса -а- — Е|пыль|удалить пыль, сделать чистым
+соб{и}рать|Ч|бер/бир: при суффиксе -а- — И||соединять в одно целое
+соб{е}ру|Ч|бер/бир: без суффикса -а- — Е||форма будущего времени: я соберу
 зап{и}рать|Ч|пер/пир: при суффиксе -а- — И||закрывать на замок
 зап{е}реть|Ч|пер/пир: без суффикса -а- — Е||закрыть на замок
-расст{и}лать|Ч|стил/стел: при суффиксе -а- — И||разкладывать на поверхности
-расст{е}лить|Ч|стил/стил: без суффикса -а- — Е||разместить по постелям
-выч{и}тать|Ч|чет/чит: при суффиксе -а- — И||считать, performing вычитание
-выч{и}тание|Ч|чет/чит: при суффиксе -а- — И||действие по глаголу вычитать
-выч{е}ты|Ч|чет/чит: без суффикса -а- — Е||пары, чёты
+расст{и}лать|Ч|стел/стил: при суффиксе -а- — И||разкладывать по поверхности
+расст{е}лить|Ч|стел/стил: без суффикса -а- — Е||разложить по поверхности
+выч{и}тать|Ч|чет/чит: при суффиксе -а- — И||читать целиком, править текст; в математике — вычитать
+выч{и}тание|Ч|чет/чит: при суффиксе -а- — И||математическое действие: найти разность
+выч{е}ты|Ч|чет/чит: без суффикса -а- — Е||то, что вычтено; результат вычитания
 выч{е}сть|Ч|чет/чит: без суффикса -а- — Е||произвести вычитание
-выж{и}гать|Ч|жег/жиг: при суффиксе -а- — И|траву|сжигать, выжигать
-обж{и}гать|Ч|жег/жиг: при суффиксе -а- — И|руку|прикасаться к горячему
-разж{и}гание|Ч|жег/жиг: при суффиксе -а- — И|костра|действие по глаголу разжигать
-выж{е}г|Ч|жег/жиг: без суффикса -а- — Е|глагол|форма прошедшего времени сжечь
-сж{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ||сжимать в кулак
-сн{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ|показания|делать менее высоким, убирать
-подн{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ||направлять вверх
+выж{и}гать|Ч|жег/жиг: при суффиксе -а- — И|траву|уничтожать огнём
+обж{и}гать|Ч|жег/жиг: при суффиксе -а- — И|руку|обдавать жаром, причинять ожог
+разж{и}гание|Ч|жег/жиг: при суффиксе -а- — И|костра|разведение огня
+выж{е}г|Ч|жег/жиг: без суффикса -а- — Е|глагол|форма прошедшего времени: он выжег
+сж{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ||плотно стискивать
+сн{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ|показания|убирать сверху; записывать показания приборов
+подн{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ||перемещать вверх
 нач{и}нать|Ч|ин/а(я): при суффиксе -а- — ИН||приступать к действию
-см{и}нать|Ч|им/а(я): при суффиксе -а- — ИМ|бумагу|мять, делать ком
-пож{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ|руки|сжимать в знак приветствия
-сж{а}ть|Ч|им/а(я): без суффикса -а- — А||форма без -а-: сжать
-сн{я}ть|Ч|им/а(я): без суффикса -а- — Я||убрать, снять
-подн{я}ть|Ч|им/а(я): без суффикса -а- — Я||форма без -а-: поднять
-нач{а}ть|Ч|ин/а(я): без суффикса -а- — А||приступить, форма без -а-
-к{а}саться|Ч|кас/кос: при суффиксе -а- — А||дотрагиваться
-к{а}сательная|Ч|кас/кос: при суффиксе -а- — А||прямая, касающаяся кривой
-прик{а}саться|Ч|кас/кос: при суффиксе -а- — А||слегка коснуться
-прик{о}снуться|Ч|кас/кос: без суффикса -а- — О||коснуться на мгновение
+см{и}нать|Ч|им/а(я): при суффиксе -а- — ИМ|бумагу|мять, комкать
+пож{и}мать|Ч|им/а(я): при суффиксе -а- — ИМ|руки|сжимать руки в приветствии
+сж{а}ть|Ч|им/а(я): без суффикса -а- — А||плотно стиснуть
+сн{я}ть|Ч|им/а(я): без суффикса -а- — Я||убрать, отделить
+подн{я}ть|Ч|им/а(я): без суффикса -а- — Я||переместить вверх
+нач{а}ть|Ч|ин/а(я): без суффикса -а- — А||приступить к действию
+к{а}саться|Ч|кас/кос: при суффиксе -а- — А||дотрагиваться; иметь отношение
+к{а}сательная|Ч|кас/кос: при суффиксе -а- — А||прямая, касающаяся кривой в одной точке
+прик{а}саться|Ч|кас/кос: при суффиксе -а- — А||слегка дотрагиваться
+прик{о}снуться|Ч|кас/кос: без суффикса -а- — О||дотронуться на мгновение
 к{о}снуться|Ч|кас/кос: без суффикса -а- — О|руки|дотронуться
-предпол{а}гать|Ч|лаг/лож: перед Г — А||допускать, предполагать
-пол{а}гаться|Ч|лаг/лож: перед Г — А|на мнение отца|опираться, полагаться
+предпол{а}гать|Ч|лаг/лож: перед Г — А||допускать, считать возможным
+пол{а}гаться|Ч|лаг/лож: перед Г — А|на мнение отца|опираться, доверять
 предпол{о}жить|Ч|лаг/лож: перед Ж — О||выдвинуть предположение
-изл{о}жение|Ч|лаг/лож: перед Ж — О||рассказ, передача содержания
-распол{о}жение|Ч|лаг/лож: перед Ж — О||нахождение; приказ
-р{а}стение|Ч|раст/ращ/рос: перед СТ — А||организм царства растений
+изл{о}жение|Ч|лаг/лож: перед Ж — О||передача содержания своими словами
+распол{о}жение|Ч|лаг/лож: перед Ж — О||порядок размещения; симпатия, склонность
+р{а}стение|Ч|раст/ращ/рос: перед СТ — А||живой организм с корнем, стеблем, листьями
 р{а}стительность|Ч|раст/ращ/рос: перед СТ — А||совокупность растений местности
-выр{а}щенный|Ч|раст/ращ/рос: перед Щ — А||выращенный
-выр{а}щивать|Ч|раст/ращ/рос: перед Щ — А||выращивать, многократно
-нар{а}стать|Ч|раст/ращ/рос: перед СТ — А||нарасти, увеличиться
-нар{а}щение|Ч|раст/ращ/рос: перед Щ — А||действие по наращивать
-выр{а}стать|Ч|раст/ращ/рос: перед СТ — А||стать выше, grown up
-возр{а}ст|Ч|раст/ращ/рос: перед СТ — А||возраст, время жизни
-ср{а}щение|Ч|раст/ращ/рос: перед Щ — А||сращение, соединение
-подр{о}сли|Ч|раст/ращ/рос: перед С — О||молодые растения, побеги
-подр{о}сти|Ч|раст/ращ/рос: перед С — О||подрасти, форма
-дор{о}сли|Ч|раст/ращ/рос: перед С — О||дорости, форма
-пор{о}сль|Ч|раст/ращ/рос: перед С — О||молодой побег
+выр{а}щенный|Ч|раст/ращ/рос: перед Щ — А||полученный в результате выращивания
+выр{а}щивать|Ч|раст/ращ/рос: перед Щ — А||растить, доводить до зрелости
+нар{а}стать|Ч|раст/ращ/рос: перед СТ — А||постепенно увеличиваться
+нар{а}щение|Ч|раст/ращ/рос: перед Щ — А||увеличение, добавление
+выр{а}стать|Ч|раст/ращ/рос: перед СТ — А||становиться больше, взрослеть
+возр{а}ст|Ч|раст/ращ/рос: перед СТ — А||число прожитых лет; период жизни
+ср{а}щение|Ч|раст/ращ/рос: перед Щ — А||соединение частей в целое
+подр{о}сли|Ч|раст/ращ/рос: перед С — О||немного выросли
+подр{о}сти|Ч|раст/ращ/рос: перед С — О||немного вырасти
+дор{о}сли|Ч|раст/ращ/рос: перед С — О||выросли до нужного предела
+пор{о}сль|Ч|раст/ращ/рос: перед С — О||молодые побеги, подлесок
 водор{о}сли|Ч|раст/ращ/рос: перед С — О||растения, живущие в воде
-выр{о}с|Ч|раст/ращ/рос: перед С — О||вырос, форма прошедшего
-ск{а}кать|Ч|скак/скок: перед К — А||прыгать, скакать
-приск{а}кать|Ч|скак/скок: перед К — А||подскакать прыжками
-ск{а}калка|Ч|скак/скок: перед К — А||палка для скакания
-выск{о}чить|Ч|скак/скок: перед Ч — О||выпрыгнуть
-подск{о}чить|Ч|скак/скок: перед Ч — О||подпрыгнуть
-отск{о}чить|Ч|скак/скок: перед Ч — О||отпрыгнуть
+выр{о}с|Ч|раст/ращ/рос: перед С — О||стал больше, выше
+ск{а}кать|Ч|скак/скок: перед К — А||передвигаться прыжками
+приск{а}кать|Ч|скак/скок: перед К — А||прибыть верхом
+ск{а}калка|Ч|скак/скок: перед К — А||верёвка для прыжков через неё
+выск{о}чить|Ч|скак/скок: перед Ч — О||стремительно выбежать, выпрыгнуть
+подск{о}чить|Ч|скак/скок: перед Ч — О||подпрыгнуть; быстро подбежать
+отск{о}чить|Ч|скак/скок: перед Ч — О||отпрыгнуть в сторону
 заг{о}реть|Ч|гар/гор: без ударения — О||получить загар
-заг{о}рать|Ч|гар/гор: без ударения — О|на пляже|загорать, многократно
+заг{о}рать|Ч|гар/гор: без ударения — О|на пляже|получать загар, лежать на солнце
 заг{о}релый|Ч|гар/гор: без ударения — О||покрытый загаром
-заг{о}ревший|Ч|гар/гор: без ударения — О||загоревший, форма
+заг{о}ревший|Ч|гар/гор: без ударения — О||получивший загар
 приг{о}реть|Ч|гар/гор: без ударения — О||слегка подгореть
-уг{о}реть|Ч|гар/гор: без ударения — О||обгореть дотла
-обг{о}реть|Ч|гар/гор: без ударения — О||повредить кожу жаром
-разг{о}раться|Ч|гар/гор: без ударения — О||воспламениться
-заг{а}р|Ч|гар/гор: под ударением как слышу — А||след от горения
-уг{а}р|Ч|гар/гор: под ударением как слышу — А||ядовитый газ горения
-з{а}рница|Ч|зар/зор: без ударения — А||громовая вспышка
-з{а}ря|Ч|зар/зор: без ударения — А||свёт перед рассветом
-з{а}рево|Ч|зар/зор: под ударением как слышу — за́рево||громкий крик, rev
-оз{а}рение|Ч|зар/зор: без ударения — А||внутреннее прозрение
-оз{а}рять|Ч|зар/зор: без ударения — А||освещать, делать ярким
+уг{о}реть|Ч|гар/гор: без ударения — О||отравиться угаром; перен. потерять рассудительность
+обг{о}реть|Ч|гар/гор: без ударения — О||сгореть с поверхности, обжечься огнём
+разг{о}раться|Ч|гар/гор: без ударения — О||воспламеняться, усиливаться
+заг{а}р|Ч|гар/гор: под ударением как слышу — А||потемнение кожи от солнца
+уг{а}р|Ч|гар/гор: под ударением как слышу — А||ядовитый газ при неполном сгорании; перен. безумие
+з{а}рница|Ч|зар/зор: без ударения — А||отблеск далёкой молнии на горизонте
+з{а}ря|Ч|зар/зор: без ударения — А||светлое окрашивание неба перед восходом и после заката
+з{а}рево|Ч|зар/зор: под ударением как слышу — за́рево||отсвет огня или зари на небе
+оз{а}рение|Ч|зар/зор: без ударения — А||внезапная догадка, ясность мысли
+оз{а}рять|Ч|зар/зор: без ударения — А||освещать ярким светом
 покл{о}ниться|Ч|клан/клон: без ударения — О||наклониться в знак уважения
-накл{о}нить|Ч|клан/клон: без ударения — О||направить под углом
-скл{о}нялся|Ч|клан/клон: без ударения — О|к мысли|быть склонным
-кл{а}няться|Ч|клан/клон: под ударением как слышу — кла́няться||давать клятву
+накл{о}нить|Ч|клан/клон: без ударения — О||придать наклонное положение
+скл{о}нялся|Ч|клан/клон: без ударения — О|к мысли|пришёл к какому-либо мнению
+кл{а}няться|Ч|клан/клон: под ударением как слышу — кла́няться||наклоняться в приветствии
 покл{о}н|Ч|клан/клон: под ударением как слышу — покло́н||наклон головы в приветствии
-тв{о}рить|Ч|твар/твор: без ударения — О||создавать, творить
-тв{о}рение|Ч|твар/твор: без ударения — О||результат творчества
-тв{о}рчество|Ч|твар/твор: под ударением как слышу — тво́рчество||деятельность по созданию
+тв{о}рить|Ч|твар/твор: без ударения — О||создавать новое
+тв{о}рение|Ч|твар/твор: без ударения — О||результат творчества, произведение
+тв{о}рчество|Ч|твар/твор: под ударением как слышу — тво́рчество||деятельность по созданию нового
 м{а}кать|Ч|мак/мок: «погружать в жидкость» — А|перо в чернила|опускать в жидкость
-обм{а}кнуть|Ч|мак/мок: «погружать в жидкость» — А|кисть в краску|погрузить на мгновение
-пром{о}кашка|Ч|мок/моч: «пропускать жидкость» — О||кусочек впитывающей бумаги
-непром{о}каемый|Ч|мок/моч: «не пропускать жидкость» — О|плащ|не впитывающий влагу
-вым{о}кать|Ч|мок/моч: «становиться мокрым» — О|под дождём|промокнуть, стать мокрым
-пром{о}кать|Ч|мок/моч: «становиться мокрым» — О|в плаще|промокать, многократно
-пром{о}чить|Ч|мок/моч: «пропитать жидкостью» — О|ноги|сделать мокрым
-ур{а}внение|Ч|равн/ровн: «равный, одинаковый» — А||математическое равенство
+обм{а}кнуть|Ч|мак/мок: «погружать в жидкость» — А|кисть в краску|погрузить в жидкость на мгновение
+пром{о}кашка|Ч|мок/моч: «пропускать жидкость» — О||бумага, впитывающая чернила
+непром{о}каемый|Ч|мок/моч: «не пропускать жидкость» — О|плащ|не пропускающий влагу
+вым{о}кать|Ч|мок/моч: «становиться мокрым» — О|под дождём|становиться мокрым насквозь
+пром{о}кать|Ч|мок/моч: «становиться мокрым» — О|в плаще|пропускать влагу, становиться мокрым
+пром{о}чить|Ч|мок/моч: «пропитать жидкостью» — О|ноги|сделать мокрым, пропитать
+ур{а}внение|Ч|равн/ровн: «равный, одинаковый» — А||математическое равенство с неизвестным
 ур{а}внять|Ч|равн/ровн: «равный, одинаковый» — А|в правах|сделать равным
-ср{а}внить|Ч|равн/ровн: «равный, одинаковый» — А|с землёй|сопоставить
+ср{а}внять|Ч|равн/ровн: «равный, одинаковый» — А|с землёй|сделать равным, ровным
 р{а}вноденствие|Ч|равн/ровн: «равный, одинаковый» — А||равенство дня и ночи
-подр{о}внять|Ч|равн/ровн: «сделать ровным» — О|чёлку|подравнять, сделать ровным
-разр{о}внять|Ч|равн/ровн: «сделать ровным» — О|грядку|выровнять поверхность
+подр{о}внять|Ч|равн/ровн: «сделать ровным» — О|чёлку|сделать ровным, одинаковой длины
+разр{о}внять|Ч|равн/ровн: «сделать ровным» — О|грядку|сделать поверхность ровной
 пл{а}вучий|Ч|плав/плов/плыв: основное написание плав-|дом|держащийся на воде
 пл{а}вник|Ч|плав/плов/плыв: основное написание плав-||орган движения рыбы
-попл{а}вок|Ч|плав/плов/плыв: основное написание плав-||приспособление для плавания
-пл{о}вец|Ч|исключение (навигатор ФИПИ): пловец||тот, кто плавает
-пл{о}вчиха|Ч|исключение (навигатор ФИПИ): пловчиха||женщина, которая плавает
-пл{ы}вун|Ч|исключение (навигатор ФИПИ): плывун|грунт|водонасыщенный подвижный грунт
-приг{а}рь|Ч|исключение (навигатор ФИПИ): пригарь||подгоревший слой, остатки
-изг{а}рь|Ч|исключение (навигатор ФИПИ): изгарь||пригоревшие остатки
-выг{а}рки|Ч|исключение (навигатор ФИПИ): выгарки||участки леса, выгоревшие от огня
-утв{а}рь|Ч|исключение (навигатор ФИПИ): утварь|кухонная|предметы домашнего обихода
-отр{а}сль|Ч|исключение (навигатор ФИПИ): отрасль|промышленности|раздел, область деятельности
-отр{а}слевой|Ч|исключение (навигатор ФИПИ): отрасль||прилагательное к отрасль
-ск{а}чок|Ч|исключение (навигатор ФИПИ): скачок||резкий переход, прыжок
-ск{а}чкообразный|Ч|исключение (навигатор ФИПИ): скачкообразный||происходящий скачками
-р{о}сток|Ч|исключение (навигатор ФИПИ): росток||молодой побег, проросток
-р{о}стовщик|Ч|исключение (навигатор ФИПИ): ростовщик||человек, дающий деньги в долг под проценты
-Р{о}стов|Ч|исключение (навигатор ФИПИ): Ростов||город на Дону
-Р{о}стислав|Ч|исключение (навигатор ФИПИ): Ростислав||мужское имя
-подр{о}стковый|Ч|исключение (навигатор ФИПИ): подростковый||относящийся к подростку
-на выр{о}ст|Ч|исключение (навигатор ФИПИ): на вырост||большего размера, чем нужно
-пол{о}г|Ч|исключение (навигатор ФИПИ): полог|слогово́й|спущенный край сети; навес, занавес
-соч{е}тать|Ч|исключение (навигатор ФИПИ): сочетать|цвета|соединять вместе
-соч{е}тание|Ч|исключение (навигатор ФИПИ): сочетание||комбинация, связь слов
-словосоч{е}тание|Ч|исключение (навигатор ФИПИ): словосочетание||связь слов без предлога
-бракосоч{е}тание|Ч|исключение (навигатор ФИПИ): бракосочетание||вступление в брак
-ч{е}та|Ч|исключение к чет/чит: хотя после корня есть -а-, пишется Е (навигатор ФИПИ)||супруги, супружеская пара (книжн.)
-обж{и}г|Ч|исключение (навигатор ФИПИ): обжиг|существительное|процесс нагревания
-отж{и}г|Ч|исключение (навигатор ФИПИ): отжиг|существительное|термическая обработка
-розж{и}г|Ч|исключение (навигатор ФИПИ): розжиг|существительное|зажигание, ignition
-выж{и}г|Ч|исключение (навигатор ФИПИ): выжиг|существительное|выжигание, burning out
-выж{и}мка|Ч|запомнить (навигатор ФИПИ): выжимка||краткое изложение сути
-подн{и}му|Ч|запомнить (навигатор ФИПИ): подниму||форма будущего времени поднять
-р{а}внина|Ч|запомнить (навигатор ФИПИ): равнина||плоское пространство без возвышенностей
-р{а}вняйсь|Ч|запомнить (навигатор ФИПИ): равняйсь||команда строиться
-р{а}внение|Ч|запомнить (навигатор ФИПИ): равнение|в строю|движение по ориентир
-пор{а}вняться|Ч|запомнить (навигатор ФИПИ): поравняться|в строю|оказаться на одном уровне
-ур{о}вень|Ч|запомнить (навигатор ФИПИ): уровень|жизни|степень развития; прибор для горизонта
-пор{о}вну|Ч|запомнить (навигатор ФИПИ): поровну||в равных частях
-р{о}весник|Ч|запомнить (навигатор ФИПИ): ровесник||человек того же возраста
-выр{о}внять|Ч|запомнить (навигатор ФИПИ): выровнять, в любом значении|поверхность|сделать ровным
-пром{о}кательная|Ч|запомнить (навигатор ФИПИ): промокательная|бумага|бумага для промокания
-пром{о}кнуть|Ч|запомнить (навигатор ФИПИ): промокнуть|крем на лице|впитать влагу, стать мокрым
-заск{о}чу|Ч|скак/скок: проверяю прошедшим временем — заскочил|к маме на минутку|забежать на минуту
+попл{а}вок|Ч|плав/плов/плыв: основное написание плав-||лёгкий предмет на воде; часть удочки
+пл{о}вец|Ч|особое слово (навигатор ФИПИ): запомнить — О||тот, кто плавает
+пл{о}вчиха|Ч|особое слово (навигатор ФИПИ): запомнить — О||женщина, которая плавает
+пл{ы}вун|Ч|особое слово (навигатор ФИПИ): запомнить — Ы|грунт|водонасыщенный подвижный грунт
+приг{а}рь|Ч|особое слово (навигатор ФИПИ): запомнить — А||подгоревший слой на посуде
+изг{а}рь|Ч|особое слово (навигатор ФИПИ): запомнить — А||пригоревшие остатки
+выг{а}рки|Ч|особое слово (навигатор ФИПИ): запомнить — А||выгоревшие остатки, выгоревшее место
+утв{а}рь|Ч|особое слово (навигатор ФИПИ): запомнить — А|кухонная|предметы домашнего обихода
+отр{а}сль|Ч|особое слово (навигатор ФИПИ): запомнить — А|промышленности|область деятельности, раздел хозяйства
+отр{а}слевой|Ч|особое слово (навигатор ФИПИ): запомнить — А||относящийся к отрасли
+ск{а}чок|Ч|особое слово (навигатор ФИПИ): запомнить — А||резкий переход, прыжок
+ск{а}чкообразный|Ч|особое слово (навигатор ФИПИ): запомнить — А||с внезапными резкими переменами
+р{о}сток|Ч|особое слово (навигатор ФИПИ): запомнить — О||молодой побег, проросток
+р{о}стовщик|Ч|особое слово (навигатор ФИПИ): запомнить — О||дающий деньги в долг под проценты
+Р{о}стов|Ч|особое слово (навигатор ФИПИ): запомнить — О||город на Дону
+Р{о}стислав|Ч|особое слово (навигатор ФИПИ): запомнить — О||мужское имя
+подр{о}стковый|Ч|особое слово (навигатор ФИПИ): запомнить — О||относящийся к подростку
+на выр{о}ст|Ч|особое слово (навигатор ФИПИ): запомнить — О||большего размера, чем нужно сейчас
+пол{о}г|Ч|особое слово (навигатор ФИПИ): запомнить — О|слогово́й|занавес, навес над чем-либо
+соч{е}тать|Ч|особое слово (навигатор ФИПИ): запомнить — Е|цвета|соединять вместе, согласовывать
+соч{е}тание|Ч|особое слово (навигатор ФИПИ): запомнить — Е||соединение, комбинация
+словосоч{е}тание|Ч|особое слово (навигатор ФИПИ): запомнить — Е||соединение слов по смыслу и грамматически
+бракосоч{е}тание|Ч|особое слово (навигатор ФИПИ): запомнить — Е||вступление в брак, свадебный обряд
+ч{е}та|Ч|особое слово (навигатор ФИПИ): запомнить — Е||супруги, пара (книжн.)
+обж{и}г|Ч|особое слово (навигатор ФИПИ): запомнить — И|существительное|обжигание изделий огнём
+отж{и}г|Ч|особое слово (навигатор ФИПИ): запомнить — И|существительное|нагрев и медленное охлаждение металла
+розж{и}г|Ч|особое слово (навигатор ФИПИ): запомнить — И|существительное|разжигание; средство для разведения огня
+выж{и}г|Ч|особое слово (навигатор ФИПИ): запомнить — И|существительное|выжигание рисунка, обработка огнём
+выж{и}мка|Ч|особое слово (навигатор ФИПИ): запомнить — И||краткое изложение сути
+подн{и}му|Ч|особое слово (навигатор ФИПИ): запомнить — И||форма будущего времени: я подниму
+р{а}внина|Ч|особое слово (навигатор ФИПИ): запомнить — А||обширная плоская местность
+р{а}вняйсь|Ч|особое слово (навигатор ФИПИ): запомнить — А||команда выстроиться по линии
+р{а}внение|Ч|особое слово (навигатор ФИПИ): запомнить — А|в строю|выстраивание по ориентиру
+пор{а}вняться|Ч|особое слово (навигатор ФИПИ): запомнить — А|в строю|оказаться на одной линии с другими
+ур{о}вень|Ч|особое слово (навигатор ФИПИ): запомнить — О|жизни|степень развития; прибор для проверки горизонтали
+пор{о}вну|Ч|особое слово (навигатор ФИПИ): запомнить — О||в равных частях
+р{о}весник|Ч|особое слово (навигатор ФИПИ): запомнить — О||человек того же возраста
+выр{о}внять|Ч|особое слово (навигатор ФИПИ): запомнить — О|поверхность|сделать ровным
+пром{о}кательная|Ч|особое слово (навигатор ФИПИ): запомнить — О|бумага|бумага, впитывающая чернила
+пром{о}кнуть|Ч|особое слово (навигатор ФИПИ): запомнить — О|крем на лице|дать влаге впитаться
+заск{о}чу|Ч|скак/скок: проверяю прошедшим временем — заскочил|к маме на минутку|забежать на минутку
 заск{а}чу|Ч|скак/скок: проверяю прошедшим временем — заскакал|на коне через барьер|начать скакать
-подск{о}чу|Ч|скак/скок: проверяю прошедшим временем — подскочил|на вокзал к поезду|подбежать прыжком
+подск{о}чу|Ч|скак/скок: проверяю прошедшим временем — подскочил|на вокзал к поезду|быстро подбежать
 подск{а}чу|Ч|скак/скок: проверяю прошедшим временем — подскакал|к финишу на коне|подъехать верхом
-проск{о}чу|Ч|скак/скок: проверяю прошедшим временем — проскочил|поворот|пройти быстро, мимо
-проск{а}чу|Ч|скак/скок: проверяю прошедшим временем — проскакал|на коне мимо трибун|проехать верхом
-вск{о}чу|Ч|скак/скок: проверяю прошедшим временем — вскочил|со стула|вспрыгнуть, подняться прыжком
+проск{о}чу|Ч|скак/скок: проверяю прошедшим временем — проскочил|поворот|проехать мимо, не заметив
+проск{а}чу|Ч|скак/скок: проверяю прошедшим временем — проскакал|на коне мимо трибун|проехать верхом мимо
+вск{о}чу|Ч|скак/скок: проверяю прошедшим временем — вскочил|со стула|резко встать, вспрыгнуть
 вск{а}чу|Ч|скак/скок: проверяю прошедшим временем — вскакал|в седло|сесть верхом одним движением
-ш{ё}пот|Ш|Ё после шипящей: однокоренное с Е — шептать||тихая речь
+ш{ё}пот|Ш|Ё после шипящей: однокоренное с Е — шептать||тихая речь без голоса
 ч{ё}рный|Ш|Ё после шипящей: однокоренное с Е — чернеть||цвета сажи, угля
-ч{ё}рствый|Ш|Ё после шипящей: однокоренное с Е — черстветь|хлеб|потерявший свежесть
+ч{ё}рствый|Ш|Ё после шипящей: однокоренное с Е — черстветь|хлеб|потерявший свежесть, затвердевший
 ж{ё}лудь|Ш|Ё после шипящей: однокоренное с Е — желуди||плод дуба
 щ{ё}тка|Ш|Ё после шипящей: однокоренное с Е — щетина||предмет с ворсом для чистки
 пч{ё}лы|Ш|Ё после шипящей: однокоренное с Е — пчела||насекомые, дающие мёд
-реш{ё}тка|Ш|Ё после шипящей: однокоренное с Е — решето||решётчатая конструкция
+реш{ё}тка|Ш|Ё после шипящей: однокоренное с Е — решето||преграда из скрещённых прутьев
 щ{ё}лка|Ш|Ё после шипящей: однокоренное с Е — щель||узкое отверстие
 пощ{ё}чина|Ш|Ё после шипящей: однокоренное с Е — щеки||удар ладонью по щеке
-зач{ё}т|Ш|Ё после шипящей: однокоренное с Е — зачесть||результат проверки знаний
-ож{ё}г|Ш|глагол: Ё, есть ожечь|руку|повредить кожу жаром (глагол)
-подж{ё}г|Ш|глагол: Ё, есть поджечь|глагол|поджечь, set fire (глагол)
+зач{ё}т|Ш|Ё после шипящей: однокоренное с Е — зачесть||проверка знаний с отметкой «зачтено»
+ож{ё}г|Ш|глагол: Ё, есть ожечь|руку|повредил кожу жаром (глагол)
+подж{ё}г|Ш|глагол: Ё, есть поджечь|глагол|умышленно зажёг (глагол)
 ш{о}в|Ш|О после шипящей: запомнить (список навигатора ФИПИ)|ровный|место соединения краёв ткани
-ш{о}рох|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||тихий звук шуршания
+ш{о}рох|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||тихий шуршащий звук
 ш{о}к|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||сильное потрясение
-ш{о}мпол|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||палочка для чистки ствола оружия
+ш{о}мпол|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||стержень для чистки ствола оружия
 крыж{о}вник|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||ягодный кустарник
-изж{о}га|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||жжение в желудке, пищеводе
-капюш{о}н|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||часть одежды на голову
+изж{о}га|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||жжение в пищеводе от кислоты
+капюш{о}н|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||часть одежды, покрывающая голову
 трущ{о}ба|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||ветхие неблагоустроенные кварталы
 чащ{о}ба|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||густой, глухой лес
-ч{о}порный|Ш|О после шипящей: запомнить (список навигатора ФИПИ)|человек|чересчур прямой, надменный
+ч{о}порный|Ш|О после шипящей: запомнить (список навигатора ФИПИ)|человек|неестественно чинный, скованный в манерах
 обж{о}ра|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||тот, кто много и жадно ест
-маж{о}р|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||баловень; музыкальный размер
-ож{о}г|Ш|существительное: О, запомнить|сильный ожог|повреждение кожи жаром (сущ.)
-подж{о}г|Ш|существительное: О, запомнить|существительное|поджог, arson (сущ.)
-ц{и}рк|Ц|И после Ц: основное написание (навигатор ФИПИ)||представление с гимнастами, животными
-ц{и}фра|Ц|И после Ц: основное написание (навигатор ФИПИ)||знак числа
-ц{и}тата|Ц|И после Ц: основное написание (навигатор ФИПИ)||выдержка из текста
-ц{и}ркуль|Ц|И после Ц: основное написание (навигатор ФИПИ)||чертёжный инструмент
+маж{о}р|Ш|О после шипящей: запомнить (список навигатора ФИПИ)||музыкальный лад светлого звучания
+ож{о}г|Ш|существительное: О, запомнить|сильный ожог|повреждение кожи жаром (существительное)
+подж{о}г|Ш|существительное: О, запомнить|существительное|умышленное зажигание (существительное)
+ц{и}рк|Ц|И после Ц: основное написание (навигатор ФИПИ)||зрелище с гимнастами, клоунами, животными
+ц{и}фра|Ц|И после Ц: основное написание (навигатор ФИПИ)||знак для записи числа
+ц{и}тата|Ц|И после Ц: основное написание (навигатор ФИПИ)||дословная выдержка из текста
+ц{и}ркуль|Ц|И после Ц: основное написание (навигатор ФИПИ)||чертёжный инструмент для окружностей
 ц{и}стерна|Ц|И после Ц: основное написание (навигатор ФИПИ)||вместилище для жидкости
-ц{и}линдр|Ц|И после Ц: основное написание (навигатор ФИПИ)||тело вращения; часть двигателя
-ц{и}вилизация|Ц|И после Ц: основное написание (навигатор ФИПИ)||совокупность культурных достижений
-панц{и}рь|Ц|И после Ц: основное написание (навигатор ФИПИ)||твердый покров животного; броня
-аукц{и}он|Ц|И после Ц: основное написание (навигатор ФИПИ)||продажа с торгов
+ц{и}линдр|Ц|И после Ц: основное написание (навигатор ФИПИ)||геометрическое тело; деталь двигателя
+ц{и}вилизация|Ц|И после Ц: основное написание (навигатор ФИПИ)||совокупность культурных достижений общества
+панц{и}рь|Ц|И после Ц: основное написание (навигатор ФИПИ)||твёрдый покров животного; защитная оболочка
+аукц{и}он|Ц|И после Ц: основное написание (навигатор ФИПИ)||продажа с торгов тому, кто даст больше
 ц{ы}ган|Ц|Ы после Ц: слово-исключение||представитель народа цыган
-ц{ы}плёнок|Ц|Ы после Ц: слово-исключение||молодой птенец курицы
-на ц{ы}почках|Ц|Ы после Ц: слово-исключение||подняв пятки, на носках
+ц{ы}плёнок|Ц|Ы после Ц: слово-исключение||птенец курицы
+на ц{ы}почках|Ц|Ы после Ц: слово-исключение||стоя или ходить, подняв пятки
 ц{ы}ц|Ц|Ы после Ц: слово-исключение||призыв молчать
 ц{ы}кать|Ц|Ы после Ц: слово-исключение||призывать к молчанию
-ц{ы}кнуть|Ц|Ы после Ц: слово-исключение||сказать цыц
+ц{ы}кнуть|Ц|Ы после Ц: слово-исключение||резко приказать молчать
 `;
 
-var WORDS = [];
+var WORDS=[];
 (function(){
-  var lines = BANK_RAW.split("\n");
-  for (var i=0;i<lines.length;i++){
-    var line = lines[i].trim();
-    if(!line) continue;
-    var p = line.split("|");
-    var m = p[0], o = m.indexOf("{"), c = m.indexOf("}");
-    var letter = m.substring(o+1,c);
-    WORDS.push({id:WORDS.length, full:m.substring(0,o)+letter+m.substring(c+1),
-      templ:m.substring(0,o)+".."+m.substring(c+1), L:letter.toUpperCase(), low:letter,
-      T:p[1], op:p[2], ctx:p[3]||"", val:p[4]||""});
+  var lines=BANK_RAW.split("\n");
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim(); if(!line) continue;
+    var p=line.split("|"), m=p[0], o=m.indexOf("{"), c=m.indexOf("}"), letter=m.substring(o+1,c);
+    WORDS.push({id:WORDS.length,full:m.substring(0,o)+letter+m.substring(c+1),
+      templ:m.substring(0,o)+".."+m.substring(c+1),L:letter.toUpperCase(),low:letter,
+      T:p[1],op:p[2],ctx:p[3]||"",val:p[4]||""});
   }
 })();
-var POOL = {}, LETTERS = [];
-(function(){
-  for (var i=0;i<WORDS.length;i++){
-    var L = WORDS[i].L;
-    if(!POOL[L]){ POOL[L]=[]; LETTERS.push(L); }
-    POOL[L].push(i);
-  }
-})();
-var TARGETS = [];
-(function(){
-  var t = ["А","Е","И","О","Ё","Ы","Я"];
-  for (var i=0;i<t.length;i++) if(POOL[t[i]] && POOL[t[i]].length>=3) TARGETS.push(t[i]);
-})();
-var CAPS = {"Ё":2,"Ы":2,"Я":2};
-var TYPE_NAME = {"П":"проверяемая","С":"словарная","Ч":"чередование","Ш":"Ё/О после шипящих","Ц":"И/Ы после Ц"};
-var TYPE_CLS = {"П":"bP","С":"bS","Ч":"bC","Ш":"bSH","Ц":"bC2"};
-var TYPE_SRC = {
-  "П":"проверяемая гласная: проверочное слово, школьное правило (навигатор ФИПИ, уровни проверки)",
-  "С":"словарное слово: список непроверяемых гласных навигатора ФИПИ 2026",
-  "Ч":"чередование и особые слова: таблица навигатора ФИПИ 2026; справочник ИРЯ РАН §§ 24, 27, 28",
-  "Ш":"Ё и О после шипящих в корне: навигатор ФИПИ 2026; справочник ИРЯ РАН § 20",
-  "Ц":"И и Ы после Ц: справочник ИРЯ РАН § 18, п. 2; навигатор ФИПИ 2026"
-};
-var ROUTE = {
-  "П":"Подбор проверочного слова: меняю число, падеж, форму; слежу за смыслом и читаю пояснение в скобках.",
-  "С":"Словарный минимум навигатора ФИПИ: порции по 10 слов, письмо по памяти, повтор через день.",
-  "Ч":"Четыре группы чередований (суффикс -а-, согласная, ударение, значение) и список исключений.",
-  "Ш":"Ё и О после шипящих: ищу однокоренное с Е; список слов с О запоминаю; различаю ожёг (глагол) и ожог (существительное).",
-  "Ц":"И и Ы после Ц: основное написание И, исключения цыган, цыплёнок, на цыпочках, цыц, цыкать."
-};
-var DEMO = ["возражать","атаковать","расположение","помогать","зарница","заточить","эксперимент","увлекаться","сминать","пощадить","сожалеть","тревога","запретить","поседели"];
-var SITE = "https://vk.ru/club236063959";
+var POOL={},LETTERS=[];
+(function(){for(var i=0;i<WORDS.length;i++){var L=WORDS[i].L;if(!POOL[L]){POOL[L]=[];LETTERS.push(L);}POOL[L].push(i);}})();
+var TARGETS=[];
+(function(){var t=["А","Е","И","О","Ё","Ы","Я"];for(var i=0;i<t.length;i++)if(POOL[t[i]]&&POOL[t[i]].length>=3)TARGETS.push(t[i]);})();
+var CAPS={"Ё":2,"Ы":2,"Я":2};
+var TYPE_NAME={"П":"проверяемая","С":"словарная","Ч":"чередование","Ш":"Ё/О после шипящих","Ц":"И/Ы после Ц"};
+var TYPE_CLS={"П":"bP","С":"bS","Ч":"bC","Ш":"bSH","Ц":"bC2"};
+var TYPE_SRC={
+ "П":"проверяемая гласная: проверочное слово, школьное правило (навигатор ФИПИ)",
+ "С":"словарное слово: список непроверяемых гласных навигатора ФИПИ 2026",
+ "Ч":"чередование и особые слова: навигатор ФИПИ 2026; справочник ИРЯ РАН §§ 24, 27, 28",
+ "Ш":"Ё и О после шипящих в корне: навигатор ФИПИ 2026; справочник ИРЯ РАН § 20",
+ "Ц":"И и Ы после Ц: справочник ИРЯ РАН § 18, п. 2; навигатор ФИПИ 2026"};
+var ROUTE={
+ "П":"Подбор проверочного слова: меняю число, падеж, форму; слежу за смыслом и читаю пояснение в скобках.",
+ "С":"Словарный минимум навигатора ФИПИ: порции по 10 слов, письмо по памяти, повтор через день.",
+ "Ч":"Четыре группы чередований (суффикс -а-, согласная, ударение, значение) и список особых слов.",
+ "Ш":"Ё и О после шипящих: ищу однокоренное с Е; список слов с О запоминаю; различаю ожёг (глагол) и ожог (существительное).",
+ "Ц":"И и Ы после Ц: основное написание И, исключения цыган, цыплёнок, на цыпочках, цыц, цыкать."};
+var DEMO=["возражать","атаковать","расположение","помогать","зарница","заточить","эксперимент","увлекаться","сминать","пощадить","сожалеть","тревога","запретить","поседели"];
+var SITE="https://vk.ru/club236063959";
 
-function mulberry32(a){
-  return function(){
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    var t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-function isUniform(row){
-  var L = WORDS[row[0]].L;
-  for (var i=1;i<row.length;i++) if(WORDS[row[i]].L!==L) return false;
-  return true;
-}
-function lettersOf(row){
-  var a = [];
-  for (var i=0;i<row.length;i++) a.push(WORDS[row[i]].L);
-  return a.join("–");
-}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function isUniform(row){var L=WORDS[row[0]].L;for(var i=1;i<row.length;i++)if(WORDS[row[i]].L!==L)return false;return true;}
+function lettersOf(row){var a=[];for(var i=0;i<row.length;i++)a.push(WORDS[row[i]].L);return a.join("–");}
 function makeVariant(seed){
-  var rnd = mulberry32(seed);
-  function ri(n){ return Math.floor(rnd()*n); }
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=ri(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  function pickFrom(a){ return a[ri(a.length)]; }
-  var usage = [], i;
-  for(i=0;i<WORDS.length;i++) usage.push(0);
-  var caps = {"Ё":CAPS["Ё"],"Ы":CAPS["Ы"],"Я":CAPS["Я"]};
-  var tasks = [];
-  for (var t=0;t<10;t++){
-    var used = {}, bases = {};
-    var avail = function(L){
-      var res = [], p = POOL[L]||[];
-      for (var q=0;q<p.length;q++){ var id=p[q]; if(!used[id] && !bases[WORDS[id].full]) res.push(id); }
-      return res;
-    };
-    var pick = function(L, avoidTypes){
-      var cand = avail(L);
-      if(!cand.length) return -1;
-      var min = usage[cand[0]], q;
-      for(q=1;q<cand.length;q++) if(usage[cand[q]]<min) min=usage[cand[q]];
-      var tier = [];
-      for(q=0;q<cand.length;q++) if(usage[cand[q]]===min) tier.push(cand[q]);
-      if(avoidTypes){
-        var pref = [];
-        for(q=0;q<tier.length;q++) if(!avoidTypes[WORDS[tier[q]].T]) pref.push(tier[q]);
-        if(pref.length) tier = pref;
-      }
-      var ch = pickFrom(tier);
-      used[ch]=1; bases[WORDS[ch].full]=1; usage[ch]++;
-      return ch;
-    };
-    var k = (rnd()<0.55) ? 2 : 3;
-    var ls = [];
-    for(i=0;i<TARGETS.length;i++){ var Lt=TARGETS[i]; if(caps[Lt]===undefined || caps[Lt]>0) ls.push(Lt); }
+  var rnd=mulberry32(seed);
+  function ri(n){return Math.floor(rnd()*n);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pickFrom(a){return a[ri(a.length)];}
+  var usage=[],i;for(i=0;i<WORDS.length;i++)usage.push(0);
+  var caps={"Ё":CAPS["Ё"],"Ы":CAPS["Ы"],"Я":CAPS["Я"]},tasks=[];
+  for(var t=0;t<10;t++){
+    var used={},bases={};
+    var avail=function(L){var res=[],p=POOL[L]||[];for(var q=0;q<p.length;q++){var id=p[q];if(!used[id]&&!bases[WORDS[id].full])res.push(id);}return res;};
+    var pick=function(L,avoidTypes){
+      var cand=avail(L); if(!cand.length)return -1;
+      var min=usage[cand[0]],q;
+      for(q=1;q<cand.length;q++)if(usage[cand[q]]<min)min=usage[cand[q]];
+      var tier=[];for(q=0;q<cand.length;q++)if(usage[cand[q]]===min)tier.push(cand[q]);
+      if(avoidTypes){var pref=[];for(q=0;q<tier.length;q++)if(!avoidTypes[WORDS[tier[q]].T])pref.push(tier[q]);if(pref.length)tier=pref;}
+      var ch=pickFrom(tier);used[ch]=1;bases[WORDS[ch].full]=1;usage[ch]++;return ch;};
+    var k=(rnd()<0.55)?2:3, ls=[];
+    for(i=0;i<TARGETS.length;i++){var Lt=TARGETS[i];if(caps[Lt]===undefined||caps[Lt]>0)ls.push(Lt);}
     shuffle(ls);
-    var chosen = ls.slice(0,k), rows = [], fail = false, r, w;
-    for (r=0;r<chosen.length;r++){
-      var Lc = chosen[r], row = [], types = {};
-      for (w=0;w<3;w++){
-        var id = pick(Lc, types);
-        if(id<0){ fail=true; break; }
-        row.push(id); types[WORDS[id].T]=1;
-      }
-      if(fail) break;
-      if(caps[Lc]!==undefined) caps[Lc]--;
+    var chosen=ls.slice(0,k),rows=[],fail=false,r,w;
+    for(r=0;r<chosen.length;r++){
+      var Lc=chosen[r],row=[],types={};
+      for(w=0;w<3;w++){var id=pick(Lc,types);if(id<0){fail=true;break;}row.push(id);types[WORDS[id].T]=1;}
+      if(fail)break;
+      if(caps[Lc]!==undefined)caps[Lc]--;
       rows.push(row);
     }
-    if(fail) return null;
-    for (r=0;r<5-k;r++){
-      var plan = [], q2;
+    if(fail)return null;
+    for(r=0;r<5-k;r++){
+      var plan=[],q2;
       if(rnd()<0.7){
-        var two = [];
-        for(q2=0;q2<LETTERS.length;q2++) if(avail(LETTERS[q2]).length>=2) two.push(LETTERS[q2]);
-        if(!two.length) return null;
-        var L1 = pickFrom(two), others = [];
-        for(q2=0;q2<LETTERS.length;q2++) if(LETTERS[q2]!==L1 && avail(LETTERS[q2]).length) others.push(LETTERS[q2]);
-        if(!others.length) return null;
-        plan = [L1,L1,pickFrom(others)];
-      } else {
-        var some = [];
-        for(q2=0;q2<LETTERS.length;q2++) if(avail(LETTERS[q2]).length) some.push(LETTERS[q2]);
-        if(some.length<3) return null;
-        shuffle(some); plan = some.slice(0,3);
+        var two=[];for(q2=0;q2<LETTERS.length;q2++)if(avail(LETTERS[q2]).length>=2)two.push(LETTERS[q2]);
+        if(!two.length)return null;
+        var L1=pickFrom(two),others=[];
+        for(q2=0;q2<LETTERS.length;q2++)if(LETTERS[q2]!==L1&&avail(LETTERS[q2]).length)others.push(LETTERS[q2]);
+        if(!others.length)return null;
+        plan=[L1,L1,pickFrom(others)];
+      }else{
+        var some=[];for(q2=0;q2<LETTERS.length;q2++)if(avail(LETTERS[q2]).length)some.push(LETTERS[q2]);
+        if(some.length<3)return null;
+        shuffle(some);plan=some.slice(0,3);
       }
-      var row2 = [];
-      for(q2=0;q2<plan.length;q2++){
-        var id2 = pick(plan[q2], null);
-        if(id2<0) return null;
-        row2.push(id2);
-      }
-      shuffle(row2);
-      rows.push(row2);
+      var row2=[];
+      for(q2=0;q2<plan.length;q2++){var id2=pick(plan[q2],null);if(id2<0)return null;row2.push(id2);}
+      shuffle(row2);rows.push(row2);
     }
     shuffle(rows);
-    var ans = "";
-    for (r=0;r<rows.length;r++) if(isUniform(rows[r])) ans += String(r+1);
-    tasks.push({rows:rows, ans:ans});
+    var ans="";for(r=0;r<rows.length;r++)if(isUniform(rows[r]))ans+=String(r+1);
+    tasks.push({rows:rows,ans:ans});
   }
   return tasks;
 }
 
-var S = {mode:"train",seed:0,tasks:[],idx:0,recs:[],sel:[],checked:false,t0:0,deadline:0,left:900,
-         timer:null,name:"",klass:"",score:0,elapsed:0,done:false,blocked:0,resumes:0};
-var FS = 26, rowEls = [], timerEl = null, rowsEl = null;
+var S={mode:"train",seed:0,tasks:[],idx:0,recs:[],sel:[],checked:false,t0:0,deadline:0,left:900,timer:null,
+       name:"",klass:"",score:0,elapsed:0,done:false,blocked:0,resumes:0};
+var P={theme:"light",fs:26,dense:false,sound:true};
+var rowEls=[],railEl,timerEl,rowsEl,tbarEl,toastEl,toastT=null,AC=null;
 
-function el(id){ return document.getElementById(id); }
-function esc(s){
-  s = String(s);
-  s = s.split("&").join("&amp;");
-  s = s.split("<").join("&lt;");
-  s = s.split(">").join("&gt;");
-  s = s.split('"').join("&quot;");
-  return s;
+function el(id){return document.getElementById(id);}
+function esc(s){s=String(s);return s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");}
+function show(id){var sc=["scStart","scBoard","scResult"];for(var i=0;i<sc.length;i++)el(sc[i]).className="screen"+(sc[i]===id?" on":"");}
+function mmss(sec){if(sec<0)sec=0;var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+function today(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();return (day<10?"0":"")+day+"."+(m<10?"0":"")+m+"."+d.getFullYear();}
+function selStr(){var a=S.sel.slice(0);a.sort();var s="";for(var i=0;i<a.length;i++)s+=String(a[i]);return s;}
+function gradeOf(sc){return sc>=9?"5":(sc>=7?"4":(sc>=5?"3":"2"));}
+function boardOn(){return el("scBoard").className.indexOf("on")>=0;}
+function inControlRun(){return S.mode==="control"&&!S.done&&boardOn();}
+function hintsOpen(){return S.mode==="train"||S.done;}
+function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null;}}
+function toast(msg,warn){
+  toastEl.textContent=msg;toastEl.className=warn?"on warn":"on";
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(function(){toastEl.className="";},2600);
 }
-function show(id){
-  var sc = ["scStart","scBoard","scResult"];
-  for (var i=0;i<sc.length;i++) el(sc[i]).className = "screen" + (sc[i]===id ? " on" : "");
+function ac(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
+  if(AC&&AC.state==="suspended")AC.resume();
+  return AC;
 }
-function mmss(sec){
-  if(sec<0) sec=0;
-  var m = Math.floor(sec/60), s = sec%60;
-  return m + ":" + (s<10?"0":"") + s;
+function blip(f,d,type,g){
+  if(!P.sound)return; var c=ac(); if(!c)return;
+  var o=c.createOscillator(),v=c.createGain();
+  o.type=type||"sine";o.frequency.value=f;o.connect(v);v.connect(c.destination);
+  var t=c.currentTime;v.gain.setValueAtTime(0.0001,t);
+  v.gain.linearRampToValueAtTime(g||0.05,t+0.012);
+  v.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.start(t);o.stop(t+d+0.03);
 }
-function today(){
-  var d = new Date(), m = d.getMonth()+1, day = d.getDate();
-  return (day<10?"0":"")+day+"."+(m<10?"0":"")+m+"."+d.getFullYear();
+function sTick(){blip(620,0.05,"triangle",0.03);}
+function sOk(){blip(880,0.12,"sine",0.05);setTimeout(function(){blip(1320,0.16,"sine",0.045);},90);}
+function sBad(){blip(190,0.2,"sawtooth",0.04);}
+function sWin(){var f=[660,880,1180,1560];for(var i=0;i<f.length;i++)(function(x,j){setTimeout(function(){blip(x,0.22,"sine",0.05);},j*110);})(f[i],i);}
+function sEnd(){blip(520,0.18,"sine",0.045);}
+
+function savePrefs(){try{localStorage.setItem("z9prefs",JSON.stringify(P));}catch(e){}}
+function loadPrefs(){try{var s=localStorage.getItem("z9prefs");if(s){var o=JSON.parse(s);if(o&&typeof o==="object"){P.theme=o.theme==="board"?"board":"light";P.fs=Math.min(44,Math.max(15,o.fs||26));P.dense=!!o.dense;P.sound=o.sound!==false;}}}catch(e){}}
+function applyPrefs(){
+  document.body.className=(P.theme==="board"?"board":"")+(P.dense?" compact":"");
+  document.documentElement.style.setProperty("--fs",P.fs+"px");
+  el("btnTheme").textContent=P.theme==="board"?"Светлая":"Доска";
+  el("btnTheme").className="mini"+(P.theme==="board"?" act":"");
+  el("btnDense").textContent=P.dense?"Свободно":"Плотно";
+  el("btnDense").className="mini"+(P.dense?" act":"");
+  el("btnSound").textContent=P.sound?"Звук вкл":"Звук выкл";
+  el("btnSound").className="mini"+(P.sound?" act":"");
 }
-function selStr(){
-  var a = S.sel.slice(0); a.sort();
-  var s = ""; for (var i=0;i<a.length;i++) s += String(a[i]);
-  return s;
-}
-function gradeOf(sc){ return sc>=9 ? "5" : (sc>=7 ? "4" : (sc>=5 ? "3" : "2")); }
-function boardOn(){ return el("scBoard").className.indexOf("on")>=0; }
-function inControlRun(){ return S.mode==="control" && !S.done && boardOn(); }
-function stopTimer(){ if(S.timer){ clearInterval(S.timer); S.timer=null; } }
 function saveState(){
-  if(S.mode!=="control" || S.done) return;
-  try{
-    localStorage.setItem("z9run", JSON.stringify({seed:S.seed,idx:S.idx,recs:S.recs,deadline:S.deadline,
-      name:S.name,klass:S.klass,blocked:S.blocked,resumes:S.resumes}));
-  }catch(e){}
+  if(S.mode!=="control"||S.done)return;
+  try{localStorage.setItem("z9run",JSON.stringify({seed:S.seed,idx:S.idx,recs:S.recs,deadline:S.deadline,name:S.name,klass:S.klass,blocked:S.blocked,resumes:S.resumes}));}catch(e){}
 }
-function loadState(){ try{ var s=localStorage.getItem("z9run"); return s?JSON.parse(s):null; }catch(e){ return null; } }
-function clearState(){ try{ localStorage.removeItem("z9run"); }catch(e){} }
-function abCount(){ try{ return parseInt(localStorage.getItem("z9ab")||"0",10)||0; }catch(e){ return 0; } }
-function noteAbandon(){ try{ localStorage.setItem("z9ab", String(abCount()+1)); }catch(e){} }
+function loadState(){try{var s=localStorage.getItem("z9run");return s?JSON.parse(s):null;}catch(e){return null;}}
+function clearState(){try{localStorage.removeItem("z9run");}catch(e){}}
+function abCount(){try{return parseInt(localStorage.getItem("z9ab")||"0",10)||0;}catch(e){return 0;}}
+function noteAbandon(){try{localStorage.setItem("z9ab",String(abCount()+1));}catch(e){}}
 function serviceHTML(){
-  return '<p class="small"><b>Служебная отметка (данные этого браузера).</b> Попыток переключить вкладку во время контрольной: '+
-    S.blocked+'. Возобновлений после перезагрузки: '+S.resumes+'. Незавершённых контрольных попыток на устройстве: '+abCount()+
-    '. На балл не влияет, служит только для разговора с учеником.</p>';
+  return '<p class="small"><b>Служебная отметка (данные этого браузера).</b> Попыток переключить вкладку во время контрольной: '+S.blocked+
+  '. Возобновлений после перезагрузки: '+S.resumes+'. Незавершённых контрольных попыток на устройстве: '+abCount()+
+  '. На балл не влияет, служит только для разговора с учеником.</p>';
 }
 function setMode(m){
-  S.mode = m;
-  el("tabTrain").className = "tab" + (m==="train"?" on":"");
-  el("tabControl").className = "tab" + (m==="control"?" on":"");
-  el("hintBtn").style.display = (m==="train") ? "" : "none";
+  S.mode=m;
+  el("tabTrain").className="tab"+(m==="train"?" on":"");
+  el("tabControl").className="tab"+(m==="control"?" on":"");
+  el("hintBtn").style.display=(m==="train")?"":"none";
+  el("boardNote").textContent=(m==="train")
+    ? "Цифра 1–5 или кружок — выбрать ряд · слово — значение · Enter — далее"
+    : "Цифра 1–5 или кружок — выбрать ряд · подсказки по словам закрыты до конца работы";
+}
+function drawRail(){
+  var h="";
+  for(var i=0;i<10;i++){
+    var cls="seg";
+    if(S.tasks.length){
+      if(i<S.recs.length)cls+=S.mode==="train"?(S.recs[i].ok?" ok":" bad"):" done";
+      else if(i===S.idx&&!S.done)cls+=" now";
+    }
+    h+='<span class="'+cls+'"></span>';
+  }
+  railEl.innerHTML=h;
 }
 function refreshLocks(){
-  var open = S.done && S.tasks.length>0;
-  el("keysLock").style.display = open ? "none" : "";
-  el("keysShow").disabled = !open;
-  el("keysPrint").disabled = !open;
-  el("keysBox").innerHTML = "";
-  el("serviceBox").innerHTML = serviceHTML();
+  var open=S.done&&S.tasks.length>0;
+  el("keysLock").style.display=open?"none":"";
+  el("keysShow").disabled=!open;
+  el("keysPrint").disabled=!open;
+  el("keysBox").innerHTML="";
+  el("serviceBox").innerHTML=serviceHTML();
 }
 function startRun(){
-  var old = loadState();
-  if(old && old.idx<10) noteAbandon();
+  var old=loadState();
+  if(old&&old.idx<10)noteAbandon();
   clearState();
-  S.name = el("fio").value.trim();
-  S.klass = el("klass").value.trim();
-  var code = el("seed").value.trim(), d = "";
-  for (var i=0;i<code.length;i++) if("0123456789".indexOf(code.charAt(i))>=0) d += code.charAt(i);
-  var seed = parseInt(d,10);
-  if(!seed || seed<1 || seed>999999) seed = 1 + Math.floor(Math.random()*999999);
-  var tasks = null, t = 0;
-  while(!tasks && t<40){ tasks = makeVariant(seed+t); t++; }
-  if(!tasks){ alert("Не удалось собрать вариант. Обновите страницу."); return; }
-  S.seed = seed+t-1; S.tasks = tasks; S.idx = 0; S.recs = []; S.score = 0; S.sel = []; S.checked = false;
-  S.done = false; S.blocked = 0; S.resumes = 0; S.t0 = Date.now(); S.deadline = Date.now()+900000; S.left = 900;
-  el("resumeBox").style.display = "none";
-  el("chipVar").innerHTML = "Вариант <b>№ " + S.seed + "</b>";
-  stopTimer(); S.timer = setInterval(tick, 1000);
-  show("scBoard"); renderTask(); refreshLocks(); saveState();
-}
-function resumeRun(st){
-  var tasks = makeVariant(st.seed);
-  if(!tasks){ alert("Не удалось восстановить вариант."); clearState(); return; }
-  setMode("control");
-  S.seed=st.seed; S.tasks=tasks; S.idx=st.idx; S.recs=st.recs||[]; S.deadline=st.deadline;
-  S.name=st.name||""; S.klass=st.klass||""; S.blocked=st.blocked||0; S.resumes=(st.resumes||0)+1;
-  S.done=false; S.sel=[]; S.checked=false; S.score=0; S.t0=Date.now();
-  for(var i=0;i<S.recs.length;i++) if(S.recs[i].ok) S.score++;
-  el("fio").value=S.name; el("klass").value=S.klass;
+  S.name=el("fio").value.trim();S.klass=el("klass").value.trim();
+  var code=el("seed").value.trim(),d="";
+  for(var i=0;i<code.length;i++)if("0123456789".indexOf(code.charAt(i))>=0)d+=code.charAt(i);
+  var seed=parseInt(d,10);
+  if(!seed||seed<1||seed>999999)seed=1+Math.floor(Math.random()*999999);
+  var tasks=null,t=0;
+  while(!tasks&&t<40){tasks=makeVariant(seed+t);t++;}
+  if(!tasks){toast("Не удалось собрать вариант. Обновите страницу.",true);return;}
+  S.seed=seed+t-1;S.tasks=tasks;S.idx=0;S.recs=[];S.score=0;S.sel=[];S.checked=false;
+  S.done=false;S.blocked=0;S.resumes=0;S.t0=Date.now();S.deadline=Date.now()+900000;S.left=900;
   el("resumeBox").style.display="none";
   el("chipVar").innerHTML="Вариант <b>№ "+S.seed+"</b>";
-  stopTimer(); S.timer=setInterval(tick,1000);
-  show("scBoard"); renderTask(); refreshLocks(); saveState();
-  if(S.deadline-Date.now()<=0) finish(true);
+  stopTimer();S.timer=setInterval(tick,1000);
+  show("scBoard");renderTask();refreshLocks();saveState();
+}
+function resumeRun(st){
+  var tasks=makeVariant(st.seed);
+  if(!tasks){toast("Не удалось восстановить вариант.",true);clearState();return;}
+  setMode("control");
+  S.seed=st.seed;S.tasks=tasks;S.idx=st.idx;S.recs=st.recs||[];S.deadline=st.deadline;
+  S.name=st.name||"";S.klass=st.klass||"";S.blocked=st.blocked||0;S.resumes=(st.resumes||0)+1;
+  S.done=false;S.sel=[];S.checked=false;S.score=0;S.t0=Date.now();
+  for(var i=0;i<S.recs.length;i++)if(S.recs[i].ok)S.score++;
+  el("fio").value=S.name;el("klass").value=S.klass;
+  el("resumeBox").style.display="none";
+  el("chipVar").innerHTML="Вариант <b>№ "+S.seed+"</b>";
+  stopTimer();S.timer=setInterval(tick,1000);
+  show("scBoard");renderTask();refreshLocks();saveState();
+  if(S.deadline-Date.now()<=0)finish(true);
 }
 function tick(){
-  var txt;
+  var txt,cls="chip";
   if(S.mode==="control"){
-    var left = Math.max(0, Math.ceil((S.deadline-Date.now())/1000));
-    S.left = left;
-    txt = "Осталось " + mmss(left);
-    var cls = "chip" + (left<=120 ? " warn" : "");
-    if(timerEl.className!==cls) timerEl.className = cls;
-    if(left<=0){ finish(true); return; }
-  } else {
-    txt = "Время " + mmss(Math.floor((Date.now()-S.t0)/1000));
+    var left=Math.max(0,Math.ceil((S.deadline-Date.now())/1000));
+    S.left=left;txt="Осталось "+mmss(left);
+    if(left<=120)cls="chip danger";else if(left<=300)cls="chip warn";
+    tbarEl.className="tbar"+(left<=120?" low":"");
+    tbarEl.firstChild.style.width=(left/900*100)+"%";
+    if(left<=0){finish(true);return;}
+  }else{
+    txt="Время "+mmss(Math.floor((Date.now()-S.t0)/1000));
+    tbarEl.className="tbar";tbarEl.firstChild.style.width="100%";
   }
-  if(timerEl.textContent!==txt) timerEl.textContent = txt;
+  if(timerEl.textContent!==txt)timerEl.textContent=txt;
+  if(timerEl.className!==cls)timerEl.className=cls;
 }
-function rowWords(row, reveal){
-  var out = [];
-  for (var j=0;j<row.length;j++){
-    var w = WORDS[row[j]];
-    var body = reveal ? w.templ.split("..").join('<span class="ins">'+w.low+'</span>')
-                      : w.templ.split("..").join('<span class="gap">..</span>');
-    if(w.ctx) body += ' <span class="ctx">('+esc(w.ctx)+')</span>';
-    out.push('<span class="wrd" data-id="'+w.id+'" title="нажмите — значение слова">'+body+'</span>');
+function rowWords(row,reveal,interactive){
+  var out=[];
+  for(var j=0;j<row.length;j++){
+    var w=WORDS[row[j]];
+    var body=reveal?w.templ.split("..").join('<span class="ins">'+w.low+'</span>')
+                   :w.templ.split("..").join('<span class="gap">..</span>');
+    if(w.ctx)body+=' <span class="ctx">('+esc(w.ctx)+')</span>';
+    out.push(interactive?'<span class="wrd" data-id="'+w.id+'">'+body+'</span>':body);
   }
   return out.join(", ");
 }
 function drawRows(){
-  var task = S.tasks[S.idx], h = "";
-  for (var i=0;i<task.rows.length;i++){
-    h += '<div class="row" data-n="'+(i+1)+'"><div class="num" title="нажмите — выбрать ряд">'+(i+1)+'</div><div class="words">'+rowWords(task.rows[i],false)+'</div></div>';
+  var task=S.tasks[S.idx],inter=hintsOpen(),h="";
+  for(var i=0;i<task.rows.length;i++){
+    h+='<div class="row" data-n="'+(i+1)+'" style="--d:'+(i*45)+'ms"><div class="num">'+(i+1)+'</div><div class="words">'+rowWords(task.rows[i],false,inter)+'</div></div>';
   }
-  rowsEl.innerHTML = h;
-  rowEls = [];
-  for (var q=0;q<rowsEl.children.length;q++) rowEls.push(rowsEl.children[q]);
+  rowsEl.innerHTML=h;rowEls=[];
+  for(var q=0;q<rowsEl.children.length;q++)rowEls.push(rowsEl.children[q]);
 }
 function toggle(n){
-  var i = S.sel.indexOf(n);
-  if(i>=0) S.sel.splice(i,1); else S.sel.push(n);
-  var node = rowEls[n-1];
-  if(node) node.className = "row" + (S.sel.indexOf(n)>=0 ? " sel" : "");
+  var i=S.sel.indexOf(n);
+  if(i>=0)S.sel.splice(i,1);else S.sel.push(n);
+  var node=rowEls[n-1];
+  if(node)node.className="row"+(S.sel.indexOf(n)>=0?" sel":"");
+  sTick();
 }
 function revealRows(){
-  var task = S.tasks[S.idx];
-  for (var i=0;i<task.rows.length;i++){
-    var uni = isUniform(task.rows[i]), sel = S.sel.indexOf(i+1)>=0;
-    rowEls[i].className = "row" + (uni ? (sel?" good":" miss") : (sel?" bad":""));
-    rowEls[i].querySelector(".words").innerHTML = rowWords(task.rows[i], true);
+  var task=S.tasks[S.idx];
+  for(var i=0;i<task.rows.length;i++){
+    var uni=isUniform(task.rows[i]),sel=S.sel.indexOf(i+1)>=0;
+    rowEls[i].className="row"+(uni?(sel?" good":" miss"):(sel?" bad":""));
+    rowEls[i].querySelector(".words").innerHTML=rowWords(task.rows[i],true,true);
+    rowEls[i].querySelector(".num").textContent=uni?"✓":(sel?"✗":String(i+1));
   }
 }
 function openWord(id){
-  var w = WORDS[id];
-  var allowRule = (S.mode==="train") || S.done;
-  el("mwTitle").textContent = w.full;
-  var h = "";
-  if(w.val) h += '<p><b>Значение:</b> '+esc(w.val)+'</p>';
-  if(w.ctx) h += '<p><b>Пояснение в скобках:</b> ('+esc(w.ctx)+')</p>';
-  if(!w.val && !w.ctx) h += '<p class="small">Значение этого слова не подсказываем, чтобы не рисковать неточностью.</p>';
-  if(allowRule){
-    h += '<p><b>Тип гласной:</b> '+TYPE_NAME[w.T]+' <span class="b '+TYPE_CLS[w.T]+'">'+w.T+'</span></p>';
-    h += '<p><b>Опора:</b> '+esc(w.op)+'</p>';
-    h += '<p class="small"><b>Пропущенная буква:</b> '+w.L+'</p>';
-  } else {
-    h += '<p class="small">Во время контрольной показываем только значение слова. Проверочное слово, правило и буква откроются после завершения работы.</p>';
-  }
-  el("mwBody").innerHTML = h;
-  el("mWord").className = "modal on";
+  if(!hintsOpen()){toast("Во время контрольной подсказки по словам закрыты.",true);return;}
+  var w=WORDS[id];
+  el("mwTitle").textContent=w.full;
+  var h="";
+  if(w.val)h+='<p><b>Значение:</b> '+esc(w.val)+'</p>';
+  if(w.ctx)h+='<p><b>Пояснение в скобках:</b> ('+esc(w.ctx)+')</p>';
+  h+='<p><b>Тип гласной:</b> '+TYPE_NAME[w.T]+' <span class="b '+TYPE_CLS[w.T]+'">'+w.T+'</span></p>';
+  h+='<p><b>Опора:</b> '+esc(w.op)+'</p>';
+  h+='<div class="okbox"><b>Пропущенная буква: '+w.L+'</b></div>';
+  h+='<p class="small">'+TYPE_SRC[w.T]+'</p>';
+  el("mwBody").innerHTML=h;
+  el("mWord").className="modal on";
 }
 function renderTask(){
-  var task = S.tasks[S.idx];
-  S.sel = []; S.checked = false;
-  el("taskTitle").textContent = "Задание " + (S.idx+1) + " из 10 · вариант № " + S.seed +
-    (S.mode==="control" ? " · контрольный" : " · тренажёр");
-  el("chipProg").innerHTML = "Задание <b>" + (S.idx+1) + " / 10</b>";
-  el("fb").style.display = "none";
-  el("mainBtn").textContent = (S.mode==="train") ? "Проверить" : (S.idx===9 ? "Завершить работу" : "Дальше");
-  el("stopBtn").textContent = (S.mode==="control") ? "Завершить досрочно" : "Прервать";
-  drawRows();
-  tick();
+  S.sel=[];S.checked=false;
+  el("taskTitle").textContent="Задание "+(S.idx+1)+" из 10 · вариант № "+S.seed+(S.mode==="control"?" · контрольный":" · тренажёр");
+  el("chipProg").innerHTML="Задание <b>"+(S.idx+1)+" / 10</b>";
+  el("fb").style.display="none";
+  el("mainBtn").textContent=(S.mode==="train")?"Проверить":(S.idx===9?"Завершить работу":"Дальше");
+  el("stopBtn").textContent=(S.mode==="control")?"Завершить досрочно":"Прервать";
+  drawRows();drawRail();tick();
 }
-function breakdownHTML(task, selStrV){
-  var types = {}, h = "";
-  h += '<table class="t"><tr><th style="width:52px">Ряд</th><th>Слово — буква — тип — опора</th><th style="width:96px">Буквы</th><th style="width:110px">Вывод</th></tr>';
-  for (var i=0;i<task.rows.length;i++){
-    var row = task.rows[i], lines = [];
-    for (var j=0;j<row.length;j++){
-      var w = WORDS[row[j]];
-      types[w.T] = 1;
-      var tag = (DEMO.indexOf(w.full)>=0 && (w.full!=="частота" || w.ctx==="пульса")) ? ' <span class="small">[демоверсия 2027]</span>' : "";
-      lines.push(esc(w.full)+(w.ctx?' <span class="ctx">('+esc(w.ctx)+')</span>':"")+
-        " — <b>"+w.L+"</b> — <span class='b "+TYPE_CLS[w.T]+"'>"+w.T+"</span> "+esc(w.op)+tag);
+function breakdownHTML(task,selStrV){
+  var types={},h='<table class="t"><tr><th style="width:52px">Ряд</th><th>Слово — буква — тип — опора</th><th style="width:96px">Буквы</th><th style="width:110px">Вывод</th></tr>';
+  for(var i=0;i<task.rows.length;i++){
+    var row=task.rows[i],lines=[];
+    for(var j=0;j<row.length;j++){
+      var w=WORDS[row[j]];types[w.T]=1;
+      var tag=(DEMO.indexOf(w.full)>=0&&(w.full!=="частота"||w.ctx==="пульса"))?' <span class="small">[демоверсия 2027]</span>':"";
+      lines.push(esc(w.full)+(w.ctx?' <span class="ctx">('+esc(w.ctx)+')</span>':"")+" — <b>"+w.L+"</b> — <span class='b "+TYPE_CLS[w.T]+"'>"+w.T+"</span> "+esc(w.op)+tag);
     }
-    var uni = isUniform(row), chosen = selStrV.indexOf(String(i+1))>=0;
-    var out = uni ? '<span class="verdict-ok">годится</span>' : '<span class="verdict-no">не годится</span>';
-    if(chosen) out += '<br><span class="small">отмечен</span>';
-    h += "<tr><td><b>"+(i+1)+")</b></td><td>"+lines.join("<br>")+"</td><td>"+lettersOf(row)+"</td><td>"+out+"</td></tr>";
+    var uni=isUniform(row),chosen=selStrV.indexOf(String(i+1))>=0;
+    var out=uni?'<span class="vok">годится</span>':'<span class="vno">не годится</span>';
+    if(chosen)out+='<br><span class="small">отмечен</span>';
+    h+="<tr><td><b>"+(i+1)+")</b></td><td>"+lines.join("<br>")+"</td><td>"+lettersOf(row)+"</td><td>"+out+"</td></tr>";
   }
-  h += "</table>";
-  var srcs = [];
-  for (var t in types) if(types.hasOwnProperty(t)) srcs.push(TYPE_SRC[t]);
-  h += '<p class="small"><b>Источники опор:</b> '+srcs.join("; ")+'. Состав слова не разбирается: опора — проверочное слово, правило или пометка «словарное».</p>';
+  h+="</table>";
+  var srcs=[];for(var t in types)if(types.hasOwnProperty(t))srcs.push(TYPE_SRC[t]);
+  h+='<p class="small"><b>Источники опор:</b> '+srcs.join("; ")+'. Состав слова не разбирается: опора — проверочное слово, правило или пометка «словарное / запомнить».</p>';
   return h;
 }
 function legendHTML(){
-  return '<p class="small"><b>Типы:</b> <span class="b bP">П</span> проверяемая · <span class="b bS">С</span> словарная · <span class="b bC">Ч</span> чередование (в том числе исключения) · <span class="b bSH">Ш</span> Ё/О после шипящих · <span class="b bC2">Ц</span> И/Ы после Ц.</p>';
+  return '<p class="small"><b>Типы:</b> <span class="b bP">П</span> проверяемая · <span class="b bS">С</span> словарная · <span class="b bC">Ч</span> чередование (в том числе особые слова) · <span class="b bSH">Ш</span> Ё/О после шипящих · <span class="b bC2">Ц</span> И/Ы после Ц.</p>';
 }
 function primary(){
-  var task = S.tasks[S.idx];
+  var task=S.tasks[S.idx];
   if(S.mode==="train"){
     if(!S.checked){
-      if(!S.sel.length){ alert("Отметьте хотя бы один ряд: ответ не может быть пустым."); return; }
-      var got = selStr(), ok = (got===task.ans);
-      S.recs.push({sel:got, ok:ok});
-      if(ok) S.score++;
-      S.checked = true;
-      revealRows();
-      var head = ok
-        ? '<div class="okbox"><b>Верно.</b> Ответ '+task.ans+'.</div>'
-        : '<div class="trap"><b>Ошибка.</b> Ваш ответ: '+got+'. Верный ответ: <b>'+task.ans+'</b>. Разберите каждое слово ниже.</div>';
-      el("fb").innerHTML = head + breakdownHTML(task, got) + legendHTML();
-      el("fb").style.display = "";
-      el("fb").scrollTop = 0;
-      el("mainBtn").textContent = (S.idx===9) ? "Итоги" : "Дальше";
-    } else { next(); }
-  } else {
-    if(!S.sel.length && !confirm("Ответ не отмечен. Записать пустой ответ (0 баллов)?")) return;
-    var got2 = selStr();
-    S.recs.push({sel:got2, ok:(got2===task.ans)});
-    if(got2===task.ans) S.score++;
-    saveState();
-    next();
+      if(!S.sel.length){toast("Отметьте хотя бы один ряд: ответ не может быть пустым.",true);return;}
+      var got=selStr(),ok=(got===task.ans);
+      S.recs.push({sel:got,ok:ok});
+      if(ok)S.score++;
+      S.checked=true;revealRows();drawRail();
+      var head=ok?'<div class="okbox"><b>Верно.</b> Ответ '+task.ans+'.</div>'
+                 :'<div class="trap"><b>Ошибка.</b> Ваш ответ: '+got+'. Верный ответ: <b>'+task.ans+'</b>. Разберите каждое слово ниже.</div>';
+      el("fb").innerHTML=head+breakdownHTML(task,got)+legendHTML();
+      el("fb").style.display="";el("fb").scrollTop=0;
+      el("mainBtn").textContent=(S.idx===9)?"Итоги":"Дальше";
+      if(ok)sOk();else sBad();
+    }else next();
+  }else{
+    if(!S.sel.length&&!confirm("Ответ не отмечен. Записать пустой ответ (0 баллов)?"))return;
+    var got2=selStr();
+    S.recs.push({sel:got2,ok:(got2===task.ans)});
+    if(got2===task.ans)S.score++;
+    saveState();next();
   }
 }
 function next(){
-  if(S.idx>=9){ finish(false); return; }
-  S.idx++;
-  renderTask();
-  saveState();
+  if(S.idx>=9){finish(false);return;}
+  S.idx++;renderTask();saveState();
 }
 function finish(byTime){
   stopTimer();
-  while(S.recs.length<10) S.recs.push({sel:"", ok:false});
-  S.score = 0;
-  for (var i=0;i<10;i++) if(S.recs[i].ok) S.score++;
-  S.elapsed = (S.mode==="control")
-    ? Math.min(900, Math.max(0, 900-Math.ceil((S.deadline-Date.now())/1000)))
-    : Math.floor((Date.now()-S.t0)/1000);
-  S.done = true;
-  clearState();
-  renderResult(byTime);
-  show("scResult");
-  refreshLocks();
-  el("chipProg").innerHTML = "Итог: <b>"+S.score+"/10</b> · отметка <b>"+gradeOf(S.score)+"</b>";
-  timerEl.textContent = (S.mode==="control" ? "Затрачено " : "Время ") + mmss(S.elapsed);
-  timerEl.className = "chip";
+  while(S.recs.length<10)S.recs.push({sel:"",ok:false});
+  S.score=0;for(var i=0;i<10;i++)if(S.recs[i].ok)S.score++;
+  S.elapsed=(S.mode==="control")?Math.min(900,Math.max(0,900-Math.ceil((S.deadline-Date.now())/1000))):Math.floor((Date.now()-S.t0)/1000);
+  S.done=true;clearState();
+  renderResult(byTime);show("scResult");refreshLocks();drawRail();
+  el("chipProg").innerHTML="Итог: <b>"+S.score+"/10</b> · отметка <b>"+gradeOf(S.score)+"</b>";
+  timerEl.textContent=(S.mode==="control"?"Затрачено ":"Время ")+mmss(S.elapsed);
+  timerEl.className="chip";
+  tbarEl.className="tbar";tbarEl.firstChild.style.width="100%";
+  if(S.score===10)sWin();else sEnd();
 }
 function buildAll(){
-  var h = '<table class="t"><tr><th>Задание</th><th>Верный ответ</th><th>Ваш ответ</th><th>Балл</th></tr>';
-  for (var i=0;i<10;i++){
-    h += "<tr><td>"+(i+1)+"</td><td><b>"+S.tasks[i].ans+"</b></td><td>"+(S.recs[i].sel||"—")+"</td><td>"+(S.recs[i].ok?1:0)+"</td></tr>";
-  }
-  h += "</table>";
-  for (var j=0;j<10;j++){
-    h += "<h3>Задание "+(j+1)+" · верный ответ "+S.tasks[j].ans+"</h3>" + breakdownHTML(S.tasks[j], S.recs[j].sel);
-  }
-  return h + legendHTML();
+  var h='<table class="t"><tr><th>Задание</th><th>Верный ответ</th><th>Ваш ответ</th><th>Балл</th></tr>';
+  for(var i=0;i<10;i++)h+="<tr><td>"+(i+1)+"</td><td><b>"+S.tasks[i].ans+"</b></td><td>"+(S.recs[i].sel||"—")+"</td><td>"+(S.recs[i].ok?1:0)+"</td></tr>";
+  h+="</table>";
+  for(var j=0;j<10;j++)h+="<h3>Задание "+(j+1)+" · верный ответ "+S.tasks[j].ans+"</h3>"+breakdownHTML(S.tasks[j],S.recs[j].sel);
+  return h+legendHTML();
 }
 function renderResult(byTime){
-  var g = gradeOf(S.score), h = "";
-  h += '<div class="card"><div class="grade-row"><div class="grade g'+g+'">'+g+'</div><div>';
-  h += '<div class="score">'+S.score+' из 10 заданий · '+S.score+' первичных баллов из 10</div>';
-  h += '<p>Отметка <b>'+g+'</b> · '+(S.mode==="control"?"контрольный режим":"тренажёр")+' · время '+mmss(S.elapsed)+
-       (S.mode==="control"?" (лимит 15:00)":"")+' · вариант № '+S.seed+'</p>';
-  if(S.name) h += '<p>Ученик: '+esc(S.name)+(S.klass?', '+esc(S.klass):'')+'</p>';
-  h += '</div></div>';
-  if(byTime) h += '<div class="trap">Время вышло: неотвеченные задания оценены в 0 баллов.</div>';
-  if(S.score===10) h += '<div class="okbox"><b>Безошибочно.</b> Все 10 заданий верны — диплом победителя задания 9.</div>';
-  else if(S.score===9) h += '<div class="okbox"><b>Отметка 5.</b> Одна ошибка: до диплома не хватило одного задания.</div>';
-  else h += '<div class="rule">Отметка '+g+'. Ниже — разбор ошибок и маршрут повторения.</div>';
-  h += '<div class="rowbtns"><button class="btn" id="againBtn">Новый вариант</button>'+
-       '<button class="btn ghost" id="toStartBtn">На стартовый экран</button>'+
-       '<button class="btn ghost" id="toggleAll">Показать все задания и ключи</button></div></div>';
+  var g=gradeOf(S.score),h="";
+  h+='<div class="card"><div class="grade-row"><div class="grade g'+g+'">'+g+'</div><div>';
+  h+='<div class="score">'+S.score+' из 10 заданий · '+S.score+' первичных баллов из 10</div>';
+  h+='<p>Отметка <b>'+g+'</b> · '+(S.mode==="control"?"контрольный режим":"тренажёр")+' · время '+mmss(S.elapsed)+(S.mode==="control"?" (лимит 15:00)":"")+' · вариант № '+S.seed+'</p>';
+  if(S.name)h+='<p>Ученик: '+esc(S.name)+(S.klass?', '+esc(S.klass):'')+'</p>';
+  h+='</div></div>';
+  if(byTime)h+='<div class="trap">Время вышло: неотвеченные задания оценены в 0 баллов.</div>';
+  if(S.score===10)h+='<div class="okbox"><b>Безошибочно.</b> Все 10 заданий верны — диплом победителя задания 9.</div>';
+  else if(S.score===9)h+='<div class="okbox"><b>Отметка 5.</b> Одна ошибка: до диплома не хватило одного задания.</div>';
+  else h+='<div class="rule">Отметка '+g+'. Ниже — разбор ошибок и маршрут повторения.</div>';
+  h+='<div class="rowbtns"><button class="btn" id="againBtn">Новый вариант</button><button class="btn ghost" id="toStartBtn">На стартовый экран</button><button class="btn ghost" id="toggleAll">Показать все задания и ключи</button></div></div>';
 
-  var bad = [], stat = {};
-  for (var i=0;i<10;i++){
+  var bad=[],stat={};
+  for(var i=0;i<10;i++){
     if(!S.recs[i].ok){
       bad.push(i);
-      var task = S.tasks[i];
-      for (var r=0;r<task.rows.length;r++){
-        var uni = isUniform(task.rows[r]), chosen = S.recs[i].sel.indexOf(String(r+1))>=0;
-        if((uni && !chosen) || (!uni && chosen)){
-          for (var j=0;j<task.rows[r].length;j++){
-            var T = WORDS[task.rows[r][j]].T;
-            stat[T] = (stat[T]||0)+1;
-          }
-        }
+      var task=S.tasks[i];
+      for(var r=0;r<task.rows.length;r++){
+        var uni=isUniform(task.rows[r]),chosen=S.recs[i].sel.indexOf(String(r+1))>=0;
+        if((uni&&!chosen)||(!uni&&chosen))for(var j=0;j<task.rows[r].length;j++){var T=WORDS[task.rows[r][j]].T;stat[T]=(stat[T]||0)+1;}
       }
     }
   }
-  h += '<div class="card"><h2>Разбор ошибок</h2>';
-  if(!bad.length) h += '<div class="okbox">Ошибок нет.</div>';
-  else h += '<p>Ошибочных заданий: <b>'+bad.length+'</b>. Каждое слово — с буквой, типом и опорой.</p>';
-  for (var q=0;q<bad.length;q++){
-    var idx = bad[q];
-    h += '<h3>Задание '+(idx+1)+' · ваш ответ: '+(S.recs[idx].sel||"—")+' · верный ответ: '+S.tasks[idx].ans+'</h3>';
-    h += breakdownHTML(S.tasks[idx], S.recs[idx].sel);
+  h+='<div class="card"><h2>Разбор ошибок</h2>';
+  if(!bad.length)h+='<div class="okbox">Ошибок нет.</div>';
+  else h+='<p>Ошибочных заданий: <b>'+bad.length+'</b>. Каждое слово — с буквой, типом и опорой.</p>';
+  for(var q=0;q<bad.length;q++){
+    var idx=bad[q];
+    h+='<h3>Задание '+(idx+1)+' · ваш ответ: '+(S.recs[idx].sel||"—")+' · верный ответ: '+S.tasks[idx].ans+'</h3>'+breakdownHTML(S.tasks[idx],S.recs[idx].sel);
   }
-  h += legendHTML()+'</div>';
+  h+=legendHTML()+'</div>';
 
   if(bad.length){
-    var order = [];
-    for (var t in stat) if(stat.hasOwnProperty(t)) order.push(t);
-    order.sort(function(a,b){ return stat[b]-stat[a]; });
-    h += '<div class="card"><h2>Что повторить</h2><table class="t"><tr><th>Тип гласной</th><th>Слов в проблемных рядах</th><th>Куда идти</th></tr>';
-    for (var o=0;o<order.length;o++){
-      var T2 = order[o];
-      h += '<tr><td><span class="b '+TYPE_CLS[T2]+'">'+T2+'</span> '+TYPE_NAME[T2]+'</td><td>'+stat[T2]+'</td><td>'+ROUTE[T2]+'</td></tr>';
-    }
-    h += '</table><p class="small">Форма записи ответа: только цифры, без пробелов и запятых, в строке с номером задания.</p></div>';
+    var order=[];for(var t in stat)if(stat.hasOwnProperty(t))order.push(t);
+    order.sort(function(a,b){return stat[b]-stat[a];});
+    h+='<div class="card"><h2>Что повторить</h2><table class="t"><tr><th>Тип гласной</th><th>Слов в проблемных рядах</th><th>Куда идти</th></tr>';
+    for(var o=0;o<order.length;o++){var T2=order[o];h+='<tr><td><span class="b '+TYPE_CLS[T2]+'">'+T2+'</span> '+TYPE_NAME[T2]+'</td><td>'+stat[T2]+'</td><td>'+ROUTE[T2]+'</td></tr>';}
+    h+='</table><p class="small">Форма записи ответа: только цифры, без пробелов и запятых, в строке с номером задания.</p></div>';
   }
 
-  h += '<div class="card"><h2>'+(S.score===10?"Диплом победителя задания 9":"Сертификат")+'</h2>';
-  h += '<p class="small">'+(S.score===10?"За безошибочный вариант — 10 из 10.":"Сертификат выдаётся за прохождение работы. Диплом победителя — только за 10 из 10.")+'</p>';
-  h += '<div class="award-wrap" id="awardBox"></div>';
-  h += '<div class="rowbtns"><button class="btn blue" id="awPrint">Печать</button>'+
-       '<button class="btn ghost" id="awPng">PNG</button><button class="btn ghost" id="awSvg">SVG</button>'+
-       '<button class="btn ghost" id="awWord">Word</button></div></div>';
+  h+='<div class="card"><h2>'+(S.score===10?"Диплом победителя задания 9":"Сертификат")+'</h2>';
+  h+='<p class="small">'+(S.score===10?"За безошибочный вариант — 10 из 10.":"Сертификат выдаётся за прохождение работы. Диплом победителя — только за 10 из 10.")+'</p>';
+  h+='<div class="award-wrap" id="awardBox"></div>';
+  h+='<div class="rowbtns"><button class="btn blue" id="awPrint">Печать</button><button class="btn ghost" id="awPng">PNG</button><button class="btn ghost" id="awSvg">SVG</button><button class="btn ghost" id="awWord">Word</button></div></div>';
+  h+='<div class="card"><h2>Все задания и ключи</h2><div id="allBox" style="display:none"></div><p class="small">Полный разбор открывается кнопкой выше: 10 заданий, 150 слов, буквы и опоры.</p></div>';
+  h+='<div class="card">'+serviceHTML()+'</div>';
+  h+='<div class="card"><p class="small">Источники формата и опор: демоверсия, спецификация и кодификатор ЕГЭ 2027 (проект); навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»; методические рекомендации ФИПИ 2026 (Р. А. Дощинский, Л. Н. Абрамовская, С. Л. Иванов); справочник ИРЯ РАН «Орфографическое комментирование русского словаря». Языковой материал дополнительно сверен с прототипами сборников Дощинского (Школково, 100ballnik) — вспомогательные неофициальные источники.</p><p class="small"><b>Страница. Русский язык и литература. Материалы:</b> <a href="'+SITE+'" target="_blank" rel="noopener">vk.ru/club236063959</a>. Авторский учебный материал, некоммерческое использование.</p></div>';
 
-  h += '<div class="card"><h2>Все задания и ключи</h2><div id="allBox" style="display:none"></div>'+
-       '<p class="small">Полный разбор открывается кнопкой выше: 10 заданий, 150 слов, буквы и опоры.</p></div>';
-  h += '<div class="card">'+serviceHTML()+'</div>';
-  h += '<div class="card"><p class="small">Источники формата и опор: демоверсия, спецификация и кодификатор ЕГЭ 2027 (проект); навигатор самостоятельной подготовки к ЕГЭ 2026, раздел «Орфография»; методические рекомендации ФИПИ 2026 (Р. А. Дощинский, Л. Н. Абрамовская, С. Л. Иванов); справочник ИРЯ РАН «Орфографическое комментирование русского словаря». Языковой материал дополнительно сверен с прототипами сборников Дощинского (Школково, 100ballnik) — вспомогательные неофициальные источники.</p>'+
-       '<p class="small"><b>Страница. Русский язык и литература. Материалы:</b> <a href="'+SITE+'" target="_blank" rel="noopener">vk.ru/club236063959</a>. Авторский учебный материал, некоммерческое использование.</p></div>';
-
-  el("resultBody").innerHTML = h;
-  el("awardBox").innerHTML = awardSVG(false);
-  el("againBtn").onclick = function(){ el("seed").value=""; startRun(); };
-  el("toStartBtn").onclick = function(){
-    show("scStart");
-    el("chipProg").innerHTML = "Задание — / 10";
-    el("chipVar").innerHTML = "Вариант № —";
-    timerEl.textContent = "—";
+  el("resultBody").innerHTML=h;
+  el("awardBox").innerHTML=awardSVG(false);
+  el("againBtn").onclick=function(){el("seed").value="";startRun();};
+  el("toStartBtn").onclick=function(){show("scStart");el("chipProg").innerHTML="Задание — / 10";el("chipVar").innerHTML="Вариант № —";timerEl.textContent="—";timerEl.className="chip";drawRail();};
+  el("toggleAll").onclick=function(){
+    var box=el("allBox");
+    if(!box.getAttribute("data-built")){box.innerHTML=buildAll();box.setAttribute("data-built","1");}
+    var open=box.style.display==="none";
+    box.style.display=open?"":"none";
+    this.textContent=open?"Скрыть все задания и ключи":"Показать все задания и ключи";
   };
-  el("toggleAll").onclick = function(){
-    var box = el("allBox");
-    if(!box.getAttribute("data-built")){ box.innerHTML = buildAll(); box.setAttribute("data-built","1"); }
-    var open = box.style.display==="none";
-    box.style.display = open ? "" : "none";
-    this.textContent = open ? "Скрыть все задания и ключи" : "Показать все задания и ключи";
-  };
-  el("awPrint").onclick = awardPrint;
-  el("awPng").onclick = awardPNG;
-  el("awSvg").onclick = function(){ download(fname("svg"), awardSVG(false), "image/svg+xml;charset=utf-8"); };
-  el("awWord").onclick = awardWord;
+  el("awPrint").onclick=awardPrint;
+  el("awPng").onclick=awardPNG;
+  el("awSvg").onclick=function(){download(fname("svg"),awardSVG(false),"image/svg+xml;charset=utf-8");};
+  el("awWord").onclick=awardWord;
 }
-function fname(ext){ return (S.score===10?"diplom-pobeditelya-9-":"sertifikat-9-")+S.seed+"."+ext; }
+function fname(ext){return (S.score===10?"diplom-pobeditelya-9-":"sertifikat-9-")+S.seed+"."+ext;}
 function awardInfo(){
-  var win = S.score===10;
-  return {
-    kind: win ? "ДИПЛОМ ПОБЕДИТЕЛЯ" : "СЕРТИФИКАТ",
-    size: win ? 46 : 62,
-    sub: win ? "за безошибочное выполнение задания 9 ЕГЭ по русскому языку"
-             : "за прохождение работы по заданию 9 ЕГЭ по русскому языку",
-    extra: win ? "Победитель линии «Правописание гласных в корне»" : "",
-    name: S.name || "____________________________",
-    klass: S.klass ? "Класс: "+S.klass : "",
-    res: "Результат: "+S.score+" из 10 · "+S.score+" первичных баллов из 10 · отметка "+gradeOf(S.score),
-    line: (S.mode==="control"?"Контрольный режим":"Тренажёр")+" · время "+mmss(S.elapsed)+" · вариант № "+S.seed,
-    date: today()
-  };
+  var win=S.score===10;
+  return{kind:win?"ДИПЛОМ ПОБЕДИТЕЛЯ":"СЕРТИФИКАТ",size:win?46:62,
+    sub:win?"за безошибочное выполнение задания 9 ЕГЭ по русскому языку":"за прохождение работы по заданию 9 ЕГЭ по русскому языку",
+    extra:win?"Победитель линии «Правописание гласных в корне»":"",
+    name:S.name||"____________________________",klass:S.klass?"Класс: "+S.klass:"",
+    res:"Результат: "+S.score+" из 10 · "+S.score+" первичных баллов из 10 · отметка "+gradeOf(S.score),
+    line:(S.mode==="control"?"Контрольный режим":"Тренажёр")+" · время "+mmss(S.elapsed)+" · вариант № "+S.seed,date:today()};
 }
 function awardSVG(px){
-  var d = awardInfo();
-  var size = px ? 'width="1123" height="794"' : 'width="297mm" height="210mm"';
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" '+size+' viewBox="0 0 1123 794">';
-  s += '<rect x="0" y="0" width="1123" height="794" fill="#FFFFFF"/>';
-  s += '<rect x="22" y="22" width="1079" height="750" fill="none" stroke="#1F3A5F" stroke-width="4"/>';
-  s += '<rect x="36" y="36" width="1051" height="722" fill="none" stroke="#0F5F5C" stroke-width="1.5"/>';
-  var c = [[36,36],[1087,36],[36,758],[1087,758]];
-  for (var i=0;i<c.length;i++){
-    s += '<path d="M '+c[i][0]+' '+(c[i][1]-9)+' L '+(c[i][0]+9)+' '+c[i][1]+' L '+c[i][0]+' '+(c[i][1]+9)+' L '+(c[i][0]-9)+' '+c[i][1]+' Z" fill="#8A5A20"/>';
+  var d=awardInfo(),size=px?'width="1123" height="794"':'width="297mm" height="210mm"';
+  var corners=[[36,36],[1087,36],[36,758],[1087,758]],paths="";
+  for(var i=0;i<corners.length;i++){
+    var x=corners[i][0],y=corners[i][1];
+    paths+=`<path d="M ${x} ${y-9} L ${x+9} ${y} L ${x} ${y+9} L ${x-9} ${y} Z" fill="#8A5A20"/>`;
   }
-  s += '<text x="561" y="110" text-anchor="middle" font-family="Arial" font-size="18" fill="#8A5A20">Задание 9 ЕГЭ · Правописание гласных в корне</text>';
-  s += '<text x="561" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="'+d.size+'" fill="#1F3A5F" letter-spacing="4">'+d.kind+'</text>';
-  s += '<line x1="300" y1="214" x2="822" y2="214" stroke="#8A5A20" stroke-width="2"/>';
-  s += '<text x="561" y="250" text-anchor="middle" font-family="Arial" font-size="19" fill="#1F3340">'+esc(d.sub)+'</text>';
-  if(d.extra) s += '<text x="561" y="284" text-anchor="middle" font-family="Arial" font-size="17" fill="#0F5F5C">'+esc(d.extra)+'</text>';
-  s += '<text x="561" y="332" text-anchor="middle" font-family="Arial" font-size="18" fill="#5A6B75">награждается</text>';
-  s += '<text x="561" y="384" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#0F5F5C">'+esc(d.name)+'</text>';
-  s += '<line x1="260" y1="402" x2="862" y2="402" stroke="#D7E1E7" stroke-width="1.5"/>';
-  if(d.klass) s += '<text x="561" y="432" text-anchor="middle" font-family="Arial" font-size="18" fill="#1F3340">'+esc(d.klass)+'</text>';
-  s += '<text x="561" y="482" text-anchor="middle" font-family="Arial" font-size="22" fill="#1D6B3A">'+esc(d.res)+'</text>';
-  s += '<text x="561" y="514" text-anchor="middle" font-family="Arial" font-size="16" fill="#1F3340">'+esc(d.line)+'</text>';
-  s += '<text x="561" y="542" text-anchor="middle" font-family="Arial" font-size="16" fill="#5A6B75">Дата: '+d.date+'</text>';
-  s += '<text x="150" y="632" font-family="Arial" font-size="16" fill="#1F3340">Учитель ______________________</text>';
-  s += '<text x="700" y="632" font-family="Arial" font-size="16" fill="#1F3340">Подпись ______________________</text>';
-  s += '<text x="561" y="692" text-anchor="middle" font-family="Arial" font-size="12" fill="#5A6B75">Формат и опоры: демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); навигатор ФИПИ 2026; МР ФИПИ 2026</text>';
-  s += '<text x="561" y="712" text-anchor="middle" font-family="Arial" font-size="12" fill="#0F5F5C">Страница. Русский язык и литература · vk.ru/club236063959</text>';
-  s += '<text x="561" y="732" text-anchor="middle" font-family="Arial" font-size="12" fill="#5A6B75">Авторский учебный материал · некоммерческое использование</text>';
-  s += '</svg>';
-  return s;
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="0 0 1123 794">
+<defs><linearGradient id="seal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F6B63"/><stop offset="1" stop-color="#1F4E8C"/></linearGradient></defs>
+<rect x="0" y="0" width="1123" height="794" fill="#FFFFFF"/>
+<rect x="22" y="22" width="1079" height="750" fill="none" stroke="#1F3A5F" stroke-width="4"/>
+<rect x="36" y="36" width="1051" height="722" fill="none" stroke="#0F5F5C" stroke-width="1.5"/>
+${paths}
+<text x="561" y="110" text-anchor="middle" font-family="Arial" font-size="18" fill="#8A5A20">Задание 9 ЕГЭ · Правописание гласных в корне</text>
+<text x="561" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="${d.size}" fill="#1F3A5F" letter-spacing="4">${d.kind}</text>
+<line x1="300" y1="214" x2="822" y2="214" stroke="#8A5A20" stroke-width="2"/>
+<text x="561" y="250" text-anchor="middle" font-family="Arial" font-size="19" fill="#1F3340">${esc(d.sub)}</text>
+${d.extra?`<text x="561" y="284" text-anchor="middle" font-family="Arial" font-size="17" fill="#0F5F5C">${esc(d.extra)}</text>`:""}
+<text x="561" y="332" text-anchor="middle" font-family="Arial" font-size="18" fill="#5A6B75">награждается</text>
+<text x="561" y="384" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#0F5F5C">${esc(d.name)}</text>
+<line x1="260" y1="402" x2="862" y2="402" stroke="#D7E1E7" stroke-width="1.5"/>
+${d.klass?`<text x="561" y="432" text-anchor="middle" font-family="Arial" font-size="18" fill="#1F3340">${esc(d.klass)}</text>`:""}
+<text x="561" y="482" text-anchor="middle" font-family="Arial" font-size="22" fill="#1D6B3A">${esc(d.res)}</text>
+<text x="561" y="514" text-anchor="middle" font-family="Arial" font-size="16" fill="#1F3340">${esc(d.line)}</text>
+<text x="561" y="542" text-anchor="middle" font-family="Arial" font-size="16" fill="#5A6B75">Дата: ${d.date}</text>
+<circle cx="960" cy="600" r="46" fill="url(#seal)"/>
+<text x="960" y="614" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#FFFFFF">9</text>
+<text x="150" y="632" font-family="Arial" font-size="16" fill="#1F3340">Учитель ______________________</text>
+<text x="470" y="632" font-family="Arial" font-size="16" fill="#1F3340">Подпись ______________________</text>
+<text x="561" y="692" text-anchor="middle" font-family="Arial" font-size="12" fill="#5A6B75">Формат и опоры: демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); навигатор ФИПИ 2026; МР ФИПИ 2026</text>
+<text x="561" y="712" text-anchor="middle" font-family="Arial" font-size="12" fill="#0F5F5C">Страница. Русский язык и литература · vk.ru/club236063959</text>
+<text x="561" y="732" text-anchor="middle" font-family="Arial" font-size="12" fill="#5A6B75">Авторский учебный материал · некоммерческое использование</text>
+</svg>`;
 }
 function awardHTML(){
-  var d = awardInfo();
-  var h = '<div style="border:4px solid #1F3A5F;padding:10px">';
-  h += '<div style="border:1px solid #0F5F5C;padding:26px 30px;text-align:center;font-family:Arial;color:#1F3340">';
-  h += '<p style="color:#8A5A20;font-size:14pt;margin:0 0 6px">Задание 9 ЕГЭ · Правописание гласных в корне</p>';
-  h += '<p style="font-family:Georgia;font-size:'+(d.size>50?34:26)+'pt;color:#1F3A5F;margin:6px 0">'+d.kind+'</p>';
-  h += '<p style="font-size:13pt;margin:6px 0 6px">'+esc(d.sub)+'</p>';
-  if(d.extra) h += '<p style="font-size:12pt;color:#0F5F5C;margin:0 0 14px">'+esc(d.extra)+'</p>';
-  h += '<p style="font-size:12pt;color:#5A6B75;margin:10px 0 0">награждается</p>';
-  h += '<p style="font-family:Georgia;font-size:24pt;color:#0F5F5C;margin:8px 0 4px">'+esc(d.name)+'</p>';
-  if(d.klass) h += '<p style="font-size:12pt;margin:2px 0 10px">'+esc(d.klass)+'</p>';
-  h += '<p style="font-size:14pt;color:#1D6B3A;margin:14px 0 4px">'+esc(d.res)+'</p>';
-  h += '<p style="font-size:11pt;margin:2px 0">'+esc(d.line)+'</p>';
-  h += '<p style="font-size:11pt;color:#5A6B75;margin:2px 0 22px">Дата: '+d.date+'</p>';
-  h += '<table style="width:100%;font-size:11pt"><tr><td style="text-align:left">Учитель ______________________</td><td style="text-align:right">Подпись ______________________</td></tr></table>';
-  h += '<p style="font-size:8pt;color:#5A6B75;margin-top:16px">Формат и опоры: демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); навигатор ФИПИ 2026; МР ФИПИ 2026.</p>';
-  h += '<p style="font-size:9pt;color:#0F5F5C;margin:2px 0">Страница. Русский язык и литература · vk.ru/club236063959</p>';
-  h += '<p style="font-size:8pt;color:#5A6B75;margin:2px 0">Авторский учебный материал, некоммерческое использование.</p>';
-  h += '</div></div>';
-  return h;
+  var d=awardInfo();
+  return '<div style="border:4px solid #1F3A5F;padding:10px"><div style="border:1px solid #0F5F5C;padding:26px 30px;text-align:center;font-family:Arial;color:#1F3340">'+
+  '<p style="color:#8A5A20;font-size:14pt;margin:0 0 6px">Задание 9 ЕГЭ · Правописание гласных в корне</p>'+
+  '<p style="font-family:Georgia;font-size:'+(d.size>50?34:26)+'pt;color:#1F3A5F;margin:6px 0">'+d.kind+'</p>'+
+  '<p style="font-size:13pt;margin:6px 0">'+esc(d.sub)+'</p>'+
+  (d.extra?'<p style="font-size:12pt;color:#0F5F5C;margin:0 0 14px">'+esc(d.extra)+'</p>':'')+
+  '<p style="font-size:12pt;color:#5A6B75;margin:10px 0 0">награждается</p>'+
+  '<p style="font-family:Georgia;font-size:24pt;color:#0F5F5C;margin:8px 0 4px">'+esc(d.name)+'</p>'+
+  (d.klass?'<p style="font-size:12pt;margin:2px 0 10px">'+esc(d.klass)+'</p>':'')+
+  '<p style="font-size:14pt;color:#1D6B3A;margin:14px 0 4px">'+esc(d.res)+'</p>'+
+  '<p style="font-size:11pt;margin:2px 0">'+esc(d.line)+'</p>'+
+  '<p style="font-size:11pt;color:#5A6B75;margin:2px 0 22px">Дата: '+d.date+'</p>'+
+  '<table style="width:100%;font-size:11pt"><tr><td style="text-align:left">Учитель ______________________</td><td style="text-align:right">Подпись ______________________</td></tr></table>'+
+  '<p style="font-size:8pt;color:#5A6B75;margin-top:16px">Формат и опоры: демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); навигатор ФИПИ 2026; МР ФИПИ 2026.</p>'+
+  '<p style="font-size:9pt;color:#0F5F5C;margin:2px 0">Страница. Русский язык и литература · vk.ru/club236063959</p>'+
+  '<p style="font-size:8pt;color:#5A6B75;margin:2px 0">Авторский учебный материал, некоммерческое использование.</p></div></div>';
 }
-function printDoc(title, body, landscape){
-  var w = window.open("", "_blank");
-  if(!w){ alert("Разрешите всплывающие окна, чтобы напечатать."); return; }
-  var css = '@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:12mm}body{font-family:Arial;color:#1F3340;margin:0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #D7E1E7;padding:5px 7px;font-size:10pt;text-align:left;vertical-align:top}th{background:#F4F8FA;color:#1F3A5F}h1{font-size:16pt;color:#1F3A5F}h2{font-size:12pt;color:#0F5F5C;margin:14px 0 6px}h3{font-size:11pt;color:#0F5F5C}p{font-size:10pt}';
+function printDoc(title,body,landscape){
+  var w=window.open("","_blank");
+  if(!w){toast("Разрешите всплывающие окна, чтобы напечатать.",true);return;}
+  var css='@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:12mm}body{font-family:Arial;color:#1F3340;margin:0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #D7E1E7;padding:5px 7px;font-size:10pt;text-align:left;vertical-align:top}th{background:#F4F8FA;color:#1F3A5F}h1{font-size:16pt;color:#1F3A5F}h2{font-size:12pt;color:#0F5F5C;margin:14px 0 6px}h3{font-size:11pt;color:#0F5F5C}p{font-size:10pt}';
   w.document.open();
   w.document.write('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>'+title+'</title><style>'+css+'</style></head><body>'+body+'</body></html>');
-  w.document.close();
-  w.focus();
-  setTimeout(function(){ w.print(); }, 500);
+  w.document.close();w.focus();
+  setTimeout(function(){w.print();},500);
 }
-function download(filename, text, mime){
-  var blob = new Blob([text], {type:mime});
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(url); document.body.removeChild(a); }, 1500);
+function download(filename,text,mime){
+  var blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);document.body.removeChild(a);},1500);
 }
-function awardPrint(){ printDoc("Задание 9 · "+awardInfo().kind, awardHTML(), true); }
+function awardPrint(){printDoc("Задание 9 · "+awardInfo().kind,awardHTML(),true);}
 function awardWord(){
-  var body = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:297mm 210mm;margin:12mm}</style></head><body>'+awardHTML()+'</body></html>';
-  download(fname("doc"), body, "application/msword;charset=utf-8");
+  var body='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:297mm 210mm;margin:12mm}</style></head><body>'+awardHTML()+'</body></html>';
+  download(fname("doc"),body,"application/msword;charset=utf-8");
 }
 function awardPNG(){
-  var blob = new Blob([awardSVG(true)], {type:"image/svg+xml;charset=utf-8"});
-  var url = URL.createObjectURL(blob);
-  var img = new Image();
-  img.onload = function(){
-    var c = document.createElement("canvas");
-    c.width = 2246; c.height = 1588;
-    var g = c.getContext("2d");
-    g.fillStyle = "#FFFFFF"; g.fillRect(0,0,c.width,c.height);
-    g.drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(url);
-    var a = document.createElement("a");
-    a.download = fname("png"); a.href = c.toDataURL("image/png");
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ document.body.removeChild(a); }, 1000);
+  var blob=new Blob([awardSVG(true)],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),img=new Image();
+  img.onload=function(){
+    var c=document.createElement("canvas");c.width=2246;c.height=1588;
+    var g=c.getContext("2d");g.fillStyle="#FFFFFF";g.fillRect(0,0,c.width,c.height);
+    g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    var a=document.createElement("a");a.download=fname("png");a.href=c.toDataURL("image/png");
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);},1000);
   };
-  img.onerror = function(){ URL.revokeObjectURL(url); alert("PNG не построился в этом браузере. Используйте печать, SVG или Word."); };
-  img.src = url;
+  img.onerror=function(){URL.revokeObjectURL(url);toast("PNG не построился в этом браузере. Используйте печать, SVG или Word.",true);};
+  img.src=url;
 }
 function keysTable(full){
-  if(!S.tasks.length) return '<p class="small">Вариант ещё не собран.</p>';
-  var h = '<table class="t"><tr><th>№</th><th>Ответ</th>'+(full?'<th>Ряды и буквы</th>':'')+'</tr>';
-  for (var i=0;i<S.tasks.length;i++){
-    var t = S.tasks[i];
+  if(!S.tasks.length)return '<p class="small">Вариант ещё не собран.</p>';
+  var h='<table class="t"><tr><th>№</th><th>Ответ</th>'+(full?'<th>Ряды и буквы</th>':'')+'</tr>';
+  for(var i=0;i<S.tasks.length;i++){
+    var t=S.tasks[i];
     if(full){
-      var lines = [];
-      for (var r=0;r<t.rows.length;r++){
-        var ws = [];
-        for (var j=0;j<t.rows[r].length;j++){
-          var w = WORDS[t.rows[r][j]];
-          ws.push(esc(w.full)+(w.ctx?" ("+esc(w.ctx)+")":"")+" — "+w.L+" — "+esc(w.op));
-        }
+      var lines=[];
+      for(var r=0;r<t.rows.length;r++){
+        var ws=[];
+        for(var j=0;j<t.rows[r].length;j++){var w=WORDS[t.rows[r][j]];ws.push(esc(w.full)+(w.ctx?" ("+esc(w.ctx)+")":"")+" — "+w.L+" — "+esc(w.op));}
         lines.push("<b>"+(r+1)+")</b> "+ws.join("; ")+" <i>["+lettersOf(t.rows[r])+"]</i>");
       }
-      h += '<tr><td>'+(i+1)+'</td><td><b>'+t.ans+'</b></td><td>'+lines.join("<br>")+'</td></tr>';
-    } else {
-      h += '<tr><td>'+(i+1)+'</td><td><b>'+t.ans+'</b></td></tr>';
-    }
+      h+='<tr><td>'+(i+1)+'</td><td><b>'+t.ans+'</b></td><td>'+lines.join("<br>")+'</td></tr>';
+    }else h+='<tr><td>'+(i+1)+'</td><td><b>'+t.ans+'</b></td></tr>';
   }
   return h+'</table>';
 }
 function keysPrint(){
-  if(!S.done){ alert("Ключи откроются после завершения работы."); return; }
-  var body = '<h1>Ключи · задание 9 ЕГЭ · вариант № '+S.seed+'</h1>'+
-    '<p>10 заданий по 5 рядов. Ответ — номера рядов, где во всех трёх словах пропущена одна и та же буква. Дата: '+today()+'</p>'+
-    keysTable(true)+
-    '<p style="font-size:9pt;color:#5A6B75">Опоры: навигатор ФИПИ 2026 (орфография); демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); справочник ИРЯ РАН. Страница. Русский язык и литература · vk.ru/club236063959</p>';
-  printDoc("Ключи · вариант "+S.seed, body, false);
+  if(!S.done){toast("Ключи откроются после завершения работы.",true);return;}
+  var body='<h1>Ключи · задание 9 ЕГЭ · вариант № '+S.seed+'</h1><p>10 заданий по 5 рядов. Ответ — номера рядов, где во всех трёх словах пропущена одна и та же буква. Дата: '+today()+'</p>'+keysTable(true)+
+  '<p style="font-size:9pt;color:#5A6B75">Опоры: навигатор ФИПИ 2026 (орфография); демоверсия, спецификация, кодификатор ЕГЭ 2027 (проект); справочник ИРЯ РАН. Страница. Русский язык и литература · vk.ru/club236063959</p>';
+  printDoc("Ключи · вариант "+S.seed,body,false);
 }
 function tryTab(m){
-  if(m===S.mode) return;
-  var running = boardOn() && !S.done;
-  if(running && S.mode==="control"){
-    S.blocked++;
-    saveState();
-    alert(S.blocked>=5
-      ? "Переход заблокирован. Попыток выхода: "+S.blocked+". Они отмечены в итоговом отчёте."
-      : "Во время контрольной вкладки заблокированы. Завершите работу кнопкой «Завершить досрочно».");
+  if(m===S.mode)return;
+  var running=boardOn()&&!S.done;
+  if(running&&S.mode==="control"){
+    S.blocked++;saveState();
+    toast(S.blocked>=5?("Переход заблокирован. Попыток выхода: "+S.blocked+". Они отмечены в итоговом отчёте."):"Во время контрольной вкладки заблокированы. Завершите работу кнопкой «Завершить досрочно».",true);
     return;
   }
-  if(running && !confirm("Прервать текущую работу и сменить режим?")) return;
-  stopTimer();
-  clearState();
-  S.done = false; S.tasks = [];
-  setMode(m);
-  show("scStart");
-  el("chipProg").innerHTML = "Задание — / 10";
-  el("chipVar").innerHTML = "Вариант № —";
-  timerEl.textContent = "—"; timerEl.className = "chip";
+  if(running&&!confirm("Прервать текущую работу и сменить режим?"))return;
+  stopTimer();clearState();S.done=false;S.tasks=[];S.recs=[];
+  setMode(m);show("scStart");drawRail();
+  el("chipProg").innerHTML="Задание — / 10";el("chipVar").innerHTML="Вариант № —";
+  timerEl.textContent="—";timerEl.className="chip";
+  tbarEl.className="tbar";tbarEl.firstChild.style.width="100%";
   refreshLocks();
 }
 
-timerEl = el("timer"); rowsEl = el("rows");
-setMode("train");
-document.documentElement.style.setProperty("--fs", FS+"px");
-rowsEl.onclick = function(e){
-  if(S.checked) return;
-  var wrd = e.target && e.target.closest ? e.target.closest(".wrd") : null;
-  if(wrd){ openWord(parseInt(wrd.getAttribute("data-id"),10)); return; }
-  var row = e.target && e.target.closest ? e.target.closest(".row") : null;
-  if(row) toggle(parseInt(row.getAttribute("data-n"),10));
+railEl=el("rail");timerEl=el("chipTimer");rowsEl=el("rows");tbarEl=el("tbar");toastEl=el("toast");
+loadPrefs();applyPrefs();setMode("train");drawRail();
+rowsEl.addEventListener("click",function(e){
+  var w=e.target.closest?e.target.closest(".wrd"):null;
+  if(w){openWord(parseInt(w.getAttribute("data-id"),10));return;}
+  if(S.checked)return;
+  var r=e.target.closest?e.target.closest(".row"):null;
+  if(r)toggle(parseInt(r.getAttribute("data-n"),10));
+});
+el("tabTrain").onclick=function(){tryTab("train");};
+el("tabControl").onclick=function(){tryTab("control");};
+el("startBtn").onclick=startRun;
+el("mainBtn").onclick=primary;
+el("stopBtn").onclick=function(){
+  if(S.mode==="control"){if(confirm("Завершить работу досрочно? Неотвеченные задания получат 0 баллов."))finish(false);}
+  else if(confirm("Прервать тренажёр и показать итог?"))finish(false);
 };
-el("tabTrain").onclick = function(){ tryTab("train"); };
-el("tabControl").onclick = function(){ tryTab("control"); };
-el("startBtn").onclick = startRun;
-el("mainBtn").onclick = primary;
-el("stopBtn").onclick = function(){
-  if(S.mode==="control"){ if(confirm("Завершить работу досрочно? Неотвеченные задания получат 0 баллов.")) finish(false); }
-  else if(confirm("Прервать тренажёр и показать итог?")) finish(false);
+el("hintBtn").onclick=function(){el("mHelp").className="modal on";};
+el("btnHelp").onclick=function(){
+  if(inControlRun()){toast("Во время контрольной опора закрыта. Она откроется после завершения работы.",true);return;}
+  el("mHelp").className="modal on";
 };
-el("hintBtn").onclick = function(){ el("mHelp").className = "modal on"; };
-el("helpBtn").onclick = function(){
-  if(inControlRun()){ alert("Во время контрольной опора закрыта. Она откроется после завершения работы."); return; }
-  el("mHelp").className = "modal on";
+el("helpBtn2").onclick=function(){el("mHelp").className="modal on";};
+el("btnTeacher").onclick=function(){refreshLocks();el("mTeacher").className="modal on";};
+el("keysShow").onclick=function(){if(S.done)el("keysBox").innerHTML=keysTable(true);};
+el("keysPrint").onclick=keysPrint;
+el("btnFull").onclick=function(){
+  if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen();}
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
 };
-el("helpBtn2").onclick = function(){ el("mHelp").className = "modal on"; };
-el("teacherBtn").onclick = function(){ refreshLocks(); el("mTeacher").className = "modal on"; };
-el("keysShow").onclick = function(){ if(S.done) el("keysBox").innerHTML = keysTable(true); };
-el("keysPrint").onclick = keysPrint;
-el("fsBtn").onclick = function(){
-  if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); }
-  else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
-};
-el("fsPlus").onclick = function(){ FS = Math.min(44, FS+2); document.documentElement.style.setProperty("--fs", FS+"px"); };
-el("fsMinus").onclick = function(){ FS = Math.max(15, FS-2); document.documentElement.style.setProperty("--fs", FS+"px"); };
+el("btnPlus").onclick=function(){P.fs=Math.min(44,P.fs+2);applyPrefs();savePrefs();};
+el("btnMinus").onclick=function(){P.fs=Math.max(15,P.fs-2);applyPrefs();savePrefs();};
+el("btnDense").onclick=function(){P.dense=!P.dense;applyPrefs();savePrefs();};
+el("btnTheme").onclick=function(){P.theme=P.theme==="board"?"light":"board";applyPrefs();savePrefs();};
+el("btnSound").onclick=function(){P.sound=!P.sound;applyPrefs();savePrefs();if(P.sound)sTick();toast(P.sound?"Звук включён":"Звук выключен");};
 (function(){
-  var closes = document.querySelectorAll("[data-close]");
-  for (var i=0;i<closes.length;i++){
-    closes[i].onclick = function(){ el(this.getAttribute("data-close")).className = "modal"; };
-  }
+  var closes=document.querySelectorAll("[data-close]");
+  for(var i=0;i<closes.length;i++)closes[i].onclick=function(){el(this.getAttribute("data-close")).className="modal";};
+  var mods=document.querySelectorAll(".modal");
+  for(var j=0;j<mods.length;j++)mods[j].addEventListener("click",function(e){if(e.target===this)this.className="modal";});
 })();
-document.onkeydown = function(e){
-  var modal = document.querySelector(".modal.on");
-  if(e.key==="Escape" && modal){ modal.className = "modal"; return; }
-  if(modal || !boardOn()) return;
-  var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-  if(tag==="button" || tag==="input" || tag==="textarea") return;
-  if(e.key>="1" && e.key<="5"){ if(!S.checked) toggle(parseInt(e.key,10)); e.preventDefault(); return; }
-  if(e.key==="Enter"){ primary(); e.preventDefault(); }
+document.onkeydown=function(e){
+  var modal=document.querySelector(".modal.on");
+  if(e.key==="Escape"&&modal){modal.className="modal";return;}
+  if(modal||!boardOn())return;
+  var tag=e.target&&e.target.tagName?e.target.tagName.toLowerCase():"";
+  if(tag==="button"||tag==="input"||tag==="textarea")return;
+  if(e.key>="1"&&e.key<="5"){if(!S.checked)toggle(parseInt(e.key,10));e.preventDefault();return;}
+  if(e.key==="Enter"){primary();e.preventDefault();}
 };
 (function(){
-  var st = loadState();
-  if(st && typeof st.seed==="number" && st.idx<10){
-    var left = Math.max(0, Math.ceil((st.deadline-Date.now())/1000));
-    el("resumeInfo").innerHTML = "Вариант № "+st.seed+", отвечено заданий: "+st.idx+" из 10, осталось "+mmss(left)+".";
-    el("resumeBox").style.display = "";
-    el("resumeBtn").onclick = function(){ resumeRun(st); };
+  var st=loadState();
+  if(st&&typeof st.seed==="number"&&st.idx<10){
+    var left=Math.max(0,Math.ceil((st.deadline-Date.now())/1000));
+    el("resumeInfo").innerHTML="Вариант № "+st.seed+", отвечено заданий: "+st.idx+" из 10, осталось "+mmss(left)+".";
+    el("resumeBox").style.display="";
+    el("resumeBtn").onclick=function(){resumeRun(st);};
   }
 })();
 refreshLocks();
