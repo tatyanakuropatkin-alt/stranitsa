@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Литературная ёлка желаний — 2027 • 25 героев</title>
+<meta name="description" content="Загадайте число от 1 до 25 и получите новогоднее пожелание от литературного героя. Печатные открытки, викторина, грамота знатока.">
+<style>
+:root{
+  --pine:#0E2B22; --night:#0B1F2A;
+  --cream:#F6E7C8; --cream2:#E8CFA0; --paper:#FBF4E4; --ink:#2B1B12;
+  --gold:#E8B54A; --gold2:#F2C14E; --cran:#C1272D; --cranD:#8E2434;
+  --ice:#7FD1E8; --teal:#1F7A6D; --plum:#7C4D8B; --blue:#2F5D9E;
+  --ok:#1D6B3A; --bad:#B02A1F; --info:#1F3A5F; --warn:#8A5A20;
+  --headH:62px; --rad:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Georgia,"Times New Roman",serif; color:var(--cream);
+  background:
+    radial-gradient(1100px 600px at 12% -8%, rgba(31,122,109,.34), transparent 60%),
+    radial-gradient(900px 520px at 88% 4%, rgba(124,77,139,.26), transparent 62%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(232,181,74,.16), transparent 60%),
+    linear-gradient(168deg, var(--night) 0%, var(--pine) 46%, #0A241C 74%, var(--night) 100%);
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+}
+body[data-view="card"]{background:
+  radial-gradient(1000px 560px at 85% -6%, rgba(232,181,74,.22), transparent 60%),
+  radial-gradient(900px 600px at 8% 10%, rgba(193,39,45,.16), transparent 60%),
+  linear-gradient(168deg,#14231E 0%, #241A10 55%, #14231E 100%);}
+body[data-view="teacher"]{background:
+  radial-gradient(1000px 560px at 80% -6%, rgba(47,93,158,.30), transparent 60%),
+  radial-gradient(900px 600px at 6% 12%, rgba(31,122,109,.22), transparent 60%),
+  linear-gradient(168deg,#0C1B2A 0%, #10282A 55%, #0C1B2A 100%);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+   radial-gradient(700px 340px at 78% 22%, rgba(127,209,232,.10), transparent 70%),
+   radial-gradient(640px 320px at 18% 68%, rgba(242,193,78,.10), transparent 70%);
+  animation:aurora 16s ease-in-out infinite alternate;}
+@keyframes aurora{from{transform:translateY(-14px) scale(1)}to{transform:translateY(16px) scale(1.05)}}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+::selection{background:var(--gold);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) #0A1B16}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:#0A1B16;border-radius:8px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold2),#B8860B);border-radius:8px;border:2px solid #0A1B16}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:6px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--headH);
+  display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:rgba(10,26,22,.9);backdrop-filter:blur(9px);
+  border-bottom:1px solid rgba(232,181,74,.35);box-shadow:0 6px 24px rgba(0,0,0,.35);}
+.brand{display:flex;align-items:center;gap:10px;font-style:italic;font-weight:bold;
+  font-size:1.06rem;color:var(--gold2);white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.brand svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:6px;margin-left:auto}
+.tab{background:none;border:none;color:var(--cream2);font-size:.98rem;padding:9px 13px;border-radius:10px;
+  border-bottom:3px solid transparent;transition:.2s}
+.tab:hover{color:var(--gold2);background:rgba(232,181,74,.10)}
+.tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:rgba(232,181,74,.12);font-weight:bold}
+.hud{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--cream2);white-space:nowrap}
+.hud .bar{width:86px;height:9px;border-radius:99px;background:#0A1B16;border:1px solid rgba(232,181,74,.4);overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold2));transition:width .5s}
+#sndBtn{background:rgba(232,181,74,.14);border:1px solid rgba(232,181,74,.5);color:var(--gold2);
+  border-radius:99px;padding:7px 13px;font-size:.9rem;white-space:nowrap}
+main{position:relative;z-index:2;padding:calc(var(--headH) + 18px) 16px 30px;max-width:1240px;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-head{text-align:center;margin:6px auto 14px;max-width:760px}
+.hero-head h1{font-size:clamp(1.5rem,4.4vw,2.5rem);font-style:italic;color:var(--cream);text-shadow:0 3px 12px rgba(0,0,0,.6)}
+.hero-head h1 b{color:var(--gold2)}
+.hero-head p{margin-top:8px;font-size:clamp(1rem,2.6vw,1.22rem);color:var(--cream2);font-style:italic}
+.chip-year{display:inline-block;margin-top:10px;padding:5px 18px;border:1px solid var(--gold);
+  border-radius:99px;color:var(--gold2);background:rgba(232,181,74,.12);font-size:.95rem}
+.tree-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);gap:20px;align-items:start}
+.tree-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+.tier{animation:tierIn .7s ease both}
+.tier:nth-of-type(2){animation-delay:.08s}.tier:nth-of-type(3){animation-delay:.16s}
+.tier:nth-of-type(4){animation-delay:.24s}.tier:nth-of-type(5){animation-delay:.32s}
+@keyframes tierIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.tw{animation:twinkle 2.6s ease-in-out infinite}
+.tw:nth-child(odd){animation-delay:1.2s}.tw:nth-child(3n){animation-delay:.6s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.ball{cursor:pointer}
+.ball .hit{fill:transparent}
+.ball .bv{transform-box:fill-box;transform-origin:center;transition:transform .18s}
+.ball:hover .bv,.ball:focus .bv{transform:scale(1.12)}
+.ball:hover .b,.ball:focus .b{stroke:var(--gold2);stroke-width:4}
+.ball.opened .bv{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+.ball .b{stroke-width:2.5}
+.ball .num{font:700 30px Georgia,serif;fill:#FBEFD4;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2}
+.ball .num.small{font-size:25px}
+.ball.opened .num{fill:#5A3208;stroke:none}
+.ball .loop{stroke:#C9A05A;stroke-width:3}
+.ball .gl{fill:#fff;opacity:.32}
+.ball .tick{display:none;font:700 15px Arial;fill:#5A3208;text-anchor:middle}
+.ball.opened .tick{display:block}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:linear-gradient(160deg,rgba(251,244,228,.10),rgba(251,244,228,.05));
+  border:1px solid rgba(232,181,74,.4);border-radius:var(--rad);padding:16px 18px;box-shadow:0 8px 26px rgba(0,0,0,.3)}
+.panel h3{color:var(--gold2);font-size:1.08rem;margin-bottom:9px}
+.panel p,.panel li{font-size:.97rem;line-height:1.55;color:var(--cream)}
+.panel ol{padding-left:20px}.panel li{margin:5px 0}
+.note{font-size:.84rem;color:var(--cream2);border-top:1px dashed rgba(232,181,74,.4);margin-top:10px;padding-top:9px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:11px;padding:11px 18px;font-size:1rem;
+  background:linear-gradient(160deg,var(--cran),var(--cranD));color:#FBEFD4;box-shadow:0 5px 16px rgba(142,36,52,.45);transition:.18s;font-weight:bold}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.gold{background:linear-gradient(160deg,var(--gold2),#B8860B);color:#3A2408;box-shadow:0 5px 16px rgba(184,134,11,.4)}
+.btn.ghost{background:rgba(251,244,228,.08);border:1px solid rgba(232,181,74,.55);color:var(--gold2);box-shadow:none;font-weight:normal}
+.btn.small{padding:8px 13px;font-size:.9rem}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:10px}
+.chip-b{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,0,0,.35);
+  font:700 .95rem Georgia,serif;color:#FBEFD4;transition:.15s;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.chip-b:hover{transform:scale(1.14);border-color:var(--gold2)}
+.chip-b.opened{background:radial-gradient(circle at 34% 30%,#FFE9B0,#E3B34C 60%,#B8860B)!important;color:#5A3208;text-shadow:none;border-color:#8A5A20}
+.progress-line{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.95rem;color:var(--cream2)}
+.progress-line .bar{flex:1;height:11px;border-radius:99px;background:#0A1B16;border:1px solid rgba(232,181,74,.4);overflow:hidden}
+.progress-line .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold2));transition:width .5s}
+.reset-zone{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(8,16,13,.78);backdrop-filter:blur(4px);padding:14px}
+.overlay.show{display:flex}
+.card{background:linear-gradient(170deg,#FDF8EA,var(--paper) 55%,#F3E4C4);color:var(--ink);
+  width:100%;max-width:660px;max-height:92vh;overflow:auto;border-radius:16px;
+  border:2px solid var(--cranD);outline:1px solid var(--gold);outline-offset:5px;
+  padding:24px 26px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.card .topline{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ball-tag{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  font:700 1.05rem Georgia,serif;color:#FBEFD4;border:2px solid rgba(0,0,0,.3);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.sec-tag{font-size:.8rem;color:var(--warn);background:rgba(138,90,32,.12);border:1px solid rgba(138,90,32,.4);border-radius:99px;padding:4px 11px}
+.card blockquote{font-size:1.28rem;font-style:italic;line-height:1.5;color:#5A3A28;white-space:pre-line;border-left:4px solid var(--gold);padding-left:14px;margin:4px 0 6px}
+.card .src{font-size:.86rem;color:#8A6A4A;margin:6px 0 14px}
+.card .src.hidden-src{font-style:italic}
+.quiz p.q{font-weight:bold;margin:4px 0 9px;color:var(--info)}
+.opt{display:block;width:100%;margin:7px 0;padding:11px 14px;font-size:1rem;text-align:left;
+  background:#fff;color:var(--ink);border:1.5px solid var(--gold);border-radius:11px;transition:.15s}
+.opt:hover:not(:disabled){background:#FDF3DC;transform:translateX(4px)}
+.opt.right{background:#E7F2E7;border-color:var(--ok);font-weight:bold;color:var(--ok)}
+.opt.wrong{background:#F7E3E3;border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.verdict{margin:10px 0 2px;font-weight:bold;font-size:1.02rem}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}.verdict.skip{color:var(--warn)}
+.skip-link{background:none;border:none;color:var(--warn);text-decoration:underline;font-size:.9rem;margin-top:8px;padding:4px}
+.reveal{display:none;margin-top:14px;border-top:2px dashed var(--gold);padding-top:14px}
+.reveal.show{display:block;animation:rise .4s ease both}
+.reveal .hero-line{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.medal{flex:none;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 34% 28%,#FFF6DE,#F0DCAE 65%,#E0C288);border:2.5px solid var(--cranD);box-shadow:0 4px 14px rgba(142,36,52,.3)}
+.medal svg{width:56px;height:56px}
+.reveal h2{color:var(--cranD);font-size:1.35rem;line-height:1.2}
+.reveal .work{font-size:.9rem;color:#8A6A4A;margin-top:3px}
+.wish-text{font-size:1.06rem;line-height:1.65;white-space:pre-line;background:rgba(232,181,74,.12);
+  border:1px solid rgba(201,160,90,.5);border-radius:12px;padding:13px 15px;margin-top:8px}
+.card .btns{margin-top:16px;display:flex;flex-wrap:wrap;gap:9px}
+.card .btn.ghost{color:var(--cranD);border-color:var(--cranD);background:#fff}
+.ws-grid{display:grid;grid-template-columns:308px minmax(0,1fr);gap:18px;align-items:start}
+.controls{position:sticky;top:calc(var(--headH) + 12px);max-height:calc(100vh - var(--headH) - 24px);overflow:auto;
+  background:linear-gradient(165deg,rgba(251,244,228,.10),rgba(251,244,228,.04));
+  border:1px solid rgba(232,181,74,.45);border-radius:var(--rad);padding:16px}
+.controls h3{color:var(--gold2);font-size:1.05rem;margin-bottom:12px}
+.ctl{margin-bottom:13px}
+.ctl label{display:block;font-size:.86rem;color:var(--cream2);margin-bottom:5px}
+.ctl select,.ctl input[type=text]{width:100%;padding:9px 10px;border-radius:9px;font-size:.95rem;background:#0D211B;color:var(--cream);border:1px solid rgba(232,181,74,.5)}
+.ctl input[type=range]{width:100%;accent-color:var(--gold);height:26px}
+.ctl .val{float:right;color:var(--gold2);font-size:.84rem}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.swatch{height:44px;border-radius:9px;border:2px solid transparent;position:relative;overflow:hidden;transition:.15s}
+.swatch:hover{transform:scale(1.06)}
+.swatch.on{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(242,193,78,.4)}
+.swatch span{position:absolute;left:0;right:0;bottom:0;font:600 .58rem Arial;padding:2px 3px;text-align:center}
+.toggles{display:flex;flex-direction:column;gap:8px}
+.tgl{display:flex;align-items:center;gap:9px;font-size:.92rem;color:var(--cream);cursor:pointer;user-select:none}
+.tgl input{position:absolute;opacity:0;width:0}
+.tgl .tr{flex:none;width:42px;height:23px;border-radius:99px;background:#0A1B16;border:1px solid rgba(232,181,74,.5);position:relative;transition:.2s}
+.tgl .tr::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#8A6A4A;transition:.2s}
+.tgl input:checked + .tr{background:rgba(232,181,74,.3);border-color:var(--gold2)}
+.tgl input:checked + .tr::after{left:21px;background:var(--gold2)}
+.color-row{display:flex;align-items:center;gap:9px}
+.color-row input[type=color]{width:46px;height:34px;border:1px solid rgba(232,181,74,.5);border-radius:8px;background:#0D211B;padding:2px;cursor:pointer}
+.ctl-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed rgba(232,181,74,.4);padding-top:12px}
+.preview-zone{min-width:0}
+.export-bar{position:sticky;top:calc(var(--headH) + 8px);z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:rgba(10,26,22,.92);backdrop-filter:blur(8px);border:1px solid rgba(232,181,74,.45);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.export-bar .hint{font-size:.8rem;color:var(--cream2);margin-left:auto}
+.paper-stage{display:flex;justify-content:center;padding:6px 0 18px}
+.paper-stage svg{width:100%;max-width:760px;height:auto;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(232,181,74,.25)}
+.paper-stage.a4 svg{max-width:620px}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.t-card{background:linear-gradient(165deg,rgba(251,244,228,.09),rgba(251,244,228,.04));border:1px solid rgba(232,181,74,.4);border-radius:var(--rad);padding:18px 20px}
+.t-card h3{font-size:1.1rem;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid}
+.t-card.rule h3{color:var(--ice);border-color:var(--info)}
+.t-card.formula h3{color:#7FD8C8;border-color:#0F5F5C}
+.t-card.trap h3{color:#F2A08C;border-color:var(--bad)}
+.t-card.answer h3{color:#8FD8A8;border-color:var(--ok)}
+.t-card.teacher h3{color:var(--gold2);border-color:var(--warn)}
+.t-card p,.t-card li{font-size:.96rem;line-height:1.6;color:var(--cream)}
+.t-card ol,.t-card ul{padding-left:20px}.t-card li{margin:6px 0}
+.t-wide{grid-column:1/-1}
+table.prog{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+table.prog th{color:var(--gold2);text-align:left;padding:7px 9px;border-bottom:2px solid rgba(232,181,74,.5);font-size:.84rem}
+table.prog td{padding:6px 9px;border-bottom:1px solid rgba(232,181,74,.18);color:var(--cream);vertical-align:top}
+table.prog tr:hover td{background:rgba(232,181,74,.07)}
+.report{font-size:.92rem;line-height:1.6}
+.report b{color:var(--gold2)}
+.report .blk{margin:9px 0;padding:10px 13px;border-radius:10px;background:rgba(0,0,0,.22);border-left:4px solid}
+.report .b-ok{border-color:var(--ok)}.report .b-fix{border-color:var(--ice)}
+.report .b-no{border-color:var(--warn)}.report .b-q{border-color:var(--plum)}
+.vk-box{background:rgba(0,0,0,.25);border:1px dashed rgba(232,181,74,.5);border-radius:10px;padding:12px 14px;font-size:.92rem;line-height:1.55;white-space:pre-line;margin:8px 0}
+footer{position:relative;z-index:2;text-align:center;padding:18px 16px 34px;color:var(--cream2);font-size:.9rem}
+footer a{color:var(--gold2)}
+#awardBtn{display:none;margin:0 auto 12px}
+#awardBtn.show{display:inline-flex}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:120;
+  background:linear-gradient(160deg,var(--gold2),#B8860B);color:#3A2408;font-weight:bold;padding:11px 20px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.35s;opacity:0;pointer-events:none;font-size:.95rem;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%);opacity:1}
+#printRoot{display:none}
+@media (max-width:980px){.tree-grid,.ws-grid,.t-grid{grid-template-columns:1fr}.controls{position:static;max-height:none}}
+@media (max-width:680px){:root{--headH:104px}header{flex-wrap:wrap;height:var(--headH);padding:8px 12px;row-gap:4px}
+  .brand{font-size:.95rem}nav{order:3;width:100%;margin-left:0;justify-content:center}.tab{padding:7px 10px;font-size:.9rem}
+  .hud .bar{width:56px}.card{padding:18px 16px}.export-bar .hint{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#snow{display:none}}
+@media print{body{background:#fff!important}body::before,#snow{display:none!important}body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important}#printRoot svg{display:block;margin:0 auto}}
+</style>
+</head>
+<body data-view="tree">
+<canvas id="snow"></canvas>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L44 22 H38 L50 38 H42 L56 54 H8 L22 38 H14 L26 22 H20 Z" fill="#2E7D52" stroke="#E8B54A" stroke-width="2"/><rect x="28" y="54" width="8" height="7" fill="#8A5A20"/><path d="M32 0 l2.4 5 5.6.6 -4.2 3.8 1.2 5.6 -5-3 -5 3 1.2-5.6 -4.2-3.8 5.6-.6z" fill="#F2C14E"/></svg>
+    Литературная ёлка — 2027
+  </div>
+  <nav aria-label="Разделы">
+    <button class="tab on" data-action="tab" data-view="tree">🎄 Ёлка</button>
+    <button class="tab" data-action="tab" data-view="card">🎨 Открытка</button>
+    <button class="tab" data-action="tab" data-view="teacher">📚 Учителю</button>
+  </nav>
+  <div class="hud"><span id="hudCount">0/25</span><span class="bar"><i id="hudBar"></i></span></div>
+  <button id="sndBtn" data-action="sound" aria-pressed="true">🔔 Звук: вкл</button>
+</header>
+<main>
+<section class="view on" id="view-tree">
+  <div class="hero-head">
+    <h1>Загадайте число <b>от 1 до 25</b>…</h1>
+    <p>…откройте шар на ёлке — и узнайте своё пожелание на Новый год от литературного героя!</p>
+    <span class="chip-year">✨ 25 героев школьной классики • Новый год — 2027 ✨</span>
+  </div>
+  <div class="tree-grid">
+    <div class="tree-wrap">
+      <svg viewBox="0 0 760 1060" role="img" aria-label="Новогодняя ёлка с двадцатью пятью шарами">
+        <defs>
+          <linearGradient id="gTree" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E7D52"/><stop offset="100%" stop-color="#174A31"/></linearGradient>
+          <radialGradient id="gGlow"><stop offset="0%" stop-color="#FFE9B0"/><stop offset="100%" stop-color="#FFE9B0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gGold" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFE9B0"/><stop offset="60%" stop-color="#E3B34C"/><stop offset="100%" stop-color="#B8860B"/></radialGradient>
+        </defs>
+        <ellipse cx="380" cy="992" rx="330" ry="26" fill="#fff" opacity=".14"/>
+        <rect x="352" y="908" width="56" height="56" rx="7" fill="#6B4A2F"/>
+        <g class="tier"><path d="M380 620 C310 716 214 812 10 910 Q380 952 750 910 C546 812 450 716 380 620 Z" fill="url(#gTree)"/><path d="M10 910 Q380 952 750 910 Q560 934 380 936 Q200 934 10 910 Z" fill="#fff" opacity=".85"/></g>
+        <g class="tier"><path d="M380 470 C318 556 236 646 70 730 Q380 768 690 730 C524 646 442 556 380 470 Z" fill="url(#gTree)"/><path d="M70 730 Q380 768 690 730 Q540 752 380 754 Q220 752 70 730 Z" fill="#fff" opacity=".8"/></g>
+        <g class="tier"><path d="M380 330 C326 408 258 486 120 560 Q380 596 640 560 C502 486 434 408 380 330 Z" fill="url(#gTree)"/><path d="M120 560 Q380 596 640 560 Q510 580 380 582 Q250 580 120 560 Z" fill="#fff" opacity=".8"/></g>
+        <g class="tier"><path d="M380 210 C334 274 282 336 190 400 Q380 432 570 400 C478 336 426 274 380 210 Z" fill="url(#gTree)"/><path d="M190 400 Q380 432 570 400 Q470 418 380 420 Q290 418 190 400 Z" fill="#fff" opacity=".8"/></g>
+        <g class="tier"><path d="M380 90 C346 142 312 194 250 250 Q380 276 510 250 C448 194 414 142 380 90 Z" fill="url(#gTree)"/><path d="M250 250 Q380 276 510 250 Q440 264 380 266 Q320 264 250 250 Z" fill="#fff" opacity=".8"/></g>
+        <g fill="none" stroke="#E8B54A" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".85">
+          <path d="M262 236 Q380 262 498 236"/><path d="M204 386 Q380 420 556 386"/><path d="M136 546 Q380 586 624 546"/><path d="M86 716 Q380 760 674 716"/><path d="M28 896 Q380 944 732 896"/>
+        </g>
+        <g fill="#FFD98A">
+          <circle class="tw" cx="316" cy="150" r="5"/><circle class="tw" cx="446" cy="152" r="5"/>
+          <circle class="tw" cx="286" cy="292" r="5"/><circle class="tw" cx="474" cy="294" r="5"/><circle class="tw" cx="380" cy="286" r="5"/>
+          <circle class="tw" cx="238" cy="440" r="5"/><circle class="tw" cx="522" cy="442" r="5"/><circle class="tw" cx="380" cy="452" r="5"/>
+          <circle class="tw" cx="186" cy="606" r="5"/><circle class="tw" cx="574" cy="608" r="5"/><circle class="tw" cx="300" cy="616" r="5"/><circle class="tw" cx="460" cy="616" r="5"/>
+          <circle class="tw" cx="128" cy="780" r="5"/><circle class="tw" cx="632" cy="782" r="5"/><circle class="tw" cx="380" cy="796" r="5"/>
+          <circle class="tw" cx="76" cy="880" r="5"/><circle class="tw" cx="684" cy="882" r="5"/><circle class="tw" cx="250" cy="886" r="5"/><circle class="tw" cx="510" cy="886" r="5"/>
+        </g>
+        <circle cx="380" cy="66" r="46" fill="url(#gGlow)"/>
+        <polygon points="380,32 389,56 414,57 394,73 401,98 380,83 359,98 366,73 346,57 371,56" fill="#F2C14E" stroke="#B8860B" stroke-width="2"/>
+        <g id="gifts">
+          <rect x="150" y="930" width="70" height="52" rx="5" fill="#B0273C"/><rect x="180" y="930" width="10" height="52" fill="#F2C14E"/><rect x="150" y="950" width="70" height="9" fill="#F2C14E"/>
+          <rect x="540" y="938" width="62" height="44" rx="5" fill="#2F5D9E"/><rect x="566" y="938" width="9" height="44" fill="#F6E7C8"/>
+        </g>
+        <g id="balls"></g>
+      </svg>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h3>✨ Как играть</h3>
+        <ol>
+          <li>Загадайте число от 1 до 25 и нажмите на шар — на ёлке или в списке ниже.</li>
+          <li>Угадайте героя по цитате: три варианта, проверка мгновенная.</li>
+          <li>Пожелание достаётся каждому — даже если не угадали! Откройте его как красочную открытку и распечатайте.</li>
+        </ol>
+        <p class="note">Пожелания — авторская стилизация. Дословные цитаты — только эпиграфы, с указанием источника.</p>
+        <div class="progress-line"><span id="sideCount">0 / 25</span><span class="bar"><i id="sideBar"></i></span></div>
+        <div class="reset-zone">
+          <button class="btn gold small" data-action="random">🎲 Случайный шар</button>
+          <button class="btn ghost small" data-action="reset-ask" id="resetBtn">Сбросить прогресс</button>
+          <span id="resetConfirm" style="display:none;font-size:.9rem">Точно? <button class="btn small" data-action="reset-yes">Да</button> <button class="btn ghost small" data-action="reset-no">Нет</button></span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>🔮 Все шары</h3>
+        <div class="chips" id="chips"></div>
+        <p class="note">Открытые шары становятся золотыми. Соберите все 25 — и получите грамоту знатока литературной ёлки!</p>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="view" id="view-card">
+  <div class="hero-head"><h1>Мастерская <b>новогодней открытки</b></h1><p>Настройте открытку с пожеланием героя — и печатайте или сохраняйте в PNG, SVG, Word.</p></div>
+  <div class="ws-grid">
+    <div class="controls" aria-label="Настройки открытки">
+      <h3>🎛 Пульт открытки</h3>
+      <div class="ctl"><label for="cHero">Герой и пожелание</label><select id="cHero" data-bind="hero"></select></div>
+      <div class="ctl"><label for="cFormat">Формат листа</label><select id="cFormat" data-bind="format"><option value="a5l">A5 альбомная (открытка)</option><option value="a4p">A4 книжная (плакетка)</option></select></div>
+      <div class="ctl"><label>Палитра</label><div class="swatches" id="swatches"></div></div>
+      <div class="ctl"><label for="cFrame">Рамка</label><select id="cFrame" data-bind="frame"><option value="double">Двойная классическая</option><option value="snow">Морозные уголки</option><option value="garland">Гирлянда</option></select></div>
+      <div class="ctl"><label for="cDensity">Снежинки и звёзды <span class="val" id="vDensity"></span></label><input type="range" id="cDensity" data-bind="density" min="0" max="60" step="1"></div>
+      <div class="ctl"><label for="cFont">Размер пожелания <span class="val" id="vFont"></span></label><input type="range" id="cFont" data-bind="font" min="9" max="16" step="0.5"></div>
+      <div class="ctl"><label>Акцентный цвет</label><div class="color-row"><input type="color" id="cAccent" data-bind="accent" value="#C1272D"><button class="btn ghost small" data-action="accent-reset">Цвет палитры</button></div></div>
+      <div class="ctl toggles">
+        <label class="tgl"><input type="checkbox" id="cQuote" data-bind="showQuote" checked><span class="tr"></span>Цитата на открытке</label>
+        <label class="tgl"><input type="checkbox" id="cIcon" data-bind="showIcon" checked><span class="tr"></span>Эмблема героя</label>
+      </div>
+      <div class="ctl"><label for="cTo">Кому</label><input type="text" id="cTo" data-bind="to" maxlength="42" placeholder="Марии Ивановне и 10 «Б»"></div>
+      <div class="ctl"><label for="cFrom">От кого</label><input type="text" id="cFrom" data-bind="from" maxlength="42" placeholder="Татьяны и литературной ёлки"></div>
+      <div class="ctl-actions">
+        <button class="btn gold small" data-action="random-style">🎲 Случайный стиль</button>
+        <button class="btn ghost small" data-action="style-reset">Сброс</button>
+      </div>
+    </div>
+    <div class="preview-zone">
+      <div class="export-bar">
+        <button class="btn" data-action="print-card">🖨 Печать</button>
+        <button class="btn gold" data-action="png-card">PNG</button>
+        <button class="btn gold" data-action="svg-card">SVG</button>
+        <button class="btn gold" data-action="word-card">Word</button>
+        <span class="hint">В диалоге печати: поля «Нет», «Фоновая графика» — вкл.</span>
+      </div>
+      <div class="paper-stage" id="paperStage"></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="view-teacher">
+  <div class="hero-head"><h1>📚 <b>Учителю</b>: как провести и что проверить</h1><p>Готовая пятиминутка на последний урок декабря — и полный разбор материала.</p></div>
+  <div class="t-grid">
+    <div class="t-card formula"><h3>Сценарий на 2–5 минут</h3><ol>
+      <li>Каждый ученик «тянет» число, открывает шар и угадывает героя по цитате. Пожелание достаётся всем — и при ошибке, и при пропуске.</li>
+      <li>Вопрос классу: почему герой желает именно это? Что в его судьбе стоит за пожеланием?</li>
+      <li>Финал: открытка с пожеланием — в печать (A5 альбомная) или в PNG — в классный чат.</li>
+      <li>Домашнее мини-сочинение по желанию: «Пожелание от моего героя» — 5–7 предложений с опорой на текст.</li></ol>
+      <p style="margin-top:8px">Награда: <b>грамота знатока</b> — все 25 шаров и не более одной ошибки (пропуск считается ошибкой); <b>сертификат участника</b> — всем остальным. Имя вписывается прямо в бланк.</p></div>
+    <div class="t-card rule"><h3>Вопросы для обсуждения</h3><ul>
+      <li>Почему Онегин желает именно встреч, а не «вольности и покоя»? Найдите в главе VIII строки его прозрения.</li>
+      <li>Чем пожелание Данко отличается от его подвига? Почему «беречь себя» — не предательство идеи?</li>
+      <li>«Рукописи не горят» — что это значит для учителя? Для ученика? Для автора?</li>
+      <li>Сравните два шара «Обломова»: что каждый из героев считает счастьем?</li></ul></div>
+    <div class="t-card trap"><h3>Ловушки атрибуции — проговорите с классом</h3><ul>
+      <li><b>«Счастливые часов не наблюдают»</b> — говорит Софья, не Чацкий («Горе от ума», д. I).</li>
+      <li><b>«Обломовщина!»</b> — восклицание Штольца, а не самого Обломова.</li>
+      <li><b>«А счастье было так возможно…»</b> — слова Татьяны, не Онегина (гл. VIII).</li>
+      <li><b>«Чело-век! Это звучит… гордо!»</b> — монолог Сатина, не Луки («На дне», д. IV).</li></ul></div>
+    <div class="t-card answer"><h3>Печать и экспорт</h3><ul>
+      <li><b>Печать:</b> кнопка «Печать» в мастерской. В диалоге браузера: размер бумаги по формату открытки, поля «Нет», фоновая графика — включена.</li>
+      <li><b>PNG:</b> 300 dpi — годится и для типографии, и для поста ВК.</li>
+      <li><b>SVG:</b> вектор в миллиметрах, печать один к одному.</li>
+      <li><b>Word (.doc):</b> текстовая версия открытки — удобно править имена перед тиражом.</li>
+      <li>Тираж класса: выберите героя для каждого ученика в пульте, впишите «Кому» — и печатайте по одной.</li></ul></div>
+    <div class="t-card t-wide teacher"><h3>Герои и разделы рабочей программы (10–11 класс)</h3>
+      <div style="overflow:auto"><table class="prog" id="progTable"><thead><tr><th>№</th><th>Герой</th><th>Произведение</th><th>Автор</th><th>Раздел программы</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" style="margin-top:10px">Если класс читал «Белую гвардию» вместо «Мастера и Маргариты», шары 20–21 обсудите через Турбиных. Ф. М. Достоевский сознательно не включён в праздничный набор — его герои ждут серьёзных уроков.</p></div>
+    <div class="t-card t-wide rule"><h3>Отчёт о проверке (протокол 4.0)</h3><div class="report">
+      <div class="blk b-ok"><b>Проверено:</b> все 25 героев сверены с приложенной рабочей программой (разделы указаны в таблице); атрибуция цитат перепроверена по ловушкам выше; в каждой викторине единственно возможный ответ; шкала награды пересчитана (грамота — все 25 и ≤1 ошибки/пропуска); пожелания нигде не выданы за цитаты — дословные цитаты только в эпиграфах с источниками.</div>
+      <div class="blk b-fix"><b>Исправлено в этой версии:</b> устранена фатальная синтаксическая ошибка (склейка строки без «+» в имени Word-файла грамоты), из-за которой в прошлый раз не запускался весь скрипт и ёлка стояла без шаров; рискованные сборки SVG переписаны чище, добавлена страховка вывода ошибки на экран.</div>
+      <div class="blk b-no"><b>Не проверено:</b> бумажные издания в этой сессии не открывались — цитаты хрестоматийные, приведены по памяти; перед тиражом сверьте по тексту. «Старик и море» — распространённая русская формулировка перевода. Финал «Синей птицы» дан пересказом без кавычек (помечено в карточке).</div>
+      <div class="blk b-q"><b>Открытые вопросы:</b> фраза «Понедельник начинается в субботу» атрибутирована Роману Ойре-Ойре по его диалогу с Приваловым — сверьте по изданию; номера явлений указаны только там, где они устойчивы в изданиях, остальные ссылки — по действиям и главам.</div></div></div>
+    <div class="t-card t-wide teacher"><h3>Анонс для сообщества — скопируйте и вставьте</h3>
+      <div class="vk-box" id="vkText">🎄 ЛИТЕРАТУРНАЯ ЁЛКА ЖЕЛАНИЙ — 2027 🎄
+Двадцать пять шаров — двадцать пять героев школьной классики! Загадайте число от 1 до 25, откройте шар — и получите пожелание на Новый год от Онегина, Татьяны, Хлестакова, Бегемота, Данко и ещё двадцати героев. Угадайте героя по цитате — и распечатайте свою красочную открытку с пожеланием! 🎁
+Соберите все 25 шаров без ошибок — и ёлка вручит вам грамоту знатока. ✨
+Учителям: готовая пятиминутка на последний урок декабря — с ключами, ловушками атрибуции и печатными открытками на весь класс.
+Играйте по ссылке: [ваша ссылка на GitHub Pages]
+#литература #НовыйГод2027 #школьнаяклассика #гадание</div>
+      <button class="btn gold small" data-action="copy-vk">📋 Скопировать текст</button></div>
+  </div>
+</section>
+</main>
+<footer>
+  <button class="btn gold" id="awardBtn" data-action="award">🏅 Моя награда</button>
+  <p>Все герои — из школьной программы по литературе 10–11 классов • Сообщество <a href="https://vk.com/club236063959" target="_blank" rel="noopener">«Страница. Русский язык и литература. Материалы»</a></p>
+  <p style="margin-top:6px;font-size:.82rem">С Новым 2027 годом! Пусть все ваши рукописи не горят. ✨</p>
+</footer>
+<div class="overlay" id="modal" role="dialog" aria-modal="true" aria-label="Шар с пожеланием"><div class="card" id="modalCard"></div></div>
+<div class="overlay" id="celebrate" role="dialog" aria-modal="true" aria-label="Награда"><div class="card cert-card" style="max-width:860px">
+  <h2 id="certTitle" style="color:var(--cranD);font-size:1.5rem;text-align:center">🎉 Все 25 шаров открыты!</h2>
+  <p class="cert-stats" id="certStats" style="text-align:center;color:#8A6A4A;margin:6px 0 12px"></p>
+  <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:12px;flex-wrap:wrap">
+    <label for="certName" style="font-size:.95rem;color:var(--info);font-weight:bold">Имя и фамилия на бланке:</label>
+    <input type="text" id="certName" maxlength="46" placeholder="Впишите имя" style="padding:9px 13px;border-radius:9px;border:1.5px solid var(--gold);font-size:1rem;min-width:260px;background:#fff;color:var(--ink)">
+  </div>
+  <div id="certPreview"></div>
+  <div class="btns" style="justify-content:center;margin-top:16px;display:flex;flex-wrap:wrap;gap:9px">
+    <button class="btn" data-action="print-cert">🖨 Печать</button>
+    <button class="btn gold" data-action="png-cert">PNG</button>
+    <button class="btn gold" data-action="svg-cert">SVG</button>
+    <button class="btn gold" data-action="word-cert">Word</button>
+    <button class="btn ghost" data-action="close-celebrate">К ёлке</button>
+  </div></div></div>
+<div id="toast" role="status"></div>
+<div id="printRoot"></div>
+<style id="pageStyle"></style>
+<script>
+"use strict";
+window.onerror=function(m){try{toast("Ошибка скрипта: "+m);}catch(e){}return false;};
+
+const DATA=[
+{id:1,hero:"Евгений Онегин",author:"А. С. Пушкин",work:"«Евгений Онегин»",section:"10 кл. • обобщающее повторение",icon:"cylinder",slug:"onegin",quote:"Я утром должен быть уверен,\nЧто с вами днём увижусь я…",src:"Глава VIII, письмо Онегина",q:"Кто пишет эти строки?",opts:["Евгений Онегин","Владимир Ленский","Чацкий"],wish:"Когда-то я решил, что вольность и покой — замена счастью. Как я ошибся! В новом году желаю вам не откладывать тёплые слова и встречи: пусть каждое утро вы будете уверены, что днём увидите тех, кто дорог. Поверьте светскому человеку — это и есть настоящая роскошь."},
+{id:2,hero:"Татьяна Ларина",author:"А. С. Пушкин",work:"«Евгений Онегин»",section:"10 кл. • обобщающее повторение",icon:"letter",slug:"tatyana",quote:"А счастье было так возможно,\nТак близко!..",src:"Глава VIII, слова Татьяны",q:"Кто произносит эти слова?",opts:["Татьяна Ларина","Ольга Ларина","Софья Фамусова"],wish:"Однажды я сказала: „А счастье было так возможно, так близко!..“ — и ушла. Вам желаю другой редакции этой строки: пусть в 2027-м счастье будет не „было“, а „есть“ и „будет“. Будьте искренними — и пусть вас понимают с первого письма."},
+{id:3,hero:"Григорий Печорин",author:"М. Ю. Лермонтов",work:"«Герой нашего времени»",section:"10 кл. • обобщающее повторение",icon:"peaks",slug:"pechorin",quote:"…я чувствую в душе моей силы необъятные…",src:"Повесть «Княжна Мери», журнал Печорина",q:"Чья это запись в журнале?",opts:["Григорий Печорин","Евгений Базаров","Евгений Онегин"],wish:"Я так и не угадал своего назначения и растратил силы на пустое. Вам желаю найти дело, ради которого не жалко ни времени, ни сил, и людей, рядом с которыми не нужно играть роль. Силы у вас необъятные — тратьте их на доброе."},
+{id:4,hero:"Иван Хлестаков",author:"Н. В. Гоголь",work:"«Ревизор»",section:"10 кл. • обобщающее повторение",icon:"melon",slug:"hlestakov",quote:"С Пушкиным на дружеской ноге.",src:"Действие III, явление VI",q:"Кто так хвастает?",opts:["Иван Хлестаков","Городничий","Ноздрёв"],wish:"Желаю, чтобы вас везде принимали с почётом — и, в отличие от меня, по заслугам! Пусть тридцать пять тысяч курьеров несут только добрые вести, стол ломится от угощений, а ревизии обходят ваш город стороной. Берите с меня только настроение — во всём остальном я, признаться, не пример."},
+{id:5,hero:"Александр Чацкий",author:"А. С. Грибоедов",work:"«Горе от ума»",section:"10 кл. • повторение: «Горе от ума»",icon:"carriage",slug:"chatsky",quote:"А судьи кто?",src:"Действие II, монолог Чацкого",q:"Кто задаёт этот знаменитый вопрос?",opts:["Чацкий","Молчалин","Фамусов"],wish:"Я кричал „А судьи кто?“ — и не был услышан. Вам желаю другого: пусть в новом году ваши судьи будут справедливыми, идеи — услышанными, а споры заканчиваются примирением, а не „карету мне, карету!“. Ума вам — и тёплого приёма."},
+{id:6,hero:"Софья Фамусова",author:"А. С. Грибоедов",work:"«Горе от ума»",section:"10 кл. • повторение: «Горе от ума»",icon:"clock",slug:"sofya",quote:"Счастливые часов не наблюдают.",src:"Действие I, явление IV",q:"Кто это говорит? Осторожно, ловушка!",opts:["Софья","Чацкий","Лиза"],wish:"Я обронила: „Счастливые часов не наблюдают“. Желаю вам в новом году столько таких вечеров, чтобы часы пылились без дела! Пусть будильник звонит только к праздничному столу, а стрелки быстрее всего бегут — к каникулам."},
+{id:7,hero:"Митрофанушка",author:"Д. И. Фонвизин",work:"«Недоросль»",section:"10 кл. • повторение: «Недоросль»",icon:"azbook",slug:"mitrofan",quote:"Не хочу учиться, а хочу жениться.",src:"Действие IV, явление VIII",q:"Чья это реплика?",opts:["Митрофан","Простакова","Скотинин"],wish:"Признаюсь: „Не хочу учиться, а хочу жениться“ — не лучшая моя фраза. Желаю вам в 2027-м обратного: чтобы „не хочу учиться“ превращалось в „хочу узнать!“. Жениться успеете, а вот маменька за вас экзамены сдавать не будет."},
+{id:8,hero:"Пётр Гринёв",author:"А. С. Пушкин",work:"«Капитанская дочка»",section:"10 кл. • повторение: «Капитанская дочка»",icon:"shield",slug:"grinev",quote:"Береги платье снову, а честь смолоду.",src:"Глава I, напутствие отца Гринёва",q:"Кому отец адресовал этот завет?",opts:["Петру Гринёву","Евгению Онегину","Митрофанушке"],wish:"Отец проводил меня на службу словами: „Береги платье снову, а честь смолоду“. Передаю этот завет вам: пусть в новом году честь будет крепче мороза, слово — твёрже льда, а добрые поступки — без расчёта на награду."},
+{id:9,hero:"Птица-тройка",author:"Н. В. Гоголь",work:"«Мёртвые души»",section:"10 кл. • повторение: «Мёртвые души»",icon:"bells",slug:"troika",quote:"И какой же русский не любит быстрой езды?",src:"Том первый, глава XI, авторское отступление",q:"Из какого произведения эта строка?",opts:["«Мёртвые души»","«Ревизор»","«Тройка» Некрасова"],wish:"И какой же русский не любит быстрой езды! Пусть новый год несёт вас, как птица-тройка: с ветерком, с бубенцами и только вперёд! Желаю дорог без ухабов, попутчиков без Ноздрёва — и чтобы обогнать вас смогло разве что счастье."},
+{id:10,hero:"Катерина Кабанова",author:"А. Н. Островский",work:"«Гроза»",section:"10 кл. • А. Н. Островский, «Гроза»",icon:"wing",slug:"katerina",quote:"Отчего люди не летают так, как птицы?",src:"Действие I, разговор с Варварой",q:"Кто задаёт этот вопрос?",opts:["Катерина","Варвара","Феклуша"],wish:"Я спрашивала: „Отчего люди не летают так, как птицы?“ Желаю вам в новом году полёта — и людей рядом, которые не подрежут крылья. Пусть над вашей головой будет не гроза, а чистое небо, а сердце — лёгким, как полёт."},
+{id:11,hero:"Илья Обломов",author:"И. А. Гончаров",work:"«Обломов»",section:"10 кл. • И. А. Гончаров, «Обломов»",icon:"sofa",slug:"oblomov",quote:"Обломовщина!",src:"Восклицание Штольца о жизни Обломова",q:"Кто произнёс это слово-диагноз?",opts:["Штольц","Обломов","Захар"],wish:"Признаюсь: лежать — приятно. Но Штольц был прав. Желаю вам в 2027-м уюта без застоя: дивана — для отдыха, халата — для тепла, а великих планов — которые не засыпают вместе с вами. Обломовщину оставим на каникулы!"},
+{id:12,hero:"Андрей Штольц",author:"И. А. Гончаров",work:"«Обломов»",section:"10 кл. • И. А. Гончаров, «Обломов»",icon:"gear",slug:"shtolts",quote:"Труд — образ, содержание, стихия и цель жизни, по крайней мере моей.",src:"Слова Штольца в разговоре с Обломовым",q:"Кто так говорит о труде?",opts:["Штольц","Базаров","Павка Корчагин"],wish:"Труд — образ, содержание, стихия и цель жизни… по крайней мере моей. Желаю вам дела по душе и лёгкого подъёма! Пусть работа спорится, дороги зовут в путь, а отдых будет заслуженным. И помните: даже я делаю перерыв на Новый год."},
+{id:13,hero:"Евгений Базаров",author:"И. С. Тургенев",work:"«Отцы и дети»",section:"10 кл. • И. С. Тургенев, «Отцы и дети»",icon:"leaf",slug:"bazarov",quote:"Природа не храм, а мастерская, и человек в ней работник.",src:"Слова Базарова",q:"Чья это максима?",opts:["Базаров","Аркадий Кирсанов","Павел Петрович"],wish:"Я говорил: природа не храм, а мастерская. Но перед Новым годом признаю: иногда в мастерской хочется просто постоять и полюбоваться. Желаю вам спорить только с теми, кто того стоит, и никогда — с родными. И пусть природа будет вам и мастерской, и храмом."},
+{id:14,hero:"Наташа Ростова",author:"Л. Н. Толстой",work:"«Война и мир»",section:"10 кл. • Л. Н. Толстой, «Война и мир»",icon:"moon",slug:"natasha",quote:"Нет, ты посмотри, какая луна!.. Ах, какая прелесть!",src:"Наташа у окна в Отрадном",q:"Кто восхищается лунной ночью?",opts:["Наташа Ростова","Соня","Княжна Марья"],wish:"Помните, как я смотрела в окно: „Нет, ты посмотри, какая луна!..“ Желаю вам в новом году не разучиться этому — видеть луну, снег, чудо в обыкновенном вечере. Пусть душа поёт, а рядом будут те, с кем хочется петь в один голос."},
+{id:15,hero:"Пьер Безухов",author:"Л. Н. Толстой",work:"«Война и мир»",section:"10 кл. • Л. Н. Толстой, «Война и мир»",icon:"spectacles",slug:"pierre",quote:"Надо жить, надо любить, надо верить…",src:"Мысли Пьера после плена",q:"К кому приходят эти мысли?",opts:["Пьер Безухов","Андрей Болконский","Платон Каратаев"],wish:"Я долго искал смысл — в книгах, в битвах, в числах. А нашёл в простом: надо жить, надо любить, надо верить. Желаю вам в 2027-м не тратить годы на лишние поиски: живите, любите, верьте — и пусть простое счастье не кажется вам слишком простым."},
+{id:16,hero:"Беликов",author:"А. П. Чехов",work:"«Человек в футляре»",section:"10 кл. • А. П. Чехов, рассказы",icon:"umbrella",slug:"belikov",quote:"Как бы чего не вышло…",src:"Любимая поговорка Беликова",q:"Кто всю жизнь повторяет это?",opts:["Беликов","Ионыч","Раскольников"],wish:"Я всю жизнь боялся: как бы чего не вышло. И знаете — так и не вышло: жизни. Желаю вам в новом году выйти из футляра! Пусть „как бы чего не вышло“ сменится на „а вдруг получится!“. Зонтик оставьте для дождя, а радость не прячьте."},
+{id:17,hero:"Георгий Желтков",author:"А. И. Куприн",work:"«Гранатовый браслет»",section:"11 кл. • А. И. Куприн, «Гранатовый браслет»",icon:"bracelet",slug:"zheltkov",quote:"Да святится имя Твоё.",src:"Последнее письмо Желткова",q:"Кто пишет эти слова в прощальном письме?",opts:["Желтков","Онегин","Печорин"],wish:"Моё чувство не просило ничего взамен — и всё же сделало меня счастливым. Желаю вам в новом году любви, которая возвышает, а не требует. И берегите тех, кто любит вас: пусть слова „Да святится имя Твоё“ будут о живых и рядом."},
+{id:18,hero:"Сатин",author:"М. Горький",work:"«На дне»",section:"11 кл. • М. Горький, «На дне»",icon:"person",slug:"satin",quote:"Чело-век! Это — великолепно! Это звучит… гордо!",src:"Действие IV, монолог Сатина",q:"Чей это монолог?",opts:["Сатин","Лука","Бубнов"],wish:"Чело-век! Это звучит… гордо! Желаю вам в новом году уважения — к себе и к каждому рядом. Пусть вас ценят не за оценки и должности, а за то, что вы — человек. И помните: гордо — не значит одиноко."},
+{id:19,hero:"Данко",author:"М. Горький",work:"«Старуха Изергиль»",section:"11 кл. • М. Горький, «Старуха Изергиль»",icon:"heart",slug:"danko",quote:"…вырвал из неё своё сердце и высоко поднял его над головой.",src:"Легенда о Данко",q:"Кто осветил людям путь?",opts:["Данко","Ларра","Макар Чудра"],wish:"Я осветил людям путь ценою сердца. Вам желаю светить иначе: согревать других — и беречь себя. Это пожелание прежде всего учителям: пусть ваши ученики выйдут к свету и однажды обернутся с благодарностью. Пусть сердце горит — но не сгорает."},
+{id:20,hero:"Воланд",author:"М. А. Булгаков",work:"«Мастер и Маргарита»",section:"11 кл. • М. А. Булгаков, «Мастер и Маргарита»",icon:"scroll",slug:"voland",quote:"…рукописи не горят.",src:"Глава 24 «Извлечение мастера»",q:"Кто произносит эту фразу?",opts:["Воланд","Мастер","Коровьев"],wish:"Спокойно, господа: рукописи не горят! Ваши конспекты, дорогие учителя, бессмертны. Желаю в новом году справедливости, спокойных проверок и чтобы каждому воздалось по его вере — а верьте вы, пожалуйста, в лучшее. Всё будет правильно: на этом построен мир."},
+{id:21,hero:"Кот Бегемот",author:"М. А. Булгаков",work:"«Мастер и Маргарита»",section:"11 кл. • М. А. Булгаков, «Мастер и Маргарита»",icon:"cat",slug:"begemot",quote:"Не шалю, никого не трогаю, починяю примус…",src:"Реплика кота Бегемота",q:"Кто это уверяет?",opts:["Кот Бегемот","Коровьев","Азазелло"],wish:"Не шалю, никого не трогаю, починяю примус! Желаю вам нового года без авралов: пусть примусы чинятся сами, шахматы выигрываются честно, а шалости будут только добрыми. И если кто спросит, где вы были, — отвечайте гордо: „Починял примус!“"},
+{id:22,hero:"Павка Корчагин",author:"Н. А. Островский",work:"«Как закалялась сталь»",section:"11 кл. • Н. А. Островский, «Как закалялась сталь»",icon:"torch",slug:"korchagin",quote:"Самое дорогое у человека — это жизнь. Она даётся ему один раз…",src:"Размышления Корчагина",q:"Кому принадлежит этот монолог?",opts:["Павка Корчагин","Старик Сантьяго","Штольц"],wish:"Самое дорогое у человека — жизнь, и даётся она один раз. Желаю прожить 2027-й так, чтобы 31 декабря не было мучительно больно за бесцельно прожитые дни! Пусть силы закаляются, друзья не ржавеют, а мечты проходят любую закалку."},
+{id:23,hero:"Роман Ойра-Ойра",author:"А. Н. и Б. Н. Стругацкие",work:"«Понедельник начинается в субботу»",section:"11 кл. • А. Н. и Б. Н. Стругацкие",icon:"wand",slug:"oira",quote:"Понедельник начинается в субботу.",src:"Слова Романа Ойры-Ойры в разговоре с Приваловым",q:"Из какой повести эта фраза?",opts:["«Понедельник начинается в субботу»","«Трудно быть богом»","«Машина времени»"],wish:"У нас, волшебников, понедельник начинается в субботу — потому что работа у нас интересная! Желаю вам того же: дела, к которому хочется вернуться даже в выходной, чудес — по расписанию и вне его, и чтобы будильник звонил не зря."},
+{id:24,hero:"Старик Сантьяго",author:"Э. Хемингуэй",work:"«Старик и море»",section:"11 кл. • зарубежная проза: Хемингуэй",icon:"boat",slug:"santiago",quote:"Человека можно уничтожить, но его нельзя победить.",src:"В распространённом русском переводе",q:"Кто это говорит?",opts:["Старик Сантьяго","Павка Корчагин","Пьер Безухов"],wish:"Восемьдесят четыре дня без улова — и я всё равно вышел в море. Желаю вам в новом году упорства старика и веры мальчишки! Пусть ваша большая рыба обязательно попадётся, а на берегу всегда ждёт тот, кто верит в вас. Человека можно уничтожить, но не победить."},
+{id:25,hero:"Тильтиль и Митиль",author:"М. Метерлинк",work:"«Синяя птица»",section:"11 кл. • зарубежная драматургия: Метерлинк",icon:"bluebird",slug:"tiltil",quote:"Синяя птица нашлась дома — в родной клетке, у своих.",src:"Пересказ финала пьесы (не цитата)",isQuote:false,q:"Где в финале нашлась Синяя птица?",opts:["Дома, у детей","В Царстве Будущего","В Садах Наслаждений"],wish:"Мы обошли Страну Воспоминаний, Сады Наслаждений и Царство Будущего — а Синяя птица нашлась дома! Желаем вам в 2027-м видеть счастье рядом: в тёплом доме, в родных лицах, в хорошей книге. И пусть ваша Синяя птица не улетает!"}
+];
+const BALL_COLORS=[["#C04A5E","#8E2434","#5F1622"],["#E8C06A","#C99A2E","#8A6A14"],["#3FA08F","#1F7A6D","#124A41"],["#5B8BD0","#2F5D9E","#1B3A66"],["#A678B8","#7C4D8B","#4E2E5C"]];
+const POS=(function(){var rows=[[205,[330,430]],[330,[280,380,480]],[520,[230,330,430,530]],[650,[180,280,380,480,580]],[810,[180,280,380,480,580]],[905,[130,230,330,430,530,630]]];var p=[];rows.forEach(function(r){r[1].forEach(function(x){p.push([x,r[0]]);});});return p;})();
+const THEMES={
+ frost:{name:"Морозная синь",bg1:"#F2FAFE",bg2:"#CFE7F4",frame:"#2F5D9E",accent:"#C1272D",ink:"#17324A",soft:"#5E93BE",decor:"#9CC8E4"},
+ caramel:{name:"Карамель и хвоя",bg1:"#FFF9EC",bg2:"#F3DFBC",frame:"#1E6B4A",accent:"#C08059",ink:"#4A2E1B",soft:"#A8814F",decor:"#DDBE8C"},
+ malachite:{name:"Малахит",bg1:"#155244",bg2:"#0B2E26",frame:"#E8B54A",accent:"#7FD1E8",ink:"#F6E7C8",soft:"#C9A05A",decor:"#2E7D5F"},
+ sepia:{name:"Винтажная сепия",bg1:"#F9F1E0",bg2:"#EBDCBE",frame:"#8A5A20",accent:"#A65E2E",ink:"#3E2C1C",soft:"#8A5A20",decor:"#D8C29A"}
+};
+function icon(name,ink,acc){
+ var s='stroke="'+ink+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+ var A='fill="'+acc+'"';
+ var M={
+  cylinder:'<ellipse cx="32" cy="46" rx="23" ry="6" '+s+'/><path d="M18 44 V16 Q18 12 22 12 H42 Q46 12 46 16 V44" '+s+'/><rect x="18" y="33" width="28" height="7" '+A+'/>',
+  letter:'<rect x="8" y="16" width="48" height="33" rx="4" '+s+'/><path d="M9 19 L32 36 L55 19" '+s+'/><circle cx="32" cy="41" r="6" '+A+'/>',
+  peaks:'<path d="M6 52 L22 24 L31 39 L42 17 L58 52 Z" '+s+'/><path d="M38 25 L42 17 L46 25" '+A+'/><path d="M50 6 l1.8 3.8 4.2.5 -3.1 2.9 .8 4.2 -3.7-2.1 -3.7 2.1 .8-4.2 -3.1-2.9 4.2-.5z" '+A+'/>',
+  melon:'<path d="M8 38 A24 24 0 0 0 56 38 Z" fill="'+acc+'"/><path d="M8 38 A24 24 0 0 0 56 38" '+s+'/><path d="M12 38 A20 20 0 0 0 52 38" stroke="'+ink+'" stroke-width="1.5" fill="none"/><ellipse cx="24" cy="46" rx="1.8" ry="3" fill="'+ink+'"/><ellipse cx="33" cy="51" rx="1.8" ry="3" fill="'+ink+'"/><ellipse cx="42" cy="46" rx="1.8" ry="3" fill="'+ink+'"/><line x1="6" y1="38" x2="58" y2="38" '+s+'/>',
+  carriage:'<rect x="12" y="18" width="32" height="20" rx="7" '+s+'/><rect x="21" y="23" width="13" height="9" rx="2" '+A+'/><circle cx="20" cy="47" r="7" '+s+'/><circle cx="42" cy="47" r="7" '+s+'/><path d="M44 34 L60 27" '+s+'/><circle cx="12" cy="16" r="2.5" '+A+'/>',
+  clock:'<circle cx="32" cy="35" r="20" '+s+'/><path d="M32 35 V23 M32 35 L41 38" '+s+'/><path d="M23 13 L32 6 L41 13" '+s+'/><circle cx="32" cy="35" r="2.5" '+A+'/><line x1="32" y1="17" x2="32" y2="20" '+s+'/><line x1="50" y1="35" x2="47" y2="35" '+s+'/>',
+  azbook:'<rect x="13" y="10" width="38" height="46" rx="4" '+s+'/><line x1="21" y1="10" x2="21" y2="56" '+s+'/><text x="37" y="43" font-family="Georgia" font-size="26" font-weight="bold" fill="'+acc+'" text-anchor="middle">А</text>',
+  shield:'<path d="M32 7 L52 14 V32 C52 46 32 58 32 58 C32 58 12 46 12 32 V14 Z" '+s+'/><path d="M21 43 L45 19 M39 13 L51 25" stroke="'+acc+'" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  bells:'<path d="M10 42 Q32 8 54 42" '+s+'/><circle cx="18" cy="45" r="6" '+A+'/><circle cx="32" cy="38" r="6" '+A+'/><circle cx="46" cy="45" r="6" '+A+'/><circle cx="18" cy="49" r="1.6" fill="'+ink+'"/><circle cx="32" cy="42" r="1.6" fill="'+ink+'"/><circle cx="46" cy="49" r="1.6" fill="'+ink+'"/><path d="M27 12 L32 6 L37 12" '+s+'/>',
+  wing:'<path d="M10 46 Q13 20 55 13 Q46 24 41 30 Q33 41 10 46 Z" '+s+'/><path d="M22 40 Q30 30 44 22 M18 43 Q26 36 36 30" stroke="'+acc+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  sofa:'<rect x="8" y="16" width="48" height="14" rx="7" '+s+'/><rect x="6" y="29" width="52" height="17" rx="7" '+s+'/><rect x="13" y="23" width="13" height="8" rx="3" '+A+'/><line x1="12" y1="46" x2="12" y2="54" '+s+'/><line x1="52" y1="46" x2="52" y2="54" '+s+'/>',
+  gear:'<g '+s+'><circle cx="32" cy="32" r="13"/><line x1="32" y1="10" x2="32" y2="17"/><line x1="32" y1="47" x2="32" y2="54"/><line x1="10" y1="32" x2="17" y2="32"/><line x1="47" y1="32" x2="54" y2="32"/><line x1="16" y1="16" x2="21" y2="21"/><line x1="43" y1="43" x2="48" y2="48"/><line x1="48" y1="16" x2="43" y2="21"/><line x1="21" y1="43" x2="16" y2="48"/></g><circle cx="32" cy="32" r="5" '+A+'/>',
+  leaf:'<path d="M32 6 C51 18 54 40 32 58 C10 40 13 18 32 6 Z" '+s+'/><path d="M32 13 V52 M32 24 L42 19 M32 24 L22 19 M32 36 L44 30 M32 36 L20 30" stroke="'+acc+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  moon:'<path d="M41 7 A25 25 0 1 0 41 57 A20 20 0 1 1 41 7 Z" '+A+'/><path d="M41 7 A25 25 0 1 0 41 57 A20 20 0 1 1 41 7 Z" '+s+'/><path d="M49 18 l1.6 3.4 3.8.4 -2.8 2.6 .7 3.8 -3.3-1.9 -3.3 1.9 .7-3.8 -2.8-2.6 3.8-.4z" '+A+'/>',
+  spectacles:'<circle cx="19" cy="35" r="11" '+s+'/><circle cx="45" cy="35" r="11" '+s+'/><path d="M30 33 Q32 29 34 33" '+s+'/><line x1="8" y1="32" x2="3" y2="28" '+s+'/><line x1="56" y1="32" x2="61" y2="28" '+s+'/><circle cx="19" cy="35" r="4" fill="'+acc+'" opacity=".35"/><circle cx="45" cy="35" r="4" fill="'+acc+'" opacity=".35"/>',
+  umbrella:'<path d="M7 32 Q32 5 57 32 Q51 27 45 32 Q39 27 32 32 Q25 27 19 32 Q13 27 7 32 Z" fill="'+acc+'" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/><line x1="32" y1="8" x2="32" y2="5" '+s+'/><path d="M32 32 V51 Q32 58 25 58" '+s+'/>',
+  bracelet:'<circle cx="32" cy="38" r="17" stroke="'+ink+'" stroke-width="5" fill="none"/><path d="M32 10 L40 18 L32 26 L24 18 Z" fill="'+acc+'" stroke="'+ink+'" stroke-width="2"/><path d="M50 12 l1.5 3.2 3.5.4 -2.6 2.4 .6 3.5 -3-1.7 -3 1.7 .6-3.5 -2.6-2.4 3.5-.4z" '+A+'/>',
+  person:'<circle cx="32" cy="17" r="7" '+s+'/><path d="M32 24 V43 M32 29 L18 19 M32 29 L46 19 M32 43 L22 58 M32 43 L42 58" '+s+'/><path d="M51 6 l1.8 3.8 4.2.5 -3.1 2.9 .8 4.2 -3.7-2.1 -3.7 2.1 .8-4.2 -3.1-2.9 4.2-.5z" '+A+'/>',
+  heart:'<path d="M32 51 C11 36 14 15 32 25 C50 15 53 36 32 51 Z" fill="'+acc+'" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/><g stroke="'+acc+'" stroke-width="3" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="10"/><line x1="12" y1="10" x2="16" y2="14"/><line x1="52" y1="10" x2="48" y2="14"/><line x1="5" y1="28" x2="10" y2="29"/><line x1="59" y1="28" x2="54" y2="29"/></g>',
+  scroll:'<rect x="14" y="24" width="36" height="30" rx="3" '+s+'/><path d="M14 24 Q10 24 10 20 Q10 16 14 16 H46" '+s+'/><line x1="21" y1="33" x2="43" y2="33" stroke="'+ink+'" stroke-width="2"/><line x1="21" y1="40" x2="43" y2="40" stroke="'+ink+'" stroke-width="2"/><line x1="21" y1="47" x2="36" y2="47" stroke="'+ink+'" stroke-width="2"/><path d="M46 4 C51 10 52 14 46 19 C40 14 41 10 46 4 Z" '+A+'/><line x1="40" y1="3" x2="53" y2="20" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>',
+  cat:'<circle cx="22" cy="25" r="12" '+s+'/><path d="M13 17 L11 7 L19 13 M31 17 L33 7 L25 13" '+s+'/><circle cx="18" cy="24" r="1.8" fill="'+ink+'"/><circle cx="26" cy="24" r="1.8" fill="'+ink+'"/><path d="M8 26 L2 25 M8 29 L3 31 M36 26 L42 25 M36 29 L41 31" stroke="'+ink+'" stroke-width="1.6"/><path d="M14 36 Q10 50 22 54 H34" '+s+'/><rect x="38" y="40" width="19" height="14" rx="2" '+s+'/><circle cx="47" cy="40" r="4" '+s+'/><path d="M47 30 C50 33 50 35 47 37 C44 35 44 33 47 30 Z" '+A+'/>',
+  torch:'<rect x="28" y="30" width="8" height="26" rx="3" '+s+'/><path d="M21 30 H43 L39 38 H25 Z" '+s+'/><path d="M32 5 C41 14 43 21 32 27 C21 21 23 14 32 5 Z" fill="'+acc+'" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"/><path d="M52 10 l1.5 3.2 3.5.4 -2.6 2.4 .6 3.5 -3-1.7 -3 1.7 .6-3.5 -2.6-2.4 3.5-.4z" '+A+'/>',
+  wand:'<line x1="13" y1="55" x2="42" y2="26" '+s+'/><path d="M48 8 l3 6.4 7 .8 -5.2 4.8 1.4 7 -6.2-3.6 -6.2 3.6 1.4-7 -5.2-4.8 7-.8z" fill="'+acc+'" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="21" r="7" '+s+'/><line x1="17" y1="10" x2="17" y2="13" '+s+'/><line x1="17" y1="29" x2="17" y2="32" '+s+'/><line x1="6" y1="21" x2="9" y2="21" '+s+'/><line x1="25" y1="21" x2="28" y2="21" '+s+'/>',
+  boat:'<path d="M9 45 L55 45 L46 55 L18 55 Z" '+s+'/><line x1="32" y1="45" x2="32" y2="9" '+s+'/><path d="M32 11 L32 41 L14 41 Z" fill="'+acc+'" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 60 Q12 55 19 60 T33 60 T47 60 T61 60" stroke="'+ink+'" stroke-width="2.5" fill="none"/><circle cx="52" cy="13" r="5" '+A+'/>',
+  bluebird:'<ellipse cx="29" cy="37" rx="15" ry="11" fill="'+acc+'" stroke="'+ink+'" stroke-width="3"/><circle cx="44" cy="27" r="8" fill="'+acc+'" stroke="'+ink+'" stroke-width="3"/><path d="M52 26 L60 28 L52 31 Z" fill="'+ink+'"/><circle cx="46" cy="25" r="1.7" fill="'+ink+'"/><path d="M22 34 Q30 28 36 35 Q30 41 22 34 Z" fill="'+ink+'" opacity=".35"/><path d="M15 33 L5 27 M15 38 L4 37" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/><path d="M28 51 l1.5 3.2 3.5.4 -2.6 2.4 .6 3.5 -3-1.7 -3 1.7 .6-3.5 -2.6-2.4 3.5-.4z" '+A+'/>'
+ };
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+(M[name]||M.heart)+'</svg>';
+}
+const LS="litYolka2027";
+let results={},opened=new Set(),celebrated=false;
+let S={hero:1,format:"a5l",theme:"frost",density:26,font:11.5,frame:"double",showQuote:true,showIcon:true,to:"",from:"",accent:"",certName:""};
+let soundOn=true;
+try{var raw=localStorage.getItem(LS);if(raw){var d=JSON.parse(raw);results=d.results||{};opened=new Set(d.opened||[]);celebrated=!!d.celebrated;S=Object.assign(S,d.S||{});soundOn=d.sound!==false;}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify({results:results,opened:Array.from(opened),celebrated:celebrated,S:S,sound:soundOn}));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2600);}
+let AC=null,master=null;
+function audio(){if(!soundOn)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.09;master.connect(AC.destination);}if(AC.state==="suspended")AC.resume();return AC;}catch(e){return null;}}
+function tone(f,t0,dur,type,vol){var ctx=audio();if(!ctx)return;type=type||"sine";vol=vol==null?1:vol;var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,ctx.currentTime+t0);g.gain.linearRampToValueAtTime(vol,ctx.currentTime+t0+.015);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t0+dur);o.connect(g);g.connect(master);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+dur+.05);}
+var sfx={open:function(){tone(880,0,.5,"triangle",.9);tone(1320,.03,.4,"sine",.4);},ok:function(){tone(523,0,.16,"triangle");tone(659,.1,.16,"triangle");tone(784,.2,.3,"triangle");},no:function(){tone(233,0,.3,"sine",.7);tone(196,.12,.35,"sine",.5);},tick:function(){tone(1200,0,.06,"square",.25);},fanfare:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.14,.4,"triangle",.9);});tone(1319,.6,.7,"sine",.5);}};
+function syncSound(){var b=$("sndBtn");b.textContent=soundOn?"🔔 Звук: вкл":"🔕 Звук: выкл";b.setAttribute("aria-pressed",soundOn);}
+var ballsG=$("balls"),chipsBox=$("chips");
+DATA.forEach(function(h,i){
+ var p=POS[i],x=p[0],y=p[1],ci=i%5,c=BALL_COLORS[ci];
+ var g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("class","ball");g.setAttribute("transform","translate("+x+","+y+")");
+ g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Шар № "+h.id);
+ g.dataset.id=h.id;
+ g.innerHTML='<circle class="hit" r="46"/><g class="bv"><line class="loop" y1="-72" y2="-54"/><path d="M0,-50 C-10,-62 -29,-62 -25,-48 C-21,-39 -8,-43 0,-50 C8,-43 21,-39 25,-48 C29,-62 10,-62 0,-50 Z" fill="'+c[2]+'"/><circle class="b" r="36" fill="url(#gBall'+ci+')" stroke="'+c[2]+'"/><ellipse class="gl" cx="-12" cy="-14" rx="11" ry="7"/><text class="num'+(h.id>9?' small':'')+'" y="11">'+h.id+'</text><text class="tick" y="27">✓</text></g>';
+ ballsG.appendChild(g);
+ var chip=document.createElement("button");
+ chip.className="chip-b";chip.textContent=h.id;chip.dataset.id=h.id;chip.dataset.action="ball";
+ chip.style.background="radial-gradient(circle at 34% 30%, "+c[0]+", "+c[1]+" 60%, "+c[2]+")";
+ chip.setAttribute("aria-label","Шар № "+h.id);
+ chipsBox.appendChild(chip);
+});
+var defs=document.querySelector(".tree-wrap defs");
+BALL_COLORS.forEach(function(c,i){var gr=document.createElementNS("http://www.w3.org/2000/svg","radialGradient");gr.id="gBall"+i;gr.setAttribute("cx","35%");gr.setAttribute("cy","30%");gr.setAttribute("r","80%");gr.innerHTML='<stop offset="0%" stop-color="'+c[0]+'"/><stop offset="55%" stop-color="'+c[1]+'"/><stop offset="100%" stop-color="'+c[2]+'"/>';defs.appendChild(gr);});
+ballsG.addEventListener("click",function(e){var g=e.target.closest(".ball");if(g)openBall(+g.dataset.id);});
+ballsG.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest(".ball");if(g){e.preventDefault();openBall(+g.dataset.id);}}});
+function syncProgress(){
+ var n=opened.size,pct=Math.round(n/25*100);
+ $("hudCount").textContent=n+"/25";$("hudBar").style.width=pct+"%";
+ $("sideCount").textContent=n+" / 25";$("sideBar").style.width=pct+"%";
+ Array.prototype.forEach.call(document.querySelectorAll(".ball"),function(g){var id=+g.dataset.id,op=opened.has(id);g.classList.toggle("opened",op);var b=g.querySelector(".b");if(op){b.setAttribute("fill","url(#gGold)");b.setAttribute("stroke","#8A5A20");}else{var ci=(id-1)%5;b.setAttribute("fill","url(#gBall"+ci+")");b.setAttribute("stroke",BALL_COLORS[ci][2]);}});
+ Array.prototype.forEach.call(document.querySelectorAll(".chip-b"),function(c){c.classList.toggle("opened",opened.has(+c.dataset.id));});
+ $("awardBtn").classList.toggle("show",n===25);
+}
+let currentId=null;
+function ballTag(h){var ci=(h.id-1)%5,c=BALL_COLORS[ci];return '<span class="ball-tag" style="background:radial-gradient(circle at 34% 30%,'+c[0]+','+c[1]+' 60%,'+c[2]+')">'+h.id+'</span>';}
+function openBall(id){
+ currentId=id;var h=DATA[id-1],done=results[id];
+ var quote=h.isQuote===false?h.quote:"«"+h.quote+"»";
+ var html='<div class="topline">'+ballTag(h)+'<span class="sec-tag">'+esc(h.section)+'</span></div><blockquote>'+esc(quote)+'</blockquote>';
+ if(!done){
+  html+='<p class="src hidden-src">Источник откроется после ответа…</p><div class="quiz"><p class="q">'+esc(h.q)+'</p><div id="opts">'+
+   shuffle(h.opts.slice()).map(function(o){return '<button class="opt" data-action="answer" data-val="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+
+   '</div><p class="verdict" id="verdict"></p><button class="skip-link" data-action="skip">Пропустить викторину → сразу к пожеланию</button></div>';
+ }else{
+  var v=done==="correct"?'<p class="verdict ok">Вы уже открыли этот шар — ответ верный! 🎉</p>':done==="wrong"?'<p class="verdict no">Вы уже открыли этот шар. Верный ответ: '+esc(h.opts[0])+'.</p>':'<p class="verdict skip">Вы уже открыли этот шар без викторины. Верный ответ: '+esc(h.opts[0])+'.</p>';
+  html+='<p class="src">'+esc(h.src)+' • '+esc(h.author)+', '+esc(h.work)+'</p>'+v;
+ }
+ html+='<div class="reveal'+(done?' show':'')+'" id="reveal"><div class="hero-line"><span class="medal">'+icon(h.icon,"#5A3A28","#C1272D")+'</span><div><h2>'+esc(h.hero)+'</h2><p class="work">'+esc(h.author)+', '+esc(h.work)+'</p></div></div><div class="wish-text">'+esc(h.wish)+'</div></div><div class="btns"><button class="btn" data-action="make-card"'+(done?'':' style="display:none" id="makeCardBtn"')+'>🎨 Открытка с этим пожеланием</button><button class="btn ghost" data-action="close-modal">✨ Загадать ещё</button><button class="btn ghost" data-action="close-modal">Закрыть</button></div>';
+ $("modalCard").innerHTML=html;
+ $("modal").classList.add("show");
+ document.body.style.overflow="hidden";
+ sfx.open();
+ var first=$("modalCard").querySelector(".opt");if(first)first.focus();
+}
+function reveal(id,state){
+ var h=DATA[id-1];
+ if(!results[id]){results[id]=state;opened.add(id);save();syncProgress();}
+ var src=$("modalCard").querySelector(".src");
+ if(src){src.textContent=h.src+" • "+h.author+", "+h.work;src.classList.remove("hidden-src");}
+ var v=$("verdict");
+ if(v){if(state==="correct"){v.textContent="Верно! Вы знаете классику! 🎉";v.className="verdict ok";sfx.ok();}
+  else if(state==="wrong"){v.textContent="Не угадали — но пожелание всё равно ваше! Верный ответ: "+h.opts[0]+".";v.className="verdict no";sfx.no();}
+  else{v.textContent="Без викторины — сразу к пожеланию. Верный ответ: "+h.opts[0]+".";v.className="verdict skip";}}
+ Array.prototype.forEach.call($("modalCard").querySelectorAll(".opt"),function(b){b.disabled=true;if(b.dataset.val===h.opts[0])b.classList.add("right");else if(state==="wrong"&&b.dataset.val===window._lastPick)b.classList.add("wrong");});
+ var sk=$("modalCard").querySelector(".skip-link");if(sk)sk.parentNode.removeChild(sk);
+ $("reveal").classList.add("show");
+ var mk=$("makeCardBtn");if(mk)mk.style.display="";
+ if(opened.size===25&&!celebrated){celebrated=true;save();setTimeout(celebrate,700);}
+}
+function closeModal(){$("modal").classList.remove("show");document.body.style.overflow="";}
+function awardKind(){var bad=0;DATA.forEach(function(h){if(results[h.id]!=="correct")bad++;});return bad<=1?"gramota":"cert";}
+function celebrate(){
+ var kind=awardKind(),ok=Object.keys(results).filter(function(k){return results[k]==="correct";}).length;
+ $("certTitle").textContent=kind==="gramota"?"🏆 Грамота знатока литературной ёлки!":"🎖 Сертификат участника литературной ёлки!";
+ $("certStats").textContent="Открыто 25 из 25 шаров • верных ответов: "+ok+" из 25 • "+(kind==="gramota"?"блестящий результат — не больше одной ошибки!":"пожелания собраны все — классика с вами!");
+ $("certName").value=S.certName||"";
+ renderCert();
+ $("celebrate").classList.add("show");document.body.style.overflow="hidden";
+ sfx.fanfare();confetti();
+}
+function closeCelebrate(){$("celebrate").classList.remove("show");document.body.style.overflow="";}
+var meas=document.createElement("canvas").getContext("2d");var K=4;
+function wrap(text,maxW,sizeMM,font,style){
+ meas.font=(style||"")+" "+(sizeMM*K)+"px "+(font||"Georgia");
+ var words=String(text).split(/\s+/),lines=[],line="";
+ words.forEach(function(w){var t=line?line+" "+w:w;
+  if(meas.measureText(t).width/K<=maxW){line=t;}
+  else{if(line)lines.push(line);
+   if(meas.measureText(w).width/K>maxW){var part="";for(var ci=0;ci<w.length;ci++){var ch=w[ci];if(meas.measureText(part+ch).width/K>maxW){lines.push(part);part=ch;}else part+=ch;}line=part;}
+   else line=w;}});
+ if(line)lines.push(line);return lines;
+}
+function fit(text,maxW,maxH,sizeMM,lh,font,style){
+ lh=lh||1.34;var s=sizeMM,lines=wrap(text,maxW,s,font,style);
+ while(lines.length*s*lh>maxH&&s>7){s-=.4;lines=wrap(text,maxW,s,font,style);}
+ return{lines:lines,size:s};
+}
+function tspans(lines,x,y,size,lh,anchor){
+ anchor=anchor||"start";
+ return '<text font-family="Georgia, \'Times New Roman\', serif" font-size="'+size.toFixed(2)+'" text-anchor="'+anchor+'">'+
+  lines.map(function(l,i){return '<tspan x="'+x+'" y="'+(y+i*size*lh).toFixed(2)+'">'+esc(l)+'</tspan>';}).join("")+'</text>';
+}
+function theme(){var t=Object.assign({},THEMES[S.theme]||THEMES.frost);if(S.accent)t.accent=S.accent;return t;}
+function snowflake(x,y,r,color,op){var a=[0,60,120].map(function(ang){return '<line x1="'+(-r)+'" y1="0" x2="'+r+'" y2="0" transform="rotate('+ang+')"/>';}).join("");return '<g transform="translate('+x+','+y+')" stroke="'+color+'" stroke-width="'+(r*.16).toFixed(2)+'" opacity="'+op+'" stroke-linecap="round">'+a+'<circle r="'+(r*.22).toFixed(2)+'" fill="'+color+'" stroke="none"/></g>';}
+function star(x,y,r,color,op){return '<path transform="translate('+x+','+y+')" opacity="'+op+'" fill="'+color+'" d="M0 '+(-r)+' L'+(r*.28)+' '+(-r*.3)+' L'+r+' '+(-r*.24)+' L'+(r*.42)+' '+(r*.24)+' L'+(r*.6)+' '+r+' L0 '+(r*.5)+' L'+(-r*.6)+' '+r+' L'+(-r*.42)+' '+(r*.24)+' L'+(-r)+' '+(-r*.24)+' L'+(-r*.28)+' '+(-r*.3)+' Z"/>';}
+function decor(W,H,t){
+ var n=+S.density;if(!n)return"";var out="",seed=7;
+ function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+ for(var i=0;i<n;i++){var x=8+rnd()*(W-16),y=8+rnd()*(H-16),r=1.6+rnd()*2.6;
+  out+=(i%3===0)?star(x,y,r*1.2,t.decor,.35):snowflake(x,y,r,t.decor,.3);}
+ return out;
+}
+function frameSVG(W,H,t){
+ var f=t.frame;
+ if(S.frame==="snow"){
+  return '<rect x="5" y="5" width="'+(W-10)+'" height="'+(H-10)+'" fill="none" stroke="'+f+'" stroke-width="1.1"/>'+
+   [[10,10],[W-10,10],[10,H-10],[W-10,H-10]].map(function(p){return snowflake(p[0],p[1],5.5,f,.95);}).join("")+
+   [[W/2,7],[W/2,H-7]].map(function(p){return star(p[0],p[1],3.4,t.accent,.95);}).join("");
+ }
+ if(S.frame==="garland"){
+  var dots="",n=Math.floor((W-20)/7),i;
+  for(i=0;i<=n;i++){var x=10+i*7;dots+='<circle cx="'+x+'" cy="8" r="1.5" fill="'+(i%2?t.accent:f)+'"/><circle cx="'+x+'" cy="'+(H-8)+'" r="1.5" fill="'+(i%2?f:t.accent)+'"/>';}
+  var m=Math.floor((H-20)/7);
+  for(i=0;i<=m;i++){var y=10+i*7;dots+='<circle cx="8" cy="'+y+'" r="1.5" fill="'+(i%2?t.accent:f)+'"/><circle cx="'+(W-8)+'" cy="'+y+'" r="1.5" fill="'+(i%2?f:t.accent)+'"/>';}
+  return '<rect x="4.5" y="4.5" width="'+(W-9)+'" height="'+(H-9)+'" fill="none" stroke="'+f+'" stroke-width=".7"/>'+dots;
+ }
+ return '<rect x="5" y="5" width="'+(W-10)+'" height="'+(H-10)+'" fill="none" stroke="'+f+'" stroke-width="1.4"/><rect x="8" y="8" width="'+(W-16)+'" height="'+(H-16)+'" fill="none" stroke="'+f+'" stroke-width=".5"/>'+
+  [[8,8,1,1],[W-8,8,-1,1],[8,H-8,1,-1],[W-8,H-8,-1,-1]].map(function(p){return '<path d="M'+p[0]+' '+(p[1]+9*p[3])+' Q'+p[0]+' '+p[1]+' '+(p[0]+9*p[2])+' '+p[1]+'" fill="none" stroke="'+t.accent+'" stroke-width="1.2"/>';}).join("");
+}
+function innerIcon(h,t,cx,cy,sz){
+ var raw=icon(h.icon,t.ink,t.accent).replace(/<\/?svg[^>]*>/g,"");
+ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(sz/2)+'" fill="'+t.bg1+'" stroke="'+t.frame+'" stroke-width="1.2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(sz/2-2.4)+'" fill="none" stroke="'+t.accent+'" stroke-width=".5"/><g transform="translate('+(cx-sz/2)+','+(cy-sz/2)+') scale('+(sz/64)+')">'+raw+'</g>';
+}
+function buildCard(){
+ var h=DATA[S.hero-1],t=theme(),a5=S.format==="a5l",W=210,H=a5?148:297;
+ var quote=h.isQuote===false?h.quote:"«"+h.quote+"»";
+ var banner='<text x="'+(W/2)+'" y="'+(a5?20:30)+'" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="'+(a5?6.4:8.6)+'" letter-spacing="'+(a5?1.1:1.6)+'" fill="'+t.accent+'">С НОВЫМ 2027 ГОДОМ!</text><path d="M'+(W/2-34)+' '+(a5?24:35)+' H'+(W/2+34)+'" stroke="'+t.frame+'" stroke-width=".6"/>';
+ var toLine=S.to?'<text x="'+(a5?16:20)+'" y="'+(a5?31:44)+'" font-family="Georgia, serif" font-style="italic" font-size="4.4" fill="'+t.soft+'">Кому: '+esc(S.to)+'</text>':"";
+ var fromLine=S.from?'<text x="'+(W-16)+'" y="'+(H-(a5?12:20))+'" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="4.4" fill="'+t.soft+'">От: '+esc(S.from)+'</text>':"";
+ var footer='<text x="'+(W/2)+'" y="'+(H-(a5?7.5:11))+'" text-anchor="middle" font-family="Arial, sans-serif" font-size="2.9" fill="'+t.soft+'">Пожелание — авторская стилизация • цитата — из произведения • «Страница. Русский язык и литература» • vk.com/club236063959</text>';
+ var ghost='<text x="'+(a5?24:105)+'" y="'+(H-(a5?18:34))+'" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="'+(a5?26:40)+'" fill="'+t.frame+'" opacity=".08">2027</text>';
+ var body="",medal=S.showIcon?(a5?innerIcon(h,t,44,84,50):innerIcon(h,t,105,74,58)):"";
+ if(a5){
+  var x0=78,w=W-x0-16,y=36;
+  body+='<text x="'+x0+'" y="'+y+'" font-family="Georgia, serif" font-weight="bold" font-size="7.4" fill="'+t.frame+'">'+esc(h.hero)+'</text>';y+=6;
+  body+='<text x="'+x0+'" y="'+y+'" font-family="Georgia, serif" font-style="italic" font-size="3.9" fill="'+t.soft+'">'+esc(h.author)+', '+esc(h.work)+'</text>';y+=6.5;
+  if(S.showQuote){var q=fit(quote,w,26,4.5,1.3,"Georgia","italic");
+   body+='<g fill="'+t.ink+'" font-style="italic" opacity=".92">'+tspans(q.lines,x0,y,q.size,1.3)+'</g>';
+   y+=q.lines.length*q.size*1.3+3.4;
+   body+='<text x="'+x0+'" y="'+y+'" font-family="Arial, sans-serif" font-size="2.7" fill="'+t.soft+'">'+esc(h.src)+'</text>';y+=4.6;}
+  body+='<path d="M'+x0+' '+y+' H'+(x0+18)+'" stroke="'+t.accent+'" stroke-width="1"/>';y+=6;
+  var wF=fit(h.wish,w,H-14-y-6,+S.font,1.32);
+  body+='<g fill="'+t.ink+'">'+tspans(wF.lines,x0,y,wF.size,1.32)+'</g>';
+ }else{
+  var y2=S.showIcon?122:64;
+  body+='<text x="105" y="'+y2+'" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10.5" fill="'+t.frame+'">'+esc(h.hero)+'</text>';y2+=8;
+  body+='<text x="105" y="'+y2+'" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="4.8" fill="'+t.soft+'">'+esc(h.author)+', '+esc(h.work)+'</text>';y2+=10;
+  if(S.showQuote){var q2=fit(quote,150,40,5.6,1.3,"Georgia","italic");
+   body+='<g fill="'+t.ink+'" font-style="italic" opacity=".92">'+tspans(q2.lines,105,y2,q2.size,1.3,"middle")+'</g>';
+   y2+=q2.lines.length*q2.size*1.3+4;
+   body+='<text x="105" y="'+y2+'" text-anchor="middle" font-family="Arial, sans-serif" font-size="3.1" fill="'+t.soft+'">'+esc(h.src)+'</text>';y2+=7;}
+  body+='<path d="M87 '+y2+' H123" stroke="'+t.accent+'" stroke-width="1.2"/>';y2+=10;
+  var wF2=fit(h.wish,150,H-40-y2,+S.font+1.5,1.36);
+  body+='<g fill="'+t.ink+'">'+tspans(wF2.lines,30,y2,wF2.size,1.36)+'</g>';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'mm" height="'+H+'mm" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+t.bg1+'"/><stop offset="100%" stop-color="'+t.bg2+'"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#pg)"/>'+decor(W,H,t)+ghost+frameSVG(W,H,t)+banner+toLine+body+medal+fromLine+footer+'</svg>';
+}
+let currentCardSvg="";
+function renderCard(){currentCardSvg=buildCard();var st=$("paperStage");st.classList.toggle("a4",S.format==="a4p");st.innerHTML=currentCardSvg;}
+let currentCertSvg="";
+function buildCert(){
+ var kind=awardKind(),W=297,H=210;
+ var name=(S.certName||"").trim()||"________________________";
+ var ok=Object.keys(results).filter(function(k){return results[k]==="correct";}).length;
+ var title=kind==="gramota"?"ГРАМОТА":"СЕРТИФИКАТ";
+ var sub=kind==="gramota"?"знатока литературной ёлки желаний":"участника литературной ёлки желаний";
+ var tree='<g transform="translate(30,140) scale(1.1)"><path d="M25 0 L37 18 H31 L43 34 H35 L49 52 H1 L15 34 H7 L19 18 H13 Z" fill="#1E6B4A" stroke="#8A5A20" stroke-width="1.5"/><rect x="21" y="52" width="8" height="8" fill="#8A5A20"/><path d="M25 -8 l2.2 4.6 5 .6 -3.7 3.4 1 5 -4.5-2.6 -4.5 2.6 1-5 -3.7-3.4 5-.6z" fill="#E8B54A"/></g>';
+ var seal='<g transform="translate(252,158)"><circle r="24" fill="#B0273C"/><circle r="20" fill="none" stroke="#F6E7C8" stroke-width="1.4" stroke-dasharray="3 3"/><text y="-2" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#F6E7C8">2027</text><text y="9" text-anchor="middle" font-family="Arial" font-size="4.6" fill="#F6E7C8">ЁЛКА ЖЕЛАНИЙ</text></g>';
+ var corners=[[11,11,1,1],[W-11,11,-1,1],[11,H-11,1,-1],[W-11,H-11,-1,-1]].map(function(p){return '<path d="M'+p[0]+' '+(p[1]+12*p[3])+' Q'+p[0]+' '+p[1]+' '+(p[0]+12*p[2])+' '+p[1]+'" fill="none" stroke="#B0273C" stroke-width="1.6"/>';}).join("");
+ var bodyTxt=tspans(wrap("за то, что все 25 шаров литературной ёлки открыты, "+ok+" героев угаданы по цитатам, а новогоднее настроение — на отлично!",170,20,5.4,1.35),148.5,104,5.4,1.35,"middle").replace("<text ",'<text fill="#4A2E1B" ');
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'mm" height="'+H+'mm" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF9EC"/><stop offset="100%" stop-color="#F1DDB8"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#cg)"/>'+decor(W,H,{decor:"#DDBE8C"})+'<rect x="7" y="7" width="'+(W-14)+'" height="'+(H-14)+'" fill="none" stroke="#1E6B4A" stroke-width="2"/><rect x="11" y="11" width="'+(W-22)+'" height="'+(H-22)+'" fill="none" stroke="#C08059" stroke-width=".7"/>'+corners+'<text x="148.5" y="38" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="20" letter-spacing="6" fill="#B0273C">'+title+'</text><text x="148.5" y="50" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="7.5" fill="#8A5A20">'+sub+'</text><path d="M98 56 H199" stroke="#C08059" stroke-width=".8"/><text x="148.5" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="#4A2E1B">вручается</text><text x="148.5" y="86" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="11.5" fill="#1E6B4A">'+esc(name)+'</text><path d="M70 92 H227" stroke="#8A5A20" stroke-width=".6"/>'+bodyTxt+'<text x="148.5" y="132" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="5.2" fill="#8A5A20">«Пусть в 2027-м у каждого будет свой герой — и своё счастье, которое не „было“, а „есть“.»</text><text x="70" y="176" font-family="Georgia, serif" font-size="4.6" fill="#4A2E1B">Декабрь 2026 года</text><text x="70" y="184" font-family="Arial" font-size="3.6" fill="#8A5A20">Сообщество «Страница. Русский язык и литература. Материалы» • vk.com/club236063959</text>'+tree+seal+'</svg>';
+}
+function renderCert(){currentCertSvg=buildCert();$("certPreview").innerHTML=currentCertSvg;}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a);},1500);}
+function exportSVG(svg,name){download(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+svg],{type:"image/svg+xml;charset=utf-8"}),name+".svg");toast("SVG сохранён");sfx.tick();}
+function exportPNG(svg,name,Wmm,Hmm){
+ var img=new Image();var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+ img.onload=function(){try{var c=document.createElement("canvas");c.width=Math.round(Wmm*11.811);c.height=Math.round(Hmm*11.811);
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  c.toBlob(function(b){if(b){download(b,name+".png");toast("PNG сохранён (300 dpi)");sfx.tick();}else toast("Не удалось создать PNG — используйте печать");},"image/png");
+ }catch(e){toast("PNG недоступен в этом браузере — используйте печать или SVG");}URL.revokeObjectURL(url);};
+ img.onerror=function(){URL.revokeObjectURL(url);toast("PNG недоступен — используйте печать или SVG");};
+ img.src=url;
+}
+function pageCSS(fmt){return fmt==="a4p"?"@page{size:A4 portrait;margin:0}":fmt==="cert"?"@page{size:A4 landscape;margin:0}":"@page{size:A5 landscape;margin:0}";}
+function printSVG(svg,fmt){$("pageStyle").textContent=pageCSS(fmt);$("printRoot").innerHTML=svg;sfx.tick();setTimeout(function(){window.print();},60);}
+window.addEventListener("afterprint",function(){$("printRoot").innerHTML="";});
+window.addEventListener("beforeprint",function(){if(!$("printRoot").innerHTML){$("pageStyle").textContent=pageCSS(S.format);$("printRoot").innerHTML=currentCardSvg||buildCard();}});
+function wordWrapHTML(){
+ var h=DATA[S.hero-1],t=theme(),a5=S.format==="a5l";
+ var quote=h.isQuote===false?h.quote:"«"+h.quote+"»";
+ var size=a5?"595.3pt 419.5pt":"595.3pt 841.9pt",orient=a5?"landscape":"portrait";
+ return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Открытка — '+esc(h.hero)+'</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page Section1{size:'+size+';mso-page-orientation:'+orient+';margin:1.2cm}div.Section1{page:Section1}body{font-family:Georgia,serif;color:'+t.ink+'}table.card{width:100%;border-collapse:collapse}</style></head><body><div class="Section1"><table class="card" style="background:'+t.bg1+';border:3pt double '+t.frame+'"><tr><td style="padding:26pt 30pt"><p align="center" style="font-size:16pt;font-weight:bold;letter-spacing:2pt;color:'+t.accent+';margin:0 0 4pt">С НОВЫМ 2027 ГОДОМ!</p><p align="center" style="color:'+t.frame+';margin:0 0 14pt">❄ ❄ ❄</p>'+(S.to?'<p style="font-style:italic;color:'+t.soft+';margin:0 0 10pt">Кому: '+esc(S.to)+'</p>':"")+'<p style="font-size:17pt;font-weight:bold;color:'+t.frame+';margin:0 0 2pt">'+esc(h.hero)+'</p><p style="font-style:italic;font-size:10pt;color:'+t.soft+';margin:0 0 12pt">'+esc(h.author)+', '+esc(h.work)+'</p>'+(S.showQuote?'<p style="font-style:italic;font-size:12pt;margin:0 0 2pt">'+esc(quote).replace(/\n/g,"<br>")+'</p><p style="font-size:8.5pt;color:'+t.soft+';margin:0 0 12pt">'+esc(h.src)+'</p>':"")+'<p style="color:'+t.accent+';margin:0 0 10pt">—————</p><p style="font-size:12.5pt;line-height:1.5;margin:0 0 16pt">'+esc(h.wish)+'</p>'+(S.from?'<p align="right" style="font-style:italic;color:'+t.soft+';margin:0 0 10pt">От: '+esc(S.from)+'</p>':"")+'<p align="center" style="font-size:8pt;color:'+t.soft+';margin:0">Пожелание — авторская стилизация • цитата — из произведения<br>«Страница. Русский язык и литература» • vk.com/club236063959</p></td></tr></table></div></body></html>';
+}
+function exportWordCard(){download(new Blob(["\ufeff"+wordWrapHTML()],{type:"application/msword;charset=utf-8"}),"otkrytka-"+DATA[S.hero-1].slug+"-2027.doc");toast("Word-версия сохранена");sfx.tick();}
+function exportWordCert(){
+ var kind=awardKind(),name=(S.certName||"").trim()||"________________________";
+ var ok=Object.keys(results).filter(function(k){return results[k]==="correct";}).length;
+ var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+(kind==="gramota"?"Грамота":"Сертификат")+'</title><style>@page Section1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1.4cm}div.Section1{page:Section1}body{font-family:Georgia,serif;color:#4A2E1B}</style></head><body><div class="Section1"><table style="width:100%;border-collapse:collapse;background:#FFF9EC;border:3pt double #1E6B4A"><tr><td style="padding:30pt 40pt" align="center"><p style="font-size:26pt;font-weight:bold;letter-spacing:6pt;color:#B0273C;margin:0 0 6pt">'+(kind==="gramota"?"ГРАМОТА":"СЕРТИФИКАТ")+'</p><p style="font-style:italic;font-size:13pt;color:#8A5A20;margin:0 0 18pt">'+(kind==="gramota"?"знатока литературной ёлки желаний":"участника литературной ёлки желаний")+'</p><p style="margin:0 0 4pt">вручается</p><p style="font-size:19pt;font-style:italic;font-weight:bold;color:#1E6B4A;margin:0 0 4pt">'+esc(name)+'</p><p style="color:#8A5A20;margin:0 0 16pt">————————————————————</p><p style="font-size:12pt;line-height:1.5;margin:0 0 14pt">за то, что все 25 шаров литературной ёлки открыты,<br>'+ok+' героев угаданы по цитатам, а новогоднее настроение — на отлично!</p><p style="font-style:italic;color:#8A5A20;margin:0 0 20pt">«Пусть в 2027-м у каждого будет свой герой — и своё счастье, которое не „было“, а „есть“.»</p><p style="font-size:9.5pt;margin:0">Декабрь 2026 года • «Страница. Русский язык и литература. Материалы» • vk.com/club236063959</p></td></tr></table></div></body></html>';
+ var fname=(kind==="gramota"?"gramota":"sertifikat")+"-yolka-2027.doc";
+ download(new Blob(["\ufeff"+html],{type:"application/msword;charset=utf-8"}),fname);toast("Word-версия сохранена");sfx.tick();
+}
+var swBox=$("swatches");
+Object.keys(THEMES).forEach(function(key){
+ var t=THEMES[key],b=document.createElement("button");
+ b.className="swatch";b.dataset.action="theme";b.dataset.theme=key;
+ b.style.background="linear-gradient(135deg,"+t.bg1+","+t.bg2+")";b.setAttribute("aria-label","Палитра: "+t.name);
+ b.innerHTML='<span style="color:'+t.ink+';background:'+t.bg2+'cc">'+t.name+'</span>';swBox.appendChild(b);
+});
+var heroSel=$("cHero");
+DATA.forEach(function(h){var o=document.createElement("option");o.value=h.id;o.textContent=h.id+". "+h.hero;heroSel.appendChild(o);});
+function syncControls(){
+ heroSel.value=S.hero;$("cFormat").value=S.format;$("cFrame").value=S.frame;
+ $("cDensity").value=S.density;$("vDensity").textContent=S.density;
+ $("cFont").value=S.font;$("vFont").textContent=S.font+" пт";
+ $("cQuote").checked=S.showQuote;$("cIcon").checked=S.showIcon;
+ $("cTo").value=S.to;$("cFrom").value=S.from;
+ $("cAccent").value=S.accent||theme().accent;
+ Array.prototype.forEach.call(document.querySelectorAll(".swatch"),function(b){b.classList.toggle("on",b.dataset.theme===S.theme);});
+}
+document.addEventListener("input",function(e){
+ var el=e.target,key=el.getAttribute&&el.getAttribute("data-bind");
+ if(!key)return;
+ if(el.tagName==="SELECT")return;
+ var v=el.type==="checkbox"?el.checked:el.value;
+ if(key==="hero"||key==="density"||key==="font")v=+v;
+ S[key]=v;save();syncControls();renderCard();
+});
+document.addEventListener("change",function(e){
+ var el=e.target,key=el.getAttribute&&el.getAttribute("data-bind");
+ if(key&&el.tagName==="SELECT"){S[key]=key==="hero"?+el.value:el.value;save();syncControls();renderCard();}
+});
+function showView(v){
+ document.body.dataset.view=v;
+ Array.prototype.forEach.call(document.querySelectorAll(".view"),function(s){s.classList.toggle("on",s.id==="view-"+v);});
+ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){t.classList.toggle("on",t.dataset.view===v);});
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(v==="card"){syncControls();renderCard();}
+}
+function openWorkshop(id){S.hero=id;save();closeModal();showView("card");toast("Открытка героя: "+DATA[id-1].hero);}
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-action]");if(!el)return;
+ var a=el.dataset.action;
+ if(a==="tab")showView(el.dataset.view);
+ else if(a==="ball")openBall(+el.dataset.id);
+ else if(a==="answer"){window._lastPick=el.dataset.val;var h=DATA[currentId-1];reveal(currentId,el.dataset.val===h.opts[0]?"correct":"wrong");}
+ else if(a==="skip")reveal(currentId,"skip");
+ else if(a==="close-modal")closeModal();
+ else if(a==="make-card")openWorkshop(currentId);
+ else if(a==="random"){var un=DATA.filter(function(x){return !opened.has(x.id);});var pool=un.length?un:DATA;openBall(pool[Math.floor(Math.random()*pool.length)].id);}
+ else if(a==="reset-ask"){$("resetBtn").style.display="none";$("resetConfirm").style.display="";}
+ else if(a==="reset-no"){$("resetBtn").style.display="";$("resetConfirm").style.display="none";}
+ else if(a==="reset-yes"){results={};opened.clear();celebrated=false;save();syncProgress();$("resetBtn").style.display="";$("resetConfirm").style.display="none";closeCelebrate();toast("Ёлка снова вся в шарах!");sfx.open();}
+ else if(a==="sound"){soundOn=!soundOn;save();syncSound();if(soundOn)sfx.tick();}
+ else if(a==="theme"){S.theme=el.dataset.theme;S.accent="";save();syncControls();renderCard();sfx.tick();}
+ else if(a==="accent-reset"){S.accent="";save();syncControls();renderCard();}
+ else if(a==="random-style"){var keys=Object.keys(THEMES);S.theme=keys[Math.floor(Math.random()*keys.length)];S.frame=["double","snow","garland"][Math.floor(Math.random()*3)];S.density=10+Math.floor(Math.random()*45);S.accent="";save();syncControls();renderCard();toast("Случайный стиль применён 🎲");sfx.open();}
+ else if(a==="style-reset"){S=Object.assign(S,{format:"a5l",theme:"frost",density:26,font:11.5,frame:"double",showQuote:true,showIcon:true,accent:"",to:"",from:""});save();syncControls();renderCard();}
+ else if(a==="print-card")printSVG(currentCardSvg||buildCard(),S.format);
+ else if(a==="png-card"){var a5=S.format==="a5l";exportPNG(currentCardSvg||buildCard(),"otkrytka-"+DATA[S.hero-1].slug+"-2027",210,a5?148:297);}
+ else if(a==="svg-card")exportSVG(currentCardSvg||buildCard(),"otkrytka-"+DATA[S.hero-1].slug+"-2027");
+ else if(a==="word-card")exportWordCard();
+ else if(a==="award")celebrate();
+ else if(a==="close-celebrate")closeCelebrate();
+ else if(a==="print-cert")printSVG(currentCertSvg||buildCert(),"cert");
+ else if(a==="png-cert")exportPNG(currentCertSvg||buildCert(),awardKind()+"-yolka-2027",297,210);
+ else if(a==="svg-cert")exportSVG(currentCertSvg||buildCert(),awardKind()+"-yolka-2027");
+ else if(a==="word-cert")exportWordCert();
+ else if(a==="copy-vk"){var txt=$("vkText").textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Текст скопирован 📋");}).catch(function(){fallbackCopy(txt);});}
+  else fallbackCopy(txt);}
+});
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Текст скопирован 📋");}catch(e){toast("Выделите текст вручную");}ta.parentNode.removeChild(ta);}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if($("celebrate").classList.contains("show"))closeCelebrate();else closeModal();}});
+$("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal();});
+$("celebrate").addEventListener("click",function(e){if(e.target.id==="celebrate")closeCelebrate();});
+$("progTable").querySelector("tbody").innerHTML=DATA.map(function(h){return '<tr><td>'+h.id+'</td><td><b>'+esc(h.hero)+'</b></td><td>'+esc(h.work)+'</td><td>'+esc(h.author)+'</td><td>'+esc(h.section)+'</td></tr>';}).join("");
+var snowC=$("snow"),sctx=snowC.getContext("2d");
+let flakes=[],RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sizeSnow(){var dpr=Math.min(window.devicePixelRatio||1,2);snowC.width=innerWidth*dpr;snowC.height=innerHeight*dpr;sctx.setTransform(dpr,0,0,dpr,0,0);}
+function makeFlakes(){var n=innerWidth<680?34:64;flakes=[];for(var i=0;i<n;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.2+Math.random()*2.6,v:.35+Math.random()*.85,w:Math.random()*6.28,o:.35+Math.random()*.55});}
+sizeSnow();makeFlakes();
+var lastT=0;
+function snowLoop(t){
+ if(RM)return;
+ requestAnimationFrame(snowLoop);
+ if(document.hidden)return;
+ var dt=Math.min((t-lastT)/16.7,3)||1;lastT=t;
+ sctx.clearRect(0,0,innerWidth,innerHeight);sctx.fillStyle="#fff";
+ flakes.forEach(function(f){f.y+=f.v*dt;f.w+=.012*dt;f.x+=Math.sin(f.w)*.4*dt;
+  if(f.y>innerHeight+6){f.y=-6;f.x=Math.random()*innerWidth;}
+  sctx.globalAlpha=f.o;sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.283);sctx.fill();});
+ sctx.globalAlpha=1;
+}
+if(!RM)requestAnimationFrame(snowLoop);
+addEventListener("resize",function(){sizeSnow();makeFlakes();});
+function confetti(){
+ if(RM)return;
+ var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;z-index:110;pointer-events:none";
+ var dpr=Math.min(window.devicePixelRatio||1,2);c.width=innerWidth*dpr;c.height=innerHeight*dpr;
+ var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);document.body.appendChild(c);
+ var cols=["#E8B54A","#C1272D","#1F7A6D","#7FD1E8","#7C4D8B","#F6E7C8"];
+ var ps=[];for(var i=0;i<140;i++)ps.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:-4-Math.random()*7,r:3+Math.random()*4,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6.28,va:(Math.random()-.5)*.3});
+ var n=0;
+ (function loop(){n++;x.clearRect(0,0,innerWidth,innerHeight);
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.a+=p.va;
+   x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-n/160);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();});
+  if(n<170)requestAnimationFrame(loop);else if(c.parentNode)c.parentNode.removeChild(c);})();
+}
+syncSound();syncProgress();syncControls();renderCard();
+if(opened.size===25)$("awardBtn").classList.add("show");
+</script>
+</body>
+</html>
